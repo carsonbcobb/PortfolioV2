@@ -5,7 +5,7 @@ slug: "/reports/shopify-homepage-seo-basics-2026"
 h1: "Shopify homepage SEO basics: how 609 brand homepages handle titles, descriptions and H1s"
 answer: "A Shopify homepage needs a 30 to 60 character title naming the brand and what it sells, a meta description under 160 characters and exactly one H1. In my November 2026 check of 609 Shopify brand homepages, only 54% had exactly one H1, 45% had a meta description over 160 characters and 18% had a title under 30 characters."
 datePublished: 2026-11-17
-dateModified: 2026-11-23
+dateModified: 2026-11-28
 reportStores: 617
 faq:
   - question: "How long should a Shopify homepage title be?"

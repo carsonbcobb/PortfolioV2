@@ -5,7 +5,7 @@ slug: "/reports/shopify-analytics-attribution-ai-traffic-2026"
 h1: "Can Shopify brands see their AI traffic? What 609 stores use to measure it"
 answer: "Shopify brands can see only part of their AI traffic. In my November 2026 check of 609 Shopify brand homepages, 40% loaded a dedicated attribution tool (Triple Whale, Elevar or Northbeam) and 41% a session recording tool. But every store undercounts AI: visits without a referrer show up as direct, so AI referral numbers are a minimum."
 datePublished: 2026-11-17
-dateModified: 2026-11-23
+dateModified: 2026-11-28
 reportStores: 617
 faq:
   - question: "How do I see ChatGPT traffic in Shopify?"

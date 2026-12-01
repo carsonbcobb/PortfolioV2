@@ -5,7 +5,7 @@ slug: "/reports/ai-search-benchmarks-shopify-2026"
 h1: "Shopify AI search benchmarks 2026: how 617 brand stores compare"
 answer: "In my November 2026 scan of 617 Shopify brand stores, AI crawler access was almost never the problem: only 1% fully blocked any major AI crawler. The gaps were in product data. 86% of product pages had Product structured data, but only 23% had a GTIN in structured data and 11% had return or shipping terms in structured data."
 datePublished: 2026-11-17
-dateModified: 2026-11-23
+dateModified: 2026-11-28
 reportStores: 617
 faq:
   - question: "What is a good AI search benchmark for a Shopify store?"

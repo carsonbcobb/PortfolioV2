@@ -5,7 +5,7 @@ slug: "/reports/shopify-product-page-benchmarks-2026"
 h1: "Shopify Product Page Benchmarks 2026"
 answer: "The typical Shopify product page has 5 photos and a description of about 380 characters, roughly 60 words. In my November 2026 check of 606 growing Shopify brands, only 12% of checked products had a video. Supplements and pet brands tend to use .99 endings, while beauty and apparel price in whole dollars."
 datePublished: 2026-11-01
-dateModified: 2026-11-25
+dateModified: 2026-11-28
 cta: cro
 reportStores: 606
 reportProducts: 121519

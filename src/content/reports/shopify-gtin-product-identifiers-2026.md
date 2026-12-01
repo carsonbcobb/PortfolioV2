@@ -5,7 +5,7 @@ slug: "/reports/shopify-gtin-product-identifiers-2026"
 h1: "GTINs on Shopify: most product pages don't tell AI which product they are"
 answer: "Most Shopify product pages don't include a GTIN. In my November 2026 check of 516 Shopify product pages with Product structured data, only 23% included a GTIN and 41% had a GTIN or an MPN. Apparel led at 40%, while beauty and food trailed at 15%. Without a GTIN, AI tools have a harder time matching the exact product."
 datePublished: 2026-11-17
-dateModified: 2026-11-23
+dateModified: 2026-11-28
 reportStores: 617
 faq:
   - question: "What is a GTIN and why does it matter for AI search?"

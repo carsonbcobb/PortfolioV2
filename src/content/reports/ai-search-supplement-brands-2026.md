@@ -5,7 +5,7 @@ slug: "/reports/ai-search-supplement-brands-2026"
 h1: "AI search for supplement brands: who gets recommended, and what their stores do differently"
 answer: "In my November 2026 tests, ChatGPT, Gemini and Google AI Mode named 14 of 123 supplement stores on Shopify, 11%. AI recommends supplements it can back with proof: testing claims came up again and again as the reason a product was recommended. 58% of supplement product pages mention testing or certification, but GTINs are on only 25% of product pages."
 datePublished: 2026-11-17
-dateModified: 2026-11-23
+dateModified: 2026-11-28
 reportStores: 617
 faq:
   - question: "How many supplement brands does ChatGPT recommend per answer?"

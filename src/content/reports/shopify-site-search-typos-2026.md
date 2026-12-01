@@ -5,7 +5,7 @@ slug: "/reports/shopify-site-search-typos-2026"
 h1: "Shopify site search: what happens when shoppers make a typo"
 answer: "Shopify site search often gives up on a typo. In my November 2026 test of predictive search on Shopify brand stores, 27% returned nothing when two letters were swapped in a common product word, and 10% returned nothing when one letter was missing. 11% returned nothing for the word gift, and 20% returned products for a made up word."
 datePublished: 2026-11-17
-dateModified: 2026-11-23
+dateModified: 2026-11-28
 cta: cro
 reportStores: 599
 faq:

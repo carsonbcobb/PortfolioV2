@@ -5,7 +5,7 @@ slug: "/reports/ai-search-food-beverage-brands-2026"
 h1: "AI search for food and drink brands: who gets recommended, and what their stores do differently"
 answer: "In my November 2026 tests, ChatGPT, Gemini and Google AI Mode named 19 of 154 food and drink brands on Shopify in my dataset at least once, 12%, against 11% across all six product areas. Food and drink was the most open area, with 96 different brands named across eight questions, and Gemini named a median of 8 brands per answer."
 datePublished: 2026-11-17
-dateModified: 2026-11-23
+dateModified: 2026-11-28
 reportStores: 617
 faq:
   - question: "How many food and drink brands does ChatGPT recommend per answer?"

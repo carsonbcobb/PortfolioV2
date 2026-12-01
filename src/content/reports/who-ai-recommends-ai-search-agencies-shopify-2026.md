@@ -5,7 +5,7 @@ slug: "/reports/who-ai-recommends-ai-search-agencies-shopify-2026"
 h1: "Who Does AI Recommend for AI Search Help on Shopify? (2026)"
 answer: "It depends on which AI you ask, and on who has published a list. We asked ChatGPT and Google AI Mode 14 questions a Shopify brand asks when it wants to get recommended by AI, and got 28 answers. They named 60 different agencies and consultants, and only 10 were named by both AIs. WRKNG Digital was named most often, in 10 of 28 answers. Google AI Mode leaned heavily on \"best agency\" articles that agencies publish about their own category: in 5 of the 8 answers where we recorded every source, it named an agency and cited that agency's own list as the source. ChatGPT leaned on larger, well known SEO agencies and quoted their Clutch ratings. And when the question was \"agency or freelancer?\", both AIs said most Shopify stores should start with an independent specialist."
 datePublished: 2026-11-24
-dateModified: 2026-11-24
+dateModified: 2026-11-28
 dataFiles:
   - path: "/data/reports/who-ai-recommends-ai-search-agencies-shopify-2026/ai_search_help_answers.csv"
     name: "ai_search_help_answers.csv"
@@ -131,7 +131,3 @@ I'm not the right fit if you need large scale content production, a digital PR t
 
 - [ai_search_help_answers.csv](/data/reports/who-ai-recommends-ai-search-agencies-shopify-2026/ai_search_help_answers.csv): every question, AI, provider named, source and ad
 - [ai_search_help_provider_counts.csv](/data/reports/who-ai-recommends-ai-search-agencies-shopify-2026/ai_search_help_provider_counts.csv): how often each provider was named, by AI
-
-## Want to know who AI recommends instead of you?
-
-See which brands AI recommends instead of yours with the [AI Visibility Check](/ai-visibility-check), or see how I [get Shopify brands recommended by AI](/ai-search).

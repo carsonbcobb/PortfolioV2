@@ -5,7 +5,7 @@ slug: "/reports/where-ai-sends-shoppers-2026"
 h1: "Where AI sends shoppers"
 answer: "Google AI Mode sends shoppers to brand websites far more than to Amazon. In my November 2026 test of 72 buyer questions, 39% of AI Mode's links on short questions went to brand websites and 6% to retailers, and Amazon appeared in 5 of 48 answers. When AI Mode named a brand, it linked to that brand's own site 42% of the time."
 datePublished: 2026-11-06
-dateModified: 2026-11-23
+dateModified: 2026-11-28
 reportStores: 94
 faq:
   - question: "Does Google AI Mode link to Amazon or to brand websites?"

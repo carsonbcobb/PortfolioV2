@@ -5,7 +5,7 @@ slug: "/reports/why-ai-recommends-products-reasons-2026"
 h1: "Why AI recommends a product: the reasons and claims it repeats"
 answer: "AI recommends products for specific, checkable reasons. In 48 shopping answers per AI from November 2026, value, materials and ingredients were the top reasons for ChatGPT, Gemini and Google AI Mode. Gemini and AI Mode quoted certifications in 23 and 25 answers, against 12 for ChatGPT. Vague claims like premium quality never appeared as a reason in any answer."
 datePublished: 2026-11-16
-dateModified: 2026-11-23
+dateModified: 2026-11-28
 faq:
   - question: "What reasons does ChatGPT give for recommending a product?"
     answer: "Mostly value, materials or ingredients, and testing. In 48 shopping answers from November 2026, ChatGPT talked about price or value in 34, ingredients or materials in 29 and testing or editor reviews in 24."

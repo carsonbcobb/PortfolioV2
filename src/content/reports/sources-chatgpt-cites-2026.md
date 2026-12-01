@@ -5,7 +5,7 @@ slug: "/reports/sources-chatgpt-cites-2026"
 h1: "The sources ChatGPT cites"
 answer: "In my November 2026 test of 48 buyer questions, ChatGPT showed a source or store link in 45 answers. Independent review and testing sites led, in 35% of answers, then magazines and publishers at 33%, links to brands' own stores at 29% and medical, veterinary or research sources at 29%. Reddit appeared as a visible source once, and Amazon never."
 datePublished: 2026-11-04
-dateModified: 2026-11-23
+dateModified: 2026-11-28
 reportStores: 94
 faq:
   - question: "What sources does ChatGPT use to recommend products?"

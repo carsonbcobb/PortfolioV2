@@ -5,7 +5,7 @@ slug: "/reports/what-ai-gets-wrong-about-products-2026"
 h1: "What AI gets wrong about your products"
 answer: "AI mostly gets product prices right but often gets ratings wrong. In my November 2026 test of 24 Shopify products, ChatGPT gave the right price for 22 of 24, Gemini for 22 and Google AI Mode for 19. Ratings and review counts were weaker: all three got the rating right for only 7 of 22 products, and at least one was wrong for 15."
 datePublished: 2026-11-06
-dateModified: 2026-11-23
+dateModified: 2026-11-28
 reportStores: 24
 faq:
   - question: "How accurate is ChatGPT about product prices?"

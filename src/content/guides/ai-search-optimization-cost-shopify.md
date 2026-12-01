@@ -5,7 +5,7 @@ slug: "/guides/ai-search-optimization-cost-shopify"
 h1: "How much does AI search optimization cost for a Shopify brand?"
 answer: "AI search optimization for a Shopify brand costs what the scope demands: catalog size, how many competitors you're up against, and how much conversion and outside work is included. As a reference, my Close the Gap program is $2,500 a month on Focus and $5,000 a month on Full, month to month, and the Full Store Audit is $1,997 one time."
 datePublished: 2026-11-09
-dateModified: 2026-11-27
+dateModified: 2026-11-28
 faq:
   - question: "How much does AI search optimization cost for a Shopify store?"
     answer: "It depends on catalog size and how much outside work is included. As a reference, my program, Close the Gap, is $2,500 a month on Focus, covering up to 3 product categories, or $5,000 a month on Full, covering up to 6, with conversion work, competitor tracking and placement work added. Both run month to month, and I make the fixes on your site myself on both. Off site outreach, like getting into the review sites and articles AI cites, is the part that adds the most cost."

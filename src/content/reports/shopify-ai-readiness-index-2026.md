@@ -5,7 +5,7 @@ slug: "/reports/shopify-ai-readiness-index-2026"
 h1: "Shopify AI Readiness Index 2026"
 answer: "In my November 2026 Shopify AI Readiness Index, the median of 94 US Shopify stores scored 70 out of 100 on 11 checks AI systems rely on. 25% scored 80 or higher and 11% scored under 40. The most common gaps were shipping and return details in structured data, missing at 89% of stores, then FAQ markup and breadcrumbs."
 datePublished: 2026-11-04
-dateModified: 2026-11-23
+dateModified: 2026-11-28
 reportStores: 94
 faq:
   - question: "What is the Shopify AI Readiness Index?"

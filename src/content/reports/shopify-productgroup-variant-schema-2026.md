@@ -5,7 +5,7 @@ slug: "/reports/shopify-productgroup-variant-schema-2026"
 h1: "Variant schema on Shopify: do product pages tell AI which sizes, colors and flavors exist?"
 answer: "Most Shopify product pages don't tell AI which variants exist. In my November 2026 check of 516 Shopify product pages with Product structured data, 23% used ProductGroup, from 56% in apparel to 6% in beauty. Only 3% stated a color and 2% a size in structured data, so a machine often has to guess whether a size or flavor exists."
 datePublished: 2026-11-17
-dateModified: 2026-11-23
+dateModified: 2026-11-28
 reportStores: 617
 faq:
   - question: "What is ProductGroup schema?"

@@ -5,7 +5,7 @@ slug: "/recharge-skio-acquisition"
 h1: "Recharge Bought Skio: What It Means for Shopify Subscription Brands"
 answer: "Recharge announced on April 27, 2026 that Skio is joining Recharge. Both companies say nothing changes today for merchants on either platform: both keep operating, and your existing team stays your point of contact. Neither announcement mentions pricing changes, a shutdown date or a required migration. If Recharge or Skio works for you, stay put. If you want an independent app, Loop is the main option."
 datePublished: 2026-11-14
-dateModified: 2026-11-23
+dateModified: 2026-11-28
 faq:
   - question: "Did Recharge buy Skio?"
     answer: "Yes. Recharge announced on April 27, 2026 that Skio is joining Recharge. The Skio Shopify App Store listing is now titled Skio, a Recharge Company."

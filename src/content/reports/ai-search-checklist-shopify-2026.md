@@ -5,7 +5,7 @@ slug: "/reports/ai-search-checklist-shopify-2026"
 h1: "The AI search checklist for Shopify, with pass rates from 617 stores"
 answer: "The AI search checklist for Shopify covers access, brand data, product structured data, product page content and publishing. In my November 2026 check of 617 Shopify brand stores, 99% allowed the major AI crawlers. But only 23% of product pages with Product data had a GTIN, 11% had return or shipping terms, and 38% of product pages said who the product is for."
 datePublished: 2026-11-17
-dateModified: 2026-11-23
+dateModified: 2026-11-28
 reportStores: 617
 faq:
   - question: "What should a Shopify store check for AI search?"

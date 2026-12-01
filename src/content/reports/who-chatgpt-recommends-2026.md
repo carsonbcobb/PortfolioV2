@@ -5,7 +5,7 @@ slug: "/reports/who-chatgpt-recommends-2026"
 h1: "Who ChatGPT recommends"
 answer: "ChatGPT names a short list of brands: a median of 4 per answer, up to 8, in my November 2026 test of 48 buyer questions. Smaller brands do get picked. 27 of 48 answers named at least one growing Shopify brand from my dataset, and 14 of 44 top picks were one of them. The top pick matched in 10 of 11 repeats."
 datePublished: 2026-11-04
-dateModified: 2026-11-23
+dateModified: 2026-11-28
 reportStores: 94
 faq:
   - question: "How many brands does ChatGPT recommend per answer?"

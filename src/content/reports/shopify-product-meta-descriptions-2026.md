@@ -5,7 +5,7 @@ slug: "/reports/shopify-product-meta-descriptions-2026"
 h1: "Shopify product meta descriptions: most are written by default, not by anyone"
 answer: "Most Shopify product meta descriptions are written by default, not by anyone. In my November 2026 check of 104 Shopify product pages, 54% were just the start of the product description, 27% were cut at exactly 320 characters, Shopify's automatic length, and 7% were empty. The median was 226 characters, and 60% ran over 160, too long for Google."
 datePublished: 2026-11-16
-dateModified: 2026-11-23
+dateModified: 2026-11-28
 reportStores: 104
 faq:
   - question: "Does Shopify write meta descriptions automatically?"

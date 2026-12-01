@@ -5,7 +5,7 @@ slug: "/reports/ai-search-beauty-brands-2026"
 h1: "AI search for beauty brands: who gets recommended, and what their stores do differently"
 answer: "In my November 2026 tests, ChatGPT, Gemini and Google AI Mode named only 4 of 127 beauty brands on Shopify in my dataset, 3%, against 11% across all six product areas. ChatGPT named a median of 3 brands per beauty answer. Beauty product pages often explain how to use a product (51%) but less often say who it is for (34%)."
 datePublished: 2026-11-17
-dateModified: 2026-11-24
+dateModified: 2026-11-28
 reportStores: 617
 faq:
   - question: "How many beauty brands does ChatGPT recommend per answer?"

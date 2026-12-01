@@ -5,7 +5,7 @@ slug: "/reports/ai-referral-traffic-statistics-2026"
 h1: "AI referral traffic statistics for 2026, with sources"
 answer: "AI referral traffic is still a small share of most stores' traffic, but it is the fastest growing source. Adobe measured AI traffic to US retail sites up 393% year over year in Q1 2026, and AI visitors converted 42% better than non AI traffic in March 2026. Shopify said AI referred shoppers converted 64% higher than organic search in Q3 2026."
 datePublished: 2026-11-17
-dateModified: 2026-11-23
+dateModified: 2026-11-28
 faq:
   - question: "How fast is AI referral traffic growing?"
     answer: "Very fast from a small base. Adobe measured AI traffic to US retail sites up 393% year over year in Q1 2026 and up 62% year over year in July 2026. Similarweb measured AI referrals worldwide averaging 770.7 million visits a month from June 2025 to May 2026, up 117%."

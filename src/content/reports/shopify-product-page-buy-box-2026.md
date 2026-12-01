@@ -5,7 +5,7 @@ slug: "/reports/shopify-product-page-buy-box-2026"
 h1: "The Shopify buy box: what 596 brands put next to the add to cart button"
 answer: "In my November 2026 check of 596 Shopify brand product pages, 63% had a quantity selector in the buy box, 51% loaded product recommendations and 43% showed dynamic checkout buttons like Shop Pay or Buy it now. Few answered delivery or trust: only 11% showed a delivery estimate and 34% mentioned a guarantee or free returns."
 datePublished: 2026-11-17
-dateModified: 2026-11-23
+dateModified: 2026-11-28
 cta: cro
 reportStores: 599
 faq:

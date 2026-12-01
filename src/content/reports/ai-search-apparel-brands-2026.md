@@ -5,7 +5,7 @@ slug: "/reports/ai-search-apparel-brands-2026"
 h1: "AI search for apparel brands: who gets recommended, and what their stores do differently"
 answer: "In my November 2026 tests, ChatGPT, Gemini and Google AI Mode named only 6 of 96 apparel stores on Shopify, 6%, against 11% across all six product areas. Apparel stores had the best technical setup, with 93% carrying product structured data, but the median apparel store had 31 blog articles. Apparel answers come from fit reviewers and real wearers, not product data."
 datePublished: 2026-11-17
-dateModified: 2026-11-25
+dateModified: 2026-11-28
 reportStores: 617
 faq:
   - question: "How many apparel brands does ChatGPT recommend per answer?"

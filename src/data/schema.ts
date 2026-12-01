@@ -565,7 +565,7 @@ interface ContentSchemaInput {
   faqs: { q: string; a: string }[];
   // offers 'only': the Close the Gap offers, without the fit line, output or channel
   // (the industry pages show the pricing cards but not those).
-  service?: { name: string; serviceType: string; audience: string; offers?: boolean | 'only'; plans?: PlanKey[] };
+  service?: { name: string; serviceType: string; audience: string; offers?: boolean | 'only'; plans?: PlanKey[]; usOnly?: boolean };
   /** Comparison guides: an Article by Carson with its dates */
   article?: { headline: string; datePublished: string; dateModified: string };
 }
@@ -604,7 +604,7 @@ export function contentSchema(p: ContentSchemaInput) {
       description: p.description,
       url,
       provider: ref(ID.business),
-      areaServed: AREAS,
+      areaServed: p.service.usOnly ? { '@type': 'Country', name: 'United States' } : AREAS,
       audience: { '@type': 'BusinessAudience', audienceType: p.service.audience, ...(p.service.offers === true ? { description: FIT_LINE } : {}) },
       availableChannel: p.service.offers === 'only' ? [CHECK_CHANNEL] : [CHECK_CHANNEL, channel()],
       // The AI search and CRO pages sell both Close the Gap sizes directly.

@@ -5,9 +5,7 @@ slug: "/guides/why-chatgpt-recommends-my-competitor"
 h1: "Why ChatGPT recommends your competitor instead of you"
 answer: "ChatGPT recommends your competitor because the sources it trusts mention them and not you, and their product page answers the shopper's exact question more clearly than yours. In my November 2026 tests, ChatGPT named about 4 brands per shopping answer and showed a source in 45 of 48 answers, led by review sites, testing sites and magazines. Fix the sources first, then your product pages."
 datePublished: 2026-11-09
-dateModified: 2026-11-25
-pageCta:
-  variant: ai
+dateModified: 2026-11-28
 faq:
   - question: "Why does ChatGPT recommend my competitor?"
     answer: "Because the sources ChatGPT trusts for that question mention your competitor, and their product page states the facts the shopper asked about more clearly than yours. ChatGPT showed a source or store link in 45 of 48 product answers I checked, and review and testing sites and magazines led those sources. Size matters less than you'd think: 14 of 44 top picks were growing Shopify brands."

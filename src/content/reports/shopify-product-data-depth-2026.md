@@ -5,7 +5,7 @@ slug: "/reports/shopify-product-data-depth-2026"
 h1: "How deep Shopify product data really is"
 answer: "Shopify product data is thin. Across 121,519 products from 606 US Shopify stores, checked November 2026, the median description was 372 characters, about 60 words. 39% had under 300 characters and 8% had no description at all. In a closer look at 94 stores, among food, beauty, pet and supplement products, only 7% said how to use the product."
 datePublished: 2026-11-04
-dateModified: 2026-11-25
+dateModified: 2026-11-28
 reportStores: 606
 reportProducts: 121519
 faq:

@@ -5,7 +5,7 @@ slug: "/reports/shopify-catalog-and-stock-report-2026"
 h1: "Shopify Catalog and Stock Report 2026"
 answer: "The typical Shopify store has 5% of its catalog fully sold out. In my November 2026 check of 606 Shopify stores and 121,519 products, 77% of stores had at least one product fully sold out, 34% had 10% or more sold out, and 24% of best sellers collections had something sold out. Food brands run out most: the typical food store had 9% sold out."
 datePublished: 2026-11-01
-dateModified: 2026-11-23
+dateModified: 2026-11-28
 reportStores: 606
 reportProducts: 121519
 faq:

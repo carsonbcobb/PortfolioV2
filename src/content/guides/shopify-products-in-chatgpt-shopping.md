@@ -5,7 +5,7 @@ slug: "/guides/shopify-products-in-chatgpt-shopping"
 h1: "How to get your Shopify products into ChatGPT shopping"
 answer: "To get Shopify products into ChatGPT shopping, two things have to happen. Your products have to be available to ChatGPT, which Shopify handles through Shopify Catalog in the Agentic sales channel, on by default for most stores. Then ChatGPT has to choose them, which depends on the outside sources it trusts and product pages that answer the shopper's question."
 datePublished: 2026-11-09
-dateModified: 2026-11-23
+dateModified: 2026-11-28
 faq:
   - question: "How do I connect my Shopify store to ChatGPT?"
     answer: "For most stores it's already on. Shopify shares eligible products with ChatGPT through Shopify Catalog. You can check the setting in your Shopify admin under Sales channels, then Agentic, then ChatGPT. Your store needs to sell to US customers, have its terms of service, privacy policy and refund policy filled in, and have products that qualify for Shopify Catalog."

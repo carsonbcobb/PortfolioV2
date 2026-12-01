@@ -5,7 +5,7 @@ slug: "/reports/holiday-readiness-report-2026"
 h1: "Shopify Holiday Readiness Report 2026"
 answer: "In my November 2026 holiday readiness check of 606 Shopify stores, 62% had a gift collection live with products in it, 54% sold a gift card and 81% had a bundle, kit, set or pack collection. 25% had neither a gift collection nor a gift card. Supplement brands were least ready: only 29% had a gift collection."
 datePublished: 2026-11-01
-dateModified: 2026-11-25
+dateModified: 2026-11-28
 reportStores: 606
 faq:
   - question: "How many Shopify stores have a gift collection before the holidays?"

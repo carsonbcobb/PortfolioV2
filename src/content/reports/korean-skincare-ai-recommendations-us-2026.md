@@ -5,7 +5,7 @@ slug: "/reports/korean-skincare-ai-recommendations-us-2026"
 h1: "Which Korean Skincare Brands AI Recommends to US Shoppers (2026)"
 answer: "When American shoppers ask ChatGPT, Gemini or Google AI Mode for Korean skincare, a handful of brands win almost every answer. Across 60 answers to 20 real shopper questions, COSRX, Beauty of Joseon, Anua and Round Lab appeared in 56 (93%). And when AI showed a product card with a price, only 15% sent the shopper to the brand's own store. Resellers and retailers got the rest. For a Korean brand selling into the US, getting named is only half the job. The other half is making sure the click and the price belong to you."
 datePublished: 2026-11-24
-dateModified: 2026-11-24
+dateModified: 2026-11-28
 dataFiles:
   - path: "/data/reports/korean-skincare-ai-recommendations-us-2026/kbeauty_answers.csv"
     name: "kbeauty_answers.csv"
@@ -138,7 +138,3 @@ The three AIs reward different things. AI Mode listens to what shoppers say in c
 
 - [kbeauty_answers.csv](/data/reports/korean-skincare-ai-recommendations-us-2026/kbeauty_answers.csv): every question, AI, brand named, product card and source
 - [kbeauty_brand_counts.csv](/data/reports/korean-skincare-ai-recommendations-us-2026/kbeauty_brand_counts.csv): how often each brand was named, by AI
-
-## Want to know where your brand stands?
-
-See which products AI recommends instead of yours with the [AI Visibility Check](/ai-visibility-check), or see how I [get Shopify brands recommended by AI](/ai-search).

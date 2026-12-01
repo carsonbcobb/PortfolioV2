@@ -5,7 +5,7 @@ slug: "/reports/how-often-ai-recommendations-change"
 h1: "How often AI recommendations change"
 answer: "ChatGPT's first pick almost never changes, but the rest of its list does. In 55 runs of 12 buyer questions in November 2026, the brand ChatGPT named first came back in 98% of the other runs of the same question. Brands in fifth place or lower came back in only 56%, and rewording the question changed the list more than asking again."
 datePublished: 2026-11-06
-dateModified: 2026-11-23
+dateModified: 2026-11-28
 reportStores: 94
 faq:
   - question: "Does ChatGPT give the same recommendations every time?"

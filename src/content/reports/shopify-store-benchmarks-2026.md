@@ -5,7 +5,7 @@ slug: "/reports/shopify-store-benchmarks-2026"
 h1: "Shopify Store Benchmarks 2026: Shipping, Returns, Contact, Back in Stock and Announcement Bars"
 answer: "Most Shopify brand stores leave out the details shoppers and AI agents check before buying. In my November 2026 check of 107 Shopify brand stores, only 52% of shipping policies gave a delivery range in days, 65% of stated return windows were exactly 30 days, 32% of homepages offered no chat, email or phone, 36% of sold out pages offered no back in stock signup, and 56% of announcement bars said the same thing: free shipping."
 datePublished: 2026-11-16
-dateModified: 2026-11-25
+dateModified: 2026-11-28
 cta: cro
 reportStores: 107
 faq:

@@ -5,7 +5,7 @@ slug: "/reports/chatgpt-gemini-ai-mode-brand-overlap-2026"
 h1: "ChatGPT, Gemini and Google AI Mode don't recommend the same brands"
 answer: "ChatGPT, Gemini and Google AI Mode mostly recommend different brands. When I asked all three the same 48 buyer questions in November 2026, only 23% of the brands named came from all three, 53% were named by just one, and all three picked the same top brand in only 15 of 45 questions. Tracking one AI hides most of the picture."
 datePublished: 2026-11-06
-dateModified: 2026-11-23
+dateModified: 2026-11-28
 reportStores: 94
 faq:
   - question: "Do ChatGPT, Gemini and Google AI Mode recommend the same brands?"

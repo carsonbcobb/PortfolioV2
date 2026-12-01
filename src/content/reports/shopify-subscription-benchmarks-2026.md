@@ -5,7 +5,7 @@ slug: "/reports/shopify-subscription-benchmarks-2026"
 h1: "Shopify Subscription Benchmarks 2026"
 answer: "The most common subscribe and save discount on Shopify is 10%, used by 32% of reorderable brands with subscriptions, followed by 15% at 26%. In my November 2026 check of 434 reorderable Shopify brands, 72% offered subscriptions but only 13% on every product checked. Recharge ran plans for 46% of brands with subscriptions and Skio for 16%."
 datePublished: 2026-11-01
-dateModified: 2026-11-25
+dateModified: 2026-11-28
 reportStores: 606
 faq:
   - question: "What is the typical subscribe and save discount on Shopify?"

@@ -5,7 +5,7 @@ slug: "/reports/ai-search-home-brands-2026"
 h1: "AI search for home brands: who gets recommended, and what their stores do differently"
 answer: "In my November 2026 tests, 12 of 76 home brand stores on Shopify were named at least once by ChatGPT, Gemini or Google AI Mode, 16% against 11% across all six product areas. Home stores were the most likely to say who a product is for (51%) and to show video (36%). AI compares a handful of known names on specs."
 datePublished: 2026-11-17
-dateModified: 2026-11-23
+dateModified: 2026-11-28
 reportStores: 617
 faq:
   - question: "How many home brands does ChatGPT recommend per answer?"

@@ -5,7 +5,7 @@ slug: "/reports/shopify-agents-md-ai-agents-2026"
 h1: "Every Shopify store now has an agents.md file. Here's what it says."
 answer: "Shopify now publishes an agents.md file on almost every store, telling AI shopping agents how to browse and buy. In my November 2026 check of 107 Shopify brand stores, 105 served agents.md, 104 used Shopify's default and only 1 wrote its own. All 107 answered as a UCP store. The default file covers how an agent can shop, not what makes your products worth buying."
 datePublished: 2026-11-16
-dateModified: 2026-11-25
+dateModified: 2026-11-28
 reportStores: 107
 faq:
   - question: "What is agents.md on Shopify?"

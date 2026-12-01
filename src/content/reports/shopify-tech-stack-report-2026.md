@@ -5,7 +5,7 @@ slug: "/reports/shopify-tech-stack-report-2026"
 h1: "Shopify Tech Stack Report 2026"
 answer: "Klaviyo is close to universal in the Shopify tech stack. In my November 2026 check of 153 growing Shopify brand homepages, 87% loaded Klaviyo, 82% loaded a reviews app and 31% ran a separate SMS tool. Only 23% loaded an A/B testing tool, and the typical homepage loaded code from 20 outside companies."
 datePublished: 2026-11-01
-dateModified: 2026-11-25
+dateModified: 2026-11-28
 reportStores: 153
 faq:
   - question: "What email platform do Shopify brands use most?"

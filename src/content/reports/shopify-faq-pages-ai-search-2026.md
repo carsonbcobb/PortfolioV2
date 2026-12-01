@@ -5,7 +5,7 @@ slug: "/reports/shopify-faq-pages-ai-search-2026"
 h1: "Shopify FAQ pages: what 83 brands answer, and what they skip"
 answer: "Most Shopify brands have a FAQ page, but many skip the product questions shoppers ask AI. In my November 2026 check, 83 of 105 Shopify brand stores (79%) had a FAQ page, with a median of about 22 questions. Shipping and returns were covered by 95%, but 35% of FAQ pages didn't cover safety, and only 23% used FAQ structured data."
 datePublished: 2026-11-16
-dateModified: 2026-11-23
+dateModified: 2026-11-28
 reportStores: 105
 faq:
   - question: "How many Shopify stores have a FAQ page?"

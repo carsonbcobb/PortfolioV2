@@ -4,6 +4,9 @@
 import ContentPage from '../layouts/ContentPage.astro';
 import PriceSummary from '../components/PriceSummary.astro';
 import ReportCta from '../components/ReportCta.astro';
+import ServiceBlock from '../components/ServiceBlock.astro';
+import { groupOf, articlesFor } from '../data/audiences';
+import { GUIDES } from '../data/guides';
 import { contentSchema, reportSchema } from '../data/schema';
 import { pageBySlug, CONTENT_PAGES } from '../data/pages';
 import { MARKDOWN_PAGES, DESIGNED_PAGES, AI_RESEARCH, ROUNDUPS, slugOf, isReportPage, isoDate, checkedDate, coverage, tableHeaders, standardLinks, type MarkdownPage } from '../data/reports';
@@ -32,6 +35,16 @@ let dates: { published?: string; modified?: string } | undefined;
 const standard = report || pageBySlug(slug).kind === 'guide' ? standardLinks(page) : [];
 // Industry pages: the pricing cards after the body, and a closing call to action that ends on the audit.
 const industry = !report && pageBySlug(slug).kind === 'industry';
+// Reports and article style pages: their audience group (src/data/audiences.ts) fills the two service blocks.
+const group = report || pageBySlug(slug).kind === 'guide' ? groupOf(slug) : undefined;
+// Product area pages: every report written for that product area, under "Research behind this".
+const research = industry
+  ? articlesFor(`/${slug}`).map((s) => {
+      const p = [...MARKDOWN_PAGES, ...GUIDES].find((m) => slugOf(m) === s);
+      if (!p) throw new Error(`/${slug} lists research /${s}, which does not exist`);
+      return { href: `/${s}`, label: p.frontmatter.h1 };
+    })
+  : [];
 
 // Reports: the markdown with the two ReportCta cards in the slots rehypeReportCtaSlots marked.
 const SLOTS = /<div data-cta-slot="(short_version|end)"><\/div>/;
@@ -45,12 +58,22 @@ if (report) {
 }
 // Pages and guides: one ReportCta card where the markdown marks <div data-cta-slot="page"></div>.
 const PAGE_SLOT = '<div data-cta-slot="page"></div>';
+// Article style pages that aren't reports: the service line where rehypeArticleSlot marked the top.
+const TOP_SLOT = '<div data-cta-slot="top"></div>';
+let articleParts: string[] | undefined;
+if (!report && group) {
+  articleParts = (await page.compiledContent()).replace(PAGE_SLOT, '').split(TOP_SLOT);
+  if (articleParts.length !== 2) throw new Error(`/${slug} needs one top slot for its service line`);
+}
 let pageParts: string[] | undefined;
-if (!report && fm.pageCta) {
+if (!report && !group && fm.pageCta) {
   pageParts = (await page.compiledContent()).split(PAGE_SLOT);
   if (pageParts.length !== 2) throw new Error(`/${slug} has pageCta, so it needs one ${PAGE_SLOT} in its markdown`);
 }
 const ctaSlug = slug.replace(/^reports\//, '');
+// The body already links these when the in body link (rehypeContextLink) went to the same page.
+const bodyHtml = (reportParts ?? articleParts ?? []).join('');
+const inBody = (href: string) => bodyHtml.includes(`href="${href}"`);
 const ctaVariant = fm.cta === 'cro' ? 'cro' : 'ai';
 
 if (report) {
@@ -164,12 +187,27 @@ if (report) {
       <article class="prose">
         {
           reportParts ? (
+            group ? (
+              <>
+                <Fragment set:html={reportParts[0]} />
+                <ServiceBlock group={group.key} position="top" slug={slug} />
+                <Fragment set:html={reportParts[1]} />
+                <Fragment set:html={reportParts[2]} />
+              </>
+            ) : (
+              <>
+                <Fragment set:html={reportParts[0]} />
+                <ReportCta variant={ctaVariant} size="compact" slug={ctaSlug} position="short_version" />
+                <Fragment set:html={reportParts[1]} />
+                <ReportCta variant={ctaVariant} size="full" slug={ctaSlug} position="end" />
+                <Fragment set:html={reportParts[2]} />
+              </>
+            )
+          ) : articleParts && group ? (
             <>
-              <Fragment set:html={reportParts[0]} />
-              <ReportCta variant={ctaVariant} size="compact" slug={ctaSlug} position="short_version" />
-              <Fragment set:html={reportParts[1]} />
-              <ReportCta variant={ctaVariant} size="full" slug={ctaSlug} position="end" />
-              <Fragment set:html={reportParts[2]} />
+              <Fragment set:html={articleParts[0]} />
+              <ServiceBlock group={group.key} position="top" slug={slug} />
+              <Fragment set:html={articleParts[1]} />
             </>
           ) : pageParts ? (
             <>
@@ -182,19 +220,34 @@ if (report) {
           )
         }
         {
-          related && (
+          related && !inBody(related.href) && (
             <p class="report-related">
               {related.lead} <a href={related.href}>{related.label}</a> work.
             </p>
           )
         }
-        {standard.map((l) => (
+        {standard.filter((l) => !inBody(l.href)).map((l) => (
           <p class="report-related">
             {l.lead} <a href={l.href}>{l.label}</a>{l.tail}
           </p>
         ))}
+        {
+          research.length > 0 && (
+            <>
+              <h2 id="research">Research behind this</h2>
+              <ul>
+                {research.map((r) => (
+                  <li>
+                    <a href={r.href}>{r.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )
+        }
       </article>
     </div>
   </section>
+  {group && <ServiceBlock slot="closing" group={group.key} position="end" slug={slug} />}
   {industry && <PriceSummary id="work-together" eyebrow="Working together" heading="How we work together" />}
 </ContentPage>

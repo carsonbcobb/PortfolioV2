@@ -5,7 +5,7 @@ slug: "/reports/chatgpt-shopping-statistics-2026"
 h1: "ChatGPT shopping statistics for 2026, with sources"
 answer: "ChatGPT had 900 million weekly active users in February 2026, according to OpenAI, and Stackline estimated US consumers ask it over 84 million shopping questions a week. Shopify reported AI referred shoppers convert 64% higher than organic search in Q3 2026. In my November 2026 test of 48 shopping questions, ChatGPT named a median of 4 brands per answer."
 datePublished: 2026-11-17
-dateModified: 2026-11-23
+dateModified: 2026-11-28
 faq:
   - question: "How many people use ChatGPT for shopping?"
     answer: "OpenAI said in February 2026 that ChatGPT had 900 million weekly active users. Stackline estimated in November 2025 that US consumers asked ChatGPT over 84 million shopping questions a week, and its survey of 2,500 US consumers found 41% had recently used AI to help them shop."
