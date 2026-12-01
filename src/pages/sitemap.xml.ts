@@ -14,6 +14,7 @@ const pages: [string, string[]][] = [
   ['/agencies', ['src/pages/agencies.astro']],
   ['/pricing', ['src/pages/pricing.astro']],
   ['/close-the-gap', ['src/pages/close-the-gap.astro']],
+  ['/ai-shelf-report', ['src/pages/ai-shelf-report.astro']],
   ['/full-store-audit', ['src/pages/full-store-audit.astro']],
   ['/ai-visibility-check', ['src/pages/ai-visibility-check.astro']],
   ['/about', ['src/pages/about.astro']],

@@ -37,7 +37,7 @@ const faqs = [
   },
   {
     q: 'Does it cover AI search?',
-    a: `It checks how AI sees your products: whether AI can read your product pages and what they tell it. Measuring how often AI recommends you against your competitors, and closing that gap, is ${PROGRAM.name}.`,
+    a: `It checks how AI sees your products: whether AI can read your product pages and what they tell it. Measuring how often AI recommends you against your competitors every week is the AI Shelf Report. Closing that gap for you is ${PROGRAM.name}.`,
   },
   {
     q: 'What happens after the audit?',
@@ -87,6 +87,10 @@ const jsonLd = [fullStoreAuditSchema({ title, description, faqs })];
           </div>
         </div>
       </div>
+      <p class="lede">
+        Measuring how often AI recommends you against your competitors every week is the <a href="/ai-shelf-report">AI Shelf Report</a>.
+        Closing that gap for you is <a href={PROGRAM.path}>{PROGRAM.name}</a>.
+      </p>
     </div>
   </section>
 </ContentPage>

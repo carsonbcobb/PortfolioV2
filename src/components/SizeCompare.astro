@@ -1,7 +1,7 @@
 ---
-// "Which size fits": Focus and Full side by side, under the two size cards on /close-the-gap and /pricing.
-import { SIZE_COMPARE, PROGRAM_SIZES } from '../data/site';
-const [focus, full] = PROGRAM_SIZES;
+// "Which plan fits": all four monthly plans side by side (Full, Focus, Report + Fixes, Report), on
+// /close-the-gap and /pricing. On phones the row labels stay put and the table scrolls inside its box.
+import { SIZE_COMPARE, ALL_PLANS } from '../data/site';
 ---
 
 <div class="compare">
@@ -11,17 +11,17 @@ const [focus, full] = PROGRAM_SIZES;
       <thead>
         <tr>
           <th scope="col"><span class="visually-hidden">What you get</span></th>
-          <th scope="col">{focus.short}</th>
-          <th scope="col">{full.short}</th>
+          {ALL_PLANS.map((p) => <th scope="col">{p.name}</th>)}
         </tr>
       </thead>
       <tbody>
         {
-          SIZE_COMPARE.rows.map(([label, a, b]) => (
+          SIZE_COMPARE.rows.map(([label, ...cells]) => (
             <tr>
               <th scope="row">{label}</th>
-              <td>{a}</td>
-              <td>{b}</td>
+              {cells.map((c) => (
+                <td>{c}</td>
+              ))}
             </tr>
           ))
         }
@@ -36,8 +36,10 @@ const [focus, full] = PROGRAM_SIZES;
     display: flex;
     flex-direction: column;
     gap: 16px;
+    min-width: 0;
   }
   .compare__scroll {
+    max-width: 100%;
     overflow-x: auto;
     background: #fff;
     border: 1px solid var(--line);
@@ -45,7 +47,9 @@ const [focus, full] = PROGRAM_SIZES;
   }
   table {
     width: 100%;
-    border-collapse: collapse;
+    min-width: 760px;
+    border-collapse: separate;
+    border-spacing: 0;
     font-size: 15px;
   }
   th,
@@ -55,6 +59,7 @@ const [focus, full] = PROGRAM_SIZES;
     vertical-align: top;
     border-bottom: 1px solid var(--line);
     color: var(--body);
+    background: #fff;
   }
   tbody tr:last-child th,
   tbody tr:last-child td {
@@ -68,8 +73,18 @@ const [focus, full] = PROGRAM_SIZES;
     font-weight: 600;
     color: var(--ink);
   }
-  td:last-child,
-  thead th:last-child {
+  /* The row labels stay in place while the plan columns scroll. */
+  th:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    width: 210px;
+    min-width: 160px;
+    border-right: 1px solid var(--line);
+  }
+  /* Full, the most complete plan, is shaded. */
+  td:nth-child(2),
+  thead th:nth-child(2) {
     background: var(--sand);
   }
   .compare__note {
@@ -78,10 +93,18 @@ const [focus, full] = PROGRAM_SIZES;
     color: var(--body);
   }
   @media (max-width: 520px) {
+    table {
+      min-width: 640px;
+    }
     th,
     td {
       padding: 12px 12px;
       font-size: 14px;
+    }
+    th:first-child {
+      width: 128px;
+      min-width: 128px;
+      max-width: 128px;
     }
   }
 </style>

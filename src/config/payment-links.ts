@@ -7,6 +7,8 @@
 //   Focus links:             https://www.carsoncobb.com/welcome?offer=focus
 //   Full links:              https://www.carsoncobb.com/welcome?offer=full
 //   Full Store Audit link:   https://www.carsoncobb.com/welcome?offer=full-store-audit
+//   AI Shelf Report:         https://www.carsoncobb.com/welcome?offer=ai-shelf-report
+//   AI Shelf Report + Fixes: https://www.carsoncobb.com/welcome?offer=ai-shelf-report-fixes
 
 export const PAYMENT_LINKS = {
   // Close the Gap: Focus
@@ -17,7 +19,19 @@ export const PAYMENT_LINKS = {
 
   // Full Store Audit
   fullStoreAudit: 'https://buy.stripe.com/6oU9AS6iS8LX6Gr5a2awo08', // $1,997 one time
+
+  // AI Shelf Report: paste the Stripe Payment Link over PAYMENT_LINK_AI_SHELF_REPORT
+  aiShelfReport: 'PAYMENT_LINK_AI_SHELF_REPORT', // $1,000/month, month to month
+
+  // AI Shelf Report + Fixes: paste the Stripe Payment Link over PAYMENT_LINK_AI_SHELF_REPORT_FIXES
+  aiShelfReportFixes: 'PAYMENT_LINK_AI_SHELF_REPORT_FIXES', // $1,500/month, month to month
 } as const;
+
+// The email subject while a link is still a placeholder. Offers not listed here use "Start <offer name>".
+const FALLBACK_SUBJECTS: Partial<Record<keyof typeof PAYMENT_LINKS, string>> = {
+  aiShelfReport: 'Starting the AI Shelf Report',
+  aiShelfReportFixes: 'Starting the AI Shelf Report + Fixes',
+};
 
 export type PaymentKey = keyof typeof PAYMENT_LINKS;
 
@@ -25,5 +39,5 @@ export type PaymentKey = keyof typeof PAYMENT_LINKS;
 export function paymentHref(key: PaymentKey, offerName: string): string {
   const link = PAYMENT_LINKS[key].trim();
   if (/^https:\/\//.test(link)) return link;
-  return `mailto:carson@carsoncobb.com?subject=${encodeURIComponent(`Start ${offerName}`)}`;
+  return `mailto:carson@carsoncobb.com?subject=${encodeURIComponent(FALLBACK_SUBJECTS[key] ?? `Start ${offerName}`)}`;
 }

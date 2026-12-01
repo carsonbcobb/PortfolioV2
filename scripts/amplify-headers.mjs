@@ -28,5 +28,9 @@ const rules = reports.map(({ slug, files }) => {
   return [`  - pattern: '${dirs[0]}/*.csv'`, '    headers:', `      - key: 'Link'`, `        value: '<${SITE}/${slug}>; rel="canonical"'`].join('\n');
 });
 
-fs.writeFileSync('hosting/amplify-headers.yml', `customHeaders:\n${rules.join('\n')}\n`);
-console.log(`Wrote ${rules.length} CSV canonical header rules.`);
+// Sample files under /samples/ (the AI Shelf Report sample PDF) stay out of search, so they never compete with the
+// page that links them.
+const noindex = [`  - pattern: '/samples/*'`, '    headers:', `      - key: 'X-Robots-Tag'`, `        value: 'noindex'`].join('\n');
+
+fs.writeFileSync('hosting/amplify-headers.yml', `customHeaders:\n${[...rules, noindex].join('\n')}\n`);
+console.log(`Wrote ${rules.length} CSV canonical header rules and the /samples/ noindex rule.`);

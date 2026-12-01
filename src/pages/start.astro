@@ -1,9 +1,9 @@
 ---
-// /start?offer=focus|full|full-store-audit: what they're starting, what happens after paying, the terms, and
-// (for Close the Gap) its one monthly price. "Continue to payment" opens the matching link from
+// /start?offer=full|focus|ai-shelf-report-fixes|ai-shelf-report|full-store-audit: what they're starting, what
+// happens after paying, the terms, and its price. "Continue to payment" opens the matching link from
 // src/config/payment-links.ts, or an email while that link is still a placeholder. Not in the nav, noindex.
 import ContentPage from '../layouts/ContentPage.astro';
-import { PROGRAM, PROGRAM_SIZES, FULL_AUDIT, TERMS, AFTER_PAY, EMAIL, SIZE_TERMS, startGuarantee } from '../data/site';
+import { PROGRAM, ALL_PLANS, FULL_AUDIT, TERMS, AFTER_PAY, EMAIL, SIZE_TERMS, isReportPlan, startGuarantee, type Plan } from '../data/site';
 import { paymentHref, type PaymentKey } from '../config/payment-links';
 
 const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
@@ -21,27 +21,39 @@ type Offer = {
   options: Option[];
 };
 
-const sizeOffer = (z: (typeof PROGRAM_SIZES)[number]): Offer => ({
+// Each plan's Stripe link in src/config/payment-links.ts.
+const PAY_KEY: Record<Plan['key'], PaymentKey> = {
+  full: 'full',
+  focus: 'focus',
+  'ai-shelf-report': 'aiShelfReport',
+  'ai-shelf-report-fixes': 'aiShelfReportFixes',
+};
+
+const TERMS_LINE = (z: Plan) => `Terms: ${usd(z.monthly)} a month, month to month. Cancel any time with 30 days written notice.`;
+const planOffer = (z: Plan): Offer => ({
   key: z.key,
   name: z.name,
   fit: z.fit,
   tagline: z.tagline,
   desc: z.desc,
   items: z.items,
-  steps: AFTER_PAY[z.key as 'focus' | 'full'],
-  terms: [
-    `Terms: ${usd(z.monthly)} a month, month to month. Cancel any time with 30 days written notice.`,
-    startGuarantee(z.key as 'focus' | 'full'),
-    `Scope: ${PROGRAM.scope}`,
-    `Refunds: ${TERMS.refunds}`,
-  ],
+  steps: AFTER_PAY[z.key],
+  terms: isReportPlan(z)
+    ? [
+        TERMS_LINE(z),
+        `Month 1 delivery guarantee: if any weekly report in your first month doesn't arrive, you don't pay for month 2.`,
+        "Upgrade: move to Close the Gap within 60 days and the report fees you've paid come off your first Close the Gap month, up to that month's price.",
+        `Refunds: ${TERMS.refunds}`,
+      ]
+    : [TERMS_LINE(z), startGuarantee(), `Scope: ${PROGRAM.scope}`, `Refunds: ${TERMS.refunds}`],
   options: [
-    { id: 'monthly', label: 'Monthly', price: `${usd(z.monthly)}/month`, note: `${z.terms} ${SIZE_TERMS.replace('Month to month. ', '')}`, key: z.key as PaymentKey },
+    { id: 'monthly', label: 'Monthly', price: `${usd(z.monthly)}/month`, note: `${z.terms} ${SIZE_TERMS.replace('Month to month. ', '')}`, key: PAY_KEY[z.key] },
   ],
 });
 
+// The "What are you starting?" order: Full, Focus, Report + Fixes, Report, then the Full Store Audit.
 const OFFERS: Offer[] = [
-  ...PROGRAM_SIZES.map(sizeOffer),
+  ...ALL_PLANS.map(planOffer),
   {
     key: 'full-store-audit',
     name: FULL_AUDIT.name,
@@ -61,7 +73,7 @@ const OFFERS: Offer[] = [
 const optName = (o: Offer, op: Option) => (o.options.length > 1 ? `${o.name} (${op.label.toLowerCase()})` : o.name);
 
 const title = 'Start | Carson Cobb';
-const description = 'Start Close the Gap or the Full Store Audit online: what you get, what happens after you pay, and the terms.';
+const description = 'Start Close the Gap, the AI Shelf Report or the Full Store Audit online: what you get, what happens after you pay, and the terms.';
 const questions = `mailto:${EMAIL}?subject=${encodeURIComponent('Question before starting')}`;
 ---
 

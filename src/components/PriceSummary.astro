@@ -1,8 +1,8 @@
 ---
-// The two Close the Gap sizes, from the same data as the pricing page. Full size cards on /ai-search;
-// the same cards on the industry pages' "How we work together".
+// The compact plan block on /ai-search and the industry pages: the Close the Gap cards (Full, then Focus)
+// and one line pointing teams who make their own changes to the AI Shelf Report.
 import SizeCard from './SizeCard.astro';
-import { PROGRAM, PROGRAM_SIZES, CHECK_PATH, CTA_LABEL } from '../data/site';
+import { PROGRAM, PROGRAM_SIZES, REPORT, CHECK_PATH, CTA_LABEL } from '../data/site';
 
 interface Props {
   /** Heading id, for the section's aria-labelledby */
@@ -17,7 +17,7 @@ interface Props {
   eyebrow?: string;
 }
 
-const { id, heading = 'Close the gap. Two sizes.', sand = true, flush = false, compact = false, eyebrow = 'Pricing' } = Astro.props;
+const { id, heading = 'The plans.', sand = true, flush = false, compact = false, eyebrow = 'Pricing' } = Astro.props;
 ---
 
 <section class:list={['section', sand && 'section--sand', flush && 'section--flush']} aria-labelledby={id}>
@@ -27,15 +27,24 @@ const { id, heading = 'Close the gap. Two sizes.', sand = true, flush = false, c
       <h2 class="h2" id={id}>{heading}</h2>
       {!compact && <p class="lede">{PROGRAM.plansIntro}</p>}
     </div>
-    <div class="grid grid--320 plans">
+    <div class="grid grid--320 plans summary__plans">
       {PROGRAM_SIZES.map((z) => (
         <SizeCard size={z} />
       ))}
     </div>
     <p class="lock__terms plans__note">{PROGRAM.plansNote}</p>
+    <p class="lock__terms plans__note">
+      {REPORT.compactLead} <a href={REPORT.path}>{REPORT.compactLink}</a>.
+    </p>
     <div class="btn-row">
       <a href={CHECK_PATH} data-track="visibility_check" class="btn btn--accent">{CTA_LABEL}</a>
       <a href={PROGRAM.path} class="btn btn--outline">See how it works</a>
     </div>
   </div>
 </section>
+
+<style>
+  .summary__plans {
+    padding-top: 14px;
+  }
+</style>

@@ -1,0 +1,62 @@
+---
+// Every monthly plan, in the order the offer is sold: Close the Gap first (Full, then Focus), then the lighter
+// "If your team makes the changes" section with the AI Shelf Report plans (+ Fixes, then Report), then the
+// upgrade line. Used on /pricing and /close-the-gap. The compact version for other pages is PriceSummary.
+// Anything passed as children shows between the Close the Gap cards and the report section.
+import SizeCard from './SizeCard.astro';
+import { PROGRAM, PROGRAM_SIZES, REPORT, REPORT_PLANS } from '../data/site';
+
+interface Props {
+  /** Show the "Close the Gap" heading and intro (off when the page's own heading already says it) */
+  ctgHead?: boolean;
+}
+const { ctgHead = true } = Astro.props;
+---
+
+{
+  ctgHead && (
+    <div class="head">
+      <h3 class="h3">{PROGRAM.name}</h3>
+      <p class="lede">{PROGRAM.plansIntro}</p>
+    </div>
+  )
+}
+<div class="grid grid--320 plans ladder__plans">
+  {PROGRAM_SIZES.map((z) => <SizeCard size={z} id={z.key} />)}
+</div>
+<p class="lock__terms plans__note">{PROGRAM.plansNote}</p>
+<slot />
+<div class="ladder__reports stack" id="ai-shelf-report">
+  <div class="head">
+    <h3 class="h3">{REPORT.sectionTitle}</h3>
+    <p class="lede">{REPORT.sectionIntro}</p>
+  </div>
+  <div class="grid grid--320 plans">
+    {REPORT_PLANS.map((z) => <SizeCard size={z} id={z.key} />)}
+  </div>
+  <div class="btn-row">
+    <a href={REPORT.sample} target="_blank" rel="noopener" data-track="sample_report" class="btn btn--outline btn--small">{REPORT.sampleLabel}</a>
+    <a href={REPORT.path} class="btn btn--outline btn--small">{REPORT.moreLabel}</a>
+  </div>
+</div>
+<p class="lock__terms plans__note">{PROGRAM.upgrade}</p>
+
+<style>
+  .ladder__plans {
+    padding-top: 14px;
+  }
+  .ladder__reports {
+    padding: 32px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: var(--sand);
+  }
+  .ladder__reports :global(.card) {
+    background: #fff;
+  }
+  @media (max-width: 720px) {
+    .ladder__reports {
+      padding: 20px 16px;
+    }
+  }
+</style>

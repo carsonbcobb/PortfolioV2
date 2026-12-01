@@ -22,7 +22,7 @@ export const CONTENT_PAGES: ContentPageInfo[] = [
     kind: 'service',
     label: 'AI search optimization',
     summary:
-      'How AI assistants decide what to recommend, and the on site and off site work that gets a Shopify brand recommended, with how it is measured.',
+      'How AI assistants decide what to recommend, the work on the site that gets a Shopify brand recommended, the outside sources AI relies on, and how it is measured.',
     service: {
       name: 'AI search optimization for Shopify brands',
       serviceType: 'AI search optimization (AEO and GEO)',

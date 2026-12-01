@@ -94,7 +94,7 @@ You don't need a giant project to fix this. There are two ways I usually start.
 
 **Subscription fixes, quoted as a project.** When the audit turns up plans, widgets or flows that need rebuilding, I quote that work on its own and do it myself: offer tests, widget changes, subscriber flows and cancellation insights. [Email me what you need](mailto:carson@carsoncobb.com?subject=Subscription%20project) and I'll send back a scope and a price.
 
-For AI search, there's [Close the Gap](/close-the-gap), at $2,500 a month, month to month. You can see every published price on the [pricing page](/pricing).
+For AI search, there's [Close the Gap](/close-the-gap) from $2,500 a month, or the weekly [AI Shelf Report](/ai-shelf-report) from $1,000 a month. You can see every published price on the [pricing page](/pricing).
 
 ## Proof: subscribe opt in from 7% to 32%
 

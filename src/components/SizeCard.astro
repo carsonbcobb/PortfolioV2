@@ -1,23 +1,24 @@
 ---
-// One Close the Gap size card, the only place the cards are built: the headline price with its terms, the
-// heading and description, the included list from PROGRAM_SIZES (every bullet, however many), and Start now (the size's Stripe link) with "Get your gap report first"
-// under it. Used on /close-the-gap, /pricing, /ai-search and the industry pages.
-import { PROGRAM_SIZES, CHECK_PATH, GAP_FIRST_LABEL } from '../data/site';
-import { paymentHref, type PaymentKey } from '../config/payment-links';
+// One plan card, the only place the cards are built: the headline price with its terms, the heading and
+// description, the included list (every bullet, however many), and Start now (/start?offer=<id>). Close the Gap
+// cards add "Get your gap report first"; AI Shelf Report cards add "See a sample report" (the sample PDF).
+// Used on /close-the-gap, /pricing, /ai-shelf-report, /ai-search and the industry pages.
+import { CHECK_PATH, GAP_FIRST_LABEL, REPORT, isReportPlan, type Plan } from '../data/site';
 
 interface Props {
-  size: (typeof PROGRAM_SIZES)[number];
+  size: Plan;
   /** Hide the buttons */
   noButtons?: boolean;
-  /** Heading level for the size name */
   id?: string;
 }
 
 const { size: z, noButtons = false, id } = Astro.props;
 const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
+const report = isReportPlan(z);
 ---
 
 <div class:list={['card', 'plan', { 'plan--featured': z.featured }]} id={id}>
+  {z.label && <span class="plan__badge">{z.label}</span>}
   <div class="plan__head">
     <span class:list={['tag', { 'tag--dim': z.featured }]}>{z.fit}</span>
     <h3 class="h3">{z.name}</h3>
@@ -41,12 +42,18 @@ const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
   {
     !noButtons && (
       <div class="plan__foot">
-        <a href={paymentHref(z.key as PaymentKey, z.name)} data-track="start_now" class:list={['btn', z.featured ? 'btn--accent' : 'btn--outline']}>
+        <a href={`/start?offer=${z.key}`} data-track="start_now" class:list={['btn', z.featured ? 'btn--accent' : 'btn--outline']}>
           Start now
         </a>
-        <a href={CHECK_PATH} data-track="visibility_check" class:list={['btn', 'btn--small', z.featured ? 'btn--ghost-dark' : 'btn--outline']}>
-          {GAP_FIRST_LABEL}
-        </a>
+        {report ? (
+          <a href={REPORT.sample} target="_blank" rel="noopener" data-track="sample_report" class="btn btn--small btn--outline">
+            {REPORT.sampleCardLabel}
+          </a>
+        ) : (
+          <a href={CHECK_PATH} data-track="visibility_check" class:list={['btn', 'btn--small', z.featured ? 'btn--ghost-dark' : 'btn--outline']}>
+            {GAP_FIRST_LABEL}
+          </a>
+        )}
       </div>
     )
   }

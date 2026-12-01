@@ -1,28 +1,33 @@
 ---
 // /welcome: where the Stripe payment links send buyers after checkout. Not in the nav or the sitemap,
 // noindex, nofollow, and the header's gap report button is hidden.
-// ?offer=full-store-audit shows the audit version. ?offer=focus or ?offer=full shows that size's lines,
-// and no offer shows the Close the Gap version with both sizes' lines. Every line is in WELCOME (site.ts).
+// ?offer=full-store-audit shows the audit version. ?offer=focus or ?offer=full shows that plan's lines,
+// and no offer shows the Close the Gap version with both plans' lines. ?offer=ai-shelf-report and
+// ?offer=ai-shelf-report-fixes show the AI Shelf Report version. Every line is in WELCOME (site.ts).
 // The page renders the no offer version, and the inline script switches it for the offer in the URL.
 import ContentPage from '../layouts/ContentPage.astro';
-import { WELCOME, PROGRAM_SIZES, SIZE_TERMS } from '../data/site';
+import { WELCOME, ALL_PLANS, SIZE_TERMS } from '../data/site';
 
 const title = "You're in | Carson Cobb";
-const description = 'What happens next after you start Close the Gap or the Full Store Audit.';
-const { program, audit } = WELCOME;
+const description = 'What happens next after you start Close the Gap, the AI Shelf Report or the Full Store Audit.';
+const { program, report, audit } = WELCOME;
 
 // Each block lists the offers it shows for. Close the Gap blocks list both, focus and full.
 const PROGRAM_V = 'both focus full';
 const SIZES = ['focus', 'full', 'both'] as const;
-type Size = (typeof SIZES)[number];
-const pick = (t: unknown, k: Size) => (t as Record<string, string>)[k];
+// The AI Shelf Report version: report for ai-shelf-report, fixes for ai-shelf-report-fixes.
+const REPORT_V = ['report', 'fixes'] as const;
+const pick = (t: unknown, k: string) => (t as Record<string, string>)[k];
+// The welcome variant each plan's price card shows for.
+const planV = (key: string) => (key === 'ai-shelf-report' ? 'report' : key === 'ai-shelf-report-fixes' ? 'fixes' : key);
 // A line with only: 'full' shows on Full and on the no offer version.
 const onlyV = (l: { only?: string }) => (l.only === 'full' ? 'full both' : undefined);
 const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
 
 const sets = [
-  { key: 'program', v: PROGRAM_V, d: program },
-  { key: 'audit', v: 'audit', d: audit },
+  { key: 'program', v: PROGRAM_V, d: program, keys: SIZES as readonly string[], base: 'both' },
+  { key: 'report', v: 'report fixes', d: report, keys: REPORT_V as readonly string[], base: 'report' },
+  { key: 'audit', v: 'audit', d: audit, keys: [] as readonly string[], base: '' },
 ] as const;
 const shown = (v: string) => v.split(' ').includes('both');
 ---
@@ -30,9 +35,10 @@ const shown = (v: string) => v.split(' ').includes('both');
 <ContentPage {title} {description} h1="You're in." eyebrow="Welcome" trail={[{ name: 'Welcome' }]} hideCta hideNavCta jsonLd={[]}>
   <Fragment slot="hero">
     {SIZES.map((k) => <p class="hero__sub" data-v={k} hidden={k !== 'both'}>{pick(program.sub, k)}</p>)}
+    {REPORT_V.map((k) => <p class="hero__sub" data-v={k} hidden>{pick(report.sub, k)}</p>)}
     {
-      PROGRAM_SIZES.map((z) => (
-        <p class="welcome__plan" data-v={z.key} hidden>
+      ALL_PLANS.map((z) => (
+        <p class="welcome__plan" data-v={planV(z.key)} hidden>
           <span class="welcome__plan-name">{z.name}</span>
           <span class="welcome__plan-price">
             {usd(z.monthly)}
@@ -67,8 +73,8 @@ const shown = (v: string) => v.split(' ').includes('both');
                     {typeof st.text === 'string' ? (
                       <p class="step__text">{st.text}</p>
                     ) : (
-                      SIZES.map((k) => (
-                        <p class="step__text" data-v={k} hidden={k !== 'both'}>
+                      s.keys.map((k) => (
+                        <p class="step__text" data-v={k} hidden={k !== s.base}>
                           {pick(st.text, k)}
                         </p>
                       ))
@@ -130,8 +136,8 @@ const shown = (v: string) => v.split(' ').includes('both');
                   {typeof w.text === 'string' ? (
                     <p class="step__text">{w.text}</p>
                   ) : (
-                    SIZES.map((k) => (
-                      <p class="step__text" data-v={k} hidden={k !== 'both'}>
+                    s.keys.map((k) => (
+                      <p class="step__text" data-v={k} hidden={k !== s.base}>
                         {pick(w.text, k)}
                       </p>
                     ))
@@ -173,7 +179,12 @@ const shown = (v: string) => v.split(' ').includes('both');
 <script is:inline>
   (function () {
     var o = new URLSearchParams(location.search).get('offer');
-    var v = o === 'full-store-audit' ? 'audit' : o === 'focus' || o === 'full' ? o : 'both';
+    var v =
+      o === 'full-store-audit' ? 'audit'
+      : o === 'ai-shelf-report' ? 'report'
+      : o === 'ai-shelf-report-fixes' ? 'fixes'
+      : o === 'focus' || o === 'full' ? o
+      : 'both';
     // A block shows when its list has this offer.
     document.querySelectorAll('[data-v]').forEach(function (el) {
       el.hidden = el.dataset.v.split(' ').indexOf(v) < 0;

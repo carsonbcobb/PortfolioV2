@@ -21,17 +21,33 @@ export const FACTS = {
     headline: 'I do the work myself.',
     what: 'I write the structured data, edit the Shopify theme, restructure the product data and ship the fixes, with your sign off before anything goes live.',
     focus: 'On Close the Gap: Focus, I fix what AI gets wrong about your products on your site myself, and add the content that answers the follow up questions AI asks shoppers.',
-    full: 'On Full, I also test and implement conversion work on the pages AI sends shoppers to.',
+    full: 'On Full, I also build the comparison, alternatives and gift pages, and test and implement conversion work on the pages AI sends shoppers to.',
+    fixes: 'On the AI Shelf Report + Fixes, I write the fix list and your team ships it.',
     audit: 'The Full Store Audit is a ranked list of conversion fixes, walked through on video, for your team to ship.',
   },
   // The same, in the third person, for llms.txt and the JSON-LD.
   implementationThird: [
     'Carson does the work himself. He writes the structured data, edits the Shopify theme, restructures the product data and ships the fixes, with the client\'s sign off before anything goes live.',
-    'On Close the Gap: Focus, he fixes what AI gets wrong about the brand\'s products on its site himself, and adds the content that answers the follow up questions AI asks shoppers.',
-    'On Full, he also tests and implements conversion work on the pages AI sends shoppers to.',
+    'On Close the Gap: Focus, he fixes what AI gets wrong about the brand\'s products on its site himself, and adds the content that answers the follow up questions AI asks shoppers, to get the brand named for its core questions.',
+    'On Full, he also builds new comparison, alternatives and gift pages every month, and tests and implements conversion work on the pages AI sends shoppers to.',
+    'On the AI Shelf Report + Fixes, he writes a weekly fix list and the brand\'s team ships it.',
     'The Full Store Audit is a ranked list of conversion fixes, walked through on video, for the brand\'s team to ship.',
   ],
   offers: {
+    report: {
+      name: 'AI Shelf Report',
+      price: 1000,
+      billing: 'month to month, cancel with 30 days notice',
+      fit: 'For brands with a team or developer who makes the changes, and brands under $50K a month',
+      categories: 3,
+    },
+    reportFixes: {
+      name: 'AI Shelf Report + Fixes',
+      price: 1500,
+      billing: 'month to month, cancel with 30 days notice',
+      fit: 'For brands with a team or developer who makes the changes',
+      categories: 3,
+    },
     focus: {
       name: 'Close the Gap: Focus',
       price: 2500,
@@ -97,5 +113,5 @@ export const IMPLEMENTATION_TEXT = `${FACTS.implementation.headline} ${FACTS.imp
 
 export const IMPLEMENTATION_FAQ = {
   q: 'Do you implement the changes or just give recommendations?',
-  a: `I implement them. On both plans, I fix what AI gets wrong about your products on your site myself: the structured data, the Shopify theme, the product data and the content that answers the questions AI asks shoppers, once your team signs off. On Full, I also test and implement conversion work on the pages AI sends shoppers to. The Full Store Audit is the one offer that's a list of fixes, ranked by what each is worth and walked through on video.`,
+  a: `On Close the Gap, I implement them. On both Close the Gap plans, I fix what AI gets wrong about your products on your site myself: the structured data, the Shopify theme, the product data and the content that answers the questions AI asks shoppers, once your team signs off. On Full, I also build new comparison, alternatives and gift pages, and test and implement conversion work on the pages AI sends shoppers to. On the AI Shelf Report + Fixes, you get a weekly fix list written so your team can apply it directly. The Full Store Audit is a list of conversion fixes, ranked by what each is worth and walked through on video.`,
 };

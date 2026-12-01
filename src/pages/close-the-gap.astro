@@ -2,14 +2,14 @@
 // /close-the-gap: the main offer. Every line comes from PROGRAM and PROGRAM_SIZES in site.ts, the same data
 // the pricing page, the homepage and the structured data use.
 import ContentPage from '../layouts/ContentPage.astro';
-import SizeCard from '../components/SizeCard.astro';
+import PlanLadder from '../components/PlanLadder.astro';
 import SizeCompare from '../components/SizeCompare.astro';
-import { PROGRAM, PROGRAM_SIZES, PROGRAM_FAQS, CHECK_PATH, CTA_LABEL, FULL_AUDIT } from '../data/site';
+import { PROGRAM, PROGRAM_FAQS, CHECK_PATH, CTA_LABEL, FULL_AUDIT, REPORT } from '../data/site';
 import { closeTheGapSchema } from '../data/schema';
 
 const title = 'Close the Gap: Beat Competitors in AI Search | Carson Cobb';
 const description =
-  'Close the Gap gets your brand recommended by ChatGPT, Gemini and Google AI Mode, keeps it there, and turns AI shoppers into sales. Focus $2,500/month, Full $5,000/month, month to month.';
+  'Close the Gap gets your brand recommended by ChatGPT, Gemini and Google AI Mode and turns AI shoppers into sales. Full $5,000/month, Focus $2,500/month, month to month.';
 const h1 = 'Close the Gap';
 const intro =
   "AI is picking the winners in every product market, and right now it's picking your competitor. I show you exactly where your competitors beat you in ChatGPT, Gemini and Google AI Mode, category by category, and what that's costing you. Then I close the gap.";
@@ -21,7 +21,7 @@ const jsonLd = [closeTheGapSchema({ title, description, faqs: PROGRAM_FAQS })];
   <div slot="hero" class="stack">
     <div class="btn-row">
       <a href={CHECK_PATH} data-track="visibility_check" class="btn btn--accent">{CTA_LABEL}</a>
-      <a href="#sizes" class="btn btn--ghost-dark">See the two sizes</a>
+      <a href="#plans" class="btn btn--ghost-dark">See the plans</a>
     </div>
     <p class="hero__note">No calls needed. You get a video, not a sales pitch.</p>
   </div>
@@ -84,18 +84,14 @@ const jsonLd = [closeTheGapSchema({ title, description, faqs: PROGRAM_FAQS })];
     </div>
   </section>
 
-  <!-- Two sizes -->
-  <section class="section" id="sizes" aria-labelledby="sizes-title">
+  <!-- The plans -->
+  <section class="section" id="plans" aria-labelledby="plans-title">
     <div class="wrap stack">
       <div class="head">
         <p class="eyebrow">Pricing</p>
-        <h2 class="h2" id="sizes-title">Two sizes.</h2>
-        <p class="lede">{PROGRAM.plansIntro}</p>
+        <h2 class="h2" id="plans-title">The plans.</h2>
       </div>
-      <div class="grid grid--320 plans">
-        {PROGRAM_SIZES.map((z) => <SizeCard size={z} id={z.key} />)}
-      </div>
-      <p class="lock__terms plans__note">{PROGRAM.plansNote}</p>
+      <PlanLadder />
 
       <div class="head">
         <h3 class="h3">{PROGRAM.scopeTitle}</h3>
@@ -109,7 +105,7 @@ const jsonLd = [closeTheGapSchema({ title, description, faqs: PROGRAM_FAQS })];
           <span class="lock__icon">
             <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111214" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"></path><path d="M9 12l2 2 4-4"></path></svg>
           </span>
-          <p><strong>Month 1 delivery guarantee.</strong> {PROGRAM.guarantee} {PROGRAM.guaranteeNote}</p>
+          <p><strong>Month 1 delivery guarantee.</strong> {PROGRAM.guaranteeAll}</p>
         </div>
       </div>
       <p class="lock__terms plans__note">{PROGRAM.continues}</p>
@@ -122,12 +118,12 @@ const jsonLd = [closeTheGapSchema({ title, description, faqs: PROGRAM_FAQS })];
       <div class="head">
         <p class="eyebrow">Who it's for</p>
         <h2 class="h2" id="fit">Brands that want to beat a specific competitor.</h2>
-        <p class="lede">{PROGRAM.fit}</p>
+        <p class="lede">{PROGRAM.fit} {PROGRAM.under}</p>
         <p class="lede">{PROGRAM.fitNote}</p>
-        <p class="lede">{PROGRAM.under}</p>
       </div>
       <div class="btn-row">
         <a href={FULL_AUDIT.path} class="btn btn--outline">See the Full Store Audit</a>
+        <a href={REPORT.path} class="btn btn--outline">See the AI Shelf Report</a>
       </div>
     </div>
   </section>

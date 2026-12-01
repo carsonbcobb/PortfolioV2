@@ -11,6 +11,11 @@ import {
   HEADSHOT,
   PROGRAM,
   PROGRAM_SIZES,
+  REPORT,
+  REPORT_PLANS,
+  ALL_PLANS,
+  isReportPlan,
+  type Plan,
   FULL_AUDIT,
   TERMS,
   AI_CASES,
@@ -98,7 +103,7 @@ const business = {
   founder: ref(ID.carson),
   employee: ref(ID.carson),
   ...sameAs(LINKEDIN_COMPANY_URL, LINKEDIN_URL),
-  priceRange: '$2,500 to $5,000 per month',
+  priceRange: '$1,000 to $5,000 per month',
   areaServed: AREAS,
   contactPoint: ref(ID.contact),
 };
@@ -172,8 +177,10 @@ const PRICING_URL = `${SITE_URL}/pricing`;
 // pricing cards and the Fit and terms section render, so the schema never says more than the page.
 const PROGRAM_URL = `${SITE_URL}${PROGRAM.path}`;
 const FULL_AUDIT_URL = `${SITE_URL}${FULL_AUDIT.path}`;
+const REPORT_URL = `${SITE_URL}${REPORT.path}`;
 const PLAN = {
   program: `${SITE_URL}/#service-close-the-gap`,
+  report: `${SITE_URL}/#service-ai-shelf-report`,
   fullAudit: `${SITE_URL}/#service-full-store-audit`,
 };
 export type PlanKey = keyof typeof PLAN;
@@ -192,14 +199,15 @@ const sentenceList = (xs: string[]) => xs.map((x) => (/[.!?]$/.test(x) ? x : `${
 const FIT_LINE = PROGRAM.fit;
 const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
 
-// One Offer per Close the Gap size: the monthly price, billed month to month.
-const sizeOffer = (z: (typeof PROGRAM_SIZES)[number]) => ({
+// One Offer per monthly plan: the headline, intro and included items, then the price, billed month to month.
+const planUrl = (z: Plan) => (isReportPlan(z) ? REPORT_URL : PROGRAM_URL);
+const sizeOffer = (z: Plan) => ({
   '@type': 'Offer',
-  '@id': `${PROGRAM_URL}#offer-${z.key}`,
+  '@id': `${planUrl(z)}#offer-${z.key}`,
   name: z.name,
-  description: `${z.tagline} ${z.desc} ${sentenceList(z.items)} ${usd(z.monthly)}/month. ${z.terms} Cancel any time with 30 days written notice. ${PROGRAM.guarantee} ${PROGRAM.plansNote}`,
-  url: PROGRAM_URL,
-  itemOffered: ref(PLAN.program),
+  description: `${z.tagline} ${z.desc} ${sentenceList(z.items)} ${usd(z.monthly)}/month. ${z.terms} Cancel any time with 30 days written notice.`,
+  url: planUrl(z),
+  itemOffered: ref(isReportPlan(z) ? PLAN.report : PLAN.program),
   seller: ref(ID.business),
   price: z.monthly,
   priceCurrency: 'USD',
@@ -238,10 +246,25 @@ const planServices: Record<PlanKey, () => object> = {
     audience: audience(FIT_LINE),
     availableChannel: channel(),
     serviceOutput: output(
-      'AI testing, on site fixes, new content, source work and reports',
+      'AI testing, on site fixes, new content and a report every week on every plan',
       sentenceList([...PROGRAM.months.flatMap((m) => m.items), ...PROGRAM.always.items]),
     ),
     offers: PROGRAM_SIZES.map(sizeOffer),
+  }),
+  report: () => ({
+    '@type': 'Service',
+    '@id': PLAN.report,
+    name: REPORT.name,
+    serviceType: 'Weekly AI search tracking',
+    description:
+      "Every week, Carson tests what ChatGPT, Gemini and Google AI Mode recommend when real shoppers ask about what the brand sells, and reports where it stands against its competitors, what changed, what AI gets wrong, the sources AI relied on and who runs ChatGPT ads. + Fixes adds a weekly fix list for the brand's team.",
+    url: REPORT_URL,
+    provider: ref(ID.business),
+    areaServed: AREAS,
+    audience: audience(FACTS.offers.report.fit),
+    availableChannel: channel(),
+    serviceOutput: output('A report every week on every plan', sentenceList(REPORT_PLANS[1].items)),
+    offers: REPORT_PLANS.map(sizeOffer),
   }),
   fullAudit: () => ({
     '@type': 'Service',
@@ -260,7 +283,7 @@ const planServices: Record<PlanKey, () => object> = {
 };
 
 // Every canonical offer on the business itself, so any page's graph says what Carson sells and for how much.
-Object.assign(business, { makesOffer: [...PROGRAM_SIZES.map(sizeOffer), fullAuditOffer()] });
+Object.assign(business, { makesOffer: [...ALL_PLANS.map(sizeOffer), fullAuditOffer()] });
 
 // Reviews from named testimonials only (full name and company), tied to the business. None while the list is empty.
 const testimonialReviews = (page: string) =>
@@ -277,11 +300,11 @@ const testimonialReviews = (page: string) =>
     },
   }));
 
-export const planNodes = (keys: PlanKey[] = ['program', 'fullAudit']) => keys.map((k) => planServices[k]());
+export const planNodes = (keys: PlanKey[] = ['program', 'report', 'fullAudit']) => keys.map((k) => planServices[k]());
 
-// The offers shown on the homepage, /ai-search and the service pages: both Close the Gap sizes.
+// The offers shown on the homepage, /ai-search and the service pages: every monthly plan.
 const summaryOffers = (base: string, service: string) =>
-  PROGRAM_SIZES.map((z) => ({ ...sizeOffer(z), '@id': `${base}#offer-${z.key}`, itemOffered: ref(service) }));
+  ALL_PLANS.map((z) => ({ ...sizeOffer(z), '@id': `${base}#offer-${z.key}`, itemOffered: ref(service) }));
 
 const BRAND_AUDIENCE = audience(FIT_LINE);
 
@@ -290,7 +313,7 @@ const CHECK_CHANNEL = { '@type': 'ServiceChannel', serviceUrl: `${SITE_URL}${CHE
 // The AI search and CRO services: what the work produces, in the page's own words.
 const BRAND_OUTPUT = output(
   'Gap report, implementation and reports',
-  'Monthly testing of what ChatGPT, Gemini and Google AI Mode recommend against your main competitors, the on site fixes made by me, new content, source work, and a report every month on Focus or every week on Full.',
+  'Weekly testing of what ChatGPT, Gemini and Google AI Mode recommend against your main competitors, the on site fixes made by me on Close the Gap, new content, and a report every week on every plan.',
 );
 
 export function homeSchema(meta: { title: string; description: string; faqs: { q: string; a: string }[] }) {
@@ -360,7 +383,7 @@ export function pricingSchema(meta: { title: string; description: string; faqs: 
         name: 'AI Search and CRO for Shopify Brands',
         serviceType: 'AI search optimization and conversion rate optimization',
         description:
-          'Close the Gap, ongoing monthly work in two sizes, the Full Store Audit, and the AI Visibility Check.',
+          'Close the Gap (Full and Focus), the weekly AI Shelf Report (with or without fixes), the Full Store Audit, and the AI Visibility Check.',
         url: PRICING_URL,
         provider: ref(ID.business),
         areaServed: AREAS,
@@ -373,7 +396,7 @@ export function pricingSchema(meta: { title: string; description: string; faqs: 
         '@type': 'OfferCatalog',
         '@id': ID.pricingCatalog,
         name: 'AI search and CRO plans for Shopify brands',
-        itemListElement: [...PROGRAM_SIZES.map(sizeOffer), fullAuditOffer()],
+        itemListElement: [...ALL_PLANS.map(sizeOffer), fullAuditOffer()],
       },
       faqPage(`${PRICING_URL}#faq`, pageId, meta.faqs),
       ...testimonialReviews(PRICING_URL),
@@ -412,6 +435,8 @@ function offerPageSchema(url: string, plan: PlanKey, label: string, meta: { titl
 }
 export const closeTheGapSchema = (meta: { title: string; description: string; faqs: { q: string; a: string }[] }) =>
   offerPageSchema(PROGRAM_URL, 'program', PROGRAM.name, meta);
+export const aiShelfReportSchema = (meta: { title: string; description: string; faqs: { q: string; a: string }[] }) =>
+  offerPageSchema(REPORT_URL, 'report', REPORT.name, meta);
 export const fullStoreAuditSchema = (meta: { title: string; description: string; faqs: { q: string; a: string }[] }) =>
   offerPageSchema(FULL_AUDIT_URL, 'fullAudit', FULL_AUDIT.name, meta);
 
@@ -607,7 +632,7 @@ export function contentSchema(p: ContentSchemaInput) {
       areaServed: p.service.usOnly ? { '@type': 'Country', name: 'United States' } : AREAS,
       audience: { '@type': 'BusinessAudience', audienceType: p.service.audience, ...(p.service.offers === true ? { description: FIT_LINE } : {}) },
       availableChannel: p.service.offers === 'only' ? [CHECK_CHANNEL] : [CHECK_CHANNEL, channel()],
-      // The AI search and CRO pages sell both Close the Gap sizes directly.
+      // The AI search and CRO pages sell every monthly plan directly.
       ...(p.service.offers === true ? { serviceOutput: BRAND_OUTPUT } : {}),
       ...(p.service.offers || p.service.plans?.includes('fullAudit')
         ? {

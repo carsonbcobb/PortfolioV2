@@ -175,6 +175,11 @@
     "status": "301"
   },
   {
+    "source": "/ai-shelf-report/",
+    "target": "/ai-shelf-report",
+    "status": "301"
+  },
+  {
     "source": "/ai-visibility-check/",
     "target": "/ai-visibility-check",
     "status": "301"
