@@ -10,7 +10,7 @@ faq:
   - question: "We already sell on Amazon and through US retailers. Does this still matter?"
     answer: "Yes. When AI sends shoppers to a retailer instead of your store, you pay the retailer's cut and lose the customer relationship. Part of the work is making your own store the place AI and shoppers trust to buy from."
   - question: "Which AI assistants do you cover?"
-    answer: "ChatGPT, Gemini and Google AI Mode, tested every month with the questions real US shoppers ask."
+    answer: "ChatGPT, Gemini and Google AI Mode, tested every week with the questions real US shoppers ask."
   - question: "Do you only work with Korean skincare brands?"
     answer: "No. I work with brands across every product area. This page covers what I've found specifically for Korean skincare brands selling into the US."
 ---
@@ -43,7 +43,7 @@ The full results, brand by brand, are in [which Korean skincare brands AI recomm
 
 ## What I do for Korean skincare brands
 
-- Test every month what ChatGPT, Gemini and Google AI Mode recommend when US shoppers ask about products like yours, so you see how often you're named and who's named instead
+- Test every week what ChatGPT, Gemini and Google AI Mode recommend when US shoppers ask about products like yours, so you see how often you're named and who's named instead
 - Fix what AI gets wrong about your products, on your site, myself
 - Add content on your site that answers the questions US shoppers ask AI before they buy: skin type, routine order, ingredients, how it compares with the brands AI already names
 - Show you which outside sources AI relies on for Korean skincare in the US, and where you're missing

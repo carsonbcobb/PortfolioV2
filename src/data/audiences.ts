@@ -268,8 +268,8 @@ export function blockB(key: GroupKey) {
     title: 'Want your brand to be the one AI recommends?',
     body:
       key === 'korean'
-        ? "This research comes from the same testing I do every month for the brands I work with. When US shoppers ask AI which Korean skincare to buy, a few brands take almost every answer, and most of the product links send shoppers to retailers instead of the brand's own store. I work on both: getting your brand named, and getting that sale on your site."
-        : 'This research comes from the same testing I do every month for the brands I work with. I check what ChatGPT, Gemini and Google AI Mode recommend when real shoppers ask about what you sell, fix what they get wrong about your products, and make sure the shoppers they send buy on your site.',
+        ? "This research comes from the same testing I run every week for the brands I work with. When US shoppers ask AI which Korean skincare to buy, a few brands take almost every answer, and most of the product links send shoppers to retailers instead of the brand's own store. I work on both: getting your brand named, and getting that sale on your site."
+        : 'This research comes from the same testing I run every week for the brands I work with. I check what ChatGPT, Gemini and Google AI Mode recommend when real shoppers ask about what you sell, fix what they get wrong about your products, and make sure the shoppers they send buy on your site.',
     primary: { label: `See how I work with ${g.audience}`, href: g.destination },
     secondary: CHECK,
   };

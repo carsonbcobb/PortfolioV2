@@ -107,7 +107,7 @@ I've tested this for three home markets so far. The pattern is the same each tim
 
 ## How I work with brands selling into the US
 
-It's the same work and the same plans as for US brands: [Close the Gap](/close-the-gap), against your main US competitors, with every price on the [pricing page](/pricing). How the work runs, in full, is on my [AI search optimization](/ai-search) page, and for beauty and skincare specifically, see [AEO for beauty and skincare brands](/beauty-skincare-brands).
+It's the same work and the same plans as for US brands: [Close the Gap](/close-the-gap) or the weekly [AI Shelf Report](/ai-shelf-report), against your main US competitors, with every price on the [pricing page](/pricing). How the work runs, in full, is on my [AI search optimization](/ai-search) page, and for beauty and skincare specifically, see [AEO for beauty and skincare brands](/beauty-skincare-brands).
 
 If you're hiring help, it's worth seeing [which agencies AI itself recommends for international brands](/reports/which-agency-ai-recommends-international-brands-us-2026), and how little the three AIs agree.
 

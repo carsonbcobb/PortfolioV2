@@ -1,0 +1,225 @@
+---
+// /ai-shelf-report: the weekly AI Shelf Report and AI Shelf Report + Fixes, for brands whose team makes the
+// changes. Same template as /close-the-gap. Plan lines come from REPORT_PLANS in site.ts, the same data the
+// pricing page, /start and the structured data use.
+import ContentPage from '../layouts/ContentPage.astro';
+import SizeCard from '../components/SizeCard.astro';
+import { PROGRAM, REPORT, REPORT_PLANS, CHECK_PATH, CTA_LABEL, CORE_QUESTIONS_FAQ } from '../data/site';
+import { aiShelfReportSchema } from '../data/schema';
+
+const title = 'AI Shelf Report: Weekly AI Search Tracking for Shopify | Carson Cobb';
+const description =
+  'Every week, see who ChatGPT, Gemini and Google AI Mode recommend instead of you, what changed and what AI gets wrong. $1,000 a month, or $1,500 with a fix list.';
+const h1 = 'See exactly where you stand in AI, every week.';
+const intro =
+  "AI answers change week to week as competitors move and AI picks up new sources. The AI Shelf Report tracks what ChatGPT, Gemini and Google AI Mode recommend when real shoppers ask about what you sell, and shows you where you stand against your competitors, what changed and what AI gets wrong. It's the same weekly testing I run for Close the Gap clients, built for brands with a team that makes the changes.";
+
+// "What's in every weekly report": the bold lead, then the rest of the paragraph.
+const contents = [
+  ['Where you stand in each AI.', 'Your score in ChatGPT, Gemini and Google AI Mode against your main competitors, and the change since last week.'],
+  ['What moved.', 'Every question where your position changed, and the reason I traced it to.'],
+  ['What AI gets wrong.', 'Wrong prices, ratings, ingredients or claims about your products, and where each one comes from.'],
+  ['Competitor watch.', "Who gained, who dropped, and why, including who's running ChatGPT ads under your shoppers' questions."],
+  ['Sources AI relied on.', 'Every outside source cited in the answers that week, who it ranks and where you stand in it.'],
+  ['Open issues.', "A running count of what's been fixed and what hasn't, so nothing gets lost."],
+  ['+ Fixes adds the fix list.', "Every change ranked by what it's worth, with the exact product data, structured data and page copy, written so your developer, agency or AI coding tool can apply it directly."],
+];
+
+const startSteps = [
+  'Start online and pay. No call needed.',
+  'Within 1 business day, I confirm your categories and competitors by email. No store access needed.',
+  'Your first report arrives within your first week, then every week.',
+];
+
+const faqs = [
+  {
+    q: 'Do you need access to my store?',
+    a: "No. The tests run in ChatGPT, Gemini and Google AI Mode the way a shopper asks, and I read your public pages. If you move to Close the Gap, I'll ask for store access then.",
+  },
+  {
+    q: 'Which AI tools do you test?',
+    a: "ChatGPT, Gemini and Google AI Mode, because that's where shoppers ask for product recommendations today. If shopping moves to another tool, the testing moves with it.",
+  },
+  {
+    q: 'How is it different from the gap report?',
+    a: 'The gap report is one run of ChatGPT against one competitor. The AI Shelf Report tests all three AIs against your main competitors, every week, in each of your product categories, and tracks what changes.',
+  },
+  {
+    q: 'What does the fix list look like?',
+    a: "Each fix says what to change, where, and why, ranked by what it's worth. It includes the exact product data, structured data and page copy, so your developer, agency or AI coding tool can apply it without guessing.",
+  },
+  {
+    q: 'Can my agency use it?',
+    a: 'Yes. Agencies can resell it white label, in their branding, at the same price.',
+    link: { href: '/agencies', text: 'See the agency page.' },
+  },
+  CORE_QUESTIONS_FAQ,
+  { q: 'Can I cancel any time?', a: "Yes. It's month to month. Cancel any time with 30 days written notice." },
+  {
+    q: 'Can you guarantee results?',
+    a: "The report is the measurement, not a promise about what AI says. No one controls AI answers. If any weekly report in your first month doesn't arrive, you don't pay for month 2.",
+  },
+];
+
+// The structured data carries the full answer, link text included, so it matches the page word for word.
+const jsonLd = [aiShelfReportSchema({ title, description, faqs: faqs.map((f) => ({ q: f.q, a: 'link' in f && f.link ? `${f.a} ${f.link.text}` : f.a })) })];
+---
+
+<ContentPage {title} {description} {h1} {intro} trail={[{ name: 'Pricing', href: '/pricing' }, { name: REPORT.name }]} {faqs} {jsonLd} hideCta>
+  <div slot="hero" class="stack">
+    <div class="btn-row">
+      <a href="/start?offer=ai-shelf-report-fixes" data-track="start_now" class="btn btn--accent">Start now</a>
+      <a href={REPORT.sample} target="_blank" rel="noopener" data-track="sample_report" class="btn btn--ghost-dark">{REPORT.sampleCardLabel}</a>
+    </div>
+    <p class="hero__note">No calls needed. Your first report arrives within your first week.</p>
+  </div>
+
+  <!-- What's in every weekly report -->
+  <section class="section" aria-labelledby="contents-title">
+    <div class="wrap stack">
+      <div class="head">
+        <p class="eyebrow">Every week</p>
+        <h2 class="h2" id="contents-title">What's in every weekly report</h2>
+      </div>
+      <div class="grid grid--320">
+        {
+          contents.map(([lead, text]) => (
+            <div class="card">
+              <h3 class="step__title">{lead}</h3>
+              <p class="step__text">{text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Sample -->
+  <section class="section section--sand" aria-labelledby="sample-title">
+    <div class="wrap stack">
+      <div class="head">
+        <p class="eyebrow">Sample</p>
+        <h2 class="h2" id="sample-title">See a real week's format.</h2>
+      </div>
+      <figure class="sample">
+        <a href={REPORT.sample} target="_blank" rel="noopener" data-track="sample_report" class="sample__link">
+          <img
+            src="/samples/ai-shelf-weekly-sample-page1.webp"
+            alt="First page of a sample AI Shelf weekly report"
+            width="1200"
+            height="1697"
+            loading="lazy"
+            decoding="async"
+          />
+        </a>
+        <figcaption>Sample report. The brand, competitors and figures are illustrative.</figcaption>
+      </figure>
+      <div class="btn-row">
+        <a href={REPORT.sample} target="_blank" rel="noopener" data-track="sample_report" class="btn btn--outline">{REPORT.sampleCardLabel}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Plans -->
+  <section class="section" id="plans" aria-labelledby="plans-title">
+    <div class="wrap stack">
+      <div class="head">
+        <p class="eyebrow">Pricing</p>
+        <h2 class="h2" id="plans-title">The plans.</h2>
+        <p class="lede">{REPORT.sectionIntro}</p>
+      </div>
+      <div class="grid grid--320 plans">
+        {REPORT_PLANS.map((z) => <SizeCard size={z} id={z.key} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Who it's for -->
+  <section class="section section--sand" aria-labelledby="fit">
+    <div class="wrap stack">
+      <div class="head">
+        <p class="eyebrow">Who it's for</p>
+        <h2 class="h2" id="fit">Brands with a team that makes the changes.</h2>
+        <p class="lede">
+          Brands with a team, developer or agency who makes the changes, and brands under $50K a month who want to see where
+          they stand before they invest more. If you'd rather have the fixes done for you, that's <a href={PROGRAM.path}>Close the Gap</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it starts -->
+  <section class="section" aria-labelledby="start-title">
+    <div class="wrap stack">
+      <div class="head">
+        <p class="eyebrow">No call needed</p>
+        <h2 class="h2" id="start-title">How it starts</h2>
+      </div>
+      <div class="grid grid--300">
+        {
+          startSteps.map((st, i) => (
+            <div class="step">
+              <span class="tag tag--accent">Step {i + 1}</span>
+              <p class="step__text">{st}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Upgrade -->
+  <section class="section section--sand" aria-labelledby="upgrade-title">
+    <div class="wrap stack">
+      <div class="head">
+        <p class="eyebrow">Upgrade</p>
+        <h2 class="h2" id="upgrade-title">Ready to have it done for you?</h2>
+        <p class="lede">
+          Move to Close the Gap within 60 days and the report fees you've paid come off your first Close the Gap month, up to
+          that month's price.
+        </p>
+      </div>
+      <div class="btn-row">
+        <a href={PROGRAM.path} class="btn btn--outline">See Close the Gap</a>
+        <a href="/pricing" class="btn btn--outline">See pricing</a>
+      </div>
+    </div>
+  </section>
+
+  <section slot="closing" class="dark cta">
+    <div class="wrap cta__inner">
+      <h2 class="h2 cta__title">See who AI recommends instead of you.</h2>
+      <div class="btn-row btn-row--center">
+        <a href="/start?offer=ai-shelf-report-fixes" data-track="start_now" class="btn btn--accent">Start now</a>
+        <a href={CHECK_PATH} data-track="visibility_check" class="btn btn--ghost-dark">{CTA_LABEL}</a>
+      </div>
+    </div>
+  </section>
+</ContentPage>
+
+<style>
+  .sample {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 640px;
+  }
+  .sample__link {
+    display: block;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 10px 30px rgba(17, 18, 20, 0.08);
+  }
+  .sample img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .sample figcaption {
+    font-size: 14px;
+    color: var(--body);
+  }
+</style>

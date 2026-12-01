@@ -5,9 +5,9 @@ slug: "/ai-search"
 h1: "AI search optimization for Shopify brands"
 faq:
   - question: "What do you need from my brand?"
-    answer: "Shopify collaborator access, analytics access, Google Search Console, your product categories, your main competitors, and someone who can approve outside pitches and placements. You approve every change before it goes live."
+    answer: "Shopify collaborator access, analytics access, Google Search Console, your product categories and your main competitors. You approve every change before it goes live."
   - question: "How are results measured?"
-    answer: "I test the same buyer questions for each product that matters, in repeated runs on ChatGPT, Gemini and Google AI Mode, and track how often AI names you, where it places you and whether it describes you accurately. You get that in a report every month on Focus or every week on Full, with AI referral traffic and sales from your store data as a second signal, since analytics tools undercount AI."
+    answer: "I test the same buyer questions for each product that matters, in repeated runs on ChatGPT, Gemini and Google AI Mode, and track how often AI names you, where it places you and whether it describes you accurately. You get that in a report every week, with AI referral traffic and sales from your store data as a second signal, since analytics tools undercount AI."
   - question: "What is AI search optimization?"
     answer: "Making your brand easy for ChatGPT, Perplexity, Gemini and Google's AI answers to read, trust and recommend, so you show up when shoppers ask what to buy. It's also called answer engine optimization (AEO) or generative engine optimization (GEO)."
   - question: "Is AI search optimization different from SEO?"
@@ -16,13 +16,13 @@ faq:
       text: "I tested this directly: only 40% of the sites Google AI Mode cited ranked on Google's first page."
       href: "/reports/google-rankings-vs-ai-mode-2026"
   - question: "How long does AI search take to show results?"
-    answer: "On site fixes can be picked up within weeks as AI crawlers revisit your pages. Off site work and a higher mention rate usually take 60 to 90 days. I measure the same buyer questions before and after, so you can see what moved."
+    answer: "On site fixes can be picked up within weeks as AI crawlers revisit your pages. A higher mention rate usually takes 60 to 90 days. I measure the same buyer questions before and after, so you can see what moved."
   - question: "How do you make sure before and after tests are comparable?"
     answer: "I run the same questions in repeated runs, in fresh sessions with no chat history, and record each run by date, so before and after compare like with like."
   - question: "Can you guarantee ChatGPT will recommend us?"
     answer: "No one can, and anyone who promises a spot is guessing. What I do guarantee: everything listed for month 1 of Close the Gap, or you don't pay for month 2, and honest numbers in every report. I focus on the questions where you can win."
   - question: "How much does it cost?"
-    answer: "Close the Gap is $2,500 a month on Focus, covering up to 3 product categories, or $5,000 a month on Full, covering up to 6. One product category? Either plan covers your whole store. Both run month to month with 30 days notice, and work starts the day after payment."
+    answer: "Close the Gap is $5,000 a month on Full, covering up to 6 product categories, or $2,500 a month on Focus, covering up to 3. If your team makes the changes, the weekly AI Shelf Report is $1,000 a month, or $1,500 with a weekly fix list. Every plan runs month to month with 30 days notice, and work starts the day after payment."
   - question: "We have our own developers. Can you work with them?"
     answer: "Yes. On both plans, I make the on site fixes myself and work alongside your developers where needed. On Full, I also test and implement conversion work on the pages AI sends shoppers to."
   - question: "Can apps on my store confuse AI?"
@@ -50,15 +50,14 @@ AI shoppers convert far better than other traffic because the research is alread
 * **One clear story per product.** Themes and apps often describe the same product in conflicting ways. I make sure AI reads one consistent version.
 * **Pages AI can reach.** Crawlers that can get to everything you want AI to see.
 
-## What do I do off site?
+## What about the sources off your site?
 
 * **Finding the sources AI relies on for your products.** Testing the questions your buyers ask shows which reviews, comparisons and articles AI leans on when it recommends a competing product.
-* **Earning real coverage in them.** In depth reviews and real comparisons carry weight with AI. A page that just praises a product carries little.
-* **Reviews that reflect your products**, so the platforms AI reads show what customers actually say.
-* **Retail listings** that tell AI the same story your store does.
+* **Where you're missing from them.** Every weekly report lists the outside sources AI relied on that week, who they rank and where you stand in each.
+* **Your team decides which to go after.** In depth reviews and real comparisons carry weight with AI. A page that just praises a product carries little. My work stays on your site, where you have full control and changes show fastest.
 
 ## How is AI search measured?
 
 * **Recommendations for each product.** I test the questions your buyers ask about each product that matters, repeatedly, and track how often AI recommends you, where it places you, and whether what it says is accurate.
-* **A monthly report.** Every month: your mention rate for each product on ChatGPT, Gemini and Google AI Mode, the competitors AI names instead, the sources it relies on, what it gets wrong, and what we shipped and what's next.
+* **A weekly report.** Every week: your mention rate for each product on ChatGPT, Gemini and Google AI Mode, the competitors AI names instead, the sources it relies on, what it gets wrong, and what we shipped and what's next.
 * **Signals from your store data and from customers.** Analytics tools undercount AI, so referral numbers are one input, not the whole picture.

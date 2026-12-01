@@ -149,7 +149,7 @@ async function emailChecks() {
   const banned = /[–—]|\s-\s|\bfree\b|share of voice|intelligence|roadmap|answer first|AEO|\bcategory\b|intro call|book|20 minute|\bhours?\b/i;
   const link = "http://localhost:4321/ai-visibility-check?result=x&step=3";
   for (const [rev, label, button] of [
-    ["under_50k", "Under $50K", "Get the Full Store Audit"],
+    ["under_50k", "Under $50K", "See the AI Shelf Report"],
     ["50k_150k", "$50K to $150K", "See Close the Gap"],
     ["150k_plus", "$150K+", "See Close the Gap"],
   ]) {

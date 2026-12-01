@@ -28,10 +28,11 @@ export function nextStep(lead: Pick<Lead, "revenue" | "email">, site = DEFAULT_S
     return {
       lines: [
         "Close the Gap is built for brands doing $50K a month and up.",
-        "At your stage, the best next step is the Full Store Audit: every page of your store, your email flows, analytics and how AI sees your products, with every fix ranked by what it's worth, back to you in 2 business days.",
+        "At your stage, the best next step is the AI Shelf Report: every week, where you stand in ChatGPT, Gemini and Google AI Mode against your competitors, what AI gets wrong and what changed, from $1,000 a month.",
+        `Prefer a full conversion review? Get the Full Store Audit: ${site}/full-store-audit`,
       ],
-      label: "Get the Full Store Audit",
-      url: `${site}/full-store-audit?from=gap-email`,
+      label: "See the AI Shelf Report",
+      url: `${site}/ai-shelf-report?from=gap-email`,
     };
   return {
     lines: [

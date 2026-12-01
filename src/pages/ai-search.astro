@@ -8,7 +8,7 @@ import { contentSchema } from '../data/schema';
 import { pageBySlug, CONTENT_PAGES } from '../data/pages';
 import { designedPage, REPORTS, slugOf, shortVersion } from '../data/reports';
 import { guideNamed } from '../data/guides';
-import { AI_CASES, AI_CASES_NOTE, CHECK_PATH, HEADER_CTA_LABEL, HERO_PROOF } from '../data/site';
+import { AI_CASES, AI_CASES_NOTE, CHECK_PATH, HEADER_CTA_LABEL, HERO_PROOF, PROGRAM } from '../data/site';
 import { FACTS } from '../data/facts';
 import '../styles/sales.css';
 
@@ -66,7 +66,7 @@ const reasons = [
 const steps = [
   { title: 'Measure the gap against your competitors', text: 'I test the questions buyers ask about your products on ChatGPT, Gemini and Google AI Mode, and record how often you and each competitor get recommended, and why.' },
   { title: 'Fix what AI reads on your site', text: 'Product data built for each product, and product pages that answer buyer questions.' },
-  { title: 'Go after the sources AI relies on', text: 'A ranked list of the sites AI cites for your products. On Full, I do the work on them: listings, review sites and pitches where they make sense.' },
+  { title: 'Map the sources AI relies on', text: "A ranked list of the sites AI cites for your products, and where you're missing from them, in every weekly report." },
   { title: 'Convert the traffic it sends', text: 'Product pages and checkout that confirm what AI told the shopper.' },
 ];
 
@@ -75,9 +75,9 @@ const deliverables = [
   'Your products tested against the questions your buyers ask in ChatGPT, Gemini and Google AI Mode, each asked more than once.',
   'The competing products AI names instead of you, and the sources it relies on.',
   'Every on site fix to your product data and product pages, made by me on both plans, plus new content every month that answers the follow up questions AI asks shoppers.',
-  "The outside sources AI relies on in your market, and where you're missing from them. On Full, I pursue placement in them.",
+  "The outside sources AI relies on in your market, and where you're missing from them.",
   'On Full, conversion work on the pages AI sends shoppers to, tested and implemented by me, so the visits turn into sales.',
-  'A monthly report on Focus, or weekly reports on Full: where you stand in each AI, what changed, and what I did.',
+  PROGRAM.always.items[0],
 ];
 
 const promises = [
@@ -131,7 +131,7 @@ const readMore = (headings: { heading: string; label?: string }[]) =>
 const whyMore = readMore([{ heading: 'What is AI search?' }]);
 const workMore = readMore([
   { heading: 'What do I do on your site?', label: 'Everything I do on your site' },
-  { heading: 'What do I do off site?', label: 'Everything I do off site' },
+  { heading: 'What about the sources off your site?', label: 'The sources off your site' },
   { heading: 'How is AI search measured?' },
 ]);
 // The guides linked from the Common questions block.

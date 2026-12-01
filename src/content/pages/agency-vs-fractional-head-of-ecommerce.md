@@ -8,7 +8,7 @@ datePublished: 2026-10-31
 dateModified: 2026-11-28
 faq:
   - question: "Is an independent specialist cheaper than an agency?"
-    answer: "Often. My AI search work, Close the Gap, is $2,500 a month for Focus or $5,000 a month for Full, month to month. What usually makes a specialist cheaper in practice is that you pay for senior work, not account management, and you spend less time managing vendors."
+    answer: "Often. My AI search work starts at $1,000 a month for the weekly AI Shelf Report, and Close the Gap is $2,500 a month for Focus or $5,000 a month for Full, month to month. What usually makes a specialist cheaper in practice is that you pay for senior work, not account management, and you spend less time managing vendors."
   - question: "When is an agency the better choice?"
     answer: "When you have a large, clearly scoped project like a full rebrand and redesign, need a team of specialists working at once, and have someone in house who can manage the agency. In that case, an agency can be the right call."
   - question: "Can I use both?"
@@ -25,7 +25,7 @@ faq:
 
 | | Independent specialist | Full service agency or stitched vendors | Full time hire |
 |---|---|---|---|
-| What you pay | For AI search and conversion with me: Close the Gap at $2,500 or $5,000 a month, month to month | About four invoices a month, plus your time managing them | $150K+/yr before benefits |
+| What you pay | For AI search with me: the AI Shelf Report from $1,000 a month, or Close the Gap at $2,500 or $5,000 a month, month to month | About four invoices a month, plus your time managing them | $150K+/yr before benefits |
 | What you get | One senior person who finds the problem and fixes it | A team across many channels at once | Someone inside the business every day |
 | Who manages it | Included | Usually you | You, plus hiring and onboarding |
 | Best for | Growing brands with traffic that needs to be found and to convert | Big scoped projects and many channels | A large channel with a team |
@@ -54,7 +54,7 @@ Agencies sit somewhere in the middle. Some are excellent. The question is less w
 
 A fractional or independent specialist gives your Shopify brand one senior person on your SEO, AI search and conversion work, usually for less than a full service agency. An agency gives you a team across many channels at once, with more people but less senior attention on your store.
 
-**A specialist makes sense** when your store already has traffic and the gap is how well it shows up in Google and AI answers and how well it converts, when you want one person accountable for the numbers, and when you'd rather pay for senior attention than account management. For AI search, my [Close the Gap](/close-the-gap) work starts at $2,500 a month, month to month.
+**A specialist makes sense** when your store already has traffic and the gap is how well it shows up in Google and AI answers and how well it converts, when you want one person accountable for the numbers, and when you'd rather pay for senior attention than account management. For AI search, my [Close the Gap](/close-the-gap) work starts at $2,500 a month, month to month, or the [AI Shelf Report](/ai-shelf-report) from $1,000 a month.
 
 **A full service agency makes sense** when you need many channels run at once, like paid ads, email, design and content, or a large, clearly scoped project such as a full rebrand and redesign, and you have someone in house to manage it.
 
@@ -72,8 +72,10 @@ With a full time hire, you pay a salary whether there's a full month of senior w
 
 With a specialist, you pay for the work itself. My options:
 
-* **[Close the Gap: Focus](/close-the-gap), $2,500 a month, month to month.** Covers up to 3 product categories. Every month I test what ChatGPT, Gemini and Google AI Mode recommend, fix what AI gets wrong about your products on your site myself, add new content and send a monthly report.
-* **[Close the Gap: Full](/close-the-gap), $5,000 a month, month to month.** Covers up to 6 product categories. Everything in Focus, plus conversion work on the pages AI sends shoppers to, competitor tracking, placement work in the outside sources AI trusts, and weekly reports with monthly revenue from AI.
+* **[Close the Gap: Full](/close-the-gap), $5,000 a month, month to month.** Covers up to 6 product categories. Everything in Focus, plus new comparison, alternatives and gift pages every month, conversion work on the pages AI sends shoppers to, and a monthly AI revenue report.
+* **[Close the Gap: Focus](/close-the-gap), $2,500 a month, month to month.** Covers up to 3 product categories. I get you named for your core questions: fixes on your site made by me, monthly content and a weekly report.
+* **[AI Shelf Report + Fixes](/ai-shelf-report), $1,500 a month, month to month.** Covers up to 3 product categories. The weekly AI Shelf Report, plus a fix list your team can apply straight away.
+* **[AI Shelf Report](/ai-shelf-report), $1,000 a month, month to month.** Covers up to 3 product categories. Every week you see who ChatGPT, Gemini and Google AI Mode recommend when shoppers ask about what you sell, where you stand against your competitors, and what changed.
 * **[Full Store Audit](/full-store-audit), $1,997 one time.** A conversion audit, separate from AI search: every page on mobile and desktop, cart and checkout, email flows, analytics and subscriptions, with every fix ranked by what it's worth.
 
 All prices are on the [pricing page](/pricing).

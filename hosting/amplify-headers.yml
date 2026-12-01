@@ -43,3 +43,7 @@ customHeaders:
     headers:
       - key: 'Link'
         value: '<https://www.carsoncobb.com/reports/who-ai-recommends-ai-search-agencies-shopify-2026>; rel="canonical"'
+  - pattern: '/samples/*'
+    headers:
+      - key: 'X-Robots-Tag'
+        value: 'noindex'
