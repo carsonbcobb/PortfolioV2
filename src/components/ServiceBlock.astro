@@ -14,7 +14,7 @@ interface Props {
 const { group, position, slug } = Astro.props;
 const a = blockA(group);
 const b = blockB(group);
-const track = (link: string) => ({ 'data-track': 'service_block', 'data-report-slug': slug, 'data-group': group, 'data-position': position, 'data-link': link });
+const track = (link: string) => ({ 'data-from': `report-${slug.replace(/^reports\//, '')}`, 'data-track': 'service_block', 'data-report-slug': slug, 'data-group': group, 'data-position': position, 'data-link': link });
 ---
 
 {

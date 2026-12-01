@@ -1,11 +1,11 @@
 ---
-title: "Agentic Commerce Statistics 2026: Adoption and Readiness"
-description: "17% of US AI users have bought with AI, up from 10% a year earlier. Key agentic commerce statistics for 2026, plus how ready 617 Shopify stores are."
+title: "Agentic Commerce Statistics 2026: 21 Data Points and the 2030 Forecasts"
+description: "21 sourced agentic commerce statistics for 2026: McKinsey's forecast of up to $1 trillion in US retail orchestrated by AI agents by 2030, adoption, trust and Shopify store readiness."
 slug: "/reports/agentic-commerce-statistics-2026"
 h1: "Agentic commerce statistics for 2026, with sources"
 answer: "In McKinsey's survey fielded June 2026, 17% of US AI users had completed a purchase with AI, up from 10% a year earlier. Shopify reported that orders from AI searches grew 3.3 times year over year. In my scan of 617 Shopify brand stores, 100% responded on the UCP agent file, but only 23% put a GTIN in product structured data."
 datePublished: 2026-11-17
-dateModified: 2026-11-28
+dateModified: 2026-12-01
 reportStores: 617
 faq:
   - question: "How many people buy things through AI agents?"
@@ -19,6 +19,22 @@ faq:
 ---
 
 Agentic commerce means an AI agent doing part of the shopping: finding, comparing and sometimes buying. The numbers below are the ones that hold up, each with who measured it and when, plus my own scan of how ready Shopify stores are.
+
+## Key numbers
+
+| Statistic | Figure | Source |
+| --- | --- | --- |
+| US B2C retail revenue AI agents could orchestrate by 2030 | Up to $1 trillion | McKinsey, October 2025 |
+| Global revenue AI agents could orchestrate by 2030 | $3 trillion to $5 trillion | McKinsey, October 2025 |
+| US AI users who completed a purchase with AI | 17%, up from 10% a year earlier | McKinsey, survey fielded June 2026 |
+| Orders from AI searches on Shopify, year over year | 3.3 times | Shopify Q3 2026 |
+| Shopify brand stores with a GTIN in product structured data | 23% | My scan of 617 stores, November 2026 |
+
+## What McKinsey forecasts for agentic commerce by 2030
+
+In October 2025, McKinsey estimated that AI agents could orchestrate up to $1 trillion in US B2C retail revenue by 2030, and $3 trillion to $5 trillion globally. "Orchestrate" means the agent handles part of the purchase, from finding and comparing products to completing the order. It's a forecast of what agents could influence, not a measure of sales today. Source: [McKinsey, The agentic commerce opportunity](https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-agentic-commerce-opportunity-how-ai-agents-are-ushering-in-a-new-era-for-consumers-and-merchants).
+
+The adoption figures below show where that stands now: most AI shopping is still research, and a minority of shoppers have completed a purchase through AI.
 
 ## Adoption and trust
 

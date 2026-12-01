@@ -5,7 +5,7 @@ slug: "/reports/who-ai-recommends-ai-search-agencies-shopify-2026"
 h1: "Who Does AI Recommend for AI Search Help on Shopify? (2026)"
 answer: "It depends on which AI you ask, and on who has published a list. We asked ChatGPT and Google AI Mode 14 questions a Shopify brand asks when it wants to get recommended by AI, and got 28 answers. They named 60 different agencies and consultants, and only 10 were named by both AIs. WRKNG Digital was named most often, in 10 of 28 answers. Google AI Mode leaned heavily on \"best agency\" articles that agencies publish about their own category: in 5 of the 8 answers where we recorded every source, it named an agency and cited that agency's own list as the source. ChatGPT leaned on larger, well known SEO agencies and quoted their Clutch ratings. And when the question was \"agency or freelancer?\", both AIs said most Shopify stores should start with an independent specialist."
 datePublished: 2026-11-24
-dateModified: 2026-11-28
+dateModified: 2026-12-01
 dataFiles:
   - path: "/data/reports/who-ai-recommends-ai-search-agencies-shopify-2026/ai_search_help_answers.csv"
     name: "ai_search_help_answers.csv"
@@ -117,6 +117,8 @@ For reference, my own pricing is published: Close the Gap Focus is $2,500 a mont
 I'm a good fit if you're a Shopify brand that wants one specialist to track what ChatGPT, Gemini and Google AI Mode say about your products, fix the store side (product data, structured data, conflicting facts, feeds, product pages), and make the pages AI sends shoppers to convert. The person who audits your store is the person who fixes it.
 
 I'm not the right fit if you need large scale content production, a digital PR team, or paid media management. An agency built for those will serve you better.
+
+I ran the same kind of test for brands from outside the US: [which agency AI recommends for international brands entering the US](/reports/which-agency-ai-recommends-international-brands-us-2026), where the three AIs named 57 providers and agreed on almost none.
 
 ## How we ran this test
 

@@ -1,10 +1,16 @@
 ---
-title: "Get Your Food Brand Recommended by AI: What Works"
-description: "Google AI Mode sent 63% of food and beverage links to brand websites. I make food and drink product pages AI can recommend, then turn visits into orders."
+title: "AEO for Food and Beverage Brands | Carson Cobb"
+description: "AEO for food and beverage brands: AI named 19 of 154 Shopify food and drink brands in my tests, and Google AI Mode sent 63% of links to brand sites. What gets you named."
 slug: "/food-beverage-brands"
-h1: "Get your food and drinks recommended by AI, then sold on your site"
-answer: "Carson Cobb is an independent AI search and CRO specialist for Shopify brands in every product area, food and beverage among them. AI recommends food and drinks whose product pages say who they are for, the ingredients and allergens, how to serve them and how they taste. In his November 2026 check, Google AI Mode sent 63% of food and beverage links to brand websites."
+h1: "AEO for food and beverage brands: get recommended by AI, then sold on your site"
+answer: "AEO for food and beverage brands means getting your products named when shoppers ask ChatGPT, Gemini and Google AI Mode what to eat or drink. Carson Cobb is an independent AI search and CRO specialist for Shopify brands in every product area, food and beverage among them. AI recommends food and drinks whose product pages say who they are for, the ingredients and allergens, how to serve them and how they taste. In his November 2026 check, Google AI Mode sent 63% of food and beverage links to brand websites."
+dateModified: 2026-12-01
 faq:
+  - question: "What is AEO for food and beverage brands?"
+    answer: "AEO, or answer engine optimization, for food and beverage brands is the work of getting your products named when shoppers ask AI tools like ChatGPT, Gemini and Google AI Mode what to buy. It means product pages that state ingredients, allergens, diet facts and how to serve the product, a barcode and structured data AI can read, and a presence in the sources AI cites for food and drink."
+    link:
+      text: "See which food and drink brands AI recommends."
+      href: "/reports/ai-search-food-beverage-brands-2026"
   - question: "How do I get my food brand recommended by ChatGPT?"
     answer: "ChatGPT recommends food and drinks it can match to what the shopper described: the diet, the taste, who's eating it. That comes from product pages that say who the product is for, what's in it and how to eat or serve it, and from the sites AI already reads. It works category by category, so the first step is seeing which of your products AI names today and who it names instead."
     link:
@@ -36,12 +42,13 @@ Food and drink shoppers now ask AI the way they'd ask a friend: "I'm gluten free
 
 The AI answers with a few products and a reason for each. In food and beverage, it often links straight to the brand's own product page. So the page that shopper lands on has to confirm everything they asked for, in their words, before they lose interest.
 
-I'm Carson Cobb, a Shopify expert who works on [AI search](/ai-search) and conversion. I look at how AI answers the questions your buyers ask, category by category, then make the store turn those visitors into orders. You can see where you stand today with the [AI Visibility Check](/ai-visibility-check).
+I'm Carson Cobb, a Shopify expert who works on [AI search](/ai-search) and conversion for brands in every product area. I look at how AI answers the questions your buyers ask, category by category, then make the store turn those visitors into orders. You can see where you stand today with the [AI Visibility Check](/ai-visibility-check).
 
 ## What I found when I tested products like yours
 
 In November 2026 I asked ChatGPT, Gemini and Google AI Mode the questions food and drink shoppers ask, and checked the product pages and product data behind the answers.
 
+- **Food and drink is the most open area.** In my [test of which food and drink brands AI recommends](/reports/ai-search-food-beverage-brands-2026), the three AIs named 96 different brands across eight questions, and 19 of 154 Shopify food and drink stores were named at least once.
 - **AI sends food shoppers straight to brand websites.** On Google AI Mode, [63% of links in food and beverage answers went to brand websites](/reports/where-ai-sends-shoppers-2026), more than any other product type, often straight to the product or collection page.
 - **The three AIs agree least on food.** [Only 16% of the food and beverage brands named came from all three](/reports/chatgpt-gemini-ai-mode-brand-overlap-2026), the lowest of any product type. Showing up on one AI tells you little about the others.
 - **Most products can't be matched by barcode.** [63% of food and beverage products I checked had no barcode on any variant](/reports/shopify-catalog-data-ai-shopping-2026), the most of any product type.

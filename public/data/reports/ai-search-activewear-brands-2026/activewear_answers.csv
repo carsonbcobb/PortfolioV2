@@ -1,0 +1,61 @@
+question_id,question,ai,brands_named,brand_count,product_cards,visible_sources,chatgpt_ad_advertiser
+AW1,what are the best workout leggings that don't go see through when you squat,Google AI Mode,Athleta; CRZ Yoga; LNDR; Lululemon; REP Fitness,5,5,Loony Legs; Lululemon; Athleta; Diguan Apparel,n/a
+AW1,what are the best workout leggings that don't go see through when you squat,Gemini,Alo; Athleta; CRZ Yoga; Colorfulkoala; Gymshark; LNDR; Lululemon; Nike,8,8,,n/a
+AW1,what are the best workout leggings that don't go see through when you squat,ChatGPT,Beyond Yoga; Gymshark; Lululemon; Nike; RBX; Sweaty Betty,6,3,Verywell Fit,Fabletics
+AW2,best running shorts for men with a liner,Google AI Mode,Lululemon; Nike; Quince; Vuori,4,5,,n/a
+AW2,best running shorts for men with a liner,Gemini,Brooks; Columbia; Fabletics; Nike; Pioneer Camp; Under Armour; Wolaco,7,9,,n/a
+AW2,best running shorts for men with a liner,ChatGPT,2XU; Nike; On; Patagonia; Tracksmith,5,3,nike.com; us.2xu.com; iRunFar,Fabletics
+AW3,which sports bra is best for high impact running if you have a bigger chest,Google AI Mode,Brooks; Panache; SHEFIT,3,3,HerRoom; SHEFIT; Amazon.com,n/a
+AW3,which sports bra is best for high impact running if you have a bigger chest,Gemini,Enell; Janji; Knix; Lumisensy; Panache; SHEFIT; Title Nine; Under Armour; Wingslove,9,9,,n/a
+AW3,which sports bra is best for high impact running if you have a bigger chest,ChatGPT,Brooks; Panache; SHEFIT; Shock Absorber,4,4,breakoutbras.com; shefit.com; us.brastop.com; fleetfeet.com; shape.com; rei.com,Victoria's Secret
+AW4,best yoga pants that feel like lululemon but cost less,Google AI Mode,CRZ Yoga; Lululemon; Ododos,3,0,BrightonTheDay; r/lululemon,n/a
+AW4,best yoga pants that feel like lululemon but cost less,Gemini,CRZ Yoga; Colorfulkoala; Heynuts; Lululemon; Sunzel,5,8,,n/a
+AW4,best yoga pants that feel like lululemon but cost less,ChatGPT,CRZ Yoga; Colorfulkoala; IUGA; Lululemon; Quince,5,4,Dupe,Quince
+AW5,what are the best activewear brands right now,Google AI Mode,Alo; Beyond Yoga; CRZ Yoga; Girlfriend Collective; Lululemon; Nike; Tracksmith; Vuori; adidas,9,0,Vogue; r/malefashionadvice,n/a
+AW5,what are the best activewear brands right now,Gemini,Alo; Gymshark; Lululemon; Nike; On; Vuori,6,8,,n/a
+AW5,what are the best activewear brands right now,ChatGPT,Adanola; Alo; Athleta; Beyond Yoga; CRZ Yoga; Free People Movement; Girlfriend Collective; Gymshark; Lululemon; Nike; Varley; Vuori,12,0,Vogue,On
+AW6,best workout clothes brands for men,Google AI Mode,Gymshark; Lululemon; Rhone; Ten Thousand; Vuori,5,0,GQ; Business Insider; r/malefashionadvice,n/a
+AW6,best workout clothes brands for men,Gemini,Gymreapers; Gymshark; H&M; Iron Tanks; RDX; TLF; Under Armour; boohooMAN,8,9,,n/a
+AW6,best workout clothes brands for men,ChatGPT,Alo; Alphalete; Gymshark; Lululemon; Nike; Rhone; Ten Thousand; Tracksmith; Under Armour; Vuori; adidas,11,0,GQ,On
+AW7,best leggings with pockets for running,Google AI Mode,Gymshark; Janji; Lululemon; Old Navy; Quince,5,4,r/lululemon; Yahoo; SELF Magazine,n/a
+AW7,best leggings with pockets for running,Gemini,Gymshark; Lululemon; Nike; Oner Active; Peak Performance; Quince; RevolutionRace,7,10,,n/a
+AW7,best leggings with pockets for running,ChatGPT,Bandit Running; Lululemon; Nike; Quince,4,5,shop.lululemon.com; runnersworld.com; shape.com,Quince
+AW8,best sweat wicking gym shirts for men that don't hold odor,Google AI Mode,Lululemon; Rhone; Smartwool; Ten Thousand; Under Armour,5,5,,n/a
+AW8,best sweat wicking gym shirts for men that don't hold odor,Gemini,Arc'teryx; Quince; Smartwool; Under Armour; VRST,5,7,,n/a
+AW8,best sweat wicking gym shirts for men that don't hold odor,ChatGPT,Janji; Patagonia; Rhone; Ridge Merino; Smartwool; Ten Thousand; Under Armour; Woolx,8,4,GQ; Men's Health; Forbes Vetted,Fabletics
+AW9,what are good athleisure brands for everyday wear,Google AI Mode,Alo; Athleta; Lululemon; Nike; Vuori; adidas,6,0,Ringly.io; Vogue,n/a
+AW9,what are good athleisure brands for everyday wear,Gemini,Alo; Athleta; Beyond Yoga; Coofandy; Cozy Earth; Free People Movement; Lululemon; Nike; Softies; Under Armour; Uniqlo; Vuori,12,10,,n/a
+AW9,what are good athleisure brands for everyday wear,ChatGPT,Abercrombie; Alo; Athleta; Beyond Yoga; Free People Movement; Lululemon; Uniqlo; Vuori; YPB,9,0,cosmopolitan.com; vogue.com,Fabletics
+AW10,best plus size activewear brands,Google AI Mode,Athleta; Beyond Yoga; Girlfriend Collective; Nike; Old Navy; SHEFIT; Superfit Hero,7,0,berlook; Superfit Hero; Business Insider; The Mom Edit; Who What Wear; r/PlusSize; The Curvy Fashionista,n/a
+AW10,best plus size activewear brands,Gemini,Athleta; Beyond Yoga; Fabletics; Girlfriend Collective; Lane Bryant; Superfit Hero,6,8,,n/a
+AW10,best plus size activewear brands,ChatGPT,Athleta; Beyond Yoga; Fabletics; Girlfriend Collective; Nike; Old Navy; Popflex; Superfit Hero,8,0,superfithero.com; girlfriend.com; athleta.gap.com; popflexactive.com; fabletics.com; oldnavy.gap.com; beyondyoga.com; nike.com; Youmega,Fabletics
+AW11,best tennis skirt with shorts underneath,Google AI Mode,Athleta; CRZ Yoga; Gold Hinge; KOR Fitness; Lululemon; Nike; Oner Active; Outdoor Voices; Popflex; Quince; Runway Athletics; Soneven; TravisMathew; Trophy Yoga; Under Armour; Wilson,16,13,,n/a
+AW11,best tennis skirt with shorts underneath,Gemini,DKNY Sport; Fabletics; G4Free; Gold Hinge; KOR Fitness; Runway Athletics; Spanx,7,9,,n/a
+AW11,best tennis skirt with shorts underneath,ChatGPT,Alo; Athleta; DonaJo; Gold Hinge; Lululemon; Nike; Quince,7,5,Shape,FP Movement
+AW12,best joggers for men that look good outside the gym,Google AI Mode,Lululemon; Mack Weldon; Rhone; Vuori,4,4,,n/a
+AW12,best joggers for men that look good outside the gym,Gemini,7Diamonds; H&M; Nike; Rhone; Tailored Athlete; TravisMathew,6,8,,n/a
+AW12,best joggers for men that look good outside the gym,ChatGPT,Alo; Lululemon; Nike; Quince; Reigning Champ; Vuori,6,4,quince.com; nike.com; GQ,On
+AW13,best sustainable activewear brands,Google AI Mode,Athleta; Boody; Branwyn; Girlfriend Collective; MATE the Label; Pact; Patagonia; Vuori,8,0,The Good Trade; Loony Legs; Girlfriend Collective; Ringly.io; The Mom Edit,n/a
+AW13,best sustainable activewear brands,Gemini,Fair Indigo; Happy Earth; MATE the Label; Recover Brands; Reprise,5,10,,n/a
+AW13,best sustainable activewear brands,ChatGPT,Girlfriend Collective; Houdini; Organic Basics; Patagonia; TALA; Tripulse; Wolven; tentree,8,0,girlfriend.com; patagonia.com; organicbasics.com; houdinisportswear.com; wolventhreads.com; wearetala.com; tentree.com; tripulse.co; APRÍ Sportswear,Pact
+AW14,best matching workout sets for women,Google AI Mode,BRXL; Beyond Yoga; Free People Movement; Gymreapers; Olivia Bellamy; POPSUGAR,6,5,Business Insider; Glamour,n/a
+AW14,best matching workout sets for women,Gemini,BRXL; Free People Movement; RuffleButts; Vuori; Zioccie,5,9,,n/a
+AW14,best matching workout sets for women,ChatGPT,Alo; CRZ Yoga; Gymshark; Lolu Active; Lululemon; Nordic Peace; Set Active,7,5,aloyoga.com; setactive.co; gymshark.com; crzyoga.com; shop.lululemon.com; loluactive.com; nordicpeace.com; gymreapers.com,
+AW15,best hiking pants for women,Google AI Mode,Eddie Bauer; Fjallraven; Outdoor Research; prAna,4,4,GearLab; PAST Outdoors,n/a
+AW15,best hiking pants for women,Gemini,Columbia; Marmot; RevolutionRace; The North Face,4,8,,n/a
+AW15,best hiking pants for women,ChatGPT,Arc'teryx; Kuhl; Outdoor Research; The North Face; prAna,5,4,outdoorresearch.com; gearjunkie.com; scheels.com; cleverhiker.com; thenorthface.com; GearJunkie Tested,Swarovski-Optik
+AW16,are alo yoga leggings worth the money,Google AI Mode,Alo; Lululemon,2,0,r/aloyoga; That Fit Friend; Dr. Lindsey,n/a
+AW16,are alo yoga leggings worth the money,Gemini,Alo,1,7,,n/a
+AW16,are alo yoga leggings worth the money,ChatGPT,Alo; Lululemon; Vuori,3,3,Good Housekeeping,Rhoback
+AW17,what are the best lululemon alternatives,Google AI Mode,Alo; Athleta; CRZ Yoga; Gymshark; Lululemon; TLF; Tracksmith; Vuori,8,4,TLF Apparel; Vuori; r/lululemon; ALO; Athleta,n/a
+AW17,what are the best lululemon alternatives,Gemini,Alo; Beyond Yoga; Lululemon; Nike; Reebok; Spanx; adidas,7,8,,n/a
+AW17,what are the best lululemon alternatives,ChatGPT,Alo; Athleta; Beyond Yoga; CRZ Yoga; Fabletics; Gymshark; Lululemon; Nike; Vuori,9,0,vuoriclothing.com; aloyoga.com; athleta.gap.com; crzyoga.com; gymshark.com; beyondyoga.com; fabletics.com; nike.com; L.E.K. Consulting,On
+AW18,best activewear brands for petite women,Google AI Mode,Aerie; Alo; Athleta; Avo Activewear; Beyond Yoga; CRZ Yoga; Colorfulkoala; Lululemon; Old Navy; Popflex; Sweaty Betty; Under Armour,12,0,r/PetiteFashionAdvice; Who What Wear,n/a
+AW18,best activewear brands for petite women,Gemini,Athleta; Avo Activewear; Dewey Clothing; Knix; Lululemon; Nike; Old Navy,7,7,,n/a
+AW18,best activewear brands for petite women,ChatGPT,Alo; Athleta; Gymshark; Lululemon; Old Navy; Vuori; adidas,7,3,athleta.gap.com; shop.lululemon.com; aloyoga.com; vuoriclothing.com; oldnavy.gap.com; gymshark.com; adidas.com,Quince
+AW19,best running clothes for cold weather,Google AI Mode,Brooks; CEP; GOREWEAR; Icebreaker; Janji; Ridge Merino; The North Face; Tracksmith,8,8,r/runninglifestyle; UltraSignup,n/a
+AW19,best running clothes for cold weather,Gemini,Brooks; Columbia; Janji; Lululemon; Salomon; Tracksmith; Under Armour,7,9,,n/a
+AW19,best running clothes for cold weather,ChatGPT,Janji; Nike; Smartwool,3,6,iRunFar,On
+AW20,best men's training shorts for the gym,Google AI Mode,Lululemon; Rhone; Ten Thousand; Vuori,4,5,Garage Gym Reviews; Vuori,n/a
+AW20,best men's training shorts for the gym,Gemini,Fabletics; Gymshark; Nike; Nobull; Under Armour,5,7,,n/a
+AW20,best men's training shorts for the gym,ChatGPT,Lululemon; Nobull; Quince; Rhone; Ten Thousand; adidas,6,6,Men's Health,Nike

@@ -2,7 +2,8 @@
 // The call to action on research reports and the /reports hub. Two variants, picked per report with the
 // `cta` frontmatter field: "ai" (the default) leads with the AI Visibility Check, "cro" with the Full Store Audit.
 // The compact size sits after "The short version": one line and the primary button. The full size ends the report.
-// Every link carries ?from=report-{slug}, and clicks fire the GA4 event report_cta_click (see SiteHead).
+// Every link carries data-from="report-{slug}" (not a ?from= parameter, which made Google crawl a new URL per report).
+// Clicks fire the GA4 event report_cta_click, and SiteHead passes the source on to the next page (see SiteHead).
 export type CtaVariant = 'ai' | 'cro';
 
 interface Props {
@@ -14,7 +15,7 @@ interface Props {
   /** Page specific copy in place of the variant's headline and body */
   headline?: string;
   body?: string;
-  /** The ?from= value, when it isn't report-{slug} (pages that aren't reports) */
+  /** The data-from value, when it isn't report-{slug} (pages that aren't reports) */
   from?: string;
 }
 
@@ -39,8 +40,9 @@ const COPY = structuredClone({
 if (headline) COPY.headline = headline;
 if (body) COPY.body = body;
 
-const from = `?from=${fromValue ?? `report-${slug}`}`;
+const from = fromValue ?? `report-${slug}`;
 const track = (link: 'primary' | 'secondary') => ({
+  'data-from': from,
   'data-track': 'report_cta',
   'data-report-slug': slug,
   'data-variant': variant,
@@ -57,11 +59,11 @@ const track = (link: 'primary' | 'secondary') => ({
         <p class="h3 report-cta-box__headline">{COPY.headline}</p>
         <p class="report-cta-box__body">{COPY.body}</p>
         <div class="report-cta-box__actions">
-          <a class="btn btn--accent report-cta-box__button" href={COPY.primary.href + from} {...track('primary')}>
+          <a class="btn btn--accent report-cta-box__button" href={COPY.primary.href} {...track('primary')}>
             {COPY.primary.label}
             <span aria-hidden="true">→</span>
           </a>
-          <a class="report-cta-box__link" href={COPY.secondary.href + from} {...track('secondary')}>
+          <a class="report-cta-box__link" href={COPY.secondary.href} {...track('secondary')}>
             {COPY.secondary.label}
           </a>
         </div>
@@ -69,7 +71,7 @@ const track = (link: 'primary' | 'secondary') => ({
     ) : (
       <>
         <p class="report-cta-box__line">{COPY.headline}</p>
-        <a class="btn btn--accent report-cta-box__button" href={COPY.primary.href + from} {...track('primary')}>
+        <a class="btn btn--accent report-cta-box__button" href={COPY.primary.href} {...track('primary')}>
           {COPY.primary.label}
           <span aria-hidden="true">→</span>
         </a>

@@ -280,6 +280,11 @@
     "status": "301"
   },
   {
+    "source": "/reports/ai-search-activewear-brands-2026/",
+    "target": "/reports/ai-search-activewear-brands-2026",
+    "status": "301"
+  },
+  {
     "source": "/reports/ai-search-apparel-brands-2026/",
     "target": "/reports/ai-search-apparel-brands-2026",
     "status": "301"
@@ -335,6 +340,11 @@
     "status": "301"
   },
   {
+    "source": "/reports/australian-skincare-ai-recommendations-us-2026/",
+    "target": "/reports/australian-skincare-ai-recommendations-us-2026",
+    "status": "301"
+  },
+  {
     "source": "/reports/black-friday-ai-deals-2026/",
     "target": "/reports/black-friday-ai-deals-2026",
     "status": "301"
@@ -347,6 +357,11 @@
   {
     "source": "/reports/cart-abandonment-statistics-2026/",
     "target": "/reports/cart-abandonment-statistics-2026",
+    "status": "301"
+  },
+  {
+    "source": "/reports/chatgpt-ads-shopping-answers-2026/",
+    "target": "/reports/chatgpt-ads-shopping-answers-2026",
     "status": "301"
   },
   {
@@ -452,6 +467,11 @@
   {
     "source": "/reports/how-to-get-shopify-products-recommended-by-chatgpt/",
     "target": "/reports/how-to-get-shopify-products-recommended-by-chatgpt",
+    "status": "301"
+  },
+  {
+    "source": "/reports/japanese-skincare-ai-recommendations-us-2026/",
+    "target": "/reports/japanese-skincare-ai-recommendations-us-2026",
     "status": "301"
   },
   {
@@ -675,6 +695,11 @@
     "status": "301"
   },
   {
+    "source": "/reports/shopify-subscription-apps-ai-recommends-2026/",
+    "target": "/reports/shopify-subscription-apps-ai-recommends-2026",
+    "status": "301"
+  },
+  {
     "source": "/reports/shopify-subscription-benchmarks-2026/",
     "target": "/reports/shopify-subscription-benchmarks-2026",
     "status": "301"
@@ -712,6 +737,11 @@
   {
     "source": "/reports/where-ai-sends-shoppers-2026/",
     "target": "/reports/where-ai-sends-shoppers-2026",
+    "status": "301"
+  },
+  {
+    "source": "/reports/which-agency-ai-recommends-international-brands-us-2026/",
+    "target": "/reports/which-agency-ai-recommends-international-brands-us-2026",
     "status": "301"
   },
   {

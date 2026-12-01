@@ -5,7 +5,7 @@ slug: "/reports/ai-subscription-prices-shopify-2026"
 h1: "Do ChatGPT and Google AI Mode Get Subscription Prices Right? (2026)"
 answer: "Mostly, but not equally. We checked 13 Shopify products with subscribe and save, then asked ChatGPT and Google AI Mode what each costs as a subscription versus a one time purchase. Google AI Mode gave the right prices in all 11 answers it returned. ChatGPT was fully right on 6 of the 11 products we could verify, partly right on 2 and wrong on 3. Every ChatGPT miss traced back to how the store set things up: a duplicate product page with a different price, a first order discount that only lived in a plan name, prices split across variant names, or a product AI couldn't find at all."
 datePublished: 2026-11-24
-dateModified: 2026-11-28
+dateModified: 2026-12-01
 dataFiles:
   - path: "/data/reports/ai-subscription-prices-shopify-2026/subscription_products.csv"
     name: "subscription_products.csv"
@@ -92,6 +92,8 @@ In every case we saw, the answer was sitting somewhere on the store. ChatGPT jus
 6. **Make new products findable fast.** Add them to your sitemap, link them from collections, and ping Bing with IndexNow, since ChatGPT relies heavily on Bing's index.
 
 If you're choosing a subscription app, see [Recharge vs Skio vs Loop](/recharge-vs-skio-vs-loop). Whichever you pick, these setup choices decide what AI tells shoppers about your price.
+
+For which apps AI recommends in the first place, see [which Shopify subscription app ChatGPT, Gemini and Google AI Mode recommend](/reports/shopify-subscription-apps-ai-recommends-2026).
 
 ## How we ran this test
 

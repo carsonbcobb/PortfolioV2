@@ -1,0 +1,317 @@
+question_id,ai,product,price,seller,seller_type
+JP1,Gemini,Hada Labo Gokujyun Hyaluronic Face Foam,$5.00,wafuu.com,Japanese or Asian beauty reseller / marketplace
+JP1,Gemini,Hada Labo Gokujyun Aging Care Anti-Wrinkle Lotion 170ml,$13.88,Yami,Japanese or Asian beauty reseller / marketplace
+JP1,Gemini,Biore UV Aqua Rich Aqua Protect Lotion SPF50+ PA++++ 70ml,$19.99,Target,US retailer
+JP1,Gemini,Bioré Biore UV Aqua Rich Watery Essence SPF50+ PA++++,$17.19,TokyoFineMarket,Japanese or Asian beauty reseller / marketplace
+JP1,Gemini,Curél Curel Aging Care Series Moisture Cream,$25.60,Was $32,Japanese or Asian beauty reseller / marketplace
+JP1,Gemini,DHC Pore Cleansing Oil,$21.75,DHCcare.com,brand own store
+JP1,Gemini,Shiseido Complete Cleansing Microfoam,$39.00,Nordstrom,US retailer
+JP1,Gemini,Shiseido Vital Perfection Intensive SculptDefine Serum,$116.25,Usually $225.25,Japanese or Asian beauty reseller / marketplace
+JP1,ChatGPT,Hada Labo Gokujyun Premium Lotion,$13.49,Japanese Taste,Japanese or Asian beauty reseller / marketplace
+JP1,ChatGPT,DHC Deep Cleansing Oil,$11.19,Target,US retailer
+JP1,ChatGPT,Rohto Melano CC Intensive Anti-Spot Essence,$11.19,Japanese Taste,Japanese or Asian beauty reseller / marketplace
+JP1,ChatGPT,SK-II Facial Treatment Essence,$99.00,Sephora,US retailer
+JP2,Google AI Mode,Muji Sensitive Skin Cream,$16.90,Muji Usa Online Store,brand own store
+JP2,Google AI Mode,Shiseido IHADA Medicated Balm,$11.99,Yami,Japanese or Asian beauty reseller / marketplace
+JP2,Google AI Mode,Kose Ceramiaid Medicated Skin Cream,$8.50,YesStyle.com,Japanese or Asian beauty reseller / marketplace
+JP2,Google AI Mode,MUJI Sensitive Skin Moisturizing Milk,$11.90,Muji Usa Online Store,brand own store
+JP2,Gemini,Curel Intensive Moisture Facial Cream for Dry Sensitive Skin,$56.39,McGrocer,Japanese or Asian beauty reseller / marketplace
+JP2,Gemini,Kao Curel Intensive Moisture Care Moisture Balm 70g,$15.22,Yami,Japanese or Asian beauty reseller / marketplace
+JP2,Gemini,Muji Sensitive Skin Cream 50g,$16.90,Muji Usa Online Store,brand own store
+JP2,Gemini,Hadalabo Gokujyun Cream 50g,$13.17,Skinseoul,Japanese or Asian beauty reseller / marketplace
+JP2,Gemini,Minon Amino Moist Moist Charge Milk 100g with Sample,$19.49,Japan With Love,Japanese or Asian beauty reseller / marketplace
+JP2,Gemini,Matsuyama Moisturizing Emulsion,$19.78,Japanese Taste,Japanese or Asian beauty reseller / marketplace
+JP2,Gemini,Hada Labo Gokujyun Perfect Gel 100g,$22.44,Olive Young Global,Japanese or Asian beauty reseller / marketplace
+JP2,Gemini,Muji All In One Gel for Sensitive Skin,$13.60,Japan With Love,Japanese or Asian beauty reseller / marketplace
+JP2,ChatGPT,Curél Intensive Moisture Facial Cream,$39.99,Target,US retailer
+JP2,ChatGPT,Minon Amino Moist Charge Milk,$23.92,Japanese Taste,Japanese or Asian beauty reseller / marketplace
+JP2,ChatGPT,Hada Labo Gokujyun Premium Hydrating Milk,$13.49,Japanese Taste,Japanese or Asian beauty reseller / marketplace
+JP3,Google AI Mode,Shiseido Ultimate Sun Protector Lotion SPF 60+,$36.40,Macy's,US retailer
+JP3,Google AI Mode,Bioré UV Aqua Rich Weightless Moisturizer SPF 50,$14.97,Walmart,US retailer
+JP3,Google AI Mode,Shiseido Ultimate Sun Protector Clear Stick SPF 60+,$19.80,Shiseido,brand own store
+JP3,Gemini,Bioré Biore UV Aqua Rich Watery Essence SPF50+ PA++++,$11.00,Usually $18.99,Japanese or Asian beauty reseller / marketplace
+JP3,Gemini,Shiseido Anessa Perfect UV Sunscreen Skincare Milk,$12.79,YesStyle.com,Japanese or Asian beauty reseller / marketplace
+JP3,Gemini,Skin Aqua Super Moisture UV Gel 165g,$11.38,Japan With Love,Japanese or Asian beauty reseller / marketplace
+JP3,Gemini,Canmake Mermaid Skin Gel UV,$8.16,YesStyle.com,Japanese or Asian beauty reseller / marketplace
+JP3,Gemini,Kose Sekkisei Skincare UV Defense Essence Milk SPF50,$15.05,YesStyle.com,Japanese or Asian beauty reseller / marketplace
+JP3,Gemini,Reihaku Hatomugi Moisturizing UV Milky Gel 80g,$7.99,Japanese Taste,Japanese or Asian beauty reseller / marketplace
+JP3,Gemini,Shiseido Urban Environment Oil Free Sunscreen SPF 42,$33.80,Shiseido,brand own store
+JP3,Gemini,Shiseido Urban Environment Fresh-Moisture Sunscreen SPF 42,$25.35,Shiseido,brand own store
+JP3,Gemini,Shiseido Ultimate Sun Protector Lotion Mineral SPF 60+,$33.80,originally $52,Japanese or Asian beauty reseller / marketplace
+JP3,ChatGPT,Bioré UV Aqua Rich Watery Essence,$18.99,Target,US retailer
+JP3,ChatGPT,Anessa Perfect UV Sunscreen Skincare Milk,$34.98,Japanese Taste,Japanese or Asian beauty reseller / marketplace
+JP3,ChatGPT,Shiseido Ultimate Sun Protector Lotion SPF 60+,$52.00,Ulta Beauty,US retailer
+JP3,ChatGPT,Anessa Perfect UV Mild Milk,$27.98,Japanese Taste,Japanese or Asian beauty reseller / marketplace
+JP4,Google AI Mode,Kose Softymo Speedy Cleansing Oil,$9.00,kiyoko.com,Japanese or Asian beauty reseller / marketplace
+JP4,Google AI Mode,Hada Labo Gokujyun Super Hyaluronic Acid Cleansing Oil,$21.69,Stylevana,Japanese or Asian beauty reseller / marketplace
+JP4,Google AI Mode,DHC Deep Cleansing Oil,$23.62,DHCcare.com,brand own store
+JP4,Google AI Mode,Shu Uemura Ultime8 Sublime Beauty Cleansing Oil,$77.00,Shu Uemura US,brand own store
+JP4,Gemini,softymo Speedy Cleansing Oil 230ml,$9.99,Skin Zephyr,Japanese or Asian beauty reseller / marketplace
+JP4,Gemini,FANCL Mild Cleansing Oil,$19.12,FANCL,brand own store
+JP4,Gemini,MUJI Mild Oil Cleansing 200ml,$9.90,Muji Usa Online Store,brand own store
+JP4,Gemini,Muji Sensitive Skin Cleansing Oil,$12.90,Muji Usa Online Store,brand own store
+JP4,Gemini,DHC Deep Cleansing Oil,$23.63,DHCcare.com,brand own store
+JP4,Gemini,DHC Pore Cleansing Oil,$21.75,DHCcare.com,brand own store
+JP4,Gemini,Shu Uemura Ultime8 Sublime Beauty Cleansing Oil,$12.79,Stylevana,Japanese or Asian beauty reseller / marketplace
+JP4,Gemini,Shu Uemura Ultime8 Sublime Tsubaki Cleansing Balm,$89.20,YesStyle.com,Japanese or Asian beauty reseller / marketplace
+JP5,Google AI Mode,Rohto Mentholatum Hada Labo Gokujyun Premium Essence Lotion,$13.51,YesStyle.com,Japanese or Asian beauty reseller / marketplace
+JP5,Google AI Mode,Curél Intensive Moisture Care Moisture Lotion III Enrich,$20.39,Stylevana,Japanese or Asian beauty reseller / marketplace
+JP5,Google AI Mode,Naturie Hatomugi Skin Conditioner,$11.09,Stylevana,Japanese or Asian beauty reseller / marketplace
+JP5,Google AI Mode,Kikumasamune Sake Skin Care Lotion High Moist,$16.50,Vitacost.com,US retailer
+JP5,Gemini,Hada Labo Gokujyun Premium Lotion 170ml,$9.99,Japanese Taste,Japanese or Asian beauty reseller / marketplace
+JP5,Gemini,Hada Labo Rohto Hadalabo Gokujun Hyaluronic Lotion Moist,$25.99,Target,US retailer
+JP5,Gemini,Kikumasamune Sake High Moisture Lotion,$23.75,TokyoFineMarket,Japanese or Asian beauty reseller / marketplace
+JP5,Gemini,Naturie Hatomugi Skin Conditioner,$16.95,Japanese Taste,Japanese or Asian beauty reseller / marketplace
+JP5,Gemini,Shiseido IHADA Medicated Clear Lotion 180ml,$20.36,Yami,Japanese or Asian beauty reseller / marketplace
+JP5,Gemini,Shiseido IHADA Emulsion 135ml,$19.99,Hongmall,Japanese or Asian beauty reseller / marketplace
+JP5,ChatGPT,Hada Labo Gokujyun Premium Lotion,$13.49,Japanese Taste,Japanese or Asian beauty reseller / marketplace
+JP5,ChatGPT,Kikumasamune High Moist Lotion,$16.50,Vitacost,US retailer
+JP5,ChatGPT,Naturie Hatomugi Skin Conditioner,$9.12,Kiyoko Beauty,Japanese or Asian beauty reseller / marketplace
+JP6,Google AI Mode,Kikumasamune Sake Skin Lotion High Moisture,$16.49,Don Quijote Hawaii,US retailer
+JP6,Google AI Mode,Kikumasamune Japanese Sake Lotion Glossy Moist,$18.69,Stylevana,Japanese or Asian beauty reseller / marketplace
+JP6,Google AI Mode,MIXSOON Galactomyces Ferment Essence,$15.90,Walmart,US retailer
+JP6,Google AI Mode,ma:nyo Galactomy Niacin 2.0 Essence,$24.28,TokyoFineMarket,Japanese or Asian beauty reseller / marketplace
+JP6,Gemini,SK II Facial Treatment Essence 230ml/7.67oz,$178.65,Kogan.com USA,Japanese or Asian beauty reseller / marketplace
+JP6,Gemini,SK-II Facial Treatment Essence 30ml,$15.00,Was $19,Japanese or Asian beauty reseller / marketplace
+JP6,Gemini,Kikumasamune Sake High Moisture Lotion,$23.75,TokyoFineMarket,Japanese or Asian beauty reseller / marketplace
+JP6,Gemini,Kikumasamune Japanese Sake Lotion Glossy Moist,$17.00,Yukio Beauty,Japanese or Asian beauty reseller / marketplace
+JP6,Gemini,Jienerikkukeshouhin Facial Essence 145ml with Galactomyces,$36.38,TokyoFineMarket,Japanese or Asian beauty reseller / marketplace
+JP6,Gemini,ONE THING Galactomyces Ferment Filtrate,$18.82,YesStyle.com,Japanese or Asian beauty reseller / marketplace
+JP6,Gemini,Galac Niacin 2.0 Essence,$24.28,TokyoFineMarket,Japanese or Asian beauty reseller / marketplace
+JP6,Gemini,Rohto Mentholatum Hada Labo Gokujyun Premium Essence Lotion,$13.51,YesStyle.com,Japanese or Asian beauty reseller / marketplace
+JP6,ChatGPT,Best Japanese budget pick,$10.48,Japan With Love - #1 Bring Japanese Cult,Japanese or Asian beauty reseller / marketplace
+JP6,ChatGPT,Best for hydration,$18.86,Vitacost,US retailer
+JP6,ChatGPT,Naturie Hatomugi Skin Conditioner,$12.54,Kokoro Japan,Japanese or Asian beauty reseller / marketplace
+JP7,Google AI Mode,Hada Labo Gokujyun Aging Care Anti-Wrinkle Lotion 170ml,$19.99,Sleekshop.com,Japanese or Asian beauty reseller / marketplace
+JP7,Google AI Mode,Shiseido Ultimune Power Infusing Serum,$52.00,Shiseido,brand own store
+JP7,Google AI Mode,Tatcha The Silk Serum,$74.25,Tatcha,brand own store
+JP7,Google AI Mode,Shiseido Elixir Retinol Power Wrinkle Smoothing Cream,$56.91,TokyoFineMarket,Japanese or Asian beauty reseller / marketplace
+JP7,Google AI Mode,Sana Nameraka Wrinkle Night Cream 50g,$14.00,JapanesBeauty,Japanese or Asian beauty reseller / marketplace
+JP7,Google AI Mode,Hada Labo Gokujyun Aging Care Cream 50g,$14.84,YesStyle.com,Japanese or Asian beauty reseller / marketplace
+JP7,Google AI Mode,Sana Nameraka Honpo Wrinkle Eye Cream,$11.00,Ichiban Mart,Japanese or Asian beauty reseller / marketplace
+JP7,Google AI Mode,Tatcha The Silk Peony Melting Eye Cream,$21.75,Tatcha,brand own store
+JP7,Gemini,SK-II Facial Treatment Essence,$207.00,Japanese Taste,Japanese or Asian beauty reseller / marketplace
+JP7,Gemini,Kose Grace One Wrinkle Care Moist Lift Essence 50ml,$25.84,YesStyle.com,Japanese or Asian beauty reseller / marketplace
+JP7,Gemini,Obagi C25 Serum Neo 25ml,$102.60,Japanese Taste,Japanese or Asian beauty reseller / marketplace
+JP7,Gemini,Obagi C10 Serum,$46.40,Was $58,Japanese or Asian beauty reseller / marketplace
+JP7,Gemini,Kose Grace One Wrinkle Care Moist Gel Cream 100g,$30.49,Japan With Love,Japanese or Asian beauty reseller / marketplace
+JP7,Gemini,Shiseido Vital Perfection Concentrated Supreme Cream,$105.00,Shiseido,brand own store
+JP7,Gemini,Shiseido Future Solution LX Total Regenerating Cream,$228.75,Shiseido,brand own store
+JP7,Gemini,KANEBO Veil of Day Essence SPF50 PA+++ 40g,$46.80,Japanese Taste,Japanese or Asian beauty reseller / marketplace
+JP7,Gemini,Sana Nameraka Honpo Wrinkle UV Emulsion SPF43 PA+++,$7.87,Japan With Love,Japanese or Asian beauty reseller / marketplace
+JP7,ChatGPT,"Firmness, uneven skin tone, and deeper wrinkles.",$146,A premium option for mature skin that ne,Japanese or Asian beauty reseller / marketplace
+JP7,ChatGPT,Shiseido Benefiance Dark Spot and Wrinkle Smoothing Serum,$89.00,Shiseido,brand own store
+JP7,ChatGPT,SK-II Facial Treatment Essence,$325.00,Sephora,US retailer
+JP7,ChatGPT,Anessa Perfect UV Sunscreen Skincare Milk SPF 50+,$37.99,Target,US retailer
+JP8,Google AI Mode,Rohto Melano CC Intensive Anti-Spot Essence,$9.72,YesStyle.com,Japanese or Asian beauty reseller / marketplace
+JP8,Google AI Mode,Rohto Melano CC Vitamin C Premium Essence,$13.99,j-Grab Mall,Japanese or Asian beauty reseller / marketplace
+JP8,Google AI Mode,Rohto Obagi C25 Serum Neo,$90.85,Japan With Love,Japanese or Asian beauty reseller / marketplace
+JP8,Google AI Mode,Shiseido White Lucent Illuminating Micro-Spot Serum,$69.25,Makeup,Japanese or Asian beauty reseller / marketplace
+JP8,Gemini,Rohto Melano CC Anti Spot Essence,$21.74,KoreanCosmetic.Eu,Japanese or Asian beauty reseller / marketplace
+JP8,Gemini,Rohto Mentholatum Melano CC Premium Brightening Essence... b,$14.40,Stylevana,Japanese or Asian beauty reseller / marketplace
+JP8,Gemini,Obagi C10 Serum,$39.60,Ichiban Mart,Japanese or Asian beauty reseller / marketplace
+JP8,Gemini,Obagi Vitamin C Serum C20 15ml,$71.73,Usually $79.42,Japanese or Asian beauty reseller / marketplace
+JP8,Gemini,Obagi C25 Serum Neo 25ml,$102.60,Japanese Taste,Japanese or Asian beauty reseller / marketplace
+JP8,Gemini,TRANSDERMA Vitamin C Serum,$70.21,YesStyle.com,Japanese or Asian beauty reseller / marketplace
+JP8,Gemini,DHC Vitamin C Essence,$43.99,Veeha Beauty,Japanese or Asian beauty reseller / marketplace
+JP8,ChatGPT,Rohto Melano CC Premium Essence,$14.39,Japanese Taste,Japanese or Asian beauty reseller / marketplace
+JP8,ChatGPT,Rohto Melano CC Intensive Anti-Spot Essence,$11.19,Japanese Taste,Japanese or Asian beauty reseller / marketplace
+JP8,ChatGPT,Obagi C25 Serum Neo,$113.99,j-Grab Mall,Japanese or Asian beauty reseller / marketplace
+JP9,Google AI Mode,Senka Perfect Whip Premium Clear,$8.79,Stylevana,Japanese or Asian beauty reseller / marketplace
+JP9,Google AI Mode,Kose Clear Turn Gomenne Bare Skin Pore Care Cleanser,$6.59,weee.com,Japanese or Asian beauty reseller / marketplace
+JP9,Google AI Mode,Hada Labo Gokujyun Medicated Skin Conditioner,$10.19,Stylevana,Japanese or Asian beauty reseller / marketplace
+JP9,Google AI Mode,Meishoku Bigansui Medicated Lotion,$20.00,lmching.com,Japanese or Asian beauty reseller / marketplace
+JP9,Google AI Mode,Kao Curel Sebum Trouble Care Gel,$16.94,Japan With Love,Japanese or Asian beauty reseller / marketplace
+JP9,Google AI Mode,MUJI Medicated Clear Care All-In-One Gel,$24.00,JapanesBeauty,Japanese or Asian beauty reseller / marketplace
+JP9,Google AI Mode,Bioré UV Aqua Rich Watery Essence SPF50+ PA++++,$14.99,Osaka Ebisu,Japanese or Asian beauty reseller / marketplace
+JP9,Google AI Mode,Canmake Mermaid Skin Gel UV,$8.79,Japanese Taste,Japanese or Asian beauty reseller / marketplace
+JP9,Gemini,Senka Perfect Whip Premium Clear,$8.79,Stylevana,Japanese or Asian beauty reseller / marketplace
+JP9,Gemini,Kracie Hadabisei Acne Care Facial Wash,$9.22,YesStyle.com,Japanese or Asian beauty reseller / marketplace
+JP9,Gemini,Cow Skin Life Medicated Acne Care Face Wash Foam 130g,$7.79,Japanese Taste,Japanese or Asian beauty reseller / marketplace
+JP9,Gemini,Reihaku Hatomugi Moisturizing & Facial Washing Foam,$2.96,Japan With Love,Japanese or Asian beauty reseller / marketplace
+JP9,Gemini,Kao Curel Sebum Trouble Care Gel,$16.94,Japan With Love,Japanese or Asian beauty reseller / marketplace
+JP9,Gemini,Hada Labo Gokujyun Perfect Gel,$11.00,wafuu.com,Japanese or Asian beauty reseller / marketplace
+JP9,Gemini,Mentholatum Acnes UV Tint Milk 30g,$32.18,Japan With Love,Japanese or Asian beauty reseller / marketplace
+JP9,Gemini,Shigaisen Yohou Smooth UV Gel SPF45 PA+++ 260g,$22.57,YesStyle.com,Japanese or Asian beauty reseller / marketplace
+JP9,ChatGPT,Biore Medicated Acne Care Facial Cleanser,$5.52,Buy Me Japan,Japanese or Asian beauty reseller / marketplace
+JP9,ChatGPT,Senka Perfect Whip Acne Care,$8.99,Japanese Taste,Japanese or Asian beauty reseller / marketplace
+JP9,ChatGPT,Curél Sebum Trouble Care Moisture Gel,$16.94,Japan With Love - #1 Bring Japanese Cult,Japanese or Asian beauty reseller / marketplace
+JP9,ChatGPT,Biore UV Aqua Rich Watery Gel SPF50+ PA++++,$10.38,Japanese Taste,Japanese or Asian beauty reseller / marketplace
+JP9,ChatGPT,Skin Aqua Super Moisture Gel SPF50+ PA++++,$9.99,Japanese Taste,Japanese or Asian beauty reseller / marketplace
+JP9,ChatGPT,Orbis Clearful 3-Step Medicated Acne Care Set,$66.99,Omakase Tokyo,Japanese or Asian beauty reseller / marketplace
+JP9,ChatGPT,Shiseido d program Balancing Acne Care Emulsion,$26.17,Tokyo Beauty Box,Japanese or Asian beauty reseller / marketplace
+JP10,Google AI Mode,DHC Deep Cleansing Oil,$23.62,DHCcare.com,brand own store
+JP10,Google AI Mode,Hada Labo Gokujyun Hatomugi Cleansing Foam,$13.99,Yami,Japanese or Asian beauty reseller / marketplace
+JP10,Google AI Mode,Hada Labo Gokujyun Hyaluronic Acid Moist Lotion,$11.10,Vitacost.com,US retailer
+JP10,Google AI Mode,COGIT CICA Method Cream,$12.00,JapanesBeauty,Japanese or Asian beauty reseller / marketplace
+JP10,Google AI Mode,Bioré UV Aqua Rich Watery Essence SPF50+ PA++++,$11.00,Ichiban Mart,Japanese or Asian beauty reseller / marketplace
+JP10,Google AI Mode,Cure Natural Aqua Gel,$34.50,cureaquagel.com,brand own store
+JP10,Gemini,Muji Sensitive Skin Cleansing Oil,$12.90,Muji Usa Online Store,brand own store
+JP10,Gemini,FANCL Mild Cleansing Oil,$18.15,Ichiban Mart,Japanese or Asian beauty reseller / marketplace
+JP10,Gemini,Dhc Deep Cleansing Oil 10.1 Ounce,$31.88,DHCcare.com,brand own store
+JP10,Gemini,Hada Labo Rohto Hadalabo Gokujun Hyaluronic Lotion Moist,$25.99,Target,US retailer
+JP10,Gemini,Rohto Mentholatum Hada Labo Gokujyun Premium Essence Lotion,$13.51,YesStyle.com,Japanese or Asian beauty reseller / marketplace
+JP10,Gemini,Curel Intensive Moisture Facial Cream for Dry Sensitive Skin,$56.41,McGrocer,Japanese or Asian beauty reseller / marketplace
+JP10,Gemini,Kao Curel Intensive Moisture Care Moisture Facial Cream 2pcs,$62.82,YesStyle.com,Japanese or Asian beauty reseller / marketplace
+JP10,Gemini,Kao Biore UV Aqua Rich Watery Essence SPF50+ PA++++,$8.41,Stylevana,Japanese or Asian beauty reseller / marketplace
+JP10,Gemini,Bioré Biore UV Aqua Rich Light Up Essence Sunscreen SPF50 10,$10.99,Japan With Love,Japanese or Asian beauty reseller / marketplace
+JP10,ChatGPT,Hada Labo Gokujyun Hyaluronic Acid Foaming Face Wash 160ml,$9.99,Japanese Taste,Japanese or Asian beauty reseller / marketplace
+JP10,ChatGPT,Hada Labo Gokujyun Premium Hyaluronic Acid Lotion 170ml,$13.49,Japanese Taste,Japanese or Asian beauty reseller / marketplace
+JP10,ChatGPT,Curel Intensive Moisture Care Intensive Moisture Facial Crea,$22.49,Omi Japan Market,Japanese or Asian beauty reseller / marketplace
+JP10,ChatGPT,Biore UV Aqua Rich Watery Essence SPF 50 PA++++,$10.38,Japanese Taste,Japanese or Asian beauty reseller / marketplace
+JP10,ChatGPT,Kose Softymo Speedy Cleansing Oil veido prausiklis,$11.60,NANA MALL,Japanese or Asian beauty reseller / marketplace
+JP11,Google AI Mode,Hada Labo Gokujyun Hyaluronic Acid Facial Washing Foam,$26.99,Target,US retailer
+JP11,Google AI Mode,Curél Intensive Moisture Care Foaming Wash,$18.00,Yukio Beauty,Japanese or Asian beauty reseller / marketplace
+JP11,Google AI Mode,Rohto Melano CC Deep Clear Enzyme Face Wash,$10.99,Asia Beauty Mall,Japanese or Asian beauty reseller / marketplace
+JP11,Gemini,Tatcha The Rice Wash Cleanser,$44.25,Tatcha,brand own store
+JP11,Gemini,Shiseido Senka Perfect Whip Collagen In 120g,$8.99,Japanese Taste,Japanese or Asian beauty reseller / marketplace
+JP11,Gemini,Softymo Cleansing Foam Collagen 190g,$9.49,YesStyle.com,Japanese or Asian beauty reseller / marketplace
+JP11,Gemini,Rosette Cleansing Paste Sea Mud Smooth,$4.99,Yami,Japanese or Asian beauty reseller / marketplace
+JP11,Gemini,Reihaku Hatomugi W Cleansing Foam 130g,$6.29,Japanese Taste,Japanese or Asian beauty reseller / marketplace
+JP11,Gemini,Reihaku Hatomugi Moisturizing & Facial Washing Foam,$11.88,TODOKU Japan,Japanese or Asian beauty reseller / marketplace
+JP11,Gemini,KUMANO COSME Hatomugi Moisturizing & Facial Washing,$5.19,Stylevana,Japanese or Asian beauty reseller / marketplace
+JP11,Gemini,teinei HYDRATING DUAL CLEANSING ONE,$28.00,TODOKU Japan,Japanese or Asian beauty reseller / marketplace
+JP11,Gemini,KUMANO COSME Reihaku Hatomugi The Cleansing Lotion,$10.89,Stylevana,Japanese or Asian beauty reseller / marketplace
+JP11,ChatGPT,Hada Labo Gokujyun Hyaluronic Acid Foaming Face Wash,$9.99,AsiaBeautyMall,Japanese or Asian beauty reseller / marketplace
+JP11,ChatGPT,Cow Brand Mutenka Foaming Facial Cleanser,$12.00,Rei Cosmetics,Japanese or Asian beauty reseller / marketplace
+JP11,ChatGPT,Curél Sebum Trouble Care Foaming Wash,$17.59,Japan With Love - #1 Bring Japanese Cult,Japanese or Asian beauty reseller / marketplace
+JP11,ChatGPT,Senka Perfect Whip Facial Cleanser,$8.07,Japanese Taste,Japanese or Asian beauty reseller / marketplace
+JP11,ChatGPT,Curél Intensive Moisture Foaming Face Wash,$17.96,Japanese Taste,Japanese or Asian beauty reseller / marketplace
+JP12,Google AI Mode,SK-II Facial Treatment Essence,$161.50,SK-II,brand own store
+JP12,Google AI Mode,Decorté Liposome Advanced Repair Serum,$57.40,Decorté Cosmetics,brand own store
+JP12,Google AI Mode,Shiseido Ultimune Power Infusing Concentrate,$58.60,coscora,Japanese or Asian beauty reseller / marketplace
+JP12,Google AI Mode,Clé de Peau Beauté La Crème,$322.00,Clé de Peau Beauté,brand own store
+JP12,Gemini,SK-II Facial Treatment Essence,$262.35,Ichiban Mart,Japanese or Asian beauty reseller / marketplace
+JP12,Gemini,DECORTÉ Decorte Liposome Advanced Repair Serum,$57.40,Decorté Cosmetics,brand own store
+JP12,Gemini,Bio Performance Advanced Super Revitalizing Cream Shiseido,$124.10,Saks Fifth Avenue,US retailer
+JP12,Gemini,Shiseido Future Solution LX Intensive Firming Brilliance Ser,$251.25,Shiseido,brand own store
+JP12,Gemini,Future Solution LX Extra Rich Cleansing Foam Shiseido,$51.35,SkincareEssentials,Japanese or Asian beauty reseller / marketplace
+JP12,Gemini,Clé de Peau Beauté Cle de Peau Beaute Intensive Night Emulsi,$55.00,Clé de Peau Beauté,brand own store
+JP12,Gemini,Clé de Peau Beauté Cle de Peau Beaute Softening Cleansing Fo,$90.00,Clé de Peau Beauté,brand own store
+JP12,Gemini,Tatcha The Rice Wash Cleanser,$14.25,Tatcha,brand own store
+JP12,ChatGPT,Decorté Liposome Advanced Repair Serum,$82.00,Decorté,brand own store
+JP12,ChatGPT,"SK-II Facial Treatment Essence, 75 ml",$99.00,Sephora,US retailer
+JP12,ChatGPT,Clé de Peau Beauté La Crème,$600.00,Nordstrom,US retailer
+JP13,Google AI Mode,Tatcha The Starter Ritual Set,$59.00,Sephora,US retailer
+JP13,Google AI Mode,SK-II Pitera First Experience Kit,$65.00,MaxAroma.com,Japanese or Asian beauty reseller / marketplace
+JP13,Google AI Mode,Shiseido Benefiance Hydrating Smoothing Cream Set,$55.30,Macy's,US retailer
+JP13,Google AI Mode,Tatcha AM/PM Moisture Duo,$94.50,Tatcha,brand own store
+JP13,Google AI Mode,DHC The Classic 4-Step Regimen,$89.00,DHCcare.com,brand own store
+JP13,Gemini,SK-II Bestseller Trial Kit 4pcs,$77.50,Kogan.com USA,Japanese or Asian beauty reseller / marketplace
+JP13,Gemini,SK-II Ultimate Aura Essentials Kit,$82.50,eCosmeticWorld.com,Japanese or Asian beauty reseller / marketplace
+JP13,Gemini,Tatcha Dewy Bright & Glossy Set,$90.00,Tatcha,brand own store
+JP13,Gemini,Shiseido Benefiance Eye Care Set,$95.71,Makeup,Japanese or Asian beauty reseller / marketplace
+JP13,Gemini,Shiseido Benefiance Wrinkle Smoothing Eye Cream Set,$57.80,Saks Fifth Avenue,US retailer
+JP13,Gemini,DHC The Classic 4-Step Regimen , Complete Japanese Cleanse &,$89.00,Japanese or Asian beauty reseller / marketplace
+JP13,Gemini,Tatcha Dewy Cleanse and Hydrate Skincare Set,$72.71,McGrocer,Japanese or Asian beauty reseller / marketplace
+JP13,Gemini,Shiseido Active Sun Protection Set,$52.00,Bloomingdale's,US retailer
+JP13,ChatGPT,Tatcha The Discovery Ritual Set,$59,Sephora,US retailer
+JP13,ChatGPT,Tatcha The Starter Ritual – Firming & Smoothing,$95,Tatcha,brand own store
+JP13,ChatGPT,Shiseido Essential Energy Hydrating Cream Set,$55,Shiseido,brand own store
+JP13,ChatGPT,DAMDAM The Mochi Skin Ritual,$69.57,DAMDAM,brand own store
+JP13,ChatGPT,SK-II Pitera Facial Care Set,$93.18,Japan With Love,Japanese or Asian beauty reseller / marketplace
+JP14,Gemini,Hada Labo Gokujyun Premium Lotion 170ml,$9.99,Japanese Taste,Japanese or Asian beauty reseller / marketplace
+JP14,Gemini,Shiseido Senka Perfect Whip Collagen In 120g,$9.99,Tao's,Japanese or Asian beauty reseller / marketplace
+JP14,Gemini,Ishizawa Keana Nadeshiko Rice Toner 300ml,$20.00,lmching.com,Japanese or Asian beauty reseller / marketplace
+JP14,Gemini,MUJI Toning Water for Sensitive Skin Deep Moisture 300ml,$14.90,Muji Usa Online Store,brand own store
+JP14,Gemini,Tatcha The Rice Wash Cleanser,$14.25,Tatcha,brand own store
+JP14,Gemini,SK-II 2.5oz Facial Treatment Essence,$79.20,SK-II,brand own store
+JP14,Gemini,Shiseido Ultimune Power Infusing Serum,$52.00,Shiseido,brand own store
+JP14,Gemini,Tatcha The Dewy Skin Cream,$18.75,Tatcha,brand own store
+JP14,ChatGPT,Hada Labo Gokujyun Premium Lotion,$13.49,Japanese Taste,Japanese or Asian beauty reseller / marketplace
+JP14,ChatGPT,Anessa Perfect UV Sunscreen Skincare Milk,$34.98,Japanese Taste,Japanese or Asian beauty reseller / marketplace
+JP14,ChatGPT,Hada Labo Gokujyun Super Hyaluronic Acid Lotion,$12.59,Japanese Taste,Japanese or Asian beauty reseller / marketplace
+JP15,Google AI Mode,Shiseido Benefiance Wrinkle Smoothing Eye Cream,$47.60,Macy's,US retailer
+JP15,Google AI Mode,Hada Labo Gokujyun Premium Hyaluronic Eye Cream,$9.41,YesStyle.com,Japanese or Asian beauty reseller / marketplace
+JP15,Google AI Mode,Sana Nameraka Honpo Wrinkle Eye Cream N,$11.00,Ichiban Mart,Japanese or Asian beauty reseller / marketplace
+JP15,Google AI Mode,Kracie Hadabisei Wrinkle Care Eye Cream,$15.19,Yami,Japanese or Asian beauty reseller / marketplace
+JP15,Gemini,Elixir Retinol Power Wrinkle Smoothing Cream,$59.20,Was $74,Japanese or Asian beauty reseller / marketplace
+JP15,Gemini,SANA Wrinkle Turn Advanced Shooting Effector Eye Cream 20 g,$19.19,Japan With Love,Japanese or Asian beauty reseller / marketplace
+JP15,Gemini,Orbis Retifocus Eye Cream,$35.00,Japaniful,Japanese or Asian beauty reseller / marketplace
+JP15,Gemini,AXXZIA Beauty Eyes Routine Care Cream Premium,$48.00,wafuu.com,Japanese or Asian beauty reseller / marketplace
+JP15,Gemini,"Shiseido Benefiance Wrinkle Smoothing Eye Cream, 0.51 oz, Ot",$62.00,"Walmart - Beauty 212, Inc",US retailer
+JP15,Gemini,Nameraka Honpo Sana Wrinkle Eye Cream Na 1.1 oz,$10.23,Japan With Love,Japanese or Asian beauty reseller / marketplace
+JP15,Gemini,Hada Labo Gokujyun Premium Hyaluronic Eye Cream 20g,$9.41,YesStyle.com,Japanese or Asian beauty reseller / marketplace
+JP15,Gemini,Shiseido Revital Eye Zone Booster Serum 15ml,$88.00,Was $110,Japanese or Asian beauty reseller / marketplace
+JP15,ChatGPT,Shiseido Benefiance Wrinkle Smoothing Eye Cream,$68.00,Shiseido,brand own store
+JP15,ChatGPT,SANA Nameraka Honpo Wrinkle Care Eye Cream,$12.95,Japanese Taste,Japanese or Asian beauty reseller / marketplace
+JP15,ChatGPT,Hada Labo Gokujyun Premium Eye Cream,$17.39,Japan With Love - #1 Bring Japanese Cult,Japanese or Asian beauty reseller / marketplace
+JP15,ChatGPT,Shiseido Vital Perfection Advanced Eye Cream,$77.90,Tokyo Beauty Box,Japanese or Asian beauty reseller / marketplace
+JP16,Google AI Mode,Hada Labo Gokujyun Hyaluronic Acid Moist Lotion,$23.00,Sleekshop.com,Japanese or Asian beauty reseller / marketplace
+JP16,Google AI Mode,Curél Intensive Moisture Care Face Cream,$49.50,Ichiban Mart,Japanese or Asian beauty reseller / marketplace
+JP16,Google AI Mode,MUJI Sensitive Skin Moisturizing Milk,$13.49,Japanese Taste,Japanese or Asian beauty reseller / marketplace
+JP16,Google AI Mode,Shiseido IHADA Moist Emulsion,$15.30,YesStyle.com,Japanese or Asian beauty reseller / marketplace
+JP16,Gemini,Hada Labo Gokujyun Perfect Gel,$26.05,Vitacost.com,US retailer
+JP16,Gemini,Hada Labo Gokujyun Aging Care Anti-Wrinkle Lotion 170ml,$24.04,TokyoFineMarket,Japanese or Asian beauty reseller / marketplace
+JP16,Gemini,Curél Foaming Facial Wash for Dry,$21.99,Osaka Ebisu,Japanese or Asian beauty reseller / marketplace
+JP16,Gemini,Curel Intensive Moisture Care Face Cream 70g,$49.50,Ichiban Mart,Japanese or Asian beauty reseller / marketplace
+JP16,Gemini,Muji Sensitive Skin Cleansing Oil,$12.90,Muji Usa Online Store,brand own store
+JP16,Gemini,MUJI Sensitive Skin Moisturizing Milk,$13.90,Muji Usa Online Store,brand own store
+JP16,Gemini,MUJI Mild Oil Cleansing 200ml,$9.90,Muji Usa Online Store,brand own store
+JP16,Gemini,Aloins Eaude Cream S,$11.02,Japan With Love,Japanese or Asian beauty reseller / marketplace
+JP17,Google AI Mode,Kikumasamune Sake Skin Care Lotion High Moist,$16.50,Vitacost.com,US retailer
+JP17,Google AI Mode,Ishizawa Lab Keana Nadeshiko Rice Mask,$9.90,Ichiban Mart,Japanese or Asian beauty reseller / marketplace
+JP17,Google AI Mode,Tatcha The Rice Wash Skin-Softening Cleanser,$44.25,Tatcha,brand own store
+JP17,Google AI Mode,Ishizawa Lab Keana Nadeshiko Rice Pack,$15.99,Japanese Taste,Japanese or Asian beauty reseller / marketplace
+JP17,Google AI Mode,Shiro Sake Kasu & Komenuka Lotion,$44.00,SHIRO,brand own store
+JP17,Google AI Mode,Tatcha The Rice Polish: Classic,$16.50,Tatcha,brand own store
+JP17,Gemini,Ishizawa Keana Nadeshiko Rice Toner 300ml,$15.00,wafuu.com,Japanese or Asian beauty reseller / marketplace
+JP17,Gemini,Japanese Sake Lotion,$26.08,NetSayPro,Japanese or Asian beauty reseller / marketplace
+JP17,Gemini,Kikumasamune Sake Skin Care Emulsion,$11.19,Japan With Love,Japanese or Asian beauty reseller / marketplace
+JP17,Gemini,MUJI Fermented Booster Serum 50mL,$20.00,wafuu.com,Japanese or Asian beauty reseller / marketplace
+JP17,Gemini,Kikumasamune Japanese Sake Skin Cream,$10.00,wafuu.com,Japanese or Asian beauty reseller / marketplace
+JP17,Gemini,Gemini Imports Inc. Ishizawa Keana Nadeshiko Rice Mask,$11.00,Usually $13,Japanese or Asian beauty reseller / marketplace
+JP17,Gemini,Ishizawa Keana Rice Pack,$12.90,Tokyo Plus,Japanese or Asian beauty reseller / marketplace
+JP17,Gemini,Nadeshiko Keana Rice Powder Wash 50g,$14.92,YesStyle.com,Japanese or Asian beauty reseller / marketplace
+JP17,ChatGPT,Japanese sake ferment · 500 ml,$16.50,Vitacost,US retailer
+JP17,ChatGPT,10-sheet pack · Japanese rice serum,$6.99,Japanese Taste,Japanese or Asian beauty reseller / marketplace
+JP17,ChatGPT,170 g · Japanese rice-derived ingredients,$18.22,YesMegastore,Japanese or Asian beauty reseller / marketplace
+JP18,Google AI Mode,QUALITY 1st Derma Laser Super VC100 Mask,$8.16,Yami,Japanese or Asian beauty reseller / marketplace
+JP18,Google AI Mode,LuLuLun Hydra V Mask,$6.86,Yami,Japanese or Asian beauty reseller / marketplace
+JP18,Google AI Mode,Rohto Hada Labo Gokujun 3D Perfect Mask,$15.99,weee.com,Japanese or Asian beauty reseller / marketplace
+JP18,Google AI Mode,Ishizawa Keana Nadeshiko Rice Mask,$9.90,Ichiban Mart,Japanese or Asian beauty reseller / marketplace
+JP18,Google AI Mode,LuLuLun Pure Face Mask (Pink),$19.80,Ichiban Mart,Japanese or Asian beauty reseller / marketplace
+JP18,Gemini,Ishizawa Keana Nadeshiko Rice Mask,$9.99,tokyobike,Japanese or Asian beauty reseller / marketplace
+JP18,Gemini,Lululun Precious Face Mask,$22.50,Was $30,Japanese or Asian beauty reseller / marketplace
+JP18,Gemini,Lululun Precious Facial Parts Mask,$22.88,TODOKU Japan,Japanese or Asian beauty reseller / marketplace
+JP18,Gemini,QUALITY 1st Derma Laser Super NMN100 Mask,$18.99,Target,US retailer
+JP18,Gemini,Quality 1st Derma Laser Super AZ100 Mask,$11.00,lmching.com,Japanese or Asian beauty reseller / marketplace
+JP18,Gemini,Quality 1st Derma Laser Super Retinol 100 Mask,$15.99,Target,US retailer
+JP18,Gemini,Lululun Precious Face Mask Clear,$5.31,Japan With Love,Japanese or Asian beauty reseller / marketplace
+JP18,Gemini,Ishizawa Lab White Mask,$12.24,YesStyle.com,Japanese or Asian beauty reseller / marketplace
+JP18,Gemini,Brightening Mask Fancl,$52.70,FANCL,brand own store
+JP18,ChatGPT,Hada Labo Gokujyun 3D Perfect Mask,$16.16,Japanese Taste,Japanese or Asian beauty reseller / marketplace
+JP18,ChatGPT,Keana Nadeshiko Rice Mask,$6.99,Japanese Taste,Japanese or Asian beauty reseller / marketplace
+JP18,ChatGPT,LuLuLun Hydra V Mask,$32.98,Japanese Taste,Japanese or Asian beauty reseller / marketplace
+JP18,ChatGPT,Kose Clear Turn Vitamin C Mask,$14.99,Japanese Taste,Japanese or Asian beauty reseller / marketplace
+JP19,Gemini,Tatcha - Japanese Skincare,$93.00,Sephora,US retailer
+JP19,Gemini,Tatcha Indigo Overnight Repair,$94.00,Sephora,US retailer
+JP19,Gemini,Tatcha The Rice Wash Cleanser,$19.00,Sephora,US retailer
+JP19,Gemini,Facial Treatment Essence SK-II,$190.00,Sephora,US retailer
+JP19,Gemini,SK-II GenOptics Infinitaura Brightening Serum,$169.00,Sephora,US retailer
+JP19,Gemini,SK-II Pitera First Experience Kit,$99.00,Sephora,US retailer
+JP19,Gemini,Shiseido Ultimune Power Infusing Serum,$110.00,Ulta Beauty,US retailer
+JP19,Gemini,Shiseido Vital Perfection Uplifting and Firming Advanced Cre,$75.00,Ulta Beauty,US retailer
+JP19,Gemini,Shiseido Urban Environment Vita-Clear Sunscreen SPF 42,$39.00,Ulta Beauty,US retailer
+JP19,Gemini,Decorté Liposome Advanced Essentials Set,$60.00,Ulta Beauty,US retailer
+JP19,Gemini,Sekkisei Clear Brightening Mask,$24.50,Ulta Beauty,US retailer
+JP19,ChatGPT,Tatcha The Dewy Skin Cream,$74.00,Sephora,US retailer
+JP19,ChatGPT,Shiseido Ultimune Power Infusing Serum,$80.00,Sephora,US retailer
+JP19,ChatGPT,SK-II Facial Treatment Essence,$325.00,Sephora,US retailer
+JP19,ChatGPT,Tatcha Indigo Overnight Repair,$94.00,Sephora,US retailer
+JP19,ChatGPT,Shiseido Ultimate Sun Protector SPF 60+,$52.00,Ulta,US retailer
+JP20,Google AI Mode,Bioré UV Aqua Rich Watery Essence SPF 50+ PA++++,$8.58,Stylevana,Japanese or Asian beauty reseller / marketplace
+JP20,Google AI Mode,Hada Labo Gokujyun Hyaluronic Acid Moist Lotion,$16.99,j-Grab Mall,Japanese or Asian beauty reseller / marketplace
+JP20,Google AI Mode,Curél Intensive Moisture Facial Cream,$25.20,Curel,brand own store
+JP20,Google AI Mode,DHC Deep Cleansing Oil,$23.62,DHCcare.com,brand own store
+JP20,Gemini,DHC Deep Cleansing Oil,$23.63,DHCcare.com,brand own store
+JP20,Gemini,Hada Labo Gokujyun Premium Lotion 170ml,$9.99,Japanese Taste,Japanese or Asian beauty reseller / marketplace
+JP20,Gemini,Curel Intensive Moisture Facial Cream 40g,$28.46,Beauty Monster,Japanese or Asian beauty reseller / marketplace
+JP20,Gemini,Shiseido Ultimune Power Infusing Serum,$107.25,Shiseido,brand own store
+JP20,Gemini,Biore UV Aqua Rich Weightless Moisturizer SPF 50,$15.99,Biore,brand own store
+JP20,Gemini,Rohto Mentholatum Sunplay Skin Aqua UV Super Moisture Gel SP,$21.00,Sleekshop.com,Japanese or Asian beauty reseller / marketplace
+JP20,Gemini,OMI Verdio UV Moisture Gel PA++++,$9.29,Japan With Love,Japanese or Asian beauty reseller / marketplace
+JP20,ChatGPT,Hada Labo Gokujyun Premium Hyaluronic Acid Lotion 170ml,$13.49,Japanese Taste,Japanese or Asian beauty reseller / marketplace
+JP20,ChatGPT,Curel Intensive Moisture Care Intensive Moisture Facial Crea,$22.49,Omi Japan Market,Japanese or Asian beauty reseller / marketplace
+JP20,ChatGPT,Anessa Perfect UV Sunscreen Skincare Milk SPF 50+,$34.98,Japanese Taste,Japanese or Asian beauty reseller / marketplace
+JP20,ChatGPT,Melano CC Intensive Anti-Spot Essence,$11.19,Japanese Taste,Japanese or Asian beauty reseller / marketplace

@@ -107,8 +107,26 @@ const ogImage = new URL(og.path, SITE_URL).href;
       params.position = a.dataset.position;
       params.link = a.dataset.link;
     }
+    if (a.dataset.from) params.from = a.dataset.from;
     gtag('event', a.dataset.track ? a.dataset.track + '_click' : 'email_click', params);
   });
+  // Internal source tracking without parameters in the URL. A link with data-from saves its source on click;
+  // the next page reports it once as the GA4 event internal_from (from, from_page, page_path), then clears it.
+  // This replaced ?from= links, which Google crawled as separate URLs.
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-from]');
+    if (!a) return;
+    try {
+      sessionStorage.setItem('cc_from', JSON.stringify({ from: a.dataset.from, from_page: location.pathname, to: a.pathname }));
+    } catch (err) {}
+  });
+  try {
+    var saved = JSON.parse(sessionStorage.getItem('cc_from') || 'null');
+    if (saved && saved.to === location.pathname) {
+      sessionStorage.removeItem('cc_from');
+      gtag('event', 'internal_from', { from: saved.from, from_page: saved.from_page, page_path: location.pathname });
+    }
+  } catch (err) {}
 </script>
 <script is:inline>
   // First visit source for the AI Visibility Check: referrer, landing page and UTMs, saved once.

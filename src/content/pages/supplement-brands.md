@@ -1,10 +1,16 @@
 ---
-title: "AEO for Supplement Brands: Get Recommended by AI"
-description: "AEO for supplement brands: Google AI Mode sends 28% of supplement links to health and expert sources, 17% to brand sites. What it takes to get named."
+title: "AEO for Supplement and Wellness Brands | Carson Cobb"
+description: "AEO for supplement and wellness brands: AI named 14 of 123 Shopify supplement stores in my tests, and Google AI Mode sent 28% of links to health sources. What it takes."
 slug: "/supplement-brands"
-h1: "Get your supplements recommended by AI, then sold on your site"
-answer: "AEO for supplement brands means getting your products named when shoppers ask ChatGPT, Gemini and Google AI Mode which supplement to buy. Carson Cobb, an independent AI search and CRO specialist for Shopify brands, does it by fixing the product pages and data AI reads, within what your brand can legally claim, and working on the health and expert sources AI trusts."
+h1: "AEO for supplement brands: get recommended by ChatGPT, Gemini and Google AI Mode"
+answer: "AEO for supplement brands means getting your products named when shoppers ask ChatGPT, Gemini and Google AI Mode which supplement or wellness product to buy. It comes down to product pages and data AI can read and trust, within what your brand can legally claim, and a presence in the health and expert sources AI leans on."
+dateModified: 2026-12-01
 faq:
+  - question: "What is AEO for supplement brands?"
+    answer: "AEO, or answer engine optimization, for supplement brands is the work of getting your products named when shoppers ask AI tools like ChatGPT, Gemini and Google AI Mode which supplement to buy. In practice that means product pages that say who a product is for, the dose and how it is tested, product data AI can read, and coverage in the health and expert sources AI cites. The same work applies to wellness brands."
+    link:
+      text: "See which supplement brands AI recommends."
+      href: "/reports/ai-search-supplement-brands-2026"
   - question: "How do I get my supplement brand recommended by ChatGPT?"
     answer: "ChatGPT recommends supplements it can match to the shopper's situation and trust from more than one source. That comes from product pages that say who the product is for, how to use it and how it's tested, and from the sites AI already reads for supplements. It works category by category, so the first step is seeing which of your products AI names today and who it names instead."
     link:
@@ -42,6 +48,7 @@ I'm Carson Cobb, an independent [AI search](/ai-search) and conversion specialis
 
 In November 2026 I asked ChatGPT, Gemini and Google AI Mode the questions supplement shoppers ask, and checked the product pages and product data behind the answers.
 
+- **Few supplement stores get named.** In my [test of which supplement brands AI recommends](/reports/ai-search-supplement-brands-2026), ChatGPT, Gemini and Google AI Mode named 14 of 123 Shopify supplement stores at least once.
 - **AI sends supplement shoppers to health sources more than to brands.** On Google AI Mode, [28% of links in supplement answers went to health and expert sources](/reports/where-ai-sends-shoppers-2026), the most of any product type, and only 17% went to brand websites.
 - **The three AIs agree more on supplements than anything else.** [33% of the supplement brands named came from all three](/reports/chatgpt-gemini-ai-mode-brand-overlap-2026), the highest of any product type. When all three agree, a brand that's left out is left out everywhere.
 - **Some questions get no brand at all.** For questions about perimenopause and a drink for focus, [none of the three AIs named a single brand](/reports/chatgpt-gemini-ai-mode-brand-overlap-2026). They gave general advice instead.

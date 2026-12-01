@@ -77,8 +77,8 @@ const ALLOWED = new Map([
   [/\bGEM\b/i.source, ['about.html']],
   [/\$1,500\b/.source, ['reports/who-ai-recommends-ai-search-agencies-shopify-2026.html']],
   [/\$2,000/.source, ['reports/who-ai-recommends-ai-search-agencies-shopify-2026.html']],
-  // $3,000 appears only as market rates other providers charge, in the same report.
-  [/\$3,000\b/.source, ['reports/who-ai-recommends-ai-search-agencies-shopify-2026.html']],
+  // $3,000 appears only as market rates other providers charge, in the same report and in the international agency report.
+  [/\$3,000\b/.source, ['reports/who-ai-recommends-ai-search-agencies-shopify-2026.html', 'reports/which-agency-ai-recommends-international-brands-us-2026.html']],
 ]);
 const TEXT_EXT = new Set(['.html', '.xml', '.txt', '.json', '.js', '.css', '.svg', '.webmanifest']);
 

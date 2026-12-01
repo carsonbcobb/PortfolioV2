@@ -5,7 +5,7 @@ slug: "/reports/chatgpt-gemini-ai-mode-brand-overlap-2026"
 h1: "ChatGPT, Gemini and Google AI Mode don't recommend the same brands"
 answer: "ChatGPT, Gemini and Google AI Mode mostly recommend different brands. When I asked all three the same 48 buyer questions in November 2026, only 23% of the brands named came from all three, 53% were named by just one, and all three picked the same top brand in only 15 of 45 questions. Tracking one AI hides most of the picture."
 datePublished: 2026-11-06
-dateModified: 2026-11-28
+dateModified: 2026-12-01
 reportStores: 94
 faq:
   - question: "Do ChatGPT, Gemini and Google AI Mode recommend the same brands?"
@@ -146,6 +146,8 @@ Different inputs produce different shortlists. A brand that is well covered by e
 If the brands named by all three are always your competitors, my guide on [why ChatGPT recommends your competitor](/guides/why-chatgpt-recommends-my-competitor) covers the usual reasons. Getting into that shared core on each AI is what my [AI search optimization for Shopify brands](/ai-search) is built around.
 
 If you want to see where your products stand on all three, that's what [Close the Gap](/close-the-gap) covers. Or start with the [AI Visibility Check](/ai-visibility-check).
+
+The same split shows up in newer tests. In [activewear](/reports/ai-search-activewear-brands-2026), 77 of the 124 brands named (62%) appeared in only one AI.
 
 ## How this was done
 

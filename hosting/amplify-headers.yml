@@ -1,0 +1,45 @@
+customHeaders:
+  - pattern: '/data/reports/ai-search-activewear-brands-2026/*.csv'
+    headers:
+      - key: 'Link'
+        value: '<https://www.carsoncobb.com/reports/ai-search-activewear-brands-2026>; rel="canonical"'
+  - pattern: '/data/reports/ai-subscription-prices-shopify-2026/*.csv'
+    headers:
+      - key: 'Link'
+        value: '<https://www.carsoncobb.com/reports/ai-subscription-prices-shopify-2026>; rel="canonical"'
+  - pattern: '/data/reports/australian-skincare-ai-recommendations-us-2026/*.csv'
+    headers:
+      - key: 'Link'
+        value: '<https://www.carsoncobb.com/reports/australian-skincare-ai-recommendations-us-2026>; rel="canonical"'
+  - pattern: '/data/reports/black-friday-ai-deals-2026/*.csv'
+    headers:
+      - key: 'Link'
+        value: '<https://www.carsoncobb.com/reports/black-friday-ai-deals-2026>; rel="canonical"'
+  - pattern: '/data/reports/chatgpt-ads-shopping-answers-2026/*.csv'
+    headers:
+      - key: 'Link'
+        value: '<https://www.carsoncobb.com/reports/chatgpt-ads-shopping-answers-2026>; rel="canonical"'
+  - pattern: '/data/reports/japanese-skincare-ai-recommendations-us-2026/*.csv'
+    headers:
+      - key: 'Link'
+        value: '<https://www.carsoncobb.com/reports/japanese-skincare-ai-recommendations-us-2026>; rel="canonical"'
+  - pattern: '/data/reports/korean-skincare-ai-recommendations-us-2026/*.csv'
+    headers:
+      - key: 'Link'
+        value: '<https://www.carsoncobb.com/reports/korean-skincare-ai-recommendations-us-2026>; rel="canonical"'
+  - pattern: '/data/reports/shopify-apps-ai-recommends-2026/*.csv'
+    headers:
+      - key: 'Link'
+        value: '<https://www.carsoncobb.com/reports/shopify-apps-ai-recommends-2026>; rel="canonical"'
+  - pattern: '/data/reports/shopify-subscription-apps-ai-recommends-2026/*.csv'
+    headers:
+      - key: 'Link'
+        value: '<https://www.carsoncobb.com/reports/shopify-subscription-apps-ai-recommends-2026>; rel="canonical"'
+  - pattern: '/data/reports/which-agency-ai-recommends-international-brands-us-2026/*.csv'
+    headers:
+      - key: 'Link'
+        value: '<https://www.carsoncobb.com/reports/which-agency-ai-recommends-international-brands-us-2026>; rel="canonical"'
+  - pattern: '/data/reports/who-ai-recommends-ai-search-agencies-shopify-2026/*.csv'
+    headers:
+      - key: 'Link'
+        value: '<https://www.carsoncobb.com/reports/who-ai-recommends-ai-search-agencies-shopify-2026>; rel="canonical"'

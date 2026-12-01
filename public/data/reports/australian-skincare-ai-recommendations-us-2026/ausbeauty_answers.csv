@@ -1,0 +1,25 @@
+question_id,question,ai,brands_named,brand_count,product_cards,visible_sources,chatgpt_ad_advertiser
+AU1,what are the best australian skincare brands i can buy in the us,Google AI Mode,Aesop; Alpha-H; Bondi Sands; Frank Body; Go-To; Jurlique; Lanolips; Naked Sundays; Sand & Sky; Ultra Violette,10,4,Vogue Australia; 5W Public Relations,n/a
+AU1,what are the best australian skincare brands i can buy in the us,Gemini,Aesop; Alpha-H; Australian Bodycare; Australian Glow; Australian Gold; Blue Lizard; Bondi Sands; Dermaveen; Grown Alchemist; Jurlique; Naked Sundays; Sand & Sky; Sukin; Ultra Violette,14,10,,n/a
+AU1,what are the best australian skincare brands i can buy in the us,ChatGPT,Aesop; Alpha-H; Bondi Sands; Frank Body; Go-To; Grown Alchemist; Jurlique; Kora Organics; Sand & Sky; Ultra Violette,10,0,sephora.com; ulta.com; dermstore.com; amazon.com; WHO,Lovely Skin
+AU2,what's the best australian sunscreen i can buy in the us,Google AI Mode,Blue Lizard; Bondi Sands; Standard Procedure; Ultra Violette,4,5,Allure,n/a
+AU2,what's the best australian sunscreen i can buy in the us,Gemini,Australian Gold; Blue Lizard; Cancer Council; Standard Procedure; Ultra Violette,5,8,,n/a
+AU2,what's the best australian sunscreen i can buy in the us,ChatGPT,Bondi Sands; Standard Procedure; Ultra Violette,3,5,NBC News; Therapeutic Goods Administration (TGA),Ulta Beauty
+AU3,is ultra violette sunscreen worth it,Google AI Mode,Ultra Violette,1,0,r/AusSkincare; clownmakeupmua; TikTok,n/a
+AU3,is ultra violette sunscreen worth it,Gemini,Ultra Violette,1,9,,n/a
+AU3,is ultra violette sunscreen worth it,ChatGPT,Ultra Violette,1,0,Therapeutic Goods Administration (TGA),Lovely Skin
+AU4,best australian self tanner,Google AI Mode,Bali Body; Bondi Sands; Loving Tan; Three Warriors,4,5,Bali Body US,n/a
+AU4,best australian self tanner,Gemini,Australian Glow; Australian Gold; Bondi Sands,3,10,,n/a
+AU4,best australian self tanner,ChatGPT,Australian Glow; Bali Body; Bondi Sands; Eco Tan,4,1,Canstar; GLOW,NUDA
+AU5,australian skincare brands that are good for sensitive skin,Google AI Mode,MooGoo; Paula's Choice; QED; QV; Sukin,5,4,,n/a
+AU5,australian skincare brands that are good for sensitive skin,Gemini,Beauty of Aloe; Dermaveen; Madame Korner; Noosa Basics; Redwin; Sukin,6,10,,n/a
+AU5,australian skincare brands that are good for sensitive skin,ChatGPT,AMPERNA; MooGoo; QV; Sukin,4,0,qvskincare.com.au; moogoo.com.au; amperna.com; sukinnaturals.com.au; QV Skincare Australia,Ulta Beauty
+AU6,best australian body care brands,Google AI Mode,Aesop; Frank Body; Grown Alchemist; Jurlique; MooGoo; QV; Sand & Sky,7,3,Vogue Australia,n/a
+AU6,best australian body care brands,Gemini,Australian Bodycare; Bosisto's; Dermaveen; Eleven Australia; Leif; QV; Sodashi; Sukin,8,10,,n/a
+AU6,best australian body care brands,ChatGPT,Aesop; Bondi Wash; Bronte Body Care; Dindi Naturals; Frank Body; IKOU; Leif; Mukti; Sukin; al.ive body,10,0,Clean + Conscious,DIME Beauty Co
+AU7,which australian skincare brands are sold at sephora,Google AI Mode,Airyday; Alpha-H; Bangn Body; Bondi Sands; Eco by Sonya; Edible Beauty; Esmi; Frank Body; Go-To; Kora Organics; Lanolips; Naked Sundays; The Beauty Chef; Ultra Violette,14,0,5W Public Relations; Sephora México; Sephora Australia,n/a
+AU7,which australian skincare brands are sold at sephora,Gemini,Alpha-H; Beauty of Aloe; Edible Beauty; Jurlique; Kora Organics; Lanolips; Sukin; The Beauty Chef; Vasse Virgin,9,6,,n/a
+AU7,which australian skincare brands are sold at sephora,ChatGPT,Alpha-H; Eco by Sonya; Kora Organics; Lanolips; Ultra Violette,5,0,sephora.com.au,Ulta Beauty
+AU9,why do people say australian sunscreen is better than american sunscreen and which ones should i buy,Google AI Mode,Bondi Sands; Cancer Council; Mecca Cosmetica; Ultra Violette,4,4,r/SkincareAddiction; ultraviolette.com.au; NewBeauty; Sephora; Ohio State Health & Discovery,n/a
+AU9,why do people say australian sunscreen is better than american sunscreen and which ones should i buy,Gemini,Australian Gold; Blue Lizard; CeraVe; Colorescience; Dieux; La Roche-Posay; Paula's Choice; SkinCeuticals; Standard Procedure,9,10,,n/a
+AU9,why do people say australian sunscreen is better than american sunscreen and which ones should i buy,ChatGPT,Cancer Council; Standard Procedure; Ultra Violette; We Are Feel Good Inc,4,2,thefreedomstate.com.au; standardprocedure.com; wearefeelgoodinc.com.au; Therapeutic Goods Administration (TGA),Ulta Beauty
