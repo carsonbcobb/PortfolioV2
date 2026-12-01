@@ -38,7 +38,7 @@ It's a good fit if any of these sound familiar:
 * Subscribers churn after two or three orders and you don't know why.
 * Your team doesn't have anyone who owns subscriptions end to end.
 
-If you're on the fence about which app to use in the first place, start with my [Recharge vs Skio vs Loop comparison](/recharge-vs-skio-vs-loop).
+If you're on the fence about which app to use in the first place, start with my [Recharge vs Skio vs Loop comparison](/recharge-vs-skio-vs-loop). It's also worth seeing [which subscription app ChatGPT, Gemini and Google AI Mode recommend](/reports/shopify-subscription-apps-ai-recommends-2026), since that's where many founders start.
 
 ## The most common Shopify subscription leaks
 

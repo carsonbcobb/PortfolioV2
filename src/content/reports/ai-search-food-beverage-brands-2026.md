@@ -1,11 +1,11 @@
 ---
-title: "AI Search for Food and Drink Brands 2026: Who Gets Named"
-description: "19 of 154 Shopify food and drink brands, 12%, were named by ChatGPT, Gemini or Google AI Mode in my November 2026 tests. 96 different brands came up."
+title: "Food Brands in AI Search 2026: Who Gets Named, Who Risks Outdated Info"
+description: "19 of 154 Shopify food and drink brands were named by ChatGPT, Gemini or Google AI Mode. 25% had no homepage structured data, leaving AI fewer current facts and more room for outdated or wrong product info."
 slug: "/reports/ai-search-food-beverage-brands-2026"
 h1: "AI search for food and drink brands: who gets recommended, and what their stores do differently"
 answer: "In my November 2026 tests, ChatGPT, Gemini and Google AI Mode named 19 of 154 food and drink brands on Shopify in my dataset at least once, 12%, against 11% across all six product areas. Food and drink was the most open area, with 96 different brands named across eight questions, and Gemini named a median of 8 brands per answer."
 datePublished: 2026-11-17
-dateModified: 2026-11-28
+dateModified: 2026-12-01
 reportStores: 617
 faq:
   - question: "How many food and drink brands does ChatGPT recommend per answer?"
@@ -48,6 +48,17 @@ I asked ChatGPT, Gemini and Google AI Mode eight food and drink shopping questio
 Food and drink is the most open area in AI answers. The engines named 96 different brands across eight questions, more than any other area, and Gemini named a median of 8 per answer. 19 of the 154 food and drink stores in my dataset were named at least once, 12%.
 
 The store side is the least complete. 25% of homepages have no structured data at all, 80% of product pages have Product structured data against 86% overall, and only 15% carry a GTIN, even though most packaged food has a barcode. Food product pages also skip the practical details: 40% mention returns, and few say who a product suits. Gift questions, like hot sauce gifts, are a big opening, since AI answers them with lists.
+
+## Which food brands are most vulnerable to outdated information in AI search?
+
+This test recorded which brands AI named, not whether what it said was current. What the store data does show is which food and drink brands leave AI the fewest current facts of their own to work from, and those are the brands most exposed when AI fills the gap from older or secondhand sources:
+
+- **Brands with no structured data on the homepage.** 25% of food and drink stores had none, against 19% of all stores.
+- **Brands without a barcode in their product data.** Only 15% put a GTIN in product structured data, against 23% overall, which makes it harder for AI shopping tools to match the product to its current listing.
+- **Brands whose product pages skip the practical facts.** 25% said who a product is for, and 40% mentioned returns, against 38% and 67% across all stores.
+- **Brands that don't publish shipping or return terms in structured data.** 5% did, against 11% overall.
+
+A diet fact, an ingredient or a price that only lives on a retailer page or an old blog post can end up repeated by AI after it changes. Across product areas, ChatGPT, Gemini and Google AI Mode got a product's rating and review count right on all three for only 7 of 22 products in [what AI gets wrong about products](/reports/what-ai-gets-wrong-about-products-2026). For how I fix this for food and drink brands, see [AEO for food and beverage brands](/food-beverage-brands).
 
 ## What to do with this
 

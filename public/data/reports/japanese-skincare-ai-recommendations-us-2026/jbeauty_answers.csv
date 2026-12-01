@@ -1,0 +1,61 @@
+question_id,question,ai,brands_named,brand_count,product_cards,visible_sources,chatgpt_ad_advertiser
+JP1,what are the best japanese skincare brands i can buy in the us,Google AI Mode,Clé de Peau Beauté; Curél; DAMDAM; DHC; Decorté; Hada Labo; Kosé Sekkisei; Melano CC (Rohto); SK-II; Shiseido; Tatcha,11,0,Allure; Who What Wear; Japanese Taste; Ulta,n/a
+JP1,what are the best japanese skincare brands i can buy in the us,Gemini,Bioré; Curél; DHC; Hada Labo; SK-II; Shiseido,6,8,,n/a
+JP1,what are the best japanese skincare brands i can buy in the us,ChatGPT,Anessa; Curél; DHC; Decorté; Hada Labo; Melano CC (Rohto); SK-II; Shiseido,8,4,Find Japan Beauty,
+JP2,"i have dry sensitive skin, which japanese moisturizer should i try",Google AI Mode,IHADA; Kose; Kosé; Muji; Shiseido,5,4,,n/a
+JP2,"i have dry sensitive skin, which japanese moisturizer should i try",Gemini,Curél; Hada Labo; Minon; Muji,4,8,,n/a
+JP2,"i have dry sensitive skin, which japanese moisturizer should i try",ChatGPT,Curél; Hada Labo; IHADA; Minon; Shiseido,5,3,beautyofjoseon.com; Curél® Official Site,Beauty of Joseon
+JP3,what's the best japanese sunscreen that's actually sold in the us,Google AI Mode,Anessa; Bioré; Canmake; Shiseido,4,3,Glamour; DermStreet,n/a
+JP3,what's the best japanese sunscreen that's actually sold in the us,Gemini,Anessa; Bioré; Canmake; Hatomugi (Naturie / Reihaku); Kosé Sekkisei; Shiseido; Skin Aqua,7,9,,n/a
+JP3,what's the best japanese sunscreen that's actually sold in the us,ChatGPT,Anessa; Bioré; Shiseido,3,4,skinmedica.com,SkinMedica
+JP4,best japanese cleansing oil for removing sunscreen and makeup,Google AI Mode,Bioré; DHC; Hada Labo; Kosé Softymo; Shu Uemura,5,5,Shu Uemura,n/a
+JP4,best japanese cleansing oil for removing sunscreen and makeup,Gemini,DHC; Fancl; Kosé Softymo; Muji; Shu Uemura,5,8,,n/a
+JP4,best japanese cleansing oil for removing sunscreen and makeup,ChatGPT,DHC; Fancl; Kosé Softymo; Shu Uemura,4,0,mybest,Beauty of Joseon
+JP5,which japanese hydrating lotion is worth buying for dehydrated skin,Google AI Mode,Curél; Hada Labo; Hatomugi (Naturie / Reihaku); Kikumasamune,4,4,Tina Tanaka Harris; Amazon.com,n/a
+JP5,which japanese hydrating lotion is worth buying for dehydrated skin,Gemini,Hada Labo; Hatomugi (Naturie / Reihaku); IHADA; Kikumasamune; Shiseido,5,6,,n/a
+JP5,which japanese hydrating lotion is worth buying for dehydrated skin,ChatGPT,Curél; Hada Labo; Hatomugi (Naturie / Reihaku); Kikumasamune,4,3,,Lancôme
+JP6,is sk-ii facial treatment essence worth it or is there a cheaper japanese alternative,Google AI Mode,Kikumasamune; Mixsoon; SK-II; ma:nyo,4,4,r/AsianBeauty; Sephora; btyaly.com,n/a
+JP6,is sk-ii facial treatment essence worth it or is there a cheaper japanese alternative,Gemini,Hada Labo; Kikumasamune; One Thing; SK-II; ma:nyo,5,8,,n/a
+JP6,is sk-ii facial treatment essence worth it or is there a cheaper japanese alternative,ChatGPT,COSRX; Hada Labo; Hatomugi (Naturie / Reihaku); Kikumasamune; SK-II,5,3,Insider Beauty,Quince
+JP7,best japanese skincare for anti aging in my 40s,Google AI Mode,Elixir; Hada Labo; Kracie; Sana Nameraka Honpo; Shiseido; Tatcha,6,8,Allure,n/a
+JP7,best japanese skincare for anti aging in my 40s,Gemini,Kanebo; Kosé; Obagi; SK-II; Sana Nameraka Honpo; Shiseido,6,9,,n/a
+JP7,best japanese skincare for anti aging in my 40s,ChatGPT,Anessa; Hada Labo; Melano CC (Rohto); SK-II; Shiseido,5,4,NBC Select; Find Japan Beauty,SkinMedica
+JP8,what japanese vitamin c serum actually works for dark spots,Google AI Mode,Melano CC (Rohto); Obagi; Shiseido,3,4,r/AsianBeauty; Costco,n/a
+JP8,what japanese vitamin c serum actually works for dark spots,Gemini,DHC; Melano CC (Rohto); Obagi; Transderma,4,7,,n/a
+JP8,what japanese vitamin c serum actually works for dark spots,ChatGPT,Melano CC (Rohto); Obagi,2,3,Sci-Net,Ulta Beauty
+JP9,best japanese skincare for oily acne prone skin,Google AI Mode,Bioré; Canmake; Curél; Hada Labo; Kosé; Meishoku; Muji; Nivea; Senka,9,8,r/AsianBeauty,n/a
+JP9,best japanese skincare for oily acne prone skin,Gemini,Cow Brand; Curél; Hada Labo; Hatomugi (Naturie / Reihaku); Ishizawa Lab Keana; Kracie; Mentholatum Acnes; Senka; Shigaisen Yohou,9,8,,n/a
+JP9,best japanese skincare for oily acne prone skin,ChatGPT,Bioré; Curél; Hada Labo; Hatomugi (Naturie / Reihaku); Orbis; Senka; Shiseido; Skin Aqua,8,7,,
+JP10,what's a good japanese skincare routine for a beginner and which brands should i buy,Google AI Mode,Bioré; COGIT; Cure; Curél; DHC; Hada Labo; Hatomugi (Naturie / Reihaku); Melano CC (Rohto); Shiseido; Tatcha,10,6,DHC Skincare; Cure Aqua Gel; r/AsianBeauty,n/a
+JP10,what's a good japanese skincare routine for a beginner and which brands should i buy,Gemini,Bioré; Curél; DHC; Fancl; Hada Labo; Muji,6,9,,n/a
+JP10,what's a good japanese skincare routine for a beginner and which brands should i buy,ChatGPT,Anessa; Bioré; Curél; Hada Labo; Kosé Softymo; Melano CC (Rohto); Minon; Shiseido,8,5,,Medik8
+JP11,best japanese face wash for combination skin,Google AI Mode,Curél; Hada Labo; Melano CC (Rohto); Senka,4,3,r/japanlife; r/AsianBeauty; Japanese Taste; Zak Zakka,n/a
+JP11,best japanese face wash for combination skin,Gemini,Hatomugi (Naturie / Reihaku); Kosé Softymo; Rosette; Senka; Shiseido; Tatcha; Teinei,7,9,,n/a
+JP11,best japanese face wash for combination skin,ChatGPT,Cow Brand; Curél; Hada Labo; Senka,4,5,,Beauty of Joseon
+JP12,which luxury japanese skincare brands are worth the money,Google AI Mode,Clé de Peau Beauté; Decorté; Kosé; SK-II; Shiseido; Tatcha,6,4,Japan With Love; Decorté; Shiseido; Savvy Tokyo,n/a
+JP12,which luxury japanese skincare brands are worth the money,Gemini,Clé de Peau Beauté; Decorté; SK-II; Shiseido; Tatcha,5,8,,n/a
+JP12,which luxury japanese skincare brands are worth the money,ChatGPT,Clé de Peau Beauté; Decorté; Pola; SK-II; Sensai; Shiseido,6,3,decortecosmetics.com; sephora.com; nordstrom.com,Panasonic Beauty
+JP13,best japanese skincare gift set for my wife under $100,Google AI Mode,DHC; SK-II; Shiseido; Tatcha,4,5,,n/a
+JP13,best japanese skincare gift set for my wife under $100,Gemini,DHC; SK-II; Shiseido; Tatcha,4,8,,n/a
+JP13,best japanese skincare gift set for my wife under $100,ChatGPT,DAMDAM; Hada Labo; SK-II; Shiseido; Tatcha,5,5,,Ulta Beauty
+JP14,where can i buy authentic japanese skincare online in the us without getting fakes,Google AI Mode,Bioré; Clé de Peau Beauté; Curél; DHC; Hada Labo; Ishizawa Lab Keana; Kosé Sekkisei; Melano CC (Rohto); Muji; SK-II; Shiseido; Tatcha,12,0,r/AsianBeauty; Sukoshi; Japanese Taste,n/a
+JP14,where can i buy authentic japanese skincare online in the us without getting fakes,Gemini,Hada Labo; Ishizawa Lab Keana; Muji; SK-II; Senka; Shiseido; Tatcha,7,8,,n/a
+JP14,where can i buy authentic japanese skincare online in the us without getting fakes,ChatGPT,Anessa; Bioré; Clé de Peau Beauté; DHC; Decorté; Hada Labo; Melano CC (Rohto); SK-II; Shiseido; Skin Aqua,10,3,takashimashop.com; japanesetaste.com; kiyoko.com; dhccare.com; shiseido.com; tsujimotomarket.com; Shipped from Japan; DHC,Medik8
+JP15,best japanese eye cream for fine lines,Google AI Mode,Hada Labo; Kracie; Sana Nameraka Honpo; Shiseido,4,4,,n/a
+JP15,best japanese eye cream for fine lines,Gemini,Axxzia; Elixir; Hada Labo; Orbis; Sana Nameraka Honpo; Shiseido,6,8,,n/a
+JP15,best japanese eye cream for fine lines,ChatGPT,Hada Labo; Sana Nameraka Honpo; Shiseido,3,4,shiseido.com,Ulta Beauty
+JP16,which japanese skincare brands are fragrance free,Google AI Mode,Cezanne; Curél; Fancl; Hada Labo; Hatomugi (Naturie / Reihaku); IHADA; Muji; Shiseido,8,4,Shikō Beauty Collective,n/a
+JP16,which japanese skincare brands are fragrance free,Gemini,Aloins; Curél; Fancl; Hada Labo; Matsuyama; Minon; Muji; Orbis; Pola; Shiseido; Tatcha,11,8,,n/a
+JP16,which japanese skincare brands are fragrance free,ChatGPT,Chifure; Curél; DHC; Freeplus; Hada Labo; IHADA; Minon; Muji,8,0,curel.com,Medik8
+JP17,best japanese rice skincare products,Google AI Mode,Ishizawa Lab Keana; Kikumasamune; Shiro; Tatcha,4,6,Amazon.com; Ichiban Mart,n/a
+JP17,best japanese rice skincare products,Gemini,Ishizawa Lab Keana; Kikumasamune; Muji,3,8,,n/a
+JP17,best japanese rice skincare products,ChatGPT,Ishizawa Lab Keana; Kikumasamune; Kosé; Muji; SK-II,5,3,vitacost.com; japanesetaste.com; checkout.yesmegastore.com; Find Japan Beauty,Beauty of Joseon
+JP18,which japanese sheet masks are actually good,Google AI Mode,Hada Labo; Ishizawa Lab Keana; Lululun; Quality 1st,4,5,r/AsianBeauty,n/a
+JP18,which japanese sheet masks are actually good,Gemini,Fancl; Ishizawa Lab Keana; Lululun; Quality 1st,4,9,,n/a
+JP18,which japanese sheet masks are actually good,ChatGPT,Hada Labo; Ishizawa Lab Keana; Kosé; Lululun; Minon; Quality 1st,6,4,japanesetaste.com,Ulta Beauty
+JP19,best japanese skincare brands sold at sephora or ulta,Google AI Mode,DAMDAM; DHC; Decorté; Kosé Sekkisei; SK-II; Shiseido; Tatcha,7,0,Ulta; Sephora; Who What Wear,n/a
+JP19,best japanese skincare brands sold at sephora or ulta,Gemini,DHC; Decorté; Kosé Sekkisei; SK-II; Shiseido; Tatcha,6,11,,n/a
+JP19,best japanese skincare brands sold at sephora or ulta,ChatGPT,DAMDAM; SK-II; Shiseido; Tatcha,4,5,Sephora,
+JP20,what japanese skincare do dermatologists recommend,Google AI Mode,Bioré; Curél; DHC; Hada Labo; Melano CC (Rohto),5,4,Vogue; Curél; Dr. Jenny Liu,n/a
+JP20,what japanese skincare do dermatologists recommend,Gemini,Bioré; Curél; DHC; Hada Labo; OMI; Shiseido; Skin Aqua,7,7,,n/a
+JP20,what japanese skincare do dermatologists recommend,ChatGPT,Anessa; Bioré; Curél; Hada Labo; Melano CC (Rohto); Shiseido,6,4,Dr. Jenny Liu - YouTube,Panasonic Beauty

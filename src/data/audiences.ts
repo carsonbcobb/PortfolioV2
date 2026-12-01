@@ -4,7 +4,7 @@
 // product area page. A new report needs one line in ARTICLE_GROUPS; the build fails when an article is missing.
 // No imports: astro.config.mjs reads this file too.
 
-export type GroupKey = 'korean' | 'beauty' | 'food' | 'pet' | 'supplements' | 'apparel' | 'ai' | 'conversion' | 'subscriptions';
+export type GroupKey = 'korean' | 'international' | 'beauty' | 'food' | 'pet' | 'supplements' | 'apparel' | 'ai' | 'conversion' | 'subscriptions';
 
 export interface Group {
   /** [AUDIENCE] in the copy */
@@ -24,6 +24,12 @@ export const GROUPS: Record<GroupKey, Group> = {
     destination: '/korean-skincare-brands',
     kind: 'ai',
     match: [/\b(Korean skincare brands?|Korean brands?|Korean skincare|K-beauty)\b/i, /\bKorean\b/],
+  },
+  international: {
+    audience: 'international brands selling in the US',
+    destination: '/ai-search-international-brands',
+    kind: 'ai',
+    match: [/\b(international brands?|brands? selling (in|into) the US|US shoppers)\b/i, /\b(Japanese|Australian|international)\b/i],
   },
   beauty: {
     audience: 'beauty and skincare brands',
@@ -87,15 +93,21 @@ export const GROUPS: Record<GroupKey, Group> = {
 export const ARTICLE_GROUPS: Record<string, GroupKey> = {
   // Korean skincare
   'reports/korean-skincare-ai-recommendations-us-2026': 'korean',
+  // International brands selling in the US
+  'reports/japanese-skincare-ai-recommendations-us-2026': 'international',
+  'reports/australian-skincare-ai-recommendations-us-2026': 'international',
+  'reports/which-agency-ai-recommends-international-brands-us-2026': 'international',
   // Product areas
   'reports/ai-search-beauty-brands-2026': 'beauty',
   'reports/ai-search-food-beverage-brands-2026': 'food',
   'reports/ai-search-pet-brands-2026': 'pet',
   'reports/ai-search-supplement-brands-2026': 'supplements',
   'reports/ai-search-apparel-brands-2026': 'apparel',
+  'reports/ai-search-activewear-brands-2026': 'apparel',
   // Subscriptions
   'reports/ai-subscription-prices-shopify-2026': 'subscriptions',
   'reports/shopify-subscription-benchmarks-2026': 'subscriptions',
+  'reports/shopify-subscription-apps-ai-recommends-2026': 'subscriptions',
   'state-of-shopify-subscriptions-2026': 'subscriptions',
   'recharge-vs-skio-vs-loop': 'subscriptions',
   'recharge-skio-acquisition': 'subscriptions',
@@ -124,6 +136,7 @@ export const ARTICLE_GROUPS: Record<string, GroupKey> = {
   'reports/shopify-tech-stack-report-2026': 'conversion',
   'reports/shopify-variant-picker-buttons-vs-dropdowns-2026': 'conversion',
   // AI search, general
+  'reports/chatgpt-ads-shopping-answers-2026': 'ai',
   'reports/agentic-commerce-statistics-2026': 'ai',
   'reports/ai-crawler-access-shopify': 'ai',
   'reports/ai-referral-traffic-statistics-2026': 'ai',

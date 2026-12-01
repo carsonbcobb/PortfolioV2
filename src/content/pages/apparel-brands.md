@@ -1,10 +1,10 @@
 ---
-title: "AEO for Apparel Brands: Get Recommended by AI"
-description: "AEO for apparel brands: only 6 of 96 Shopify apparel stores were named by ChatGPT, Gemini or Google AI Mode in my tests. What it takes to get named for fit and fabric."
+title: "AEO for Apparel and Activewear Brands | Carson Cobb"
+description: "AEO for apparel and activewear brands: only 6 of 96 Shopify apparel stores were named by AI in my tests, and Lululemon took 58% of activewear answers. What it takes."
 slug: "/apparel-brands"
-h1: "Get your apparel recommended by AI, then sold on your site"
+h1: "AEO for apparel and activewear brands: get recommended by AI, then sold on your site"
 answer: "AEO for apparel brands means getting your products named when shoppers describe the fit, fabric and occasion they need to ChatGPT, Gemini and Google AI Mode and ask what to buy. Carson Cobb, an independent AI search and CRO specialist for Shopify brands, does it by putting fit, fabric, care and sizing into product pages and structured data AI can read, and working on the sources AI trusts for apparel."
-dateModified: 2026-11-25
+dateModified: 2026-12-01
 faq:
   - question: "How do I get my apparel brand recommended by ChatGPT?"
     answer: "ChatGPT recommends clothing it can match to the shopper's question: the fit, the fabric, the body type, the climate, the occasion. That comes from product pages that state those facts in words, structured data that carries them for every variant, and the fit reviewers and real wearers AI already reads. It works category by category, so the first step is seeing which of your products AI names today and who it names instead."
@@ -62,6 +62,14 @@ What I do for apparel brands:
 - **Consistent data across the variants of each style,** so every size and color has its own price, availability and identifier, and AI never mixes them up.
 - **The sources AI trusts describing your brand correctly:** fit reviewers, testers and the threads where real wearers compare.
 - **Then making sure the shoppers AI sends actually convert.**
+
+## AEO for activewear brands
+
+Activewear is the clearest case of AI defaulting to a few names. In my [test of which activewear brands AI recommends](/reports/ai-search-activewear-brands-2026), Lululemon appeared in 35 of 60 answers (58%), and at least one of eight big brands appeared in 50 of 60 (83%). Below the top, every AI had its own list: 77 of the 124 brands named (62%) appeared in only one AI.
+
+The way in is the specific question. Smaller brands like Superfit Hero, SHEFIT, Janji and Ten Thousand were named for plus size, sports bras, cold weather running and men's training shorts, the questions where the page that spells out fit, support and use case wins. ChatGPT also ran an ad under 19 of 20 activewear answers, so being named in the answer itself matters more.
+
+For activewear, I start with those specific questions: fit and support by body type, fabric and climate, sport and use case, written into your product pages and structured data, then the reviewers and threads AI cites for activewear.
 
 ## What AI looks for on your product pages
 

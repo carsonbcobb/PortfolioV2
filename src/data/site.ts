@@ -19,6 +19,42 @@ export const OG_DEFAULT: OgImage = {
   height: 627,
 };
 export const OG_BY_PATH: Record<string, OgImage> = {
+  '/reports/japanese-skincare-ai-recommendations-us-2026': {
+    path: '/og/og-japanese-skincare.png',
+    alt: 'Chart of the Japanese skincare brands ChatGPT, Gemini and Google AI Mode recommend most to US shoppers',
+    width: 1200,
+    height: 627,
+  },
+  '/reports/australian-skincare-ai-recommendations-us-2026': {
+    path: '/og/og-australian-skincare.png',
+    alt: 'Chart of the Australian skincare and sunscreen brands ChatGPT, Gemini and Google AI Mode recommend to US shoppers',
+    width: 1200,
+    height: 627,
+  },
+  '/reports/ai-search-activewear-brands-2026': {
+    path: '/og/og-activewear.png',
+    alt: 'Chart of the activewear brands ChatGPT, Gemini and Google AI Mode recommend most',
+    width: 1200,
+    height: 627,
+  },
+  '/reports/shopify-subscription-apps-ai-recommends-2026': {
+    path: '/og/og-subscription-apps.png',
+    alt: 'Chart of how often AI recommends Recharge, Skio, Loop, Appstle and other Shopify subscription apps',
+    width: 1200,
+    height: 627,
+  },
+  '/reports/which-agency-ai-recommends-international-brands-us-2026': {
+    path: '/og/og-international-agencies.png',
+    alt: 'Chart of the agencies ChatGPT, Gemini and Google AI Mode recommend to international brands entering the US',
+    width: 1200,
+    height: 627,
+  },
+  '/reports/chatgpt-ads-shopping-answers-2026': {
+    path: '/og/og-chatgpt-ads.png',
+    alt: 'Chart showing how often ChatGPT shows ads under shopping answers and who the advertisers are',
+    width: 1200,
+    height: 627,
+  },
   '/ai-visibility-check': {
     path: '/og/og-check.png',
     alt: 'AI Visibility Check. Does ChatGPT recommend your brand? Results in about a minute.',

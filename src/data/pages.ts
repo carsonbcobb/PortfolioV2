@@ -93,9 +93,9 @@ export const CONTENT_PAGES: ContentPageInfo[] = [
   {
     slug: 'ai-search-international-brands',
     kind: 'service',
-    label: 'Brands selling into the US',
+    label: 'International brands selling in the US',
     summary:
-      'For brands outside the US: getting products named when American shoppers ask ChatGPT, Gemini and Google AI Mode, with US prices, shipping and sources AI can read.',
+      'For brands from Korea, Japan, Europe, the UK, Australia and elsewhere: getting named when US shoppers ask ChatGPT, Gemini and Google AI Mode, and fixing the outdated retailer and distributor listings AI repeats.',
     service: {
       name: 'AI search for international brands selling into the US',
       serviceType: 'AI search optimization (AEO and GEO)',

@@ -1,10 +1,16 @@
 ---
-title: "AEO for Beauty and Skincare Brands: Get Recommended by AI"
+title: "AEO for Beauty and Skincare Brands | Carson Cobb"
 description: "AEO for beauty and skincare brands: in Google AI Mode, Reddit and YouTube got 30% of beauty links, ahead of brand sites at 28%. What it takes to get named."
 slug: "/beauty-skincare-brands"
-h1: "Get your beauty products recommended by AI, then sold on your site"
-answer: "AEO for beauty and skincare brands means getting your products named when shoppers describe their skin to ChatGPT, Gemini and Google AI Mode and ask what to buy. Carson Cobb, an independent AI search and CRO specialist for Shopify brands, does it by fixing the product pages and data AI reads, within what your brand can legally claim, and working on the community sources AI trusts."
+h1: "AEO for beauty and skincare brands: get recommended by ChatGPT, Gemini and Google AI Mode"
+answer: "AEO for beauty and skincare brands means getting your products named when shoppers describe their skin to ChatGPT, Gemini and Google AI Mode and ask what to buy. It comes down to product pages and data AI can read, within what your brand can legally claim, and a presence in the reviews, videos and threads AI trusts for beauty."
+dateModified: 2026-12-01
 faq:
+  - question: "What is AEO for beauty and skincare brands?"
+    answer: "AEO, or answer engine optimization, for beauty and skincare brands is the work of getting your products named when shoppers ask AI tools like ChatGPT, Gemini and Google AI Mode what to buy for their skin. It means product pages that say skin type, concern and key ingredients in plain words, product data AI can read, and a presence in the community and editorial sources AI cites for beauty. It applies to skincare, cosmetics and beauty tools alike."
+    link:
+      text: "See which beauty brands AI recommends."
+      href: "/reports/ai-search-beauty-brands-2026"
   - question: "How do I get my skincare brand recommended by ChatGPT?"
     answer: "ChatGPT recommends skincare it can match to the shopper's skin and concern: sensitive, acne prone, dry, redness. That comes from product pages that say who the product is for, what's in it and how it fits into a routine, and from the community and editorial sites AI already reads. It works category by category, so the first step is seeing which of your products AI names today and who it names instead."
     link:
@@ -42,6 +48,7 @@ I'm Carson Cobb, an independent [AI search](/ai-search) and conversion specialis
 
 In November 2026 I asked ChatGPT, Gemini and Google AI Mode the questions beauty and skincare shoppers ask, and checked the product pages and product data behind the answers.
 
+- **Few beauty stores get named.** In my [test of which beauty brands AI recommends](/reports/ai-search-beauty-brands-2026), ChatGPT, Gemini and Google AI Mode named 4 of 127 Shopify beauty brands at least once, 3%.
 - **Community sources outrank brand sites.** In beauty and skincare, community sources like Reddit and YouTube got [the largest share of Google AI Mode's links, 30%](/reports/where-ai-sends-shoppers-2026), ahead of brand websites at 28%.
 - **The three AIs agree on only some brands.** [25% of the beauty and skincare brands named came from all three](/reports/chatgpt-gemini-ai-mode-brand-overlap-2026). For a question about ingrown hair, none of the three named a brand.
 - **Pages explain use but skip comparisons.** [63% of beauty product pages I checked explain how to use the product](/reports/do-product-pages-answer-ai-shopper-questions), the best of any product type, but none linked a size guide and 19% compared the product to anything.
@@ -54,7 +61,7 @@ AEO, or answer engine optimization, is getting your product into the answer when
 
 One rule shapes all of it. Product claims on the page have to stay within what your brand can legally say about the product, and AI quotes the page. Stronger claims are not the fix. Specific ones are: skin type, what's left out, what each key ingredient does, written in plain words your team has signed off on. That gives AI accurate facts to repeat, and keeps what it repeats about you safe.
 
-In my test of [which Korean skincare brands AI recommends to US shoppers](/reports/korean-skincare-ai-recommendations-us-2026), four brands appeared in 56 of 60 answers, and the brand's own store was the seller on only 37 of 241 product cards. Getting named is half the job. Making sure the click and the price shown belong to you is the other half. For a Korean brand, here's [how I work with Korean skincare brands selling into the US](/korean-skincare-brands). Selling into the US from another country? See [getting your brand recommended by AI in the US](/ai-search-international-brands).
+In my test of [which Korean skincare brands AI recommends to US shoppers](/reports/korean-skincare-ai-recommendations-us-2026), four brands appeared in 56 of 60 answers, and the brand's own store was the seller on only 37 of 241 product cards. Getting named is half the job. Making sure the click and the price shown belong to you is the other half. For a Korean brand, here's [how I work with Korean skincare brands selling into the US](/korean-skincare-brands). I ran the same test for [Japanese skincare brands](/reports/japanese-skincare-ai-recommendations-us-2026), where Hada Labo, Shiseido, Curél or SK-II appeared in 53 of 60 answers, and for [Australian skincare and sunscreen brands](/reports/australian-skincare-ai-recommendations-us-2026), where ChatGPT sometimes linked US shoppers to Australian sites. Selling into the US from another country? See [getting your brand recommended by AI in the US](/ai-search-international-brands).
 
 ## What AI looks for on your product pages
 

@@ -16,6 +16,8 @@ const ALLOWED = [
   /\[product\] from \[brand\] cost on \[brand\]/g,
   /how much does \[your product\] cost/g,
   /\[your product\] vs(?=[”"])/g,
+  // Brand name questions quoted as templates in the Australian skincare and ChatGPT ads reports.
+  /\[(your )?brand\] (worth it|alternatives)/g,
 ];
 
 let hits = 0;

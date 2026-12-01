@@ -3,7 +3,7 @@ title: "AI Search and Ecommerce Research | Carson Cobb"
 description: "How AI assistants read, describe and recommend Shopify brands, and how Shopify stores convert. Built from data I collect from live stores and AI answers."
 slug: "/reports"
 h1: "AI search and ecommerce research"
-dateModified: 2026-11-25
+dateModified: 2026-12-01
 faq:
   - question: "Where does this data come from?"
     answer: "From the public storefront data every Shopify store publishes: products, collections, pages, store settings and subscription plans, and from live answers from ChatGPT, Gemini and Google AI Mode, collected in fresh chats. I check each store directly, so the numbers reflect what shoppers actually see on the date of the check."
@@ -40,6 +40,16 @@ I research how AI assistants read, describe and recommend Shopify brands, and ho
 ### [GEO vs SEO for ecommerce](/reports/geo-vs-seo-ecommerce-2026)
 
 ## AI search research
+
+### [ChatGPT ads in shopping answers](/reports/chatgpt-ads-shopping-answers-2026)
+
+### [Which Japanese skincare brands AI recommends to US shoppers](/reports/japanese-skincare-ai-recommendations-us-2026)
+
+### [Which Australian skincare brands AI recommends to US shoppers](/reports/australian-skincare-ai-recommendations-us-2026)
+
+### [Which agency AI recommends for international brands entering the US](/reports/which-agency-ai-recommends-international-brands-us-2026)
+
+### [Which Shopify subscription app AI recommends](/reports/shopify-subscription-apps-ai-recommends-2026)
 
 ### [Which Black Friday deals AI recommends](/reports/black-friday-ai-deals-2026)
 
@@ -156,6 +166,8 @@ I research how AI assistants read, describe and recommend Shopify brands, and ho
 ### [Cart abandonment statistics 2026](/reports/cart-abandonment-statistics-2026)
 
 ## AI search by product area
+
+### [AI search for activewear brands](/reports/ai-search-activewear-brands-2026)
 
 ### [AI search for supplement brands](/reports/ai-search-supplement-brands-2026)
 

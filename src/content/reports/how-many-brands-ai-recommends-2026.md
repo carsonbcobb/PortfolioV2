@@ -5,7 +5,7 @@ slug: "/reports/how-many-brands-ai-recommends-2026"
 h1: "How many brands does AI recommend in a shopping answer?"
 answer: "ChatGPT names a median of 4 brands per shopping answer, and never more than 8. In my November 2026 test of 48 shopping questions, Gemini and Google AI Mode named a median of 5. Across all three engines, a typical question had 8 brands in play, and only 2 were named by all three. The lists barely repeat from question to question."
 datePublished: 2026-11-17
-dateModified: 2026-11-28
+dateModified: 2026-12-01
 faq:
   - question: "How many brands does ChatGPT recommend per answer?"
     answer: "A median of 4. In 48 shopping questions I asked in November 2026, ChatGPT named between 0 and 8 brands per answer, 4.2 on average. Gemini named a median of 5 (up to 12) and Google AI Mode a median of 5 (up to 11)."
@@ -71,6 +71,8 @@ That's why I test many question variations, not one. I covered how much wording 
 4. **Go after the questions you're closest to.** Where you're named by one engine, find what the source behind it says, and earn the same coverage elsewhere.
 
 Testing where AI names you is part of [Close the Gap](/close-the-gap). The [AI Visibility Check](/ai-visibility-check) is a quick first look.
+
+For a newer category test, see [which activewear brands AI recommends](/reports/ai-search-activewear-brands-2026), where eight big brands appeared in 50 of 60 answers.
 
 ## How this was done
 

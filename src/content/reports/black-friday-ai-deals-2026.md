@@ -1,11 +1,11 @@
 ---
 title: "Black Friday 2026: Which Deals Does AI Recommend?"
-description: "We asked ChatGPT and Google AI Mode 20 real Black Friday shopping questions. Every ChatGPT answer came with an ad, the two AIs agreed on only 25% of brands, and ChatGPT missed live sales posted on brands' own homepages."
+description: "What ChatGPT and Google AI Mode recommended for Black Friday 2026, across 20 real shopping questions: an ad under every ChatGPT answer, 25% brand overlap, and live sales AI missed. Lessons for the next sale."
 slug: "/reports/black-friday-ai-deals-2026"
 h1: "Which Black Friday Deals Do ChatGPT and Google AI Mode Recommend? (2026)"
 answer: "It depends a lot on which AI the shopper asks. We asked ChatGPT and Google AI Mode 20 real Black Friday shopping questions three days before Black Friday. Of the 202 brands they named, only 50 (25%) were named by both. Google AI Mode matched the brand's own site on 8 of the 9 deals we checked. ChatGPT matched on 4, and it missed live sales from AG1, Field Company and Salt & Stone that were posted on each brand's homepage. Every one of the 20 ChatGPT answers also came with a sponsored ad, and in 14 of the 16 brand ads, the advertiser wasn't named in ChatGPT's own answer. For a brand, being in the answer this week depends on whether AI can find your offer, and ChatGPT mostly finds offers through deal roundups."
 datePublished: 2026-11-24
-dateModified: 2026-11-28
+dateModified: 2026-12-01
 dataFiles:
   - path: "/data/reports/black-friday-ai-deals-2026/black_friday_ai_answers.csv"
     name: "black_friday_ai_answers.csv"

@@ -5,7 +5,7 @@ slug: "/reports/chatgpt-shopping-statistics-2026"
 h1: "ChatGPT shopping statistics for 2026, with sources"
 answer: "ChatGPT had 900 million weekly active users in February 2026, according to OpenAI, and Stackline estimated US consumers ask it over 84 million shopping questions a week. Shopify reported AI referred shoppers convert 64% higher than organic search in Q3 2026. In my November 2026 test of 48 shopping questions, ChatGPT named a median of 4 brands per answer."
 datePublished: 2026-11-17
-dateModified: 2026-11-28
+dateModified: 2026-12-01
 faq:
   - question: "How many people use ChatGPT for shopping?"
     answer: "OpenAI said in February 2026 that ChatGPT had 900 million weekly active users. Stackline estimated in November 2025 that US consumers asked ChatGPT over 84 million shopping questions a week, and its survey of 2,500 US consumers found 41% had recently used AI to help them shop."
@@ -62,6 +62,8 @@ Most ChatGPT statistics pages repeat each other's numbers without dates. This on
 ChatGPT has become a place where people decide what to buy, then buy wherever they're comfortable. OpenAI's own March 2026 shift toward discovery and merchant checkout fits that. For a brand, the job is to be in the short list, which is a median of four names, and to have the landing page confirm what the answer said.
 
 Finding out where ChatGPT names you is part of [Close the Gap](/close-the-gap). The [AI Visibility Check](/ai-visibility-check) is a quick first look.
+
+ChatGPT now shows ads in many shopping answers. In my [test of ChatGPT ads in shopping answers](/reports/chatgpt-ads-shopping-answers-2026), 65 of 71 answers carried an ad, and in 62 of those the advertiser wasn't named in the answer itself.
 
 ## How this was compiled
 
