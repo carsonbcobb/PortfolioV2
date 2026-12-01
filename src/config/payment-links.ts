@@ -21,10 +21,10 @@ export const PAYMENT_LINKS = {
   fullStoreAudit: 'https://buy.stripe.com/6oU9AS6iS8LX6Gr5a2awo08', // $1,997 one time
 
   // AI Shelf Report: paste the Stripe Payment Link over PAYMENT_LINK_AI_SHELF_REPORT
-  aiShelfReport: 'PAYMENT_LINK_AI_SHELF_REPORT', // $1,000/month, month to month
+  aiShelfReport: 'https://buy.stripe.com/eVq14m36G5zLfcXcCuawo0b', // $1,000/month, month to month
 
   // AI Shelf Report + Fixes: paste the Stripe Payment Link over PAYMENT_LINK_AI_SHELF_REPORT_FIXES
-  aiShelfReportFixes: 'PAYMENT_LINK_AI_SHELF_REPORT_FIXES', // $1,500/month, month to month
+  aiShelfReportFixes: 'https://buy.stripe.com/5kQbJ0bDc5zL8OzcCuawo0c', // $1,500/month, month to month
 } as const;
 
 // The email subject while a link is still a placeholder. Offers not listed here use "Start <offer name>".
