@@ -5,7 +5,7 @@ slug: "/reports/shopify-cro-checklist-2026"
 h1: "The Shopify CRO checklist, with pass rates from 599 brand stores"
 answer: "A Shopify CRO checklist should cover the product page buy box, product page content, collections and search, accessibility, testing tools and decision pages. In my November 2026 scans of Shopify brand stores, the checks most often failed were a delivery estimate on the product page (11%), passing five basic accessibility checks (18%), comparing options (25%) and an A/B testing tool (33%)."
 datePublished: 2026-11-17
-dateModified: 2026-11-23
+dateModified: 2026-11-28
 cta: cro
 reportStores: 617
 faq:

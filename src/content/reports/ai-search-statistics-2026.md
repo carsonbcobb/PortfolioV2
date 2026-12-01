@@ -5,7 +5,7 @@ slug: "/reports/ai-search-statistics-2026"
 h1: "AI search statistics for ecommerce, 2026"
 answer: "AI is now part of how most US shoppers buy. 77.6% of US consumers used AI to shop in the past six months, AI traffic to US retail sites converted 90% better than other traffic in September 2026, and Google AI Mode passed 1 billion monthly users. But AI recommends very few brands: ChatGPT names a median of about 4 per shopping answer, and in my latest test four Korean skincare brands appeared in 93% of answers. Below are the most useful AI search statistics for ecommerce brands in 2026, with sources, plus my own research."
 datePublished: 2026-11-06
-dateModified: 2026-11-24
+dateModified: 2026-11-28
 reportStores: 94
 faq:
   - question: "How much retail traffic comes from AI in 2026?"

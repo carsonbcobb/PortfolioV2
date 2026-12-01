@@ -5,7 +5,7 @@ slug: "/reports/black-friday-discount-report-2026"
 h1: "Shopify Black Friday Discount Report 2026"
 answer: "In my November 2026 check of 606 Shopify stores, 73% already showed a crossed out compare at price on at least one product before Black Friday. Among stores with markdowns, the typical markdown was 20%. Only 23% had a Black Friday collection published, and 68% of reorderable brands with subscriptions and markdowns mark products down deeper than their subscribe and save discount."
 datePublished: 2026-11-01
-dateModified: 2026-11-23
+dateModified: 2026-11-28
 reportStores: 606
 reportProducts: 121519
 faq:

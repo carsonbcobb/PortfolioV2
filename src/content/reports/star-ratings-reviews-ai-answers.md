@@ -5,7 +5,7 @@ slug: "/reports/star-ratings-reviews-ai-answers"
 h1: "Do star ratings decide who AI recommends?"
 answer: "Star ratings and reviews affect whether AI shows your products, but as a minimum bar, not a ranking. In my November 2026 tests, 79 of 82 rated products on Google AI Mode's cards had 4.0 stars or more, yet the highest rated product came first only 5 times in 21. ChatGPT mentioned reviews or ratings in 15 of 48 answers."
 datePublished: 2026-11-06
-dateModified: 2026-11-25
+dateModified: 2026-11-28
 reportStores: 94
 faq:
   - question: "Does Google AI Mode show star ratings?"

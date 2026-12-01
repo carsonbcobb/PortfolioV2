@@ -2,7 +2,8 @@
 // One route per guide in src/content/guides, on the report layout: dates, body, closing button, related links,
 // the ReportCta card when the frontmatter sets pageCta, then the FAQ.
 import ContentPage from '../../layouts/ContentPage.astro';
-import ReportCta from '../../components/ReportCta.astro';
+import ServiceBlock from '../../components/ServiceBlock.astro';
+import { groupOf } from '../../data/audiences';
 import { guideSchema } from '../../data/schema';
 import { GUIDES, relatedTo } from '../../data/guides';
 import { slugOf, isoDate, standardLinks, type MarkdownPage } from '../../data/reports';
@@ -17,7 +18,12 @@ const faqs = (fm.faq ?? []).map((f) => ({ q: f.question, a: f.answer }));
 const published = isoDate(fm.datePublished!);
 const modified = isoDate(fm.dateModified!);
 const related = relatedTo(page);
-const standard = standardLinks(page);
+const group = groupOf(slugOf(page));
+// The body, split where rehypeArticleSlot marked the top service line.
+const parts = (await page.compiledContent()).split('<div data-cta-slot="top"></div>');
+if (parts.length !== 2) throw new Error(`/${slugOf(page)} needs one top slot for its service line`);
+// Skip the standard lines the body already links (the in body link can go to /ai-search).
+const standard = standardLinks(page).filter((l) => !parts.join('').includes(`href="${l.href}"`));
 const jsonLd = [
   guideSchema({
     slug: slugOf(page),
@@ -44,7 +50,9 @@ const jsonLd = [
   <section class="section page-body">
     <div class="wrap">
       <article class="prose">
-        <page.Content />
+        <Fragment set:html={parts[0]} />
+        <ServiceBlock group={group.key} position="top" slug={slugOf(page)} />
+        <Fragment set:html={parts[1]} />
         {standard.map((l) => (
           <p class="report-related">
             {l.lead} <a href={l.href}>{l.label}</a>{l.tail}
@@ -54,8 +62,8 @@ const jsonLd = [
         <ul>{related.guides.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
         <h2>The data behind this</h2>
         <ul>{related.reports.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
-        {fm.pageCta && <ReportCta variant={fm.pageCta.variant ?? 'ai'} headline={fm.pageCta.headline} body={fm.pageCta.body} slug={slugOf(page)} from={slugOf(page).replace('/', '-')} position="page" />}
       </article>
     </div>
   </section>
+  <ServiceBlock slot="closing" group={group.key} position="end" slug={slugOf(page)} />
 </ContentPage>

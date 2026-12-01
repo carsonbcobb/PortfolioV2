@@ -5,7 +5,7 @@ slug: "/reports/shopify-product-schema-completeness-2026"
 h1: "Product and merchant schema completeness"
 answer: "Shopify product schema usually covers the basics but misses details AI shoppers ask about. In my November 2026 check of 94 Shopify stores, 89% had Product structured data, and almost all included name, price and availability. But only 62% included a rating, 46% a GTIN, and 11% each shipping details or a return policy. 28% of stores running a review app had no rating in their structured data."
 datePublished: 2026-11-04
-dateModified: 2026-11-25
+dateModified: 2026-11-28
 reportStores: 94
 faq:
   - question: "What share of Shopify stores have Product structured data?"

@@ -311,6 +311,26 @@
   color: var(--muted);
 }
 
+/* Service line (ServiceBlock.astro, top): a quiet note after the key findings, not a banner. */
+.service-line {
+  margin: 32px 0;
+  padding: 18px 22px;
+  background: var(--sand);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+}
+
+.prose .service-line p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--body);
+}
+
+.prose .service-line a {
+  font-weight: 600;
+}
+
 /* Report call to action (ReportCta.astro): a tinted card inside the article column. */
 .report-cta-box {
   margin: 36px 0;

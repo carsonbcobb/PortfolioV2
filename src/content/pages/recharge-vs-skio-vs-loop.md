@@ -5,7 +5,7 @@ slug: "/recharge-vs-skio-vs-loop"
 h1: "Recharge vs Skio vs Loop: real fees and which to pick"
 answer: "On public pricing, Loop is the cheapest of the three, from $99/month plus 1.0%, with managed migration on every paid plan. Recharge, from $149/month plus 1.50% + 20¢, is the most established and has the most add ons on Scale. Skio, $499/month billed annually plus 1.25% + 20¢, fits brands where the portal and cancel flow matter most, and is now part of Recharge."
 datePublished: 2026-10-31
-dateModified: 2026-11-24
+dateModified: 2026-11-28
 faq:
   - question: "Which is cheapest: Recharge, Skio or Loop?"
     answer: "At small volume, Loop. It has a Free Forever plan for up to 50 active subscriptions, and its Starter plan is $99/month plus a 1.0% transaction fee and 15¢ per loyalty order. Recharge Starter is $149/month plus 1.50% + 20¢ per transaction. Skio's Scale plan is $499/month billed annually or $599/month billed monthly, plus 1.25% + 20¢ per subscription order. At high volume all three offer custom pricing, so the real answer depends on your order count."
@@ -185,14 +185,6 @@ Not directly. In my test of [whether AI gets subscription prices right](/reports
 Every ChatGPT miss traced back to store setup, not the app: a duplicate product page with a different price, a first order discount that only lived in a plan name, prices split across variant names, or a product AI couldn't find. The products both AIs got exactly right had one clean product page, and in one case the subscription price sat in the product's structured data next to the one time price.
 
 So whichever app you pick, what matters is what your store publishes: one page per product, the subscription price in your Product structured data, and first order and recurring terms written on the page in plain words. Getting your products named in those answers is the work on my [AI search optimization](/ai-search) page.
-
-## Want help choosing or fixing your setup?
-
-The app you pick matters less than whether shoppers find you and buy once they land. [Close the Gap](/close-the-gap) is how I work: I find where AI recommends your competitors instead of you, fix the pages it sends shoppers to, and make them convert, as described on my [AI search optimization](/ai-search) page. If you want a second set of eyes on your subscription setup first, the [Full Store Audit](/full-store-audit) ($1,997) covers it, and my [Shopify subscriptions page](/shopify-subscriptions) covers what I fix first. Every published price is on the [pricing page](/pricing).
-
-Not sure where your store stands? Get your gap report. It takes about a minute, no login, and shows how often ChatGPT recommends you against your top competitor.
-
-[Get your gap report](/ai-visibility-check)
 
 ## Sources
 

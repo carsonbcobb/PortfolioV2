@@ -5,7 +5,7 @@ slug: "/reports/how-chatgpt-chooses-products-2026"
 h1: "How ChatGPT chooses which products to recommend"
 answer: "ChatGPT chooses products mostly from what independent sources say, matched to the shopper's situation. In my November 2026 tests, it showed sources in 45 of 48 shopping answers, led by review and testing sites and magazines, and gave a specific reason for every pick. Clean product data decides whether it gets the facts right, not whether a brand is named."
 datePublished: 2026-11-17
-dateModified: 2026-11-23
+dateModified: 2026-11-28
 reportStores: 617
 faq:
   - question: "How does ChatGPT decide which products to recommend?"

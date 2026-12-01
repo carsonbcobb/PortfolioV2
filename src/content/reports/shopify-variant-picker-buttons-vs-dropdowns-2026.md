@@ -5,7 +5,7 @@ slug: "/reports/shopify-variant-picker-buttons-vs-dropdowns-2026"
 h1: "Variant pickers on Shopify: buttons or dropdowns, and why it matters"
 answer: "Buttons or swatches usually serve shoppers better than dropdowns on Shopify variant pickers, because they show every option at once. In my November 2026 check of 191 Shopify product pages with a real choice, 42% used buttons, 28% used dropdowns only and 30% showed neither in the page source, usually a custom picker. 26% of color choices were still dropdowns."
 datePublished: 2026-11-17
-dateModified: 2026-11-23
+dateModified: 2026-11-28
 cta: cro
 reportStores: 599
 faq:

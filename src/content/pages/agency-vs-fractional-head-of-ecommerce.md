@@ -5,7 +5,7 @@ slug: "/agency-vs-fractional-head-of-ecommerce"
 h1: "Fractional specialist vs full service agency for ecommerce: which one does your brand need?"
 answer: "An independent, fractional specialist is the better fit for most growing ecommerce brands that need one senior person on SEO, AI search and conversion, with nobody in between. A full service agency fits brands that need a large team shipping many channels at once, such as paid ads, creative and development. The right pick depends on how much work you need done in parallel."
 datePublished: 2026-10-31
-dateModified: 2026-11-27
+dateModified: 2026-11-28
 faq:
   - question: "Is an independent specialist cheaper than an agency?"
     answer: "Often. My AI search work, Close the Gap, is $2,500 a month for Focus or $5,000 a month for Full, month to month. What usually makes a specialist cheaper in practice is that you pay for senior work, not account management, and you spend less time managing vendors."
@@ -131,9 +131,3 @@ Whichever you talk to, ask these before you hire:
 * **Do you guarantee rankings in ChatGPT?** The right answer is no. No one controls AI answers.
 
 More on what good work looks like in [how to hire an AI search specialist](/guides/hire-ai-search-specialist-shopify), and how I do it on my [AI search optimization](/ai-search) page.
-
-## Start with your gap report
-
-If you're weighing an agency against a specialist, start by seeing where you stand. Your gap report shows how often ChatGPT recommends you against your top competitor, in about a minute. Brands doing $50K a month or more also get a short video of the full gap. Or see every plan and price on the [pricing page](/pricing).
-
-[Get your gap report](/ai-visibility-check)

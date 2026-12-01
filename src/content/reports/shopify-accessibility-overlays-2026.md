@@ -5,7 +5,7 @@ slug: "/reports/shopify-accessibility-overlays-2026"
 h1: "Accessibility overlays on Shopify: one in four brands still load one"
 answer: "In my November 2026 check, 157 of 609 Shopify brand homepages (26%) loaded an accessibility overlay. accessiBe was the most common at 18%, then UserWay at 6% and AudioEye at 3%. Overlays run in the browser after the page loads and don't change the page source, so they are no substitute for real alt text, headings and labels."
 datePublished: 2026-11-17
-dateModified: 2026-11-23
+dateModified: 2026-11-28
 cta: cro
 reportStores: 617
 faq:

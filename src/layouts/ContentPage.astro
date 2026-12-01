@@ -26,7 +26,7 @@ interface Props {
   faqs?: { q: string; a: string; link?: { text: string; href: string } }[];
   /** Closing call to action heading, if not the default */
   ctaTitle?: string;
-  /** Hide the closing call to action (the AI Visibility Check page has its own) */
+  /** Hide the closing call to action (the AI Visibility Check page has its own). A "closing" slot replaces it. */
   hideCta?: boolean;
   /** Closing call to action: the check, then Close the Gap (instead of the email button) */
   ctaAudit?: boolean;
@@ -81,7 +81,7 @@ const published =
           updated && (
             <p class="page-hero__dates">
               <span>
-                By <a href="/about" rel="author">Carson Cobb</a>
+                By <a href="/about" rel="author">Carson Cobb</a>, independent AI search and CRO specialist for Shopify brands
               </span>
               {published && (
                 <span>
@@ -123,8 +123,11 @@ const published =
       )
     }
 
+    {/* Reports and guides end on their own landing section (ServiceBlock) instead of the generic call to action. */}
+    {Astro.slots.has('closing') && <slot name="closing" />}
+
     {
-      !hideCta && (
+      !hideCta && !Astro.slots.has('closing') && (
         <section class="dark cta">
           <div class="wrap cta__inner">
             <h2 class="h2 cta__title">{ctaTitle}</h2>

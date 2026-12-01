@@ -5,7 +5,7 @@ slug: "/reports/does-schema-change-what-chatgpt-says"
 h1: "Does schema change what ChatGPT says?"
 answer: "Product schema made ChatGPT reliable on price in my November 2026 test of 24 Shopify products: it gave the correct price for all 20 products with Product structured data. Ratings were less predictable. ChatGPT got the rating and review count right for 17 of 23, and 3 of 8 products with clean, complete data still got a wrong rating or count."
 datePublished: 2026-11-04
-dateModified: 2026-11-25
+dateModified: 2026-11-28
 reportStores: 24
 faq:
   - question: "Does ChatGPT use structured data when it answers product questions?"

@@ -5,7 +5,7 @@ slug: "/reports/shopify-about-pages-founder-2026"
 h1: "Shopify About pages: do brands say who's behind them?"
 answer: "Most Shopify brands have an About page, but only about half say who started the brand. In my November 2026 check of 107 Shopify brand stores, 88 of 107 (82%) had an About or Our Story page, and 46 of those 88 (52%) mentioned a founder or how the brand was founded. 57% of stores never say who's behind the brand on an About page."
 datePublished: 2026-11-16
-dateModified: 2026-11-23
+dateModified: 2026-11-28
 reportStores: 107
 faq:
   - question: "How many Shopify brands have an About page?"

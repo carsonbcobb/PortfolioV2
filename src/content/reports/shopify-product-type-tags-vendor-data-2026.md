@@ -5,7 +5,7 @@ slug: "/reports/shopify-product-type-tags-vendor-data-2026"
 h1: "Product type, tags and vendor: the Shopify catalog fields AI shopping tools read first"
 answer: "Shopify product type, tags and vendor are catalog fields AI shopping tools can read before any product page. In my November 2026 check of 600 Shopify brand catalogs, the median store filled product type on 94% of products, but 8% left it empty everywhere. 11% used no tags, and half used more than one vendor name."
 datePublished: 2026-11-17
-dateModified: 2026-11-23
+dateModified: 2026-11-28
 reportStores: 617
 faq:
   - question: "Does product type matter on Shopify?"

@@ -13,7 +13,7 @@ export interface ContentPageInfo {
   /** One line summary for llms.txt */
   summary: string;
   /** Service and industry pages: the Service entry in the JSON-LD */
-  service?: { name: string; serviceType: string; audience: string; offers?: boolean | 'only'; plans?: PlanKey[] };
+  service?: { name: string; serviceType: string; audience: string; offers?: boolean | 'only'; plans?: PlanKey[]; usOnly?: boolean };
 }
 
 export const CONTENT_PAGES: ContentPageInfo[] = [
@@ -149,6 +149,20 @@ export const CONTENT_PAGES: ContentPageInfo[] = [
       serviceType: 'AI search and conversion optimization',
       audience: 'Beauty and skincare brands on Shopify',
       offers: 'only',
+    },
+  },
+  {
+    slug: 'korean-skincare-brands',
+    kind: 'industry',
+    label: 'Korean skincare brands',
+    summary:
+      'Getting Korean skincare brands recommended by ChatGPT, Gemini and Google AI Mode when US shoppers ask, and winning those sales on their own store.',
+    service: {
+      name: 'AI search optimization for Korean skincare brands selling in the US',
+      serviceType: 'AI search optimization for Korean skincare brands',
+      audience: 'Korean skincare brands selling to US shoppers',
+      offers: 'only',
+      usOnly: true,
     },
   },
   {

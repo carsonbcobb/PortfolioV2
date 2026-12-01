@@ -235,6 +235,11 @@
     "status": "301"
   },
   {
+    "source": "/korean-skincare-brands/",
+    "target": "/korean-skincare-brands",
+    "status": "301"
+  },
+  {
     "source": "/pet-brands/",
     "target": "/pet-brands",
     "status": "301"

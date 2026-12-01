@@ -5,7 +5,7 @@ slug: "/reports/do-product-pages-answer-ai-shopper-questions"
 h1: "Do your product pages answer what shoppers ask AI?"
 answer: "Mostly not. In my November 2026 check of 94 Shopify product pages, 79% mentioned ingredients or materials and 79% returns or a guarantee, but only 40% said who the product is for, 23% explained how to use it and 16% compared it to anything. Those are the questions shoppers ask AI."
 datePublished: 2026-11-06
-dateModified: 2026-11-23
+dateModified: 2026-11-28
 reportStores: 94
 faq:
   - question: "What questions do shoppers ask AI about products?"

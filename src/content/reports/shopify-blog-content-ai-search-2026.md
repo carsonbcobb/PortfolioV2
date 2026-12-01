@@ -5,7 +5,7 @@ slug: "/reports/shopify-blog-content-ai-search-2026"
 h1: "What 107 Shopify brands publish on their blogs, and what they don't"
 answer: "In my November 2026 check of 107 Shopify brand stores and 16,726 blog articles, 85% had a blog but only 52% updated an article in the last 90 days. 17% of articles answered a question, 6% were best of lists and only 2% were comparisons, the formats shoppers ask AI for most. Half the stores had no comparison article at all."
 datePublished: 2026-11-16
-dateModified: 2026-11-23
+dateModified: 2026-11-28
 reportStores: 107
 faq:
   - question: "Do Shopify brands still have blogs?"

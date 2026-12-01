@@ -5,7 +5,7 @@ slug: "/reports/ai-search-ecommerce-whats-real"
 h1: "AI search for ecommerce: what's real and what's not"
 answer: "Of 12 common claims about AI search for ecommerce, only some hold up. Proven: AI referred shoppers convert better than search shoppers, and most land on product pages. False: AI is replacing Google, blocking GPTBot keeps you out of ChatGPT, and AI crawlers see everything on your page. Unproven: llms.txt and content chunking. Likely: structured data and outside sources matter."
 datePublished: 2026-11-04
-dateModified: 2026-11-23
+dateModified: 2026-11-28
 reportStores: 94
 faq:
   - question: "Do shoppers from ChatGPT convert better than shoppers from Google?"

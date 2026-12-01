@@ -1,4 +1,9 @@
 import { defineConfig } from 'astro/config';
+import { ARTICLE_GROUPS, GROUPS, LINK_PHRASE } from './src/data/audiences.ts';
+
+// The article's slug (no leading slash) from its frontmatter, and its group, if it is a report or guide.
+const slugOfFile = (file) => String(file.data?.astro?.frontmatter?.slug ?? '').replace(/^\//, '');
+const articleGroup = (file) => GROUPS[ARTICLE_GROUPS[slugOfFile(file)]];
 
 // Wraps every markdown table in a scroll box, so wide tables scroll on their own on phones
 // instead of widening the page.
@@ -40,6 +45,8 @@ function rehypeReportCta() {
   const text = (n) => (n.type === 'text' ? n.value : (n.children ?? []).map(text).join(''));
   return (tree, file) => {
     if (!/[\\/]content[\\/](guides|pages)[\\/]/.test(file.path ?? '')) return;
+    // Articles end on their own landing section (ServiceBlock), so their closing line keeps a plain link.
+    if (articleGroup(file)) return;
     const blocks = tree.children.filter((n) => n.type === 'element');
     const last = blocks[blocks.length - 1];
     if (!last || last.tagName !== 'p') return;
@@ -153,13 +160,65 @@ function rehypeReportCtaSlots() {
     if (method) insertBefore(method, 'end');
     else tree.children.push(slot('end'));
 
-    const short = h2s.find((h) => text(h).trim() === 'The short version');
+    const short = h2s.find((h) => /^(The short version|Key findings)$/.test(text(h).trim()));
     const afterShort = short && h2s[h2s.indexOf(short) + 1];
     const firstTable = blocks.find(isTable);
     if (afterShort) insertBefore(afterShort, 'short_version');
     else if (firstTable) insertAfter(firstTable, 'short_version');
     else if (h2s[1]) insertBefore(h2s[1], 'short_version');
     else throw new Error(`${file.path}: no place for the short version CTA`);
+  };
+}
+
+// Guides and article style pages that aren't reports: marks where the top service line goes, after the opening
+// summary (a table or the first paragraph), for the route to fill in with ServiceBlock.
+function rehypeArticleSlot() {
+  const isEl = (n, tag) => n?.type === 'element' && n.tagName === tag;
+  const isTable = (n) => isEl(n, 'table') || (isEl(n, 'div') && [].concat(n.properties?.className ?? []).includes('table-scroll'));
+  return (tree, file) => {
+    if (!articleGroup(file) || isReportFile(file.path)) return;
+    const first = tree.children.find((n) => isEl(n, 'p') || isTable(n));
+    if (!first) throw new Error(`${file.path}: no opening paragraph for the service line`);
+    tree.children.splice(tree.children.indexOf(first) + 1, 0, { type: 'element', tagName: 'div', properties: { dataCtaSlot: 'top' }, children: [] });
+  };
+}
+
+// Every report and guide: one link in the body copy to the page its group sends readers to, on the first words
+// that name what that page covers (GROUPS[...].match), unless the copy already links that page.
+// Only paragraphs and list items count: never headings, tables or text that is already a link.
+function rehypeContextLink() {
+  const isEl = (n) => n?.type === 'element';
+  const SKIP = new Set(['a', 'code', 'pre', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'table', 'script', 'style']);
+  return (tree, file) => {
+    const group = articleGroup(file);
+    if (!group) return;
+    const href = group.destination;
+    const links = (n) =>
+      (isEl(n) && n.tagName === 'a' && (n.properties?.href === href || String(n.properties?.href ?? '').startsWith(`${href}#`))) ||
+      (n.children ?? []).some(links);
+    if (links(tree)) return;
+    // Depth first, in reading order: the first text inside a p or li that matches the pattern.
+    const visit = (node, inBlock, pattern) => {
+      if (!node.children) return false;
+      for (let i = 0; i < node.children.length; i++) {
+        const child = node.children[i];
+        if (child.type === 'text' && inBlock) {
+          const m = child.value.match(pattern);
+          if (!m) continue;
+          const before = child.value.slice(0, m.index);
+          const after = child.value.slice(m.index + m[0].length);
+          const link = { type: 'element', tagName: 'a', properties: { href, dataContextLink: '' }, children: [{ type: 'text', value: m[0] }] };
+          node.children.splice(i, 1, ...[before && { type: 'text', value: before }, link, after && { type: 'text', value: after }].filter(Boolean));
+          return true;
+        }
+        if (!isEl(child) || SKIP.has(child.tagName)) continue;
+        if (visit(child, inBlock || child.tagName === 'p' || child.tagName === 'li', pattern)) return true;
+      }
+      return false;
+    };
+    const phrase = LINK_PHRASE[slugOfFile(file)];
+    const patterns = phrase ? [new RegExp(phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))] : group.match;
+    if (!patterns.some((pattern) => visit(tree, false, pattern)) && phrase) throw new Error(`${file.path}: LINK_PHRASE "${phrase}" is not in the copy`);
   };
 }
 
@@ -191,6 +250,6 @@ export default defineConfig({
     inlineStylesheets: 'always',
   },
   markdown: {
-    rehypePlugins: [rehypeTableScroll, rehypeReportCta, rehypeReportCtaSlots, rehypeExternalLinks],
+    rehypePlugins: [rehypeTableScroll, rehypeContextLink, rehypeReportCta, rehypeReportCtaSlots, rehypeArticleSlot, rehypeExternalLinks],
   },
 });

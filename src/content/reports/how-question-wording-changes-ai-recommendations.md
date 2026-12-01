@@ -5,7 +5,7 @@ slug: "/reports/how-question-wording-changes-ai-recommendations"
 h1: "How question wording changes AI recommendations"
 answer: "Question wording changes AI recommendations a lot. When I rewrote 24 short buyer questions the way shoppers actually ask, ChatGPT kept the same top pick in 9 of 24 questions and named only 50% of its short answer brands again. Google AI Mode kept the top pick in 8 of 24. Asking ChatGPT the same short question again kept the top pick 98% of the time."
 datePublished: 2026-11-06
-dateModified: 2026-11-23
+dateModified: 2026-11-28
 reportStores: 94
 faq:
   - question: "Does the way you phrase a question change ChatGPT's recommendations?"

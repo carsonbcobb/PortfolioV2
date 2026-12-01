@@ -5,7 +5,7 @@ slug: "/reports/prices-in-ai-shopping-answers-2026"
 h1: "Do AI shopping answers show your price?"
 answer: "Most AI shopping answers show prices, but it depends on the tool. In 48 shopping questions I asked in November 2026, ChatGPT showed at least one price in 38 answers (79%), Google AI Mode in 30 (63%) and Gemini in only 12 (25%). Asked for the price of 24 specific Shopify products, ChatGPT and Gemini were right for 22."
 datePublished: 2026-11-16
-dateModified: 2026-11-23
+dateModified: 2026-11-28
 faq:
   - question: "Does ChatGPT show product prices?"
     answer: "Usually. In 48 shopping questions I asked in November 2026, ChatGPT showed at least one price in 38 answers (79%), with a median of 4 prices per answer."

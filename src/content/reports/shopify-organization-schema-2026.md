@@ -5,7 +5,7 @@ slug: "/reports/shopify-organization-schema-2026"
 h1: "Organization schema on Shopify: what 609 brand homepages tell AI about who they are"
 answer: "Most Shopify brand homepages have Organization schema, but few say what the brand does. In my November 2026 check, 456 of 609 Shopify brand homepages (75%) had Organization structured data. Only 30% of those blocks described the brand, 22% included contact details and 11% a founding date, while 19% of homepages had no structured data at all."
 datePublished: 2026-11-17
-dateModified: 2026-11-23
+dateModified: 2026-11-28
 reportStores: 617
 faq:
   - question: "Do Shopify stores have Organization schema?"

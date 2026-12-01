@@ -5,7 +5,7 @@ slug: "/reports/does-llms-txt-do-anything"
 h1: "Does llms.txt do anything?"
 answer: "No major AI search product says it reads llms.txt, and Google's AI optimization guide lists it as something you can skip. In my November 2026 check, 89 of 94 Shopify stores returned Shopify's default llms.txt, and the one public log study found about 0.1% of AI bot visits requested it. The file is harmless. Leave it and spend the time on product pages."
 datePublished: 2026-11-04
-dateModified: 2026-11-23
+dateModified: 2026-11-28
 reportStores: 94
 faq:
   - question: "Does my Shopify store have an llms.txt file?"

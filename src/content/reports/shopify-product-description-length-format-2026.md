@@ -5,7 +5,7 @@ slug: "/reports/shopify-product-description-length-format-2026"
 h1: "How long are Shopify product descriptions, and does length matter for AI?"
 answer: "The median Shopify brand store's typical product description is 61 words, and length alone doesn't predict AI recommendations. In my November 2026 check of 600 Shopify brand stores, a quarter of stores were under 40 words, and 29% never used headings or lists. Brands that AI named had a median of 56 words, versus 62 for brands it didn't name."
 datePublished: 2026-11-17
-dateModified: 2026-11-23
+dateModified: 2026-11-28
 reportStores: 617
 faq:
   - question: "How long is the average Shopify product description?"

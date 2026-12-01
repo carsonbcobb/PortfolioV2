@@ -5,7 +5,7 @@ slug: "/reports/duplicate-product-schema-ai-visibility"
 h1: "Does duplicate Product schema hurt AI visibility?"
 answer: "Duplicate Product schema didn't hurt in my test when the blocks agreed. In my November 2026 check of 94 Shopify stores, 29% had two or three Product blocks, mostly from review apps like Yotpo, Okendo and Judge.me. ChatGPT described 6 of 8 duplicate products correctly. The misses came when the rating sat in a separate fragment with no price, or was added by a script."
 datePublished: 2026-11-04
-dateModified: 2026-11-25
+dateModified: 2026-11-28
 reportStores: 94
 faq:
   - question: "How common is duplicate Product schema on Shopify?"

@@ -5,7 +5,7 @@ slug: "/reports/shopify-off-site-signals-2026"
 h1: "Which social and press signals Shopify brands show, and which AI uses"
 answer: "Shopify brands mostly link Instagram, not the sources AI cites. In my November 2026 check of 107 Shopify brand homepages, 94% linked Instagram but only 45% linked YouTube, even though Google AI Mode cited YouTube in 18 of 48 answers. Only 14% showed press mentions on the homepage, and 34 of 105 stores had a press page."
 datePublished: 2026-11-16
-dateModified: 2026-11-23
+dateModified: 2026-11-28
 reportStores: 107
 faq:
   - question: "Which social networks do Shopify brands link to?"

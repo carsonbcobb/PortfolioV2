@@ -5,7 +5,7 @@ slug: "/reports/shopify-brand-name-consistency-2026"
 h1: "Is your brand name the same everywhere AI looks?"
 answer: "Most Shopify brands use one brand name everywhere AI looks, but 1 in 10 don't. In my November 2026 check, 10 of 96 Shopify brand stores I could compare published two or more versions of their own name across their site name, Organization structured data and product structured data. 25% of stores didn't state their name in Organization data at all."
 datePublished: 2026-11-16
-dateModified: 2026-11-23
+dateModified: 2026-11-28
 reportStores: 107
 faq:
   - question: "Why does brand name consistency matter for AI search?"

@@ -5,7 +5,7 @@ slug: "/reports/shopify-image-alt-text-2026"
 h1: "Shopify product image alt text: 3,039 images checked"
 answer: "About half of Shopify product images have alt text. In my November 2026 check of 3,039 product images from 105 Shopify brand stores, 1,637 (54%) had alt text. 37 stores (35%) had no alt text on any image I checked, and 26 (25%) had it on every image. Alt text helps screen reader users, Google and AI tools read product images."
 datePublished: 2026-11-16
-dateModified: 2026-11-23
+dateModified: 2026-11-28
 reportStores: 105
 faq:
   - question: "How many Shopify product images have alt text?"

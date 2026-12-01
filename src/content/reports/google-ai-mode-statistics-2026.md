@@ -5,7 +5,7 @@ slug: "/reports/google-ai-mode-statistics-2026"
 h1: "Google AI Mode statistics for 2026, with sources"
 answer: "Google said in May 2026 that AI Mode had passed 1 billion monthly active users globally, with searches about 3 times longer than traditional searches. In my November 2026 test of 48 shopping questions, Google AI Mode named a median of 5 brands per answer, and in 19 questions only 40% of the sites it cited also ranked on Google's first page."
 datePublished: 2026-11-17
-dateModified: 2026-11-23
+dateModified: 2026-11-28
 faq:
   - question: "How many people use Google AI Mode?"
     answer: "Google said in May 2026 that AI Mode had passed 1 billion monthly active users globally, and that queries had more than doubled every quarter since launch."

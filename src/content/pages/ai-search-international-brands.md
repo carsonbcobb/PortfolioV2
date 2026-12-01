@@ -17,7 +17,7 @@ faq:
 
 A shopper in Ohio asks ChatGPT: "Which Korean moisturizer is gentle enough for really sensitive skin, and can I get it shipped fast in the US?" The answer names a few products and a reason for each. If your brand is the one Korean shoppers already love but American shoppers can't find, that answer goes to someone else.
 
-Korean skincare is one clear example. The same applies to any brand selling into the US from abroad, whether you make supplements in Australia, apparel in the UK or snacks in Japan.
+Korean skincare is one clear example, and [what I've found for Korean skincare brands](/korean-skincare-brands) shows how it plays out. The same applies to any brand selling into the US from abroad, whether you make supplements in Australia, apparel in the UK or snacks in Japan.
 
 ## What's different when US shoppers ask AI?
 

@@ -5,7 +5,7 @@ slug: "/reports/shopify-collection-filters-sorting-2026"
 h1: "Collection filters and sorting on Shopify: what 599 brands give shoppers"
 answer: "Most Shopify brand stores offer collection filters, but many don't. In my November 17, 2026 check of 599 Shopify brand stores, 62% offered filters on their all products collection and 63% offered sorting, while 38% showed no filter code at all. Only 5% of all stores filtered on Shopify's standard product attributes."
 datePublished: 2026-11-17
-dateModified: 2026-11-23
+dateModified: 2026-11-28
 cta: cro
 reportStores: 599
 faq:

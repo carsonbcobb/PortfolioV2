@@ -5,7 +5,7 @@ slug: "/reports/agentic-commerce-statistics-2026"
 h1: "Agentic commerce statistics for 2026, with sources"
 answer: "In McKinsey's survey fielded June 2026, 17% of US AI users had completed a purchase with AI, up from 10% a year earlier. Shopify reported that orders from AI searches grew 3.3 times year over year. In my scan of 617 Shopify brand stores, 100% responded on the UCP agent file, but only 23% put a GTIN in product structured data."
 datePublished: 2026-11-17
-dateModified: 2026-11-23
+dateModified: 2026-11-28
 reportStores: 617
 faq:
   - question: "How many people buy things through AI agents?"

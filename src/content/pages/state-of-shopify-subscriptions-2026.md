@@ -5,7 +5,7 @@ slug: "/state-of-shopify-subscriptions-2026"
 h1: "The State of Shopify Subscriptions 2026"
 answer: "In my November 2026 check of 606 Shopify stores and 121,519 products, 28% of brands selling reorderable products offered no subscription at all, and only 13% offered subscribe and save on every product checked. Of stores with a best sellers collection, 24% had at least one product fully sold out, and 25% of stores had neither a gift collection nor a gift card."
 datePublished: 2026-10-31
-dateModified: 2026-11-24
+dateModified: 2026-11-28
 faq:
   - question: "How many Shopify brands that sell reorderable products offer subscriptions?"
     answer: "In a check of 434 Shopify brands selling supplements, food, beauty and pet products, 72% offered subscribe and save on at least one checked product and 13% offered it on every checked product. 28% offered none."

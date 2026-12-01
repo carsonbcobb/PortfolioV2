@@ -5,7 +5,7 @@ slug: "/reports/shopify-image-loading-speed-2026"
 h1: "Shopify image loading: a third of brand stores slow down the first image shoppers see"
 answer: "In my November 2026 check of 599 Shopify brand stores, 34% of product pages lazy loaded the first product image, which tells the browser to wait on the largest thing shoppers see. Only 43% of product pages marked an image fetchpriority high. Google's guidance says not to lazy load the image likely to be the largest content on the page."
 datePublished: 2026-11-17
-dateModified: 2026-11-23
+dateModified: 2026-11-28
 cta: cro
 reportStores: 599
 faq:

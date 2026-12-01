@@ -5,7 +5,7 @@ slug: "/reports/google-rankings-vs-ai-mode-2026"
 h1: "Ranking on Google doesn't decide who AI Mode recommends"
 answer: "Ranking on Google's first page doesn't decide who Google AI Mode recommends. In my November 14, 2026 test of 19 shopping questions, only 40% of the sites AI Mode cited ranked on Google's first page for the same question, and Google's number one result was cited for just 7 of 19. 11 of 19 AI Mode answers were built from product listings."
 datePublished: 2026-11-14
-dateModified: 2026-11-23
+dateModified: 2026-11-28
 faq:
   - question: "If I rank on Google's first page, will Google AI Mode recommend me?"
     answer: "Not reliably. Across 19 shopping questions checked in November 2026, only 40% of the sites Google AI Mode cited also appeared on Google's first page for the same question, and Google's number one result was cited in AI Mode for just 7 of the 19 questions."

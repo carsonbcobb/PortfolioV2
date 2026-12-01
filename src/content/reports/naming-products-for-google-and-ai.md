@@ -5,7 +5,7 @@ slug: "/reports/naming-products-for-google-and-ai"
 h1: "How to name products for Google and AI at the same time"
 answer: "To name products for Google and AI at the same time, keep one consistent product name on the page, in structured data and everywhere else, and put search wording in the SEO title tag and the Google Shopping feed title. In my November 2026 check of 382 product pages from 128 Shopify stores, 29% renamed the product in their SEO title."
 datePublished: 2026-11-11
-dateModified: 2026-11-23
+dateModified: 2026-11-28
 reportStores: 128
 faq:
   - question: "Should my product title be written for SEO or for AI search?"
