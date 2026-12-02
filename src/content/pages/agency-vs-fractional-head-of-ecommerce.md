@@ -73,9 +73,9 @@ With a full time hire, you pay a salary whether there's a full month of senior w
 With a specialist, you pay for the work itself. My options:
 
 * **[Close the Gap: Full](/close-the-gap), $5,000 a month, month to month.** Covers up to 6 product categories. Everything in Focus, plus new comparison, alternatives and gift pages every month, conversion work on the pages AI sends shoppers to, and a monthly AI revenue report.
-* **[Close the Gap: Focus](/close-the-gap), $2,500 a month, month to month.** Covers up to 3 product categories. I get you named for your core questions: fixes on your site made by me, monthly content and a weekly report.
-* **[AI Shelf Report + Fixes](/ai-shelf-report), $1,500 a month, month to month.** Covers up to 3 product categories. The weekly AI Shelf Report, plus a fix list your team can apply straight away.
-* **[AI Shelf Report](/ai-shelf-report), $1,000 a month, month to month.** Covers up to 3 product categories. Every week you see who ChatGPT, Gemini and Google AI Mode recommend when shoppers ask about what you sell, where you stand against your competitors, and what changed.
+* **[Close the Gap: Focus](/close-the-gap), $2,500 a month, month to month.** Covers up to 3 product categories, or up to 6 for $3,500 a month. I get you named for your core questions: fixes on your site made by me, monthly content and a weekly report.
+* **[AI Shelf Report + Fixes](/ai-shelf-report), $1,500 a month, month to month.** Covers up to 3 product categories, or up to 6 for $2,000 a month. The weekly AI Shelf Report, plus a fix list your team can apply straight away.
+* **[AI Shelf Report](/ai-shelf-report), $1,000 a month, month to month.** Covers up to 3 product categories, or up to 6 for $1,500 a month. Every week you see who ChatGPT, Gemini and Google AI Mode recommend when shoppers ask about what you sell, where you stand against your competitors, and what changed.
 * **[Full Store Audit](/full-store-audit), $1,997 one time.** A conversion audit, separate from AI search: every page on mobile and desktop, cart and checkout, email flows, analytics and subscriptions, with every fix ranked by what it's worth.
 
 All prices are on the [pricing page](/pricing).

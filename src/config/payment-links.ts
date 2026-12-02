@@ -9,6 +9,9 @@
 //   Full Store Audit link:   https://www.carsoncobb.com/welcome?offer=full-store-audit
 //   AI Shelf Report:         https://www.carsoncobb.com/welcome?offer=ai-shelf-report
 //   AI Shelf Report + Fixes: https://www.carsoncobb.com/welcome?offer=ai-shelf-report-fixes
+//   Focus, 6 categories:                   https://www.carsoncobb.com/welcome?offer=focus-6
+//   AI Shelf Report, 6 categories:         https://www.carsoncobb.com/welcome?offer=ai-shelf-report-6
+//   AI Shelf Report + Fixes, 6 categories: https://www.carsoncobb.com/welcome?offer=ai-shelf-report-fixes-6
 
 export const PAYMENT_LINKS = {
   // Close the Gap: Focus
@@ -25,12 +28,20 @@ export const PAYMENT_LINKS = {
 
   // AI Shelf Report + Fixes: paste the Stripe Payment Link over PAYMENT_LINK_AI_SHELF_REPORT_FIXES
   aiShelfReportFixes: 'https://buy.stripe.com/5kQbJ0bDc5zL8OzcCuawo0c', // $1,500/month, month to month
+
+  // The 6 category versions: paste each Stripe Payment Link over its placeholder.
+  aiShelfReport6: 'PAYMENT_LINK_AI_SHELF_REPORT_6', // $1,500/month, month to month
+  aiShelfReportFixes6: 'PAYMENT_LINK_AI_SHELF_REPORT_FIXES_6', // $2,000/month, month to month
+  focus6: 'PAYMENT_LINK_FOCUS_6', // $3,500/month, month to month
 } as const;
 
 // The email subject while a link is still a placeholder. Offers not listed here use "Start <offer name>".
 const FALLBACK_SUBJECTS: Partial<Record<keyof typeof PAYMENT_LINKS, string>> = {
   aiShelfReport: 'Starting the AI Shelf Report',
   aiShelfReportFixes: 'Starting the AI Shelf Report + Fixes',
+  aiShelfReport6: 'Starting the AI Shelf Report, 6 categories',
+  aiShelfReportFixes6: 'Starting the AI Shelf Report + Fixes, 6 categories',
+  focus6: 'Starting Close the Gap: Focus, 6 categories',
 };
 
 export type PaymentKey = keyof typeof PAYMENT_LINKS;

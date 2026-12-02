@@ -7,12 +7,13 @@ const BANNED = [
   // AEO, AI search, LLM and AI platform names are allowed since the AI search and CRO repositioning (Nov 2026).
   // No client brand names and no old audit price. Audits themselves are now offered (Ways to work together).
   /\bGEM\b/i,
-  /\$2,000/,
   // Retired plans, hourly terms, and positioning (Round 3).
   /Essentials/,
   /Full Ownership/,
   // $2,500 is allowed: it is the Close the Gap Focus price.
   // $1,000 and $1,500 are allowed again: the AI Shelf Report prices (offer ladder, Dec 1, 2026).
+  // $2,000 and $3,500 are allowed: the 6 category prices of AI Shelf Report + Fixes and Focus (Dec 2026).
+  // $2,000 used to be an old audit price and $3,500 an old program price; both are real prices now.
   // Retired offers (Close the Gap repositioning, Nov 18, 2026): the audit, the Build and the retainers.
   /\$1,250\b/,
   /AI Search and Conversion Audit/i,
@@ -70,11 +71,8 @@ const BANNED = [
 ];
 // Pages where one banned term is allowed on purpose. /about names Carson's in house roles, Gem among them,
 // as he asked on November 14, 2026. Everywhere else it stays banned.
-// $2,000 is allowed only in the AI search help report, where it is a range ChatGPT and Google AI Mode quoted
-// for other providers.
 const ALLOWED = new Map([
   [/\bGEM\b/i.source, ['about.html']],
-  [/\$2,000/.source, ['reports/who-ai-recommends-ai-search-agencies-shopify-2026.html']],
   // $3,000 appears only as market rates other providers charge, in the same report and in the international agency report.
   [/\$3,000\b/.source, ['reports/who-ai-recommends-ai-search-agencies-shopify-2026.html', 'reports/which-agency-ai-recommends-international-brands-us-2026.html']],
 ]);

@@ -26,6 +26,13 @@ const report = isReportPlan(z);
       {usd(z.monthly)}<span>/month</span>
     </div>
     <p class="plan__commit">{z.terms}</p>
+    {
+      z.six && (
+        <p class="plan__commit plan__six">
+          <a href={`/start?offer=${z.six.key}`} data-track="start_now">Need 6 categories? {usd(z.six.monthly)} a month.</a>
+        </p>
+      )
+    }
     <p class="plan__summary"><strong>{z.tagline}</strong></p>
     <p class="plan__summary">{z.desc}</p>
   </div>

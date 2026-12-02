@@ -22,7 +22,7 @@ faq:
   - question: "Can you guarantee ChatGPT will recommend us?"
     answer: "No one can, and anyone who promises a spot is guessing. What I do guarantee: everything listed for month 1 of Close the Gap, or you don't pay for month 2, and honest numbers in every report. I focus on the questions where you can win."
   - question: "How much does it cost?"
-    answer: "Close the Gap is $5,000 a month on Full, covering up to 6 product categories, or $2,500 a month on Focus, covering up to 3. If your team makes the changes, the weekly AI Shelf Report is $1,000 a month, or $1,500 with a weekly fix list. Every plan runs month to month with 30 days notice, and work starts the day after payment."
+    answer: "Close the Gap is $5,000 a month on Full, covering up to 6 product categories, or $2,500 a month on Focus, covering up to 3, or up to 6 for $3,500 a month. If your team makes the changes, the weekly AI Shelf Report is $1,000 a month, or $1,500 with a weekly fix list. Every plan runs month to month with 30 days notice, and work starts the day after payment."
   - question: "We have our own developers. Can you work with them?"
     answer: "Yes. On both plans, I make the on site fixes myself and work alongside your developers where needed. On Full, I also test and implement conversion work on the pages AI sends shoppers to."
   - question: "Can apps on my store confuse AI?"

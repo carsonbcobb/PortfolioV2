@@ -55,7 +55,7 @@ const head = () => [
   // Full, Focus, AI Shelf Report + Fixes, AI Shelf Report, from the same plan data as the cards.
   ...ALL_PLANS.map(
     (z) =>
-      `- **${z.name}** (${url(isReportPlan(z) ? REPORT.path : PROGRAM.path)}): ${usd(z.monthly)} a month, month to month, cancel with 30 days notice. ${z.terms} ${z.fit}. ${z.tagline} ${z.desc} Includes: ${z.items.join('; ')}.`,
+      `- **${z.name}** (${url(isReportPlan(z) ? REPORT.path : PROGRAM.path)}): ${usd(z.monthly)} a month, month to month, cancel with 30 days notice. ${z.terms}${z.six ? ` Also available for up to 6 product categories at ${usd(z.six.monthly)} a month.` : ''} ${z.fit}. ${z.tagline} ${z.desc} Includes: ${z.items.join('; ')}.`,
   ),
   `- **${offers.audit.name}** (${url(FULL_AUDIT.path)}): ${usd(offers.audit.price)} one time. ${offers.audit.fit}. ${FULL_AUDIT.summary} ${FULL_AUDIT.timing} ${FULL_AUDIT.walkthrough}`,
   `- **Gap report** (${url(CHECK_PATH)}): takes about a minute, no login. Shows how often ChatGPT recommends a Shopify store against a top competitor, how accurately it describes the brand, whether AI crawlers can reach the store, and what its top product pages tell AI. Brands doing $50K a month or more get a short recorded video of the full gap within 1 business day.`,
