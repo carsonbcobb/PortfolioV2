@@ -29,10 +29,10 @@ export const PAYMENT_LINKS = {
   // AI Shelf Report + Fixes: paste the Stripe Payment Link over PAYMENT_LINK_AI_SHELF_REPORT_FIXES
   aiShelfReportFixes: 'https://buy.stripe.com/5kQbJ0bDc5zL8OzcCuawo0c', // $1,500/month, month to month
 
-  // The 6 category versions: paste each Stripe Payment Link over its placeholder.
-  aiShelfReport6: 'PAYMENT_LINK_AI_SHELF_REPORT_6', // $1,500/month, month to month
-  aiShelfReportFixes6: 'PAYMENT_LINK_AI_SHELF_REPORT_FIXES_6', // $2,000/month, month to month
-  focus6: 'PAYMENT_LINK_FOCUS_6', // $3,500/month, month to month
+  // The 6 category versions.
+  aiShelfReport6: 'https://buy.stripe.com/3cIbJ036G9Q1d4P31Uawo0d', // $1,500/month, month to month
+  aiShelfReportFixes6: 'https://buy.stripe.com/6oUaEWePobY94yjaumawo0e', // $2,000/month, month to month
+  focus6: 'https://buy.stripe.com/8x26oG7mW6DPe8T5a2awo0f', // $3,500/month, month to month
 } as const;
 
 // The email subject while a link is still a placeholder. Offers not listed here use "Start <offer name>".
