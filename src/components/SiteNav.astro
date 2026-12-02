@@ -1,6 +1,8 @@
 ---
-// Dark top nav on every page: real pages only, plus the AI Shelf Report button.
-import { NAV_LINKS, NAV_CTA } from '../data/site';
+// Dark top nav on every page. Wide screens: the brand, five page links and the AI Shelf Report button on one row.
+// Below 960px (they need about 890px, so this keeps room to spare): the brand and a menu button, which opens a full
+// width dark panel from the top with every link (NAV_LINKS, then NAV_MORE) and the button.
+import { NAV_LINKS, MENU_LINKS, NAV_CTA } from '../data/site';
 
 const { hideCta = false } = Astro.props as { hideCta?: boolean };
 const here = Astro.url.pathname.replace(/(\.html|\/)$/, '') || '/';
@@ -19,5 +21,85 @@ const here = Astro.url.pathname.replace(/(\.html|\/)$/, '') || '/';
       }
     </div>
     {!hideCta && <a href={NAV_CTA.href} data-track="nav_ai_shelf_report" class="btn btn--accent nav__cta">{NAV_CTA.label}</a>}
+    <button type="button" class="nav__toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+    </button>
   </nav>
+
+  <div class="navmenu" id="nav-menu" hidden>
+    <div class="navmenu__backdrop" data-navmenu-close></div>
+    <div class="navmenu__panel dark" role="dialog" aria-modal="true" aria-label="Menu">
+      <div class="wrap navmenu__top">
+        <a href="/" class="nav__brand">Carson Cobb</a>
+        <button type="button" class="nav__toggle navmenu__close" data-navmenu-close aria-label="Close menu">
+          <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+        </button>
+      </div>
+      <div class="wrap navmenu__body">
+        <ul class="navmenu__links">
+          {
+            MENU_LINKS.map((l) => (
+              <li>
+                <a href={l.href} aria-current={here === l.href ? 'page' : undefined}>
+                  {l.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        {!hideCta && <a href={NAV_CTA.href} data-track="nav_ai_shelf_report" class="btn btn--accent navmenu__cta">{NAV_CTA.label}</a>}
+      </div>
+    </div>
+  </div>
 </header>
+
+<script>
+  const menu = document.getElementById('nav-menu');
+  const toggle = document.querySelector<HTMLButtonElement>('.nav .nav__toggle');
+  if (menu && toggle) {
+    const panel = menu.querySelector('.navmenu__panel') as HTMLElement;
+    const focusable = () => Array.from(panel.querySelectorAll<HTMLElement>('a[href], button'));
+
+    const open = () => {
+      menu.hidden = false;
+      toggle.setAttribute('aria-expanded', 'true');
+      document.documentElement.classList.add('navmenu-open');
+      (panel.querySelector('.navmenu__links a') as HTMLElement | null)?.focus();
+    };
+    const close = (returnFocus = true) => {
+      if (menu.hidden) return;
+      menu.hidden = true;
+      toggle.setAttribute('aria-expanded', 'false');
+      document.documentElement.classList.remove('navmenu-open');
+      if (returnFocus) toggle.focus();
+    };
+
+    toggle.addEventListener('click', () => (menu.hidden ? open() : close()));
+    // The X, the area outside the panel, and any link close it.
+    menu.addEventListener('click', (e) => {
+      const t = e.target as HTMLElement;
+      if (t.closest('[data-navmenu-close]')) close();
+      else if (t.closest('a')) close(false);
+    });
+    // Escape closes; Tab stays inside the panel.
+    menu.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        close();
+      } else if (e.key === 'Tab') {
+        const items = focusable();
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
+    // Widening past the breakpoint with the menu open closes it.
+    window.matchMedia('(min-width: 960px)').addEventListener('change', (m) => m.matches && close(false));
+  }
+</script>

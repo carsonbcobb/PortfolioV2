@@ -19,6 +19,8 @@ interface Props {
   hideNavCta?: boolean;
   /** Short intro under the H1 */
   intro?: string;
+  /** A shorter title band (/start) */
+  shortHero?: boolean;
   /** Breadcrumb trail after Home; the last item is this page */
   trail: { name: string; href?: string }[];
   /** Reports, guides and comparison pages: ISO dates shown under the H1 as month and year, with the byline.
@@ -43,6 +45,7 @@ const {
   eyebrow,
   hideNavCta = false,
   intro,
+  shortHero = false,
   trail,
   dates,
   faqs = [],
@@ -62,7 +65,7 @@ const published =
 
   <main id="main">
     <section class="dark" aria-label="Introduction">
-      <div class="wrap page-hero">
+      <div class:list={['wrap', 'page-hero', { 'page-hero--short': shortHero }]}>
         {eyebrow ? <p class="eyebrow">{eyebrow}</p> : (
         <nav class="crumbs" aria-label="Breadcrumb">
           <ol>

@@ -4,15 +4,31 @@
 // src/config/payment-links.ts, or an email while that link is still a placeholder. Not in the nav, noindex.
 // Focus and both AI Shelf Report plans have a 3 or 6 category choice: /start?offer=focus-6 (or
 // ?offer=focus&categories=6) opens Focus with 6 selected. Choosing updates the price, terms line and link.
+// Layout: the plan on the left and a sticky dark price card on the right; on phones the price card comes right
+// after the plan name, and a pay bar sticks to the bottom once the card has scrolled away.
 import ContentPage from '../layouts/ContentPage.astro';
-import { PROGRAM, ALL_PLANS, FULL_AUDIT, TERMS, AFTER_PAY, EMAIL, SIZE_TERMS, isReportPlan, startGuarantee, type Plan } from '../data/site';
+import {
+  PROGRAM,
+  ALL_PLANS,
+  FULL_AUDIT,
+  TERMS,
+  AFTER_PAY,
+  EMAIL,
+  REPORT,
+  isReportPlan,
+  startGuarantee,
+  UPGRADE_CREDIT,
+  type Plan,
+} from '../data/site';
 import { paymentHref, type PaymentKey } from '../config/payment-links';
 
 const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
 
-type Option = { id: string; label: string; price: string; note: string; key: PaymentKey; terms?: string };
+type Kind = 'report' | 'ctg' | 'audit';
+type Option = { id: string; label: string; amount: string; per: string; cover?: string; key: PaymentKey; terms?: string };
 type Offer = {
   key: string;
+  kind: Kind;
   name: string;
   fit: string;
   tagline?: string;
@@ -23,6 +39,11 @@ type Offer = {
   options: Option[];
   /** The options are the 3 or 6 category choice */
   categories?: boolean;
+  /** The line under the price */
+  termsLine: string;
+  /** The three short lines under the button */
+  assure: string[];
+  sample?: { href: string; img: string; alt: string; page: number; key: string };
 };
 
 // Each plan's Stripe link in src/config/payment-links.ts.
@@ -39,38 +60,82 @@ const PAY_KEY_6: Partial<Record<Plan['key'], PaymentKey>> = {
   'ai-shelf-report-fixes': 'aiShelfReportFixes6',
 };
 
-const TERMS_LINE = (z: { monthly: number }) => `Terms: ${usd(z.monthly)} a month, month to month. Cancel any time with 30 days written notice.`;
-const planOffer = (z: Plan): Offer => ({
-  key: z.key,
-  name: z.name,
-  fit: z.fit,
-  tagline: z.tagline,
-  desc: z.desc,
-  items: z.items,
-  steps: AFTER_PAY[z.key],
-  terms: isReportPlan(z)
-    ? [
-        TERMS_LINE(z),
-        `Month 1 delivery guarantee: if any weekly report in your first month doesn't arrive, you don't pay for month 2.`,
-        "Upgrade: move to Close the Gap within 60 days and the report fees you've paid come off your first Close the Gap month, up to that month's price.",
-        `Refunds: ${TERMS.refunds}`,
-      ]
-    : [TERMS_LINE(z), startGuarantee(), `Scope: ${PROGRAM.scope}`, `Refunds: ${TERMS.refunds}`],
-  categories: !!z.six,
-  options: z.six
-    ? [
-        { id: '3', label: 'Up to 3 categories', price: `${usd(z.monthly)}/month`, note: `${z.terms} ${CANCEL}`, key: PAY_KEY[z.key], terms: TERMS_LINE(z) },
-        { id: '6', label: 'Up to 6 categories', price: `${usd(z.six.monthly)}/month`, note: `${z.six.terms} ${CANCEL}`, key: PAY_KEY_6[z.key]!, terms: TERMS_LINE(z.six) },
-      ]
-    : [{ id: 'monthly', label: 'Monthly', price: `${usd(z.monthly)}/month`, note: `${z.terms} ${CANCEL}`, key: PAY_KEY[z.key] }],
-});
-const CANCEL = SIZE_TERMS.replace('Month to month. ', '');
+// The same preview images as /ai-shelf-report. The + Fixes one is page 17 of its sample (the fix list), so the
+// viewer opens there.
+const SAMPLES: Record<string, Offer['sample']> = {
+  'ai-shelf-report': {
+    href: REPORT.sample,
+    img: '/samples/ai-shelf-weekly-sample-page1.webp',
+    alt: 'First page of a sample AI Shelf Report',
+    page: 1,
+    key: 'sample',
+  },
+  'ai-shelf-report-fixes': {
+    href: REPORT.sampleFixes,
+    img: '/samples/ai-shelf-report-fixes-sample-page1.webp',
+    alt: 'The fix list page of a sample AI Shelf Report + Fixes',
+    page: 17,
+    key: 'sample-fixes',
+  },
+};
 
-// The "What are you starting?" order: Full, Focus, Report + Fixes, Report, then the Full Store Audit.
+const MONTHLY_TERMS = 'Month to month. Cancel any time with 30 days written notice.';
+const SECURE = 'Secure checkout with Stripe';
+// Start timing from AFTER_PAY: the first weekly report arrives within the first week; Close the Gap work
+// starts the day after payment (PROGRAM.startSteps).
+const ASSURE: Record<Kind, string[]> = {
+  report: [SECURE, 'Month to month, cancel any time', 'First report within your first week'],
+  ctg: [SECURE, 'Month to month, cancel any time', 'Work starts the day after payment'],
+  audit: [SECURE, 'One payment, nothing ongoing', 'Delivered within 2 business days of access'],
+};
+const HERO: Record<Kind | 'choose', string> = {
+  report: 'Pay securely online. Your first report starts right after.',
+  ctg: 'Pay securely online. Work starts the day after payment.',
+  audit: 'Pay securely online. Your audit starts as soon as I have store access.',
+  choose: 'Pay securely online.',
+};
+
+const TERMS_LINE = (z: { monthly: number }) => `Terms: ${usd(z.monthly)} a month, month to month. Cancel any time with 30 days written notice.`;
+const cover = (n: number) => `Covers up to ${n} product categories.`;
+const planOffer = (z: Plan): Offer => {
+  const report = isReportPlan(z);
+  const cats = Number(z.terms.match(/up to (\d+)/)?.[1]) || 3;
+  return {
+    key: z.key,
+    kind: report ? 'report' : 'ctg',
+    name: z.name,
+    fit: z.fit,
+    tagline: z.tagline,
+    desc: z.desc,
+    items: z.items,
+    steps: AFTER_PAY[z.key],
+    terms: report
+      ? [
+          TERMS_LINE(z),
+          `Month 1 delivery guarantee: if any weekly report in your first month doesn't arrive, you don't pay for month 2.`,
+          `Upgrade: ${UPGRADE_CREDIT}`,
+          `Refunds: ${TERMS.refunds}`,
+        ]
+      : [TERMS_LINE(z), startGuarantee(), `Scope: ${PROGRAM.scope}`, `Refunds: ${TERMS.refunds}`],
+    categories: !!z.six,
+    options: z.six
+      ? [
+          { id: '3', label: '3 categories', amount: usd(z.monthly), per: '/month', key: PAY_KEY[z.key], terms: TERMS_LINE(z) },
+          { id: '6', label: '6 categories', amount: usd(z.six.monthly), per: '/month', key: PAY_KEY_6[z.key]!, terms: TERMS_LINE(z.six) },
+        ]
+      : [{ id: 'monthly', label: 'Monthly', amount: usd(z.monthly), per: '/month', cover: cover(cats), key: PAY_KEY[z.key] }],
+    termsLine: MONTHLY_TERMS,
+    assure: ASSURE[report ? 'report' : 'ctg'],
+    sample: SAMPLES[z.key],
+  };
+};
+
+// The "What are you starting?" order: the plans as sold (Report, + Fixes, Focus, Full), then the Full Store Audit.
 const OFFERS: Offer[] = [
   ...ALL_PLANS.map(planOffer),
   {
     key: 'full-store-audit',
+    kind: 'audit',
     name: FULL_AUDIT.name,
     fit: 'One time · Conversion',
     items: FULL_AUDIT.includes,
@@ -80,7 +145,9 @@ const OFFERS: Offer[] = [
       `Refunds: no refunds once the audit has started.`,
       `Ownership: ${TERMS.ownership}`,
     ],
-    options: [{ id: 'once', label: 'One time', price: usd(FULL_AUDIT.price), note: FULL_AUDIT.timing, key: 'fullStoreAudit' }],
+    options: [{ id: 'once', label: 'One time', amount: usd(FULL_AUDIT.price), per: ' one time', key: 'fullStoreAudit' }],
+    termsLine: 'One payment, nothing ongoing.',
+    assure: ASSURE.audit,
   },
 ];
 
@@ -90,36 +157,123 @@ const optName = (o: Offer, op: Option) => (o.options.length > 1 ? `${o.name} (${
 const title = 'Start | Carson Cobb';
 const description = 'Start Close the Gap, the AI Shelf Report or the Full Store Audit online: what you get, what happens after you pay, and the terms.';
 const questions = `mailto:${EMAIL}?subject=${encodeURIComponent('Question before starting')}`;
+
+// Small line icons for the reassurance lines: a lock, a calendar, a clock.
+const ICONS = [
+  '<rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 018 0v3"></path>',
+  '<rect x="4" y="5" width="16" height="15" rx="2"></rect><path d="M4 10h16M9 3v4M15 3v4"></path>',
+  '<circle cx="12" cy="12" r="8"></circle><path d="M12 8v4l3 2"></path>',
+];
 ---
 
-<ContentPage {title} {description} h1="Start now" intro="Everything you need to start, then pay online. No call needed." trail={[{ name: 'Pricing', href: '/pricing' }, { name: 'Start' }]} hideCta jsonLd={[]}>
+<ContentPage {title} {description} h1="You're one step away" shortHero trail={[{ name: 'Pricing', href: '/pricing' }, { name: 'Start' }]} hideCta jsonLd={[]}>
+  <Fragment slot="hero">
+    {
+      (Object.keys(HERO) as (keyof typeof HERO)[]).map((k) => (
+        <p class="hero__sub start-hero" data-hero={k} hidden={k !== OFFERS[0].kind}>
+          {HERO[k]}
+        </p>
+      ))
+    }
+  </Fragment>
+
   <!-- Shown when the link has no offer, or an unknown one -->
-  <section class="section start-offer" data-offer="choose" hidden>
+  <section class="section start-sec start-offer" data-offer="choose" data-kind="choose" hidden>
     <div class="wrap stack">
       <div class="head">
+        <p class="eyebrow">Start</p>
         <h2 class="h2">What are you starting?</h2>
       </div>
-      <div class="btn-row">
-        {OFFERS.map((o) => <a href={`/start?offer=${o.key}`} class="btn btn--outline">{o.name}</a>)}
+      <div class="grid grid--300">
+        {
+          OFFERS.map((o) => (
+            <a href={`/start?offer=${o.key}`} class="card start-pick">
+              <span class="tag">{o.kind === 'audit' ? 'One time' : 'Monthly'}</span>
+              <span class="start-pick__name">{o.name}</span>
+              <span class="start-pick__price">
+                From {o.options[0].amount}
+                <span>{o.options[0].per}</span>
+              </span>
+            </a>
+          ))
+        }
       </div>
     </div>
   </section>
 
   {
     OFFERS.map((o, n) => (
-      <div class="start-offer" data-offer={o.key} hidden={n !== 0}>
-        <section class="section">
-          <div class="wrap stack start">
-            <div class="head">
-              <p class="eyebrow">You're starting</p>
-              <h2 class="h2">{o.name}</h2>
-              {o.tagline && <p class="lede"><strong>{o.tagline}</strong></p>}
+      <section class="section start-sec start-offer" data-offer={o.key} data-kind={o.kind} hidden={n !== 0}>
+        <div class="wrap start">
+          <div class="head start__intro">
+            <p class="eyebrow">You're starting</p>
+            <h2 class="h2">{o.name}</h2>
+            {o.tagline && <p class="lede start__promise">{o.tagline}</p>}
+            <div class="start__about">
               {o.desc && <p class="lede">{o.desc}</p>}
-              <p class="lede">{o.fit}</p>
+              <p class="start__fit">{o.fit}</p>
             </div>
-            <div class="card plan">
+          </div>
+
+          <aside class="card plan plan--featured start__card" aria-label={`Price for ${o.name}`}>
+            <span class="tag tag--dim">Your price</span>
+            {o.categories && (
+              <fieldset class="start__options">
+                <legend class="start__legend">How many product categories?</legend>
+                <div class="start__seg">
+                  {o.options.map((op, i) => (
+                    <label class="start__option">
+                      <input
+                        type="radio"
+                        name={`pay-${o.key}`}
+                        value={op.id}
+                        data-key={op.key}
+                        data-href={paymentHref(op.key, optName(o, op))}
+                        data-terms={op.terms}
+                        data-amount={op.amount}
+                        checked={i === 0}
+                      />
+                      <span class="start__option-label">{op.label}</span>
+                      <span class="start__option-price">{op.amount}</span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+            )}
+            <div class="plan__price start__price">
+              <strong class="start__amount" data-amount-out>{o.options[0].amount}</strong>
+              <span>{o.options[0].per}</span>
+            </div>
+            <div class="start__card-terms">
+              <p class="plan__commit">{o.termsLine}</p>
+              {o.options[0].cover && <p class="plan__summary">{o.options[0].cover}</p>}
+            </div>
+            <a href={paymentHref(o.options[0].key, optName(o, o.options[0]))} class="btn btn--accent start__pay" data-pay data-track="continue_to_payment">
+              Continue to payment
+            </a>
+            <ul class="start__assure">
+              {o.assure.map((a, i) => (
+                <li>
+                  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={ICONS[i]} />
+                  {a}
+                </li>
+              ))}
+            </ul>
+            <p class="start__questions">
+              Questions first? Email <a href={questions}>{EMAIL}</a>
+            </p>
+          </aside>
+
+          <div class="start__rest">
+            {/* Phones: the description and fit move here, below the price card */}
+            <div class="start__about start__about--phone">
+              {o.desc && <p class="lede">{o.desc}</p>}
+              <p class="start__fit">{o.fit}</p>
+            </div>
+            <div class="card plan start__included">
               <div class="plan__head">
                 <span class="tag">Included</span>
+                <h3 class="h3">What you get</h3>
               </div>
               <ul class="plan__list">
                 {o.items.map((i) => (
@@ -130,75 +284,68 @@ const questions = `mailto:${EMAIL}?subject=${encodeURIComponent('Question before
                 ))}
               </ul>
             </div>
-          </div>
-        </section>
 
-        <section class="section section--sand">
-          <div class="wrap stack start">
-            <div class="head">
-              <p class="eyebrow">Next</p>
-              <h2 class="h2">What happens after you pay</h2>
-            </div>
-            <div class="grid grid--300">
-              {o.steps.map((st, i) => (
-                <div class="step">
-                  <span class="tag tag--accent">Step {i + 1}</span>
-                  <p class="step__text">{st}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+            {o.sample && (
+              <figure class="start__sample">
+                <a
+                  href={o.sample.href}
+                  target="_blank"
+                  rel="noopener"
+                  data-sample={o.sample.key}
+                  data-page={o.sample.page > 1 ? o.sample.page : undefined}
+                  data-track="sample_report"
+                  class="start__sample-link"
+                >
+                  <img src={o.sample.img} alt={o.sample.alt} width="1200" height="1698" loading="lazy" decoding="async" />
+                </a>
+                <figcaption>
+                  <a href={o.sample.href} target="_blank" rel="noopener" data-sample={o.sample.key} data-page={o.sample.page > 1 ? o.sample.page : undefined} data-track="sample_report">
+                    See a sample report
+                  </a>
+                </figcaption>
+              </figure>
+            )}
 
-        <section class="section">
-          <div class="wrap stack start">
-            <div class="head">
-              <p class="eyebrow">The terms</p>
-              <h2 class="h2">In plain words</h2>
+            <div class="start__block">
+              <div class="head">
+                <p class="eyebrow">Next</p>
+                <h2 class="h2 h2--36">What happens after you pay</h2>
+              </div>
+              <div class="start__steps">
+                {o.steps.map((st, i) => (
+                  <div class="step">
+                    <span class="tag tag--accent">Step {i + 1}</span>
+                    <p class="step__text">{st}</p>
+                  </div>
+                ))}
+              </div>
             </div>
-            <ul class="plan__list start__terms">
-              {o.terms.map((t, i) => (
-                <li data-terms-line={o.categories && i === 0 ? '' : undefined}>
-                  <span aria-hidden="true">✓</span>
-                  {t}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
 
-        <section class="section section--sand">
-          <div class="wrap stack start">
-            <div class="head">
-              <p class="eyebrow">Payment</p>
-              <h2 class="h2">{o.categories ? 'How many categories?' : o.options.length > 1 ? 'Choose how to pay' : 'Your price'}</h2>
-            </div>
-            <fieldset class="start__options">
-              <legend class="visually-hidden">{o.categories ? `Product categories for ${o.name}` : `How to pay for ${o.name}`}</legend>
-              {o.options.map((op, i) => (
-                <label class="card start__option">
-                  <input type="radio" name={`pay-${o.key}`} value={op.id} data-key={op.key} data-href={paymentHref(op.key, optName(o, op))} data-terms={op.terms} checked={i === 0} />
-                  <span class="start__option-body">
-                    <span class="start__option-label">{op.label}</span>
-                    <span class="start__option-price">{op.price}</span>
-                    <span class="start__option-note">{op.note}</span>
-                  </span>
-                </label>
-              ))}
-            </fieldset>
-            <div class="start__pay">
-              <a href={paymentHref(o.options[0].key, optName(o, o.options[0]))} class="btn btn--accent" data-pay data-track="continue_to_payment">
-                Continue to payment
-              </a>
-              <p class="start__questions">
-                Questions first? Email <a href={questions}>{EMAIL}</a>
-              </p>
+            <div class="start__block">
+              <div class="head">
+                <p class="eyebrow">The terms</p>
+                <h2 class="h2 h2--36">In plain words</h2>
+              </div>
+              <ul class="plan__list start__terms">
+                {o.terms.map((t, i) => (
+                  <li data-terms-line={o.categories && i === 0 ? '' : undefined}>
+                    <span aria-hidden="true">✓</span>
+                    {t}
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
-        </section>
-      </div>
+        </div>
+      </section>
     ))
   }
+
+  <!-- Phones: the price and button stay at the bottom once the price card has scrolled away -->
+  <div class="paybar dark" aria-hidden="true" hidden>
+    <div class="paybar__price"><strong data-paybar-amount></strong><span data-paybar-per></span></div>
+    <a href="#" class="btn btn--accent paybar__btn" data-paybar-link data-track="continue_to_payment" tabindex="-1">Continue to payment</a>
+  </div>
 </ContentPage>
 
 <script is:inline>
@@ -212,101 +359,374 @@ const questions = `mailto:${EMAIL}?subject=${encodeURIComponent('Question before
     var blocks = document.querySelectorAll('.start-offer');
     var known = Array.prototype.some.call(blocks, function (b) { return b.dataset.offer === want; });
     var show = known ? want : 'choose';
-    blocks.forEach(function (b) { b.hidden = b.dataset.offer !== show; });
+    var shown = null;
+    blocks.forEach(function (b) {
+      b.hidden = b.dataset.offer !== show;
+      if (!b.hidden) shown = b;
+    });
+    var kind = shown ? shown.dataset.kind : 'choose';
+    document.querySelectorAll('[data-hero]').forEach(function (p) { p.hidden = p.dataset.hero !== kind; });
+
+    var bar = document.querySelector('.paybar');
+    var barAmount = bar.querySelector('[data-paybar-amount]');
+    var barPer = bar.querySelector('[data-paybar-per]');
+    var barLink = bar.querySelector('[data-paybar-link]');
+
     blocks.forEach(function (b) {
       var pay = b.querySelector('[data-pay]');
       if (!pay) return;
       var line = b.querySelector('[data-terms-line]');
+      var amount = b.querySelector('[data-amount-out]');
       var radios = b.querySelectorAll('input[type=radio]');
+      var sync = function () {
+        if (b !== shown) return;
+        barAmount.textContent = amount.textContent;
+        barPer.textContent = amount.nextElementSibling ? amount.nextElementSibling.textContent : '';
+        barLink.href = pay.href;
+      };
       var apply = function (r) {
         pay.href = r.dataset.href;
+        if (amount && r.dataset.amount) amount.textContent = r.dataset.amount;
         if (line && r.dataset.terms) line.lastChild.textContent = ' ' + r.dataset.terms;
+        sync();
       };
       radios.forEach(function (r) {
         if (six && b.dataset.offer === want && r.value === '6') r.checked = true;
         r.addEventListener('change', function () { if (r.checked) apply(r); });
       });
       radios.forEach(function (r) { if (r.checked) apply(r); });
+      sync();
     });
+
+    // The pay bar: phones only, and only once the price card's bottom has gone above the top of the screen.
+    var card = shown && shown.querySelector('.start__card');
+    if (!card || !('IntersectionObserver' in window)) return;
+    var phone = window.matchMedia('(max-width: 900px)');
+    var past = false;
+    var update = function () {
+      var on = past && phone.matches;
+      bar.hidden = !on;
+      bar.setAttribute('aria-hidden', on ? 'false' : 'true');
+      barLink.tabIndex = on ? 0 : -1;
+      document.documentElement.classList.toggle('paybar-on', on);
+    };
+    new IntersectionObserver(function (entries) {
+      var e = entries[0];
+      past = !e.isIntersecting && e.boundingClientRect.top < 0;
+      update();
+    }).observe(card);
+    phone.addEventListener('change', update);
   })();
 </script>
 
 <style>
-  .start {
-    max-width: 880px;
+  .start-sec {
+    padding: 72px 0 112px;
   }
-  .start__terms {
-    font-size: 16px;
-    line-height: 1.6;
+  .start {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
+    grid-template-areas:
+      'intro card'
+      'rest card';
+    grid-template-rows: auto 1fr;
+    column-gap: 56px;
+    row-gap: 40px;
+  }
+  .start__intro {
+    grid-area: intro;
+    gap: 14px;
+  }
+  .start__promise {
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .start__about {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .start__about--phone {
+    display: none;
+  }
+  .start__fit {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .start__rest {
+    grid-area: rest;
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+    min-width: 0;
+  }
+  .start__block {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  /* The price card: the dark featured plan card, held in view while the plan scrolls. */
+  .start__card {
+    grid-area: card;
+    align-self: start;
+    position: sticky;
+    top: 24px;
+    gap: 18px;
   }
   .start__options {
     margin: 0;
     padding: 0;
     border: 0;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
+    min-width: 0;
   }
-  .start__options:has(> label:only-of-type) {
-    grid-template-columns: minmax(0, 360px);
+  .start__legend {
+    padding: 0;
+    margin-bottom: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--soft);
+  }
+  .start__seg {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
   }
   .start__option {
     position: relative;
     display: flex;
-    gap: 12px;
-    align-items: flex-start;
+    flex-direction: column;
+    gap: 2px;
+    padding: 12px 14px;
+    border: 1px solid var(--dark-btn);
+    border-radius: 12px;
     cursor: pointer;
-    padding: 22px;
-    background: #fff;
   }
   .start__option:has(input:checked) {
-    border-color: var(--ink);
-    box-shadow: 0 0 0 2px var(--ink);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent);
+    background: var(--dark-card);
+  }
+  .start__option:has(input:focus-visible) {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
   }
   .start__option input {
-    margin-top: 4px;
-    accent-color: var(--ink);
-    width: 18px;
-    height: 18px;
-    flex: none;
-  }
-  .start__option-body {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
   }
   .start__option-label {
+    font-size: 15px;
     font-weight: 700;
-    color: var(--ink);
+    color: #fff;
   }
   .start__option-price {
-    font-size: 26px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    color: var(--ink);
-  }
-  .start__option-note {
     font-size: 14px;
-    line-height: 1.5;
-    color: var(--body);
+    color: var(--soft);
   }
-  .start__pay {
+  .start__price {
+    font-size: 56px;
+    line-height: 1;
+  }
+  .start__amount {
+    font-weight: inherit;
+  }
+  .start__price span {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+  .start__card-terms {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 14px;
+    gap: 6px;
+  }
+  .start__card-terms .plan__commit {
+    margin: 0;
+  }
+  .start__pay {
+    width: 100%;
+  }
+  .start__assure {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--bright);
+  }
+  .start__assure li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .start__assure svg {
+    flex: none;
+    color: var(--accent);
   }
   .start__questions {
     margin: 0;
-    font-size: 15px;
-    color: var(--body);
+    padding-top: 16px;
+    border-top: 1px solid var(--dark-line);
+    font-size: 14px;
+    color: var(--soft);
   }
-  @media (max-width: 720px) {
-    .start__options {
+  .start__questions a {
+    color: #fff;
+  }
+
+  .start__steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .start__terms {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  /* The sample preview, like the ones on /ai-shelf-report */
+  .start__sample {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 360px;
+  }
+  .start__sample-link {
+    display: block;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 10px 30px rgba(17, 18, 20, 0.08);
+  }
+  .start__sample img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .start__sample figcaption a {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--accent-text);
+    text-underline-offset: 3px;
+  }
+
+  /* No offer: pick one */
+  .start-pick {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .start-pick:hover {
+    border-color: var(--ink);
+  }
+  .start-pick__name {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .start-pick__price {
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .start-pick__price span {
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  /* The phone pay bar */
+  .paybar[hidden] {
+    display: none;
+  }
+  .paybar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 800;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--dark-line);
+    box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.2);
+  }
+  .paybar__price {
+    white-space: nowrap;
+  }
+  .paybar__price strong {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .paybar__price span {
+    font-size: 14px;
+    color: var(--soft);
+  }
+  .paybar__btn {
+    min-height: 46px;
+    padding: 0 20px;
+    font-size: 15px;
+    white-space: nowrap;
+  }
+  :global(html.paybar-on body) {
+    padding-bottom: 76px;
+  }
+
+  @media (max-width: 1023px) {
+    .start {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
+      column-gap: 32px;
+    }
+    .start__steps {
       grid-template-columns: minmax(0, 1fr);
     }
-    .start__pay .btn {
-      width: 100%;
+  }
+  @media (max-width: 900px) {
+    .start-sec {
+      padding: 32px 0 72px;
+    }
+    .start {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: 'intro' 'card' 'rest';
+      grid-template-rows: auto;
+      row-gap: 24px;
+    }
+    .start__card {
+      position: static;
+      max-width: 520px;
+    }
+    .start__intro .start__about {
+      display: none;
+    }
+    .start__about--phone {
+      display: flex;
+      margin-bottom: -16px;
+    }
+    .start__rest {
+      gap: 44px;
+      padding-top: 16px;
+    }
+  }
+  @media (max-width: 720px) {
+    .start__card {
+      padding: 22px;
+    }
+    .start__price {
+      font-size: 48px;
+    }
+    .start__sample {
+      max-width: none;
     }
   }
 </style>

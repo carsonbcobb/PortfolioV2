@@ -1,6 +1,6 @@
 ---
 import Button from './Button.astro';
-import { NAV_CTA, NAV_LINKS } from '../data/site';
+import { NAV_CTA, NAV_LINKS, MENU_LINKS } from '../data/site';
 
 const links = NAV_LINKS;
 const current = Astro.url.pathname.replace(/(\.html|\/)$/, '') || '/';
@@ -40,7 +40,7 @@ const current = Astro.url.pathname.replace(/(\.html|\/)$/, '') || '/';
     <nav aria-label="Mobile">
       <ul>
         {
-          links.map((l) => (
+          MENU_LINKS.map((l) => (
             <li>
               <a href={l.href}>{l.label}</a>
             </li>
