@@ -1,5 +1,5 @@
 ---
-// "Which plan fits": all four monthly plans side by side (Full, Focus, Report + Fixes, Report), on
+// "Which plan fits": all four monthly plans side by side (Report, Report + Fixes, Focus, Full), on
 // /close-the-gap and /pricing. On phones the row labels stay put and the table scrolls inside its box.
 import { SIZE_COMPARE, ALL_PLANS } from '../data/site';
 ---
@@ -82,9 +82,9 @@ import { SIZE_COMPARE, ALL_PLANS } from '../data/site';
     min-width: 160px;
     border-right: 1px solid var(--line);
   }
-  /* Full, the most complete plan, is shaded. */
-  td:nth-child(2),
-  thead th:nth-child(2) {
+  /* + Fixes, the recommended plan, is shaded. */
+  td:nth-child(3),
+  thead th:nth-child(3) {
     background: var(--sand);
   }
   .compare__note {

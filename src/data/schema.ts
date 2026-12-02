@@ -270,7 +270,7 @@ const planServices: Record<PlanKey, () => object> = {
     areaServed: AREAS,
     audience: audience(FACTS.offers.report.fit),
     availableChannel: channel(),
-    serviceOutput: output('A report every week on every plan', sentenceList(REPORT_PLANS[1].items)),
+    serviceOutput: output('A report every week on every plan', sentenceList(REPORT_PLANS.find((z) => z.key === 'ai-shelf-report')!.items)),
     offers: withSix(REPORT_PLANS).map(sizeOffer),
   }),
   fullAudit: () => ({

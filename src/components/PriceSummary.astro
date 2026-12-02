@@ -1,8 +1,8 @@
 ---
-// The compact plan block on /ai-search and the industry pages: the Close the Gap cards (Full, then Focus)
-// and one line pointing teams who make their own changes to the AI Shelf Report.
-import SizeCard from './SizeCard.astro';
-import { PROGRAM, PROGRAM_SIZES, REPORT, CHECK_PATH, CTA_LABEL } from '../data/site';
+// The compact plan block on the homepage, /ai-search and the industry pages: the AI Shelf Report plans first, then
+// "Want me to make the fixes for you?" and the Close the Gap cards, then one line naming both offers.
+import PlanLadder from './PlanLadder.astro';
+import { PROGRAM, REPORT, CHECK_PATH, CTA_LABEL } from '../data/site';
 
 interface Props {
   /** Heading id, for the section's aria-labelledby */
@@ -25,26 +25,16 @@ const { id, heading = 'The plans.', sand = true, flush = false, compact = false,
     <div class="head">
       <p class="eyebrow">{eyebrow}</p>
       <h2 class="h2" id={id}>{heading}</h2>
-      {!compact && <p class="lede">{PROGRAM.plansIntro}</p>}
+      {!compact && <p class="lede">{REPORT.sectionIntro}</p>}
     </div>
-    <div class="grid grid--320 plans summary__plans">
-      {PROGRAM_SIZES.map((z) => (
-        <SizeCard size={z} />
-      ))}
-    </div>
-    <p class="lock__terms plans__note">{PROGRAM.plansNote}</p>
+    <PlanLadder compact />
     <p class="lock__terms plans__note">
-      {REPORT.compactLead} <a href={REPORT.path}>{REPORT.compactLink}</a>.
+      Start with the <a href={REPORT.path}>AI Shelf Report</a>: from $750 a month, or $1,000 with a weekly fix list. No team
+      to make the fixes? <a href={PROGRAM.path}>Close the Gap</a> does it for you, from $2,500 a month.
     </p>
     <div class="btn-row">
-      <a href={CHECK_PATH} data-track="visibility_check" class="btn btn--accent">{CTA_LABEL}</a>
-      <a href={PROGRAM.path} class="btn btn--outline">See how it works</a>
+      <a href={REPORT.path} class="btn btn--accent">See the AI Shelf Report</a>
+      <a href={CHECK_PATH} data-track="visibility_check" class="btn btn--outline">{CTA_LABEL}</a>
     </div>
   </div>
 </section>
-
-<style>
-  .summary__plans {
-    padding-top: 14px;
-  }
-</style>

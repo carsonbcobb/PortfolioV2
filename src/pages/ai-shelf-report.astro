@@ -31,14 +31,17 @@ const samples = [
     href: REPORT.sample,
     img: '/samples/ai-shelf-weekly-sample-page1.webp',
     alt: 'First page of a sample AI Shelf Report',
-    caption: 'AI Shelf Report: where you stand, what changed, competitors, sources and ChatGPT ads.',
+    caption: 'The weekly report: where you stand in each engine, what changed and who AI recommends instead of you.',
+    page: 1,
   },
   {
     href: REPORT.sampleFixes,
     img: '/samples/ai-shelf-report-fixes-sample-page1.webp',
-    alt: 'First page of a sample AI Shelf Report with the fix list',
+    // Page 17 of the + Fixes sample: the fix list, with the exact copy and a ready to paste prompt.
+    alt: 'The fix list page of a sample AI Shelf Report + Fixes',
     caption:
-      'AI Shelf Report + Fixes: the same report plus a site readiness and schema audit, and a 30 day fix list with the exact copy and ready to paste prompts for your team or AI coding tools.',
+      "The fix list: every fix ranked by what it's worth, with the exact copy and a ready to paste prompt for ChatGPT, Claude or Cursor.",
+    page: 17,
   },
 ];
 
@@ -117,13 +120,13 @@ const jsonLd = [aiShelfReportSchema({ title, description, faqs: faqs.map((f) => 
     <div class="wrap stack">
       <div class="head">
         <p class="eyebrow">Sample</p>
-        <h2 class="h2" id="sample-title">See a real week's format.</h2>
+        <h2 class="h2" id="sample-title">See what you get each week</h2>
       </div>
       <div class="samples">
         {
           samples.map((x) => (
             <figure class="sample">
-              <a href={x.href} target="_blank" rel="noopener" data-track="sample_report" class="sample__link">
+              <a href={x.href} target="_blank" rel="noopener" data-page={x.page > 1 ? x.page : undefined} data-track="sample_report" class="sample__link">
                 <img src={x.img} alt={x.alt} width="1200" height="1698" loading="lazy" decoding="async" />
               </a>
               <figcaption>{x.caption}</figcaption>

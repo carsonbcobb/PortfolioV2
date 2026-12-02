@@ -14,7 +14,8 @@
     "@fontsource/geist-mono": "5.3.0",
     "@fontsource/geist-sans": "5.3.0",
     "@fontsource/poppins": "^5.3.0",
-    "astro": "5.18.2"
+    "astro": "5.18.2",
+    "pdfjs-dist": "4.10.38"
   },
   "devDependencies": {
     "typescript": "^5.9.3"

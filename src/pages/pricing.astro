@@ -4,7 +4,7 @@
 import ContentPage from '../layouts/ContentPage.astro';
 import PlanLadder from '../components/PlanLadder.astro';
 import SizeCompare from '../components/SizeCompare.astro';
-import { PROGRAM, FULL_AUDIT, CHECK_OFFER, PRICING_FAQS, TERMS_LIST, CHECK_PATH, CTA_LABEL, GAP_FIRST_LABEL } from '../data/site';
+import { PROGRAM, REPORT, FULL_AUDIT, CHECK_OFFER, PRICING_FAQS, TERMS_LIST, CHECK_PATH, CTA_LABEL, GAP_FIRST_LABEL } from '../data/site';
 import { pricingSchema } from '../data/schema';
 import TopReports from '../components/TopReports.astro';
 import Testimonials from '../components/Testimonials.astro';
@@ -17,7 +17,7 @@ const description =
   "Close the Gap is $5,000 a month (Full) or from $2,500 a month (Focus). The weekly AI Shelf Report starts at $750 a month, or $1,000 with fixes. Month to month. Every price, and what's in it.";
 const h1 = 'Pricing';
 const intro =
-  "Close the Gap gets your products recommended by ChatGPT, Gemini and Google AI Mode instead of your competitors'. It's $5,000 a month for Full, or $2,500 a month for Focus, month to month. If your team makes the changes, the weekly AI Shelf Report starts at $750 a month, or $1,000 with a weekly fix list. The report plans and Focus cover 3 product categories, or 6 for a little more. The Full Store Audit, a one time conversion audit, is $1,997. Your gap report shows where you stand first, in about a minute. Start online, no call needed.";
+  "The weekly AI Shelf Report shows where your products stand in ChatGPT, Gemini and Google AI Mode, what changed and what to fix. It's $750 a month, or $1,000 with a weekly fix list your team or AI coding tools can apply directly. If you'd rather I make the changes, Close the Gap is $2,500 a month for Focus or $5,000 for Full. Every plan is month to month and covers 3 product categories, or 6 for a little more (Full always covers 6). The Full Store Audit, a one time conversion audit, is $1,997. Start online, no call needed.";
 
 
 // The Fit and terms items are visible Q&A too, so they join the page's FAQPage.
@@ -25,18 +25,15 @@ const jsonLd = [pricingSchema({ title, description, faqs: [...PRICING_FAQS, ...T
 ---
 
 <ContentPage {title} {description} {h1} {intro} trail={[{ name: 'Pricing' }]} faqs={PRICING_FAQS} {jsonLd}>
-  <!-- Close the Gap -->
-  <section class="section" id="close-the-gap" aria-labelledby="ctg-title">
+  <!-- The plans: the AI Shelf Report first, then Close the Gap -->
+  <section class="section" id="plans" aria-labelledby="plans-title">
     <div class="wrap stack">
       <div class="head">
-        <p class="eyebrow">The main offer</p>
-        <h2 class="h2" id="ctg-title">{PROGRAM.name}</h2>
-        <p class="lede">{PROGRAM.plansIntro}</p>
-        <div class="btn-row">
-          <a href={PROGRAM.path} class="btn btn--outline btn--small">See the full program</a>
-        </div>
+        <p class="eyebrow">The plans</p>
+        <h2 class="h2" id="plans-title">{REPORT.name} and {PROGRAM.name}</h2>
+        <p class="lede">{REPORT.sectionIntro}</p>
       </div>
-      <PlanLadder ctgHead={false} />
+      <PlanLadder />
 
       <div class="head">
         <h3 class="h3">{PROGRAM.scopeTitle}</h3>

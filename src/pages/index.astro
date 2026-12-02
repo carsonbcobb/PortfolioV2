@@ -18,16 +18,19 @@ import {
   CHECK_PATH,
   PROGRAM,
   CTA_LABEL,
+  REPORT,
 } from '../data/site';
 import { homeSchema } from '../data/schema';
 import TopReports from '../components/TopReports.astro';
+import PriceSummary from '../components/PriceSummary.astro';
+import SampleViewer from '../components/SampleViewer.astro';
 import Testimonials from '../components/Testimonials.astro';
 import { IMPLEMENTATION_TEXT } from '../data/facts';
 import '../styles/content.css';
 
 const title = 'Carson Cobb | AI Search, SEO and CRO for Shopify Brands';
 const description =
-  'AI search and CRO for Shopify brands. I show you where competitors beat you in ChatGPT, Gemini and Google AI Mode, category by category, then close the gap.';
+  'See who ChatGPT, Gemini and Google AI Mode recommend instead of you, every week, and exactly what to fix. The AI Shelf Report from $750 a month, or have me make the fixes with Close the Gap.';
 
 const faqs = FAQS;
 
@@ -38,30 +41,33 @@ const jsonLd = [homeSchema({ title, description, faqs })];
   <SiteNav />
 
   <main id="main">
-    <!-- Hero -->
+    <!-- Hero: the AI Shelf Report, the main offer -->
     <section class="dark" aria-label="Introduction">
       <div class="wrap hero hero--solo">
         <div class="hero__text">
-          <p class="eyebrow">AI search and CRO for Shopify brands</p>
-          <h1 class="hero__h1">AI is picking the winners in your market. <span class="accent">Make sure it picks you.</span></h1>
+          <p class="eyebrow">The AI Shelf Report</p>
+          <h1 class="hero__h1">See who AI recommends instead of you, <span class="accent">every week.</span></h1>
           <p class="hero__sub">
-            I'm Carson Cobb, an independent AI search and CRO specialist for Shopify brands. When shoppers ask ChatGPT,
-            Gemini and Google AI Mode what to buy, they get a short list. I show you where your competitors beat you, category by
-            category, then close the gap and make sure the shoppers AI sends actually buy.
+            Every week you see where your products stand in ChatGPT, Gemini and Google AI Mode against your competitors, what
+            changed, what AI gets wrong about your products, and exactly what to fix. From $750 a month, month to month.
           </p>
           <div class="btn-row">
-            <a href={CHECK_PATH} data-track="visibility_check" class="btn btn--accent"
-              >{CTA_LABEL}
+            <a href={REPORT.path} data-track="hero_ai_shelf_report" class="btn btn--accent"
+              >See the AI Shelf Report
               <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
             </a>
-            <a href={PROGRAM.path} class="btn btn--ghost-dark">See the program</a>
+            <a href={REPORT.sample} target="_blank" rel="noopener" data-sample="sample" data-track="sample_report" class="btn btn--ghost-dark">{REPORT.sampleLabel}</a>
           </div>
-          <p class="hero__note">No calls needed. You get a video, not a sales pitch.</p>
-          <p class="hero__note">
-            New to this? Read <a href="/guides/why-chatgpt-recommends-my-competitor">why ChatGPT recommends your competitor
-            instead of you</a>, or see how <a href="/ai-search">AI search optimization for Shopify brands</a> works.
-          </p>
+          <p class="hero__note">No team to make the fixes? I'll make them for you with <a href={PROGRAM.path}>Close the Gap</a>.</p>
         </div>
+      </div>
+    </section>
+
+    <!-- Gap report: moved out of the hero -->
+    <section class="section section--flush gapblock" aria-labelledby="gap-first">
+      <div class="wrap gapblock__inner">
+        <p class="gapblock__text" id="gap-first">Not sure where you stand yet? Your gap report shows it in about a minute.</p>
+        <a href={CHECK_PATH} data-track="visibility_check" class="btn btn--outline">{CTA_LABEL}</a>
       </div>
     </section>
 
@@ -255,20 +261,8 @@ const jsonLd = [homeSchema({ title, description, faqs })];
 
     <Testimonials />
 
-    <!-- Pricing -->
-    <section class="section section--sand" aria-labelledby="pricing-summary">
-      <div class="wrap stack">
-        <div class="head">
-          <p class="eyebrow">Pricing</p>
-          <h2 class="h2" id="pricing-summary">The plans.</h2>
-          <p class="lede">Close the Gap starts at $2,500 a month, month to month, for brands doing $50K a month and up. If your team makes the changes, the weekly AI Shelf Report starts at $750 a month.</p>
-        </div>
-        <div class="btn-row">
-          <a href="/pricing" class="btn btn--outline">See pricing</a>
-          <a href={CHECK_PATH} data-track="visibility_check" class="btn btn--accent">{CTA_LABEL}</a>
-        </div>
-      </div>
-    </section>
+    <!-- Pricing: the AI Shelf Report plans first, then Close the Gap -->
+    <PriceSummary id="pricing-summary" />
 
     <TopReports />
 
@@ -333,4 +327,5 @@ const jsonLd = [homeSchema({ title, description, faqs })];
   </main>
 
   <SiteFooter />
+  <SampleViewer />
 </HomeLayout>
