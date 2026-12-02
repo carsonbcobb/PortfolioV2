@@ -111,6 +111,10 @@ export function ogImageFor(pathname: string): OgImage {
 }
 export const EMAIL = 'carson@carsoncobb.com';
 export const EMAIL_URL = `mailto:${EMAIL}?subject=Shopify%20store%20inquiry`;
+
+// The upgrade credit, word for word everywhere it appears (plan sections, /ai-shelf-report, /start, /welcome, FAQs, llms).
+export const UPGRADE_CREDIT =
+  'Move to Close the Gap within 60 days and your most recent month of report fees comes off your first Close the Gap month.';
 export const AGENCY_EMAIL_URL = `mailto:${EMAIL}?subject=Agency%20partnership`;
 // The one short description of Carson used everywhere: homepage, About, footer, schema and author lines.
 // All of it comes from facts.ts.
@@ -141,16 +145,20 @@ export const CHECK_PATH = '/ai-visibility-check';
 
 // Header nav on every page: real pages only, no same page anchors.
 // The AI Shelf Report is the main offer, so it leads the nav, with Close the Gap (done for you) right after.
+// The desktop nav. The menu (below the nav breakpoint) adds NAV_MORE after these; the footer links all of them too.
 export const NAV_LINKS = [
   { href: '/ai-shelf-report', label: 'AI Shelf Report' },
   { href: '/close-the-gap', label: 'Close the Gap' },
+  { href: '/results', label: 'Results' },
+  { href: '/reports', label: 'Reports' },
+  { href: '/pricing', label: 'Pricing' },
+];
+export const NAV_MORE = [
   { href: '/ai-search', label: 'AI Search' },
   { href: '/shopify-conversion-optimization', label: 'CRO' },
-  { href: '/results', label: 'Results' },
-  { href: '/pricing', label: 'Pricing' },
-  { href: '/reports', label: 'Reports' },
   { href: '/guides', label: 'Guides' },
 ];
+export const MENU_LINKS = [...NAV_LINKS, ...NAV_MORE];
 
 // Homepage
 
@@ -398,8 +406,7 @@ export const PROGRAM = {
   under:
     'Brands under $50K a month should start with the AI Shelf Report, or the Full Store Audit if you want your whole store reviewed for conversion.',
   // The upgrade credit, under both plan sections and on the AI Shelf Report page.
-  upgrade:
-    "Start with the AI Shelf Report and move to Close the Gap within 60 days, and the report fees you've paid come off your first Close the Gap month, up to that month's price.",
+  upgrade: UPGRADE_CREDIT,
   startSteps: [
     { title: 'Get your gap report', text: 'See how often AI recommends you against your top competitor.' },
     { title: 'Watch your gap video', text: "I'll send a short video of your full gap and what it's worth, within 1 business day." },
@@ -768,7 +775,7 @@ export const WELCOME = {
       'Your plan bills on the same date each month. Your receipt and invoice come from Stripe, with the business name and tax ID you entered at checkout.',
       `Month to month. Cancel any time with 30 days written notice by email to ${EMAIL}.`,
       "Month 1 delivery guarantee: if any weekly report in your first month doesn't arrive, you don't pay for month 2.",
-      "Upgrade: move to Close the Gap within 60 days and the report fees you've paid come off your first Close the Gap month, up to that month's price.",
+      `Upgrade: ${UPGRADE_CREDIT}`,
       'No refunds once a month has started.',
     ],
     closing: WELCOME_CLOSING,
@@ -984,7 +991,7 @@ export const PRICING_FAQS = [
   },
   {
     q: 'Can I start with the AI Shelf Report and upgrade later?',
-    a: "Yes. Move to Close the Gap within 60 days and the report fees you've paid come off your first Close the Gap month, up to that month's price.",
+    a: `Yes. ${UPGRADE_CREDIT}`,
   },
 ];
 

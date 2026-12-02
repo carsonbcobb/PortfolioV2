@@ -10,6 +10,12 @@
   padding-bottom: 80px;
 }
 
+.page-hero--short {
+  gap: 16px;
+  padding-top: 32px;
+  padding-bottom: 48px;
+}
+
 .page-hero__h1 {
   margin: 0;
   max-width: 900px;
@@ -233,6 +239,17 @@
   }
   .page-hero__h1 {
     font-size: 38px;
+  }
+  .page-hero--short {
+    gap: 12px;
+    padding-top: 20px;
+    padding-bottom: 28px;
+  }
+  .page-hero--short .page-hero__h1 {
+    font-size: 32px;
+  }
+  .page-hero--short .hero__sub {
+    font-size: 17px;
   }
   .page-body {
     padding: 56px 0 72px;

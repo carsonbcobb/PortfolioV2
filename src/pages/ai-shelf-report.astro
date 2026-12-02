@@ -4,7 +4,7 @@
 // pricing page, /start and the structured data use.
 import ContentPage from '../layouts/ContentPage.astro';
 import SizeCard from '../components/SizeCard.astro';
-import { PROGRAM, REPORT, REPORT_PLANS, CHECK_PATH, CTA_LABEL, CORE_QUESTIONS_FAQ, MORE_CATEGORIES_FAQ } from '../data/site';
+import { PROGRAM, REPORT, REPORT_PLANS, UPGRADE_CREDIT, CHECK_PATH, CTA_LABEL, CORE_QUESTIONS_FAQ, MORE_CATEGORIES_FAQ } from '../data/site';
 import { aiShelfReportSchema } from '../data/schema';
 
 const title = 'AI Shelf Report: Weekly AI Search Tracking for Shopify | Carson Cobb';
@@ -196,10 +196,7 @@ const jsonLd = [aiShelfReportSchema({ title, description, faqs: faqs.map((f) => 
       <div class="head">
         <p class="eyebrow">Upgrade</p>
         <h2 class="h2" id="upgrade-title">Ready to have it done for you?</h2>
-        <p class="lede">
-          Move to Close the Gap within 60 days and the report fees you've paid come off your first Close the Gap month, up to
-          that month's price.
-        </p>
+        <p class="lede">{UPGRADE_CREDIT}</p>
       </div>
       <div class="btn-row">
         <a href={PROGRAM.path} class="btn btn--outline">See Close the Gap</a>
