@@ -140,11 +140,13 @@ export const HEADSHOT = publicFile('carson.jpg') ? '/carson.jpg' : null;
 export const CHECK_PATH = '/ai-visibility-check';
 
 // Header nav on every page: real pages only, no same page anchors.
+// The AI Shelf Report is the main offer, so it leads the nav, with Close the Gap (done for you) right after.
 export const NAV_LINKS = [
+  { href: '/ai-shelf-report', label: 'AI Shelf Report' },
+  { href: '/close-the-gap', label: 'Close the Gap' },
   { href: '/ai-search', label: 'AI Search' },
   { href: '/shopify-conversion-optimization', label: 'CRO' },
   { href: '/results', label: 'Results' },
-  { href: '/close-the-gap', label: 'Close the Gap' },
   { href: '/pricing', label: 'Pricing' },
   { href: '/reports', label: 'Reports' },
   { href: '/guides', label: 'Guides' },
@@ -432,28 +434,9 @@ const sixOf = (key: string, o: { six: { price: number; categories: number } }) =
   terms: `Month to month. Covers up to ${o.six.categories} product categories.`,
 });
 
-// Close the Gap, Full first. monthly is the one price, month to month. The same lines show on /close-the-gap,
+// Close the Gap, Focus then Full, shown after the AI Shelf Report plans. monthly is the one price, month to month. The same lines show on /close-the-gap,
 // /pricing, /ai-search, the industry pages and /start: terms under the price, then the heading, the description and the list.
 export const PROGRAM_SIZES: Plan[] = [
-  {
-    key: 'full',
-    name: FACTS.offers.full.name,
-    short: 'Full',
-    fit: FACTS.offers.full.fit,
-    terms: `Month to month. Covers up to ${FACTS.offers.full.categories} product categories.`,
-    tagline: 'I get you named everywhere shoppers ask, and make that traffic buy.',
-    desc: 'Core questions are where it starts. After that, shoppers compare brands, look for alternatives, buy gifts and check whether a brand is legit. Across the brands I work with, visitors from AI often convert at 2.6x the site average. Full gets you into those answers too, then makes sure those shoppers buy.',
-    items: [
-      'Everything in Focus',
-      'New pages on your site every month for the questions after the core ones: comparisons with your competitors, alternatives to your competitors, gift questions and "is this brand legit"',
-      'Conversion work on the pages AI sends shoppers to, tested and implemented by me',
-      "A monthly AI revenue report, measured from referral data, a post purchase survey, and signals like direct traffic rising while search falls with visitors converting well above the rest, plus a short recorded video on what moved and what's next",
-      'Same business day replies',
-    ],
-    monthly: FACTS.offers.full.price,
-    featured: true,
-    label: 'Most complete',
-  },
   {
     key: 'focus',
     name: FACTS.offers.focus.name,
@@ -471,9 +454,27 @@ export const PROGRAM_SIZES: Plan[] = [
     featured: false,
     six: sixOf('focus', FACTS.offers.focus),
   },
+  {
+    key: 'full',
+    name: FACTS.offers.full.name,
+    short: 'Full',
+    fit: FACTS.offers.full.fit,
+    terms: `Month to month. Covers up to ${FACTS.offers.full.categories} product categories.`,
+    tagline: 'I get you named everywhere shoppers ask, and make that traffic buy.',
+    desc: 'Core questions are where it starts. After that, shoppers compare brands, look for alternatives, buy gifts and check whether a brand is legit. Across the brands I work with, visitors from AI often convert at 2.6x the site average. Full gets you into those answers too, then makes sure those shoppers buy.',
+    items: [
+      'Everything in Focus',
+      'New pages on your site every month for the questions after the core ones: comparisons with your competitors, alternatives to your competitors, gift questions and "is this brand legit"',
+      'Conversion work on the pages AI sends shoppers to, tested and implemented by me',
+      "A monthly AI revenue report, measured from referral data, a post purchase survey, and signals like direct traffic rising while search falls with visitors converting well above the rest, plus a short recorded video on what moved and what's next",
+      'Same business day replies',
+    ],
+    monthly: FACTS.offers.full.price,
+    featured: false,
+  },
 ];
 
-// The AI Shelf Report plans, + Fixes first: the same weekly testing, for brands whose team makes the changes.
+// The AI Shelf Report plans, the report then + Fixes (Recommended): the same weekly testing, for brands whose team makes the changes.
 export const REPORT = {
   name: 'AI Shelf Report',
   path: '/ai-shelf-report',
@@ -488,8 +489,10 @@ export const REPORT = {
   sampleCardLabel: 'See a sample report',
   moreLabel: 'More about the AI Shelf Report',
   // The one line under the Close the Gap cards where the plan block is compact.
-  compactLead: 'Your team makes the changes? The AI Shelf Report starts at $750 a month for 3 categories, or $1,000 with a weekly fix list.',
-  compactLink: 'See the AI Shelf Report',
+  // The divider above the Close the Gap cards, wherever the plans show as a set.
+  ctgDivider: 'Want me to make the fixes for you?',
+  ctgDividerText:
+    'Close the Gap is for teams without the developer time, the AI expertise or the capacity to make the changes every week. I make them myself, every month.',
   guarantee: "If any weekly report in your first month doesn't arrive, you don't pay for month 2.",
 };
 
@@ -504,6 +507,19 @@ const REPORT_ITEMS = [
 
 export const REPORT_PLANS: Plan[] = [
   {
+    key: 'ai-shelf-report',
+    name: FACTS.offers.report.name,
+    short: 'Report',
+    fit: FACTS.offers.report.fit,
+    terms: `Month to month. Covers up to ${FACTS.offers.report.categories} product categories.`,
+    tagline: 'See exactly where you stand in AI, every week.',
+    desc: 'Every week you see who ChatGPT, Gemini and Google AI Mode recommend when shoppers ask about what you sell, where you stand against your competitors, and what changed.',
+    items: REPORT_ITEMS,
+    monthly: FACTS.offers.report.price,
+    featured: false,
+    six: sixOf('ai-shelf-report', FACTS.offers.report),
+  },
+  {
     key: 'ai-shelf-report-fixes',
     name: FACTS.offers.reportFixes.name,
     short: 'Report + Fixes',
@@ -517,42 +533,30 @@ export const REPORT_PLANS: Plan[] = [
       'The exact changes, not just the problem: the product data, structured data and page copy to change, written so your developer, agency or AI coding tool can apply it directly',
     ],
     monthly: FACTS.offers.reportFixes.price,
-    featured: false,
+    featured: true,
+    label: 'Recommended',
     six: sixOf('ai-shelf-report-fixes', FACTS.offers.reportFixes),
-  },
-  {
-    key: 'ai-shelf-report',
-    name: FACTS.offers.report.name,
-    short: 'Report',
-    fit: FACTS.offers.report.fit,
-    terms: `Month to month. Covers up to ${FACTS.offers.report.categories} product categories.`,
-    tagline: 'See exactly where you stand in AI, every week.',
-    desc: 'Every week you see who ChatGPT, Gemini and Google AI Mode recommend when shoppers ask about what you sell, where you stand against your competitors, and what changed.',
-    items: REPORT_ITEMS,
-    monthly: FACTS.offers.report.price,
-    featured: false,
-    six: sixOf('ai-shelf-report', FACTS.offers.report),
   },
 ];
 
-/** Every monthly plan, in page order: Full, Focus, Report + Fixes, Report. */
-export const ALL_PLANS: Plan[] = [...PROGRAM_SIZES, ...REPORT_PLANS];
+/** Every monthly plan, in page order: Report, Report + Fixes, Focus, Full. */
+export const ALL_PLANS: Plan[] = [...REPORT_PLANS, ...PROGRAM_SIZES];
 export const isReportPlan = (p: Plan) => p.key.startsWith('ai-shelf-report');
 
 // "Which plan fits": the four column comparison on /close-the-gap and /pricing, in ALL_PLANS order.
 export const SIZE_COMPARE = {
   title: 'Which plan fits',
   rows: [
-    ['Price', '$5,000/month', '$2,500/month, or $3,500 for 6 categories', '$1,000/month, or $1,500 for 6 categories', '$750/month, or $1,250 for 6 categories'],
-    ['Product categories covered', 'Up to 6', 'Up to 3, or up to 6', 'Up to 3, or up to 6', 'Up to 3, or up to 6'],
+    ['Price', '$750/month, or $1,250 for 6 categories', '$1,000/month, or $1,500 for 6 categories', '$2,500/month, or $3,500 for 6 categories', '$5,000/month'],
+    ['Product categories covered', 'Up to 3, or up to 6', 'Up to 3, or up to 6', 'Up to 3, or up to 6', 'Up to 6'],
     ['Weekly report: where you stand, what changed, competitors, sources and ChatGPT ads', 'Yes', 'Yes', 'Yes', 'Yes'],
-    ['Fixes on your site', 'Done by me', 'Done by me', 'Weekly fix list for your team', 'Not included'],
-    ['Named for your core questions', 'Yes, done by me', 'Yes, done by me', 'Your team, from the fix list', 'Tracked'],
-    ["Monthly content that answers AI's follow up questions", 'Yes', 'Yes', 'No', 'No'],
-    ['Comparison, alternatives, gift and "is it legit" pages', 'New pages every month', 'No', 'No', 'No'],
-    ['Conversion work on the pages AI sends shoppers to', 'Yes, tested and implemented by me', 'No', 'No', 'No'],
-    ['Monthly AI revenue report and video', 'Yes', 'No', 'No', 'No'],
-    ['Replies', 'Same business day', 'Within 2 business days', 'Within 2 business days', 'Within 2 business days'],
+    ['Fixes on your site', 'Not included', 'Weekly fix list for your team', 'Done by me', 'Done by me'],
+    ['Named for your core questions', 'Tracked', 'Your team, from the fix list', 'Yes, done by me', 'Yes, done by me'],
+    ["Monthly content that answers AI's follow up questions", 'No', 'No', 'Yes', 'Yes'],
+    ['Comparison, alternatives, gift and "is it legit" pages', 'No', 'No', 'No', 'New pages every month'],
+    ['Conversion work on the pages AI sends shoppers to', 'No', 'No', 'No', 'Yes, tested and implemented by me'],
+    ['Monthly AI revenue report and video', 'No', 'No', 'No', 'Yes'],
+    ['Replies', 'Within 2 business days', 'Within 2 business days', 'Within 2 business days', 'Same business day'],
   ],
   note: 'The AI Shelf Report shows where you stand. + Fixes tells your team exactly what to change. Focus gets you named for your core questions. Full gets you named everywhere shoppers ask, and makes that traffic buy.',
 };
@@ -870,6 +874,8 @@ export const STEPS = [
 
 export const CTA_LABEL = 'Get your gap report';
 export const HEADER_CTA_LABEL = 'Get your gap report';
+// The nav's button: the AI Shelf Report, the main offer.
+export const NAV_CTA = { label: 'See the AI Shelf Report', href: '/ai-shelf-report' };
 // Under every Start now button.
 export const GAP_FIRST_LABEL = 'Get your gap report first';
 

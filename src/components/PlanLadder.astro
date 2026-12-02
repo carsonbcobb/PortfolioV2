@@ -1,62 +1,64 @@
 ---
-// Every monthly plan, in the order the offer is sold: Close the Gap first (Full, then Focus), then the lighter
-// "If your team makes the changes" section with the AI Shelf Report plans (+ Fixes, then Report), then the
-// upgrade line. Used on /pricing and /close-the-gap. The compact version for other pages is PriceSummary.
-// Anything passed as children shows between the Close the Gap cards and the report section.
+// Every monthly plan, in the order the offer is sold: the AI Shelf Report plans first (Report, then + Fixes,
+// marked Recommended), the sample links, then "Want me to make the fixes for you?" and the Close the Gap cards
+// (Focus, then Full), then the upgrade line. Used on /pricing, /close-the-gap and, with compact, on the homepage,
+// /ai-search and the industry pages (through PriceSummary).
 import SizeCard from './SizeCard.astro';
 import { PROGRAM, PROGRAM_SIZES, REPORT, REPORT_PLANS } from '../data/site';
 
 interface Props {
-  /** Show the "Close the Gap" heading and intro (off when the page's own heading already says it) */
-  ctgHead?: boolean;
+  /** The short version: no sample links, no upgrade line */
+  compact?: boolean;
 }
-const { ctgHead = true } = Astro.props;
+const { compact = false } = Astro.props;
 ---
 
+<div class="grid grid--320 plans ladder__plans" id="ai-shelf-report">
+  {REPORT_PLANS.map((z) => <SizeCard size={z} id={compact ? undefined : z.key} />)}
+</div>
 {
-  ctgHead && (
-    <div class="head">
-      <h3 class="h3">{PROGRAM.name}</h3>
-      <p class="lede">{PROGRAM.plansIntro}</p>
+  !compact && (
+    <div class="btn-row">
+      <a href={REPORT.sample} target="_blank" rel="noopener" data-sample="sample" data-track="sample_report" class="btn btn--outline btn--small">
+        {REPORT.sampleLabel}
+      </a>
+      <a href={REPORT.sampleFixes} target="_blank" rel="noopener" data-sample="sample-fixes" data-track="sample_report" class="btn btn--outline btn--small">
+        {REPORT.sampleFixesLabel}
+      </a>
+      <a href={REPORT.path} class="btn btn--outline btn--small">{REPORT.moreLabel}</a>
     </div>
   )
 }
-<div class="grid grid--320 plans ladder__plans">
-  {PROGRAM_SIZES.map((z) => <SizeCard size={z} id={z.key} />)}
-</div>
-<p class="lock__terms plans__note">{PROGRAM.plansNote}</p>
-<slot />
-<div class="ladder__reports stack" id="ai-shelf-report">
+<div class="ladder__ctg stack" id={compact ? undefined : 'close-the-gap-plans'}>
   <div class="head">
-    <h3 class="h3">{REPORT.sectionTitle}</h3>
-    <p class="lede">{REPORT.sectionIntro}</p>
+    <h3 class="h3">{REPORT.ctgDivider}</h3>
+    <p class="lede">{REPORT.ctgDividerText}</p>
   </div>
   <div class="grid grid--320 plans">
-    {REPORT_PLANS.map((z) => <SizeCard size={z} id={z.key} />)}
+    {PROGRAM_SIZES.map((z) => <SizeCard size={z} id={compact ? undefined : z.key} />)}
   </div>
-  <div class="btn-row">
-    <a href={REPORT.sample} target="_blank" rel="noopener" data-track="sample_report" class="btn btn--outline btn--small">{REPORT.sampleLabel}</a>
-    <a href={REPORT.sampleFixes} target="_blank" rel="noopener" data-track="sample_report" class="btn btn--outline btn--small">{REPORT.sampleFixesLabel}</a>
-    <a href={REPORT.path} class="btn btn--outline btn--small">{REPORT.moreLabel}</a>
-  </div>
+  <p class="lock__terms plans__note">{PROGRAM.plansNote}</p>
 </div>
-<p class="lock__terms plans__note">{PROGRAM.upgrade}</p>
+{!compact && <p class="lock__terms plans__note">{PROGRAM.upgrade}</p>}
 
 <style>
   .ladder__plans {
     padding-top: 14px;
   }
-  .ladder__reports {
+  .ladder__ctg {
     padding: 32px;
     border: 1px solid var(--line);
     border-radius: 20px;
     background: var(--sand);
   }
-  .ladder__reports :global(.card) {
+  :global(.section--sand) .ladder__ctg {
+    background: #fff;
+  }
+  .ladder__ctg :global(.card) {
     background: #fff;
   }
   @media (max-width: 720px) {
-    .ladder__reports {
+    .ladder__ctg {
       padding: 20px 16px;
     }
   }

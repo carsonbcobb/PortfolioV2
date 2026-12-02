@@ -4,6 +4,7 @@
 import HomeLayout from './HomeLayout.astro';
 import SiteNav from '../components/SiteNav.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import SampleViewer from '../components/SampleViewer.astro';
 import { EMAIL, CHECK_PATH, HEADER_CTA_LABEL } from '../data/site';
 import { monthYear, sameMonth } from '../data/reports';
 import '../styles/content.css';
@@ -157,4 +158,5 @@ const published =
   </main>
 
   <SiteFooter />
+  <SampleViewer />
 </HomeLayout>

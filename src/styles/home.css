@@ -1488,3 +1488,29 @@ img {
 .welcome-steps[hidden] {
   display: none;
 }
+
+/* Homepage: the gap report line under the hero. */
+.gapblock {
+  padding-top: 28px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--line);
+}
+.gapblock__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  flex-wrap: wrap;
+}
+.gapblock__text {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* The "Need 6 categories?" link stays readable on the dark, recommended card. */
+.plan--featured .plan__six a,
+.plan--featured .plan__six a:hover {
+  color: #fff;
+}

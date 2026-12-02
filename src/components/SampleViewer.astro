@@ -1,0 +1,354 @@
+---
+// The sample report viewer: a full screen dialog that draws the sample PDFs with pdf.js, page by page as they
+// scroll into view. Any link to a sample PDF opens it (the AI Shelf Report sample is #sample, the + Fixes sample
+// #sample-fixes, and data-page="17" opens at that page). pdf.js loads only when the viewer first opens. Without
+// JavaScript the links still go to the PDF. On every page through ContentPage and the homepage.
+import { REPORT } from '../data/site';
+
+const SAMPLES = {
+  sample: { href: REPORT.sample, name: `${REPORT.name} sample` },
+  'sample-fixes': { href: REPORT.sampleFixes, name: `${REPORT.name} + Fixes sample` },
+};
+---
+
+<div class="pdfv" id="pdfv" role="dialog" aria-modal="true" aria-labelledby="pdfv-title" hidden data-samples={JSON.stringify(SAMPLES)}>
+  <div class="pdfv__backdrop" data-pdfv-close></div>
+  <div class="pdfv__panel">
+    <div class="pdfv__bar">
+      <p class="pdfv__title" id="pdfv-title"></p>
+      <p class="pdfv__count" aria-live="polite"></p>
+      <a class="pdfv__download" href="#" download>Download PDF</a>
+      <button type="button" class="pdfv__close" data-pdfv-close aria-label="Close the sample report">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+      </button>
+    </div>
+    <div class="pdfv__pages" tabindex="0" aria-label="Report pages"></div>
+  </div>
+</div>
+
+<script>
+  type Sample = { href: string; name: string };
+  type PdfDoc = { numPages: number; getPage: (n: number) => Promise<any> };
+
+  const root = document.getElementById('pdfv') as HTMLElement | null;
+  if (root) {
+    const samples: Record<string, Sample> = JSON.parse(root.dataset.samples || '{}');
+    const byHref = new Map(Object.entries(samples).map(([k, s]) => [s.href, k]));
+    const title = root.querySelector('.pdfv__title') as HTMLElement;
+    const count = root.querySelector('.pdfv__count') as HTMLElement;
+    const download = root.querySelector('.pdfv__download') as HTMLAnchorElement;
+    const pagesEl = root.querySelector('.pdfv__pages') as HTMLElement;
+    const closeBtn = root.querySelector('.pdfv__close') as HTMLButtonElement;
+
+    let pdfjs: any = null;
+    let opener: HTMLElement | null = null;
+    let pushed = false;
+    let observer: IntersectionObserver | null = null;
+    let total = 0;
+    let token = 0;
+
+    const loadPdfjs = async () => {
+      if (pdfjs) return pdfjs;
+      const [lib, worker] = await Promise.all([import('pdfjs-dist'), import('pdfjs-dist/build/pdf.worker.min.mjs?url')]);
+      lib.GlobalWorkerOptions.workerSrc = worker.default;
+      pdfjs = lib;
+      return lib;
+    };
+
+    // The page shown in the counter: the last page whose top has passed the upper third of the view.
+    const updateCount = () => {
+      const pages = pagesEl.querySelectorAll<HTMLElement>('.pdfv__page');
+      const line = pagesEl.getBoundingClientRect().top + pagesEl.clientHeight / 3;
+      let n = 1;
+      pages.forEach((p, i) => {
+        if (p.getBoundingClientRect().top <= line) n = i + 1;
+      });
+      if (total) count.textContent = `Page ${n} of ${total}`;
+    };
+
+    const drawPage = async (doc: PdfDoc, el: HTMLElement, mine: number) => {
+      if (el.dataset.drawn) return;
+      el.dataset.drawn = '1';
+      const page = await doc.getPage(Number(el.dataset.n));
+      if (mine !== token) return;
+      const base = page.getViewport({ scale: 1 });
+      const ratio = Math.min(window.devicePixelRatio || 1, 2.5);
+      const scale = (el.clientWidth / base.width) * ratio;
+      const viewport = page.getViewport({ scale });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.floor(viewport.width);
+      canvas.height = Math.floor(viewport.height);
+      canvas.setAttribute('aria-hidden', 'true');
+      await page.render({ canvasContext: canvas.getContext('2d')!, viewport }).promise;
+      if (mine !== token) return;
+      el.appendChild(canvas);
+      el.classList.add('is-drawn');
+    };
+
+    const open = async (key: string, startPage = 1, fromHash = false) => {
+      const s = samples[key];
+      if (!s) return;
+      const mine = ++token;
+      opener = fromHash ? null : (document.activeElement as HTMLElement | null);
+      title.textContent = s.name;
+      count.textContent = 'Loading…';
+      download.href = s.href;
+      pagesEl.replaceChildren();
+      root.hidden = false;
+      document.documentElement.classList.add('pdfv-open');
+      closeBtn.focus();
+      if (!fromHash && location.hash !== `#${key}`) {
+        history.pushState({ pdfv: key }, '', `#${key}`);
+        pushed = true;
+      }
+      try {
+        const lib = await loadPdfjs();
+        const doc: PdfDoc = await lib.getDocument(s.href).promise;
+        if (mine !== token) return;
+        total = doc.numPages;
+        // Size every page box up front from its own proportions, so the scroll height is right before drawing.
+        const sizes = await Promise.all(
+          Array.from({ length: total }, (_, i) => doc.getPage(i + 1).then((p: any) => p.getViewport({ scale: 1 }))),
+        );
+        if (mine !== token) return;
+        observer?.disconnect();
+        observer = new IntersectionObserver(
+          (entries) => entries.forEach((e) => e.isIntersecting && drawPage(doc, e.target as HTMLElement, mine)),
+          { root: pagesEl, rootMargin: '600px 0px' },
+        );
+        sizes.forEach((v, i) => {
+          const el = document.createElement('div');
+          el.className = 'pdfv__page';
+          el.dataset.n = String(i + 1);
+          el.style.aspectRatio = `${v.width} / ${v.height}`;
+          el.setAttribute('role', 'img');
+          el.setAttribute('aria-label', `Page ${i + 1} of ${total}`);
+          pagesEl.appendChild(el);
+          observer!.observe(el);
+        });
+        const target = pagesEl.children[Math.min(Math.max(startPage, 1), total) - 1] as HTMLElement | undefined;
+        if (target && startPage > 1) pagesEl.scrollTop = target.offsetTop - pagesEl.offsetTop;
+        updateCount();
+      } catch {
+        count.textContent = '';
+        pagesEl.innerHTML = `<p class="pdfv__error">The viewer couldn't load this report. <a href="${s.href}">Open the PDF</a>.</p>`;
+      }
+    };
+
+    // Closing from the page (X, Escape, backdrop) steps back in history if the viewer added the hash.
+    const close = (fromHistory = false) => {
+      if (root.hidden) return;
+      token++;
+      observer?.disconnect();
+      root.hidden = true;
+      pagesEl.replaceChildren();
+      total = 0;
+      document.documentElement.classList.remove('pdfv-open');
+      if (!fromHistory) {
+        if (pushed) history.back();
+        else history.replaceState(null, '', location.pathname + location.search);
+      }
+      pushed = false;
+      opener?.focus();
+      opener = null;
+    };
+
+    document.addEventListener('click', (e) => {
+      const a = (e.target as HTMLElement).closest('a') as HTMLAnchorElement | null;
+      if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+      if (root.contains(a)) return;
+      const key = a.dataset.sample || byHref.get(a.getAttribute('href') || '');
+      if (!key || !samples[key]) return;
+      e.preventDefault();
+      open(key, Number(a.dataset.page) || 1);
+    });
+
+    root.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('[data-pdfv-close]')) close();
+    });
+
+    // Escape closes; Tab stays inside the dialog.
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        close();
+      } else if (e.key === 'Tab') {
+        const items = Array.from(root.querySelectorAll<HTMLElement>('a[href], button, [tabindex="0"]')).filter((el) => !el.closest('[hidden]'));
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
+
+    let ticking = false;
+    pagesEl.addEventListener('scroll', () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        ticking = false;
+        updateCount();
+      });
+    });
+
+    // The back button closes the viewer; a shared #sample or #sample-fixes link opens it.
+    window.addEventListener('popstate', () => {
+      const key = location.hash.slice(1);
+      if (samples[key]) {
+        if (root.hidden) open(key, 1, true);
+      } else {
+        pushed = false;
+        close(true);
+      }
+    });
+    const initial = location.hash.slice(1);
+    if (samples[initial]) open(initial, 1, true);
+  }
+</script>
+
+<style is:global>
+  html.pdfv-open,
+  html.pdfv-open body {
+    overflow: hidden;
+  }
+  .pdfv[hidden] {
+    display: none;
+  }
+  .pdfv {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+  }
+  .pdfv__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(17, 18, 20, 0.82);
+  }
+  .pdfv__panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: min(100%, 980px);
+    height: 100%;
+    min-width: 0;
+  }
+  .pdfv__bar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 16px;
+    background: #111214;
+    color: #fff;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .pdfv__title {
+    margin: 0;
+    flex: 1;
+    min-width: 0;
+    font-weight: 700;
+    font-size: 15px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .pdfv__count {
+    margin: 0;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.75);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .pdfv__download {
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    white-space: nowrap;
+  }
+  .pdfv__download:hover {
+    color: #fff;
+  }
+  .pdfv__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    flex: none;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 999px;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+  }
+  .pdfv__close:hover,
+  .pdfv__close:focus-visible {
+    background: rgba(255, 255, 255, 0.12);
+  }
+  .pdfv__pages {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .pdfv__pages:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: -2px;
+  }
+  .pdfv__page {
+    position: relative;
+    width: 100%;
+    flex: none;
+    background: #fff;
+    border-radius: 4px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+    overflow: hidden;
+  }
+  .pdfv__page canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .pdfv__error {
+    margin: auto;
+    color: #fff;
+    text-align: center;
+  }
+  .pdfv__error a {
+    color: #fff;
+  }
+  @media (max-width: 600px) {
+    .pdfv__bar {
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      padding: 10px 12px;
+    }
+    .pdfv__title {
+      flex-basis: calc(100% - 56px);
+    }
+    .pdfv__close {
+      order: 2;
+    }
+    .pdfv__count,
+    .pdfv__download {
+      order: 3;
+    }
+    .pdfv__count {
+      flex: 1;
+    }
+    .pdfv__pages {
+      padding: 10px;
+      gap: 10px;
+    }
+  }
+</style>
