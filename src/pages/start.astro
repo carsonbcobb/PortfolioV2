@@ -2,13 +2,15 @@
 // /start?offer=full|focus|ai-shelf-report-fixes|ai-shelf-report|full-store-audit: what they're starting, what
 // happens after paying, the terms, and its price. "Continue to payment" opens the matching link from
 // src/config/payment-links.ts, or an email while that link is still a placeholder. Not in the nav, noindex.
+// Focus and both AI Shelf Report plans have a 3 or 6 category choice: /start?offer=focus-6 (or
+// ?offer=focus&categories=6) opens Focus with 6 selected. Choosing updates the price, terms line and link.
 import ContentPage from '../layouts/ContentPage.astro';
 import { PROGRAM, ALL_PLANS, FULL_AUDIT, TERMS, AFTER_PAY, EMAIL, SIZE_TERMS, isReportPlan, startGuarantee, type Plan } from '../data/site';
 import { paymentHref, type PaymentKey } from '../config/payment-links';
 
 const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
 
-type Option = { id: string; label: string; price: string; note: string; key: PaymentKey };
+type Option = { id: string; label: string; price: string; note: string; key: PaymentKey; terms?: string };
 type Offer = {
   key: string;
   name: string;
@@ -19,6 +21,8 @@ type Offer = {
   steps: string[];
   terms: string[];
   options: Option[];
+  /** The options are the 3 or 6 category choice */
+  categories?: boolean;
 };
 
 // Each plan's Stripe link in src/config/payment-links.ts.
@@ -28,8 +32,14 @@ const PAY_KEY: Record<Plan['key'], PaymentKey> = {
   'ai-shelf-report': 'aiShelfReport',
   'ai-shelf-report-fixes': 'aiShelfReportFixes',
 };
+// The 6 category version's link, for the plans that have one.
+const PAY_KEY_6: Partial<Record<Plan['key'], PaymentKey>> = {
+  focus: 'focus6',
+  'ai-shelf-report': 'aiShelfReport6',
+  'ai-shelf-report-fixes': 'aiShelfReportFixes6',
+};
 
-const TERMS_LINE = (z: Plan) => `Terms: ${usd(z.monthly)} a month, month to month. Cancel any time with 30 days written notice.`;
+const TERMS_LINE = (z: { monthly: number }) => `Terms: ${usd(z.monthly)} a month, month to month. Cancel any time with 30 days written notice.`;
 const planOffer = (z: Plan): Offer => ({
   key: z.key,
   name: z.name,
@@ -46,10 +56,15 @@ const planOffer = (z: Plan): Offer => ({
         `Refunds: ${TERMS.refunds}`,
       ]
     : [TERMS_LINE(z), startGuarantee(), `Scope: ${PROGRAM.scope}`, `Refunds: ${TERMS.refunds}`],
-  options: [
-    { id: 'monthly', label: 'Monthly', price: `${usd(z.monthly)}/month`, note: `${z.terms} ${SIZE_TERMS.replace('Month to month. ', '')}`, key: PAY_KEY[z.key] },
-  ],
+  categories: !!z.six,
+  options: z.six
+    ? [
+        { id: '3', label: 'Up to 3 categories', price: `${usd(z.monthly)}/month`, note: `${z.terms} ${CANCEL}`, key: PAY_KEY[z.key], terms: TERMS_LINE(z) },
+        { id: '6', label: 'Up to 6 categories', price: `${usd(z.six.monthly)}/month`, note: `${z.six.terms} ${CANCEL}`, key: PAY_KEY_6[z.key]!, terms: TERMS_LINE(z.six) },
+      ]
+    : [{ id: 'monthly', label: 'Monthly', price: `${usd(z.monthly)}/month`, note: `${z.terms} ${CANCEL}`, key: PAY_KEY[z.key] }],
 });
+const CANCEL = SIZE_TERMS.replace('Month to month. ', '');
 
 // The "What are you starting?" order: Full, Focus, Report + Fixes, Report, then the Full Store Audit.
 const OFFERS: Offer[] = [
@@ -142,8 +157,8 @@ const questions = `mailto:${EMAIL}?subject=${encodeURIComponent('Question before
               <h2 class="h2">In plain words</h2>
             </div>
             <ul class="plan__list start__terms">
-              {o.terms.map((t) => (
-                <li>
+              {o.terms.map((t, i) => (
+                <li data-terms-line={o.categories && i === 0 ? '' : undefined}>
                   <span aria-hidden="true">✓</span>
                   {t}
                 </li>
@@ -156,13 +171,13 @@ const questions = `mailto:${EMAIL}?subject=${encodeURIComponent('Question before
           <div class="wrap stack start">
             <div class="head">
               <p class="eyebrow">Payment</p>
-              <h2 class="h2">{o.options.length > 1 ? 'Choose how to pay' : 'Your price'}</h2>
+              <h2 class="h2">{o.categories ? 'How many categories?' : o.options.length > 1 ? 'Choose how to pay' : 'Your price'}</h2>
             </div>
             <fieldset class="start__options">
-              <legend class="visually-hidden">How to pay for {o.name}</legend>
+              <legend class="visually-hidden">{o.categories ? `Product categories for ${o.name}` : `How to pay for ${o.name}`}</legend>
               {o.options.map((op, i) => (
                 <label class="card start__option">
-                  <input type="radio" name={`pay-${o.key}`} value={op.id} data-key={op.key} data-href={paymentHref(op.key, optName(o, op))} checked={i === 0} />
+                  <input type="radio" name={`pay-${o.key}`} value={op.id} data-key={op.key} data-href={paymentHref(op.key, optName(o, op))} data-terms={op.terms} checked={i === 0} />
                   <span class="start__option-body">
                     <span class="start__option-label">{op.label}</span>
                     <span class="start__option-price">{op.price}</span>
@@ -188,7 +203,12 @@ const questions = `mailto:${EMAIL}?subject=${encodeURIComponent('Question before
 
 <script is:inline>
   (function () {
-    var want = new URLSearchParams(location.search).get('offer') || '';
+    var q = new URLSearchParams(location.search);
+    var want = q.get('offer') || '';
+    // focus-6, ai-shelf-report-6 and ai-shelf-report-fixes-6 open the plan with 6 categories selected.
+    var six = q.get('categories') === '6';
+    var m = want.match(/^(.+)-6$/);
+    if (m) { want = m[1]; six = true; }
     var blocks = document.querySelectorAll('.start-offer');
     var known = Array.prototype.some.call(blocks, function (b) { return b.dataset.offer === want; });
     var show = known ? want : 'choose';
@@ -196,10 +216,17 @@ const questions = `mailto:${EMAIL}?subject=${encodeURIComponent('Question before
     blocks.forEach(function (b) {
       var pay = b.querySelector('[data-pay]');
       if (!pay) return;
-      b.querySelectorAll('input[type=radio]').forEach(function (r) {
-        r.addEventListener('change', function () { if (r.checked) pay.href = r.dataset.href; });
-        if (r.checked) pay.href = r.dataset.href;
+      var line = b.querySelector('[data-terms-line]');
+      var radios = b.querySelectorAll('input[type=radio]');
+      var apply = function (r) {
+        pay.href = r.dataset.href;
+        if (line && r.dataset.terms) line.lastChild.textContent = ' ' + r.dataset.terms;
+      };
+      radios.forEach(function (r) {
+        if (six && b.dataset.offer === want && r.value === '6') r.checked = true;
+        r.addEventListener('change', function () { if (r.checked) apply(r); });
       });
+      radios.forEach(function (r) { if (r.checked) apply(r); });
     });
   })();
 </script>

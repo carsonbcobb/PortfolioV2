@@ -380,15 +380,15 @@ export const PROGRAM = {
   // The guarantee across every monthly plan, on /pricing, /close-the-gap and in the terms.
   guaranteeAll:
     "On Close the Gap, if I don't deliver everything listed for month 1, you don't pay for month 2. On the AI Shelf Report, if any weekly report in your first month doesn't arrive, you don't pay for month 2. The guarantee covers deliverables, not what AI says. No one controls AI answers.",
-  scope: 'Bigger catalogs or more markets get a custom quote.',
+  scope: 'More than 6 product categories, or more markets, get a custom quote.',
   // The line above the Close the Gap cards, and the note under them.
   plansIntro:
     'Close the Gap is the work done for you. Both plans are month to month with 30 days notice, and work starts the day after payment.',
-  plansNote: 'One product category? Either plan covers your whole store. Bigger catalogs or more markets get a custom quote.',
+  plansNote: 'One product category? Every plan covers your whole store. More than 6 categories, or more markets, get a custom quote.',
   // How scope works: one explanation, reused on /pricing and /close-the-gap.
   scopeTitle: 'Your whole catalog, tracked by category',
   scopeText:
-    'Every fix covers your whole catalog. I group your products the way shoppers compare them (for example walking pads, or cleansers), and test what AI recommends in each category. Every plan sets how many product categories I test. What I learn and fix in a category is applied to every product in it.',
+    'Every fix covers your whole catalog. I group your products the way shoppers compare them (for example walking pads, or cleansers), and test what AI recommends in each category. Full covers up to 6 product categories. The other plans cover 3, or 6 for a little more. What I learn and fix in a category is applied to every product in it.',
   continues: 'Every plan runs month to month. Cancel any time with 30 days written notice.',
   fit: 'Close the Gap is for brands doing about $50K a month and up, competing with brands their own size or a few times bigger.',
   fitNote:
@@ -422,7 +422,15 @@ export type Plan = {
   monthly: number;
   featured: boolean;
   label?: string;
+  /** The 6 category version (AI Shelf Report, + Fixes and Focus). Full has one price, up to 6 categories. */
+  six?: { key: string; monthly: number; terms: string };
 };
+
+const sixOf = (key: string, o: { six: { price: number; categories: number } }) => ({
+  key: `${key}-6`,
+  monthly: o.six.price,
+  terms: `Month to month. Covers up to ${o.six.categories} product categories.`,
+});
 
 // Close the Gap, Full first. monthly is the one price, month to month. The same lines show on /close-the-gap,
 // /pricing, /ai-search, the industry pages and /start: terms under the price, then the heading, the description and the list.
@@ -461,6 +469,7 @@ export const PROGRAM_SIZES: Plan[] = [
     ],
     monthly: FACTS.offers.focus.price,
     featured: false,
+    six: sixOf('focus', FACTS.offers.focus),
   },
 ];
 
@@ -476,7 +485,7 @@ export const REPORT = {
   sampleCardLabel: 'See a sample report',
   moreLabel: 'More about the AI Shelf Report',
   // The one line under the Close the Gap cards where the plan block is compact.
-  compactLead: 'Your team makes the changes? The AI Shelf Report is $1,000 a month, or $1,500 with a weekly fix list.',
+  compactLead: 'Your team makes the changes? The AI Shelf Report starts at $1,000 a month for 3 categories, or $1,500 with a weekly fix list.',
   compactLink: 'See the AI Shelf Report',
   guarantee: "If any weekly report in your first month doesn't arrive, you don't pay for month 2.",
 };
@@ -506,6 +515,7 @@ export const REPORT_PLANS: Plan[] = [
     ],
     monthly: FACTS.offers.reportFixes.price,
     featured: false,
+    six: sixOf('ai-shelf-report-fixes', FACTS.offers.reportFixes),
   },
   {
     key: 'ai-shelf-report',
@@ -518,19 +528,20 @@ export const REPORT_PLANS: Plan[] = [
     items: REPORT_ITEMS,
     monthly: FACTS.offers.report.price,
     featured: false,
+    six: sixOf('ai-shelf-report', FACTS.offers.report),
   },
 ];
 
 /** Every monthly plan, in page order: Full, Focus, Report + Fixes, Report. */
 export const ALL_PLANS: Plan[] = [...PROGRAM_SIZES, ...REPORT_PLANS];
-export const isReportPlan = (p: Plan) => p.key === 'ai-shelf-report' || p.key === 'ai-shelf-report-fixes';
+export const isReportPlan = (p: Plan) => p.key.startsWith('ai-shelf-report');
 
 // "Which plan fits": the four column comparison on /close-the-gap and /pricing, in ALL_PLANS order.
 export const SIZE_COMPARE = {
   title: 'Which plan fits',
   rows: [
-    ['Price', '$5,000/month', '$2,500/month', '$1,500/month', '$1,000/month'],
-    ['Product categories covered', 'Up to 6', 'Up to 3', 'Up to 3', 'Up to 3'],
+    ['Price', '$5,000/month', '$2,500/month, or $3,500 for 6 categories', '$1,500/month, or $2,000 for 6 categories', '$1,000/month, or $1,500 for 6 categories'],
+    ['Product categories covered', 'Up to 6', 'Up to 3, or up to 6', 'Up to 3, or up to 6', 'Up to 3, or up to 6'],
     ['Weekly report: where you stand, what changed, competitors, sources and ChatGPT ads', 'Yes', 'Yes', 'Yes', 'Yes'],
     ['Fixes on your site', 'Done by me', 'Done by me', 'Weekly fix list for your team', 'Not included'],
     ['Named for your core questions', 'Yes, done by me', 'Yes, done by me', 'Your team, from the fix list', 'Tracked'],
@@ -658,8 +669,10 @@ export const WELCOME = {
       by: {
         focus: 'Your plan covers up to 3 product categories.',
         full: 'Your plan covers up to 6 product categories.',
-        both: 'Focus covers up to 3 product categories. Full covers up to 6.',
+        both: 'Focus covers up to 3 product categories, or 6 on the 6 category plan. Full covers up to 6.',
       } as ByOffer,
+      // Focus, 6 categories.
+      six: 'Your plan covers up to 6 product categories.',
     },
     checklistIntro: "Here's the full list, so nothing surprises you.",
     checklist: [
@@ -866,14 +879,19 @@ const DIFF_ANSWER =
   "Every plan gets the same weekly report: where you stand in ChatGPT, Gemini and Google AI Mode against your competitors, what changed, what AI gets wrong, the sources it relied on and who's running ChatGPT ads under your shoppers' questions. The AI Shelf Report is just that report. + Fixes adds a weekly fix list for your team. Focus is where I do the work: I get you named for your core questions, the ones shoppers ask when they know what they need but haven't picked a brand. Full gets you named everywhere shoppers ask, with new comparison, alternatives and gift pages every month, conversion work on the pages AI sends shoppers to, and a monthly AI revenue report.";
 const ONE_CATEGORY_FAQ = {
   q: 'I only sell one type of product. Which plan fits?',
-  a: 'Any of them. The category limits are a cap for larger catalogs, so a single category brand is fully covered on every plan. The choice comes down to who makes the changes, and whether you want the extra pages and conversion work in Full.',
+  a: 'Any of them. A single category brand is fully covered on every plan at the 3 category price. The choice comes down to who makes the changes, and whether you want the extra pages and conversion work in Full.',
 };
 const MEASURE_ANSWER =
   "Tracked AI sales are a floor, not the total. Many shoppers who get a recommendation from AI type the site in directly or come back later, so their visit shows up as direct. So the monthly AI revenue report on Full combines referral data from the AI tools, your post purchase survey, and signals like direct traffic rising while search falls, with those visitors converting well above the rest.";
 // Plans are scoped by category, not product count. On /pricing and /close-the-gap, and in their FAQPage data.
 export const CATEGORY_FAQ = {
   q: 'Do I only get help on a few products?',
-  a: 'No. Every fix covers your whole catalog. The plan sets how many product categories I test: up to 6 on Full, up to 3 on the others. What I learn and fix in each category is applied to every product in it.',
+  a: 'No. Every fix covers your whole catalog. The plan sets how many product categories I test: up to 6 on Full, and 3 or 6 on the other plans. What I learn and fix in each category is applied to every product in it.',
+};
+// After CATEGORY_FAQ on /pricing and /ai-shelf-report.
+export const MORE_CATEGORIES_FAQ = {
+  q: 'What if we have more than 3 categories?',
+  a: 'The AI Shelf Report, the AI Shelf Report + Fixes and Focus each come in a 6 category version: $1,500, $2,000 and $3,500 a month. Full covers up to 6 at $5,000. More than 6 categories gets a custom quote.',
 };
 const SIZE_FAQS = [
   IMPLEMENTATION_FAQ,
@@ -938,7 +956,7 @@ export const PRICING_FAQS = [
     q: 'Where should I start?',
     a: "With your gap report. It takes about a minute, no login, and shows how often ChatGPT recommends you against your top competitor. Brands doing $50K a month or more get a short video of the full gap and the plan that fits. If your team makes the changes, start with the AI Shelf Report. If you'd rather have every page of your store reviewed for conversion, that's the Full Store Audit.",
   },
-  ...SIZE_FAQS,
+  ...SIZE_FAQS.flatMap((f) => (f === CATEGORY_FAQ ? [f, MORE_CATEGORIES_FAQ] : [f])),
   {
     q: 'How do I pay?',
     a: 'Press Start now on the plan you want. You see what happens after you pay and the terms, and pay online. Questions first? Email me.',
@@ -1087,7 +1105,7 @@ export const AGENCY_PARTNER_PLANS = [
     price: '$1,000',
     unit: '/month',
     commit: 'Month to month',
-    other: 'AI Shelf Report, white label: $1,000/month, or $1,500 with the weekly fix list. Weekly reports in your branding for each client.',
+    other: 'AI Shelf Report, white label: $1,000/month, or $1,500 with the weekly fix list, for 3 categories. Add 3 more categories for $500 a month. Weekly reports in your branding for each client.',
     summary: 'The weekly AI Shelf Report, branded in your name, at the same prices brands pay.',
     includes: [
       "Weekly testing of what ChatGPT, Gemini and Google AI Mode recommend against your client's main competitors",
@@ -1103,7 +1121,7 @@ export const AGENCY_PARTNER_PLANS = [
     price: '$2,500',
     unit: '/month',
     commit: 'Month to month',
-    other: 'Full $5,000/month, up to 6 product categories. Focus $2,500/month, up to 3. Both run month to month, at the same prices brands pay.',
+    other: 'Full $5,000/month, up to 6 product categories. Focus $2,500/month, up to 3 product categories, or $3,500 for up to 6. Both run month to month, at the same prices brands pay.',
     summary: 'Same program, reported in your branding.',
     includes: [
       "Weekly testing of what AI recommends against your client's main competitors in each of their product categories",

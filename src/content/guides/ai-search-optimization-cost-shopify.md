@@ -38,9 +38,9 @@ Across the market, AI search work is sold three ways:
 Here's how I sell it: four monthly plans, all month to month. The AI Shelf Report plans are the measurement and the fix list. Close the Gap is the work done for you.
 
 - **[Close the Gap](/close-the-gap): Full, $5,000 a month,** covers up to 6 product categories: everything in Focus, plus new comparison, alternatives and gift pages every month, conversion work on the pages AI sends shoppers to, and a monthly AI revenue report.
-- **Close the Gap: Focus, $2,500 a month,** covers up to 3 product categories: I get you named for your core questions, with fixes on your site made by me, monthly content and a weekly report.
-- **[AI Shelf Report](/ai-shelf-report) + Fixes, $1,500 a month,** covers up to 3 product categories: the weekly AI Shelf Report, plus a fix list your team can apply straight away.
-- **AI Shelf Report, $1,000 a month,** covers up to 3 product categories: every week, where you stand in ChatGPT, Gemini and Google AI Mode against your competitors, what changed and what AI gets wrong.
+- **Close the Gap: Focus, $2,500 a month,** covers up to 3 product categories, or up to 6 for $3,500 a month: I get you named for your core questions, with fixes on your site made by me, monthly content and a weekly report.
+- **[AI Shelf Report](/ai-shelf-report) + Fixes, $1,500 a month,** covers up to 3 product categories, or up to 6 for $2,000 a month: the weekly AI Shelf Report, plus a fix list your team can apply straight away.
+- **AI Shelf Report, $1,000 a month,** covers up to 3 product categories, or up to 6 for $1,500 a month: every week, where you stand in ChatGPT, Gemini and Google AI Mode against your competitors, what changed and what AI gets wrong.
 
 One product category? Every plan covers your whole store. Every price is on the [pricing page](/pricing). To see where you stand first, the [gap report](/ai-visibility-check) takes about a minute, no login.
 

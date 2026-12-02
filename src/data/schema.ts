@@ -200,6 +200,13 @@ const FIT_LINE = PROGRAM.fit;
 const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
 
 // One Offer per monthly plan: the headline, intro and included items, then the price, billed month to month.
+// Each plan, followed by its 6 category version where it has one (an Offer of its own, same description).
+const withSix = (plans: Plan[]): Plan[] =>
+  plans.flatMap((z) =>
+    z.six
+      ? [z, { ...z, key: z.six.key as Plan['key'], name: `${z.name}, 6 categories`, monthly: z.six.monthly, terms: z.six.terms, six: undefined }]
+      : [z],
+  );
 const planUrl = (z: Plan) => (isReportPlan(z) ? REPORT_URL : PROGRAM_URL);
 const sizeOffer = (z: Plan) => ({
   '@type': 'Offer',
@@ -249,7 +256,7 @@ const planServices: Record<PlanKey, () => object> = {
       'AI testing, on site fixes, new content and a report every week on every plan',
       sentenceList([...PROGRAM.months.flatMap((m) => m.items), ...PROGRAM.always.items]),
     ),
-    offers: PROGRAM_SIZES.map(sizeOffer),
+    offers: withSix(PROGRAM_SIZES).map(sizeOffer),
   }),
   report: () => ({
     '@type': 'Service',
@@ -264,7 +271,7 @@ const planServices: Record<PlanKey, () => object> = {
     audience: audience(FACTS.offers.report.fit),
     availableChannel: channel(),
     serviceOutput: output('A report every week on every plan', sentenceList(REPORT_PLANS[1].items)),
-    offers: REPORT_PLANS.map(sizeOffer),
+    offers: withSix(REPORT_PLANS).map(sizeOffer),
   }),
   fullAudit: () => ({
     '@type': 'Service',
@@ -283,7 +290,7 @@ const planServices: Record<PlanKey, () => object> = {
 };
 
 // Every canonical offer on the business itself, so any page's graph says what Carson sells and for how much.
-Object.assign(business, { makesOffer: [...ALL_PLANS.map(sizeOffer), fullAuditOffer()] });
+Object.assign(business, { makesOffer: [...withSix(ALL_PLANS).map(sizeOffer), fullAuditOffer()] });
 
 // Reviews from named testimonials only (full name and company), tied to the business. None while the list is empty.
 const testimonialReviews = (page: string) =>
@@ -304,7 +311,7 @@ export const planNodes = (keys: PlanKey[] = ['program', 'report', 'fullAudit']) 
 
 // The offers shown on the homepage, /ai-search and the service pages: every monthly plan.
 const summaryOffers = (base: string, service: string) =>
-  ALL_PLANS.map((z) => ({ ...sizeOffer(z), '@id': `${base}#offer-${z.key}`, itemOffered: ref(service) }));
+  withSix(ALL_PLANS).map((z) => ({ ...sizeOffer(z), '@id': `${base}#offer-${z.key}`, itemOffered: ref(service) }));
 
 const BRAND_AUDIENCE = audience(FIT_LINE);
 
@@ -396,7 +403,7 @@ export function pricingSchema(meta: { title: string; description: string; faqs: 
         '@type': 'OfferCatalog',
         '@id': ID.pricingCatalog,
         name: 'AI search and CRO plans for Shopify brands',
-        itemListElement: [...ALL_PLANS.map(sizeOffer), fullAuditOffer()],
+        itemListElement: [...withSix(ALL_PLANS).map(sizeOffer), fullAuditOffer()],
       },
       faqPage(`${PRICING_URL}#faq`, pageId, meta.faqs),
       ...testimonialReviews(PRICING_URL),

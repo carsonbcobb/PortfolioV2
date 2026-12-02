@@ -4,6 +4,8 @@
 // ?offer=full-store-audit shows the audit version. ?offer=focus or ?offer=full shows that plan's lines,
 // and no offer shows the Close the Gap version with both plans' lines. ?offer=ai-shelf-report and
 // ?offer=ai-shelf-report-fixes show the AI Shelf Report version. Every line is in WELCOME (site.ts).
+// ?offer=focus-6, ai-shelf-report-6 and ai-shelf-report-fixes-6 show the same version as the 3 category plan,
+// with the 6 category price and scope line (elements marked data-cats="3" or "6").
 // The page renders the no offer version, and the inline script switches it for the offer in the URL.
 import ContentPage from '../layouts/ContentPage.astro';
 import { WELCOME, ALL_PLANS, SIZE_TERMS } from '../data/site';
@@ -37,16 +39,21 @@ const shown = (v: string) => v.split(' ').includes('both');
     {SIZES.map((k) => <p class="hero__sub" data-v={k} hidden={k !== 'both'}>{pick(program.sub, k)}</p>)}
     {REPORT_V.map((k) => <p class="hero__sub" data-v={k} hidden>{pick(report.sub, k)}</p>)}
     {
-      ALL_PLANS.map((z) => (
-        <p class="welcome__plan" data-v={planV(z.key)} hidden>
-          <span class="welcome__plan-name">{z.name}</span>
-          <span class="welcome__plan-price">
-            {usd(z.monthly)}
-            <small>/month</small>
-          </span>
-          <span class="welcome__plan-terms">{SIZE_TERMS}</span>
-        </p>
-      ))
+      ALL_PLANS.flatMap((z) =>
+        [
+          { monthly: z.monthly, cats: z.six ? '3' : undefined },
+          ...(z.six ? [{ monthly: z.six.monthly, cats: '6' }] : []),
+        ].map((p) => (
+          <p class="welcome__plan" data-v={planV(z.key)} data-cats={p.cats} hidden>
+            <span class="welcome__plan-name">{z.name}</span>
+            <span class="welcome__plan-price">
+              {usd(p.monthly)}
+              <small>/month</small>
+            </span>
+            <span class="welcome__plan-terms">{SIZE_TERMS}</span>
+          </p>
+        )),
+      )
     }
     <p class="hero__sub" data-v="audit" hidden>{audit.sub}</p>
   </Fragment>
@@ -90,10 +97,13 @@ const shown = (v: string) => v.split(' ').includes('both');
                 <h3 class="h3" id={`scope-${s.key}`}>{s.d.scope.title}</h3>
                 <p>{s.d.scope.text}</p>
                 {SIZES.map((k) => (
-                  <p class="welcome__scope-size" data-v={k} hidden={k !== 'both'}>
+                  <p class="welcome__scope-size" data-v={k} data-cats={k === 'focus' ? '3' : undefined} hidden={k !== 'both'}>
                     {pick(s.d.scope.by, k)}
                   </p>
                 ))}
+                <p class="welcome__scope-size" data-v="focus" data-cats="6" hidden>
+                  {s.d.scope.six}
+                </p>
               </aside>
             )}
           </div>
@@ -178,7 +188,10 @@ const shown = (v: string) => v.split(' ').includes('both');
 
 <script is:inline>
   (function () {
-    var o = new URLSearchParams(location.search).get('offer');
+    var o = new URLSearchParams(location.search).get('offer') || '';
+    // The 6 category plans show their 3 category version, with the 6 category price and scope line.
+    var six = /-6$/.test(o);
+    if (six) o = o.slice(0, -2);
     var v =
       o === 'full-store-audit' ? 'audit'
       : o === 'ai-shelf-report' ? 'report'
@@ -187,7 +200,7 @@ const shown = (v: string) => v.split(' ').includes('both');
       : 'both';
     // A block shows when its list has this offer.
     document.querySelectorAll('[data-v]').forEach(function (el) {
-      el.hidden = el.dataset.v.split(' ').indexOf(v) < 0;
+      el.hidden = el.dataset.v.split(' ').indexOf(v) < 0 || (el.dataset.cats ? el.dataset.cats !== (six ? '6' : '3') : false);
     });
   })();
 </script>

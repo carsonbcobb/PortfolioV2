@@ -40,6 +40,8 @@ export const FACTS = {
       billing: 'month to month, cancel with 30 days notice',
       fit: 'For brands with a team or developer who makes the changes, and brands under $50K a month',
       categories: 3,
+      // The 6 category version: same plan, more categories tested.
+      six: { price: 1500, categories: 6 },
     },
     reportFixes: {
       name: 'AI Shelf Report + Fixes',
@@ -47,6 +49,8 @@ export const FACTS = {
       billing: 'month to month, cancel with 30 days notice',
       fit: 'For brands with a team or developer who makes the changes',
       categories: 3,
+      // The 6 category version: same plan, more categories tested.
+      six: { price: 2000, categories: 6 },
     },
     focus: {
       name: 'Close the Gap: Focus',
@@ -54,6 +58,8 @@ export const FACTS = {
       billing: 'month to month, cancel with 30 days notice',
       fit: 'For brands doing about $50K to $150K a month',
       categories: 3,
+      // The 6 category version: same plan, more categories tested.
+      six: { price: 3500, categories: 6 },
     },
     full: {
       name: 'Close the Gap: Full',

@@ -92,8 +92,8 @@ For what that looks like on the structured data side, see [Shopify structured da
 Real prices from my own plans, so you have a benchmark:
 
 * **Close the Gap: Full, $5,000 a month**, month to month, covering up to 6 product categories. Everything in Focus, plus new comparison, alternatives and gift pages every month, conversion work on the pages AI sends shoppers to, and a monthly AI revenue report.
-* **Close the Gap: Focus, $2,500 a month**, month to month, covering up to 3 product categories. I get you named for your core questions: fixes on your site made by me, monthly content and a weekly report.
-* **AI Shelf Report + Fixes, $1,500 a month**, and **AI Shelf Report, $1,000 a month**, month to month, covering up to 3 product categories. Weekly testing in ChatGPT, Gemini and Google AI Mode against your competitors, with what changed and what AI gets wrong. + Fixes adds a weekly fix list for your team.
+* **Close the Gap: Focus, $2,500 a month**, month to month, covering up to 3 product categories, or up to 6 for $3,500 a month. I get you named for your core questions: fixes on your site made by me, monthly content and a weekly report.
+* **AI Shelf Report + Fixes, $1,500 a month**, and **AI Shelf Report, $1,000 a month**, month to month, covering up to 3 product categories, or up to 6 for $2,000 and $1,500 a month. Weekly testing in ChatGPT, Gemini and Google AI Mode against your competitors, with what changed and what AI gets wrong. + Fixes adds a weekly fix list for your team.
 * **Full Store Audit, $1,997 one time.**
 
 Every option and term is on the [pricing page](/pricing). For what drives price up or down anywhere you shop, see [what AI search optimization costs](/guides/ai-search-optimization-cost-shopify).
