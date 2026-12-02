@@ -14,8 +14,9 @@ const BANNED = [
   // $1,000 and $1,500 are allowed again: the AI Shelf Report prices (offer ladder, Dec 1, 2026).
   // $2,000 and $3,500 are allowed: the 6 category prices of AI Shelf Report + Fixes and Focus (Dec 2026).
   // $2,000 used to be an old audit price and $3,500 an old program price; both are real prices now.
+  // $750, $1,000 and $1,250 are allowed: the AI Shelf Report prices after the Dec 2026 price change ($750 and
+  // $1,250 for the report, $1,000 for + Fixes). $1,250 used to be the old audit price; it is a real price now.
   // Retired offers (Close the Gap repositioning, Nov 18, 2026): the audit, the Build and the retainers.
-  /\$1,250\b/,
   /AI Search and Conversion Audit/i,
   /AI Search and Visibility Audit/i,
   /\$4,500/,

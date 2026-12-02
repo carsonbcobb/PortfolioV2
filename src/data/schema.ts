@@ -103,7 +103,7 @@ const business = {
   founder: ref(ID.carson),
   employee: ref(ID.carson),
   ...sameAs(LINKEDIN_COMPANY_URL, LINKEDIN_URL),
-  priceRange: '$1,000 to $5,000 per month',
+  priceRange: '$750 to $5,000 per month',
   areaServed: AREAS,
   contactPoint: ref(ID.contact),
 };

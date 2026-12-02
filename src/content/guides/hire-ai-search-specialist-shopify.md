@@ -1,6 +1,6 @@
 ---
 title: "How to Hire an AI Search Specialist for Your Shopify Brand"
-description: "Ask how they test the way shoppers ask, who makes the fixes and what they do off site. Walk away from guaranteed rankings. Plus real prices from $1,000 a month."
+description: "Ask how they test the way shoppers ask, who makes the fixes and what they do off site. Walk away from guaranteed rankings. Plus real prices from $750 a month."
 slug: "/guides/hire-ai-search-specialist-shopify"
 h1: "How to hire an AI search specialist for your Shopify store"
 answer: "To choose someone to get your Shopify brand recommended by AI, ask how they test ChatGPT, Gemini and Google AI Mode the way real shoppers ask, who makes the fixes, and what they do about the outside sources AI trusts. Walk away from guaranteed AI rankings, keyword lists and dashboards with no fixes. Good work pairs AI visibility with conversion on the pages AI sends shoppers to."
@@ -93,7 +93,7 @@ Real prices from my own plans, so you have a benchmark:
 
 * **Close the Gap: Full, $5,000 a month**, month to month, covering up to 6 product categories. Everything in Focus, plus new comparison, alternatives and gift pages every month, conversion work on the pages AI sends shoppers to, and a monthly AI revenue report.
 * **Close the Gap: Focus, $2,500 a month**, month to month, covering up to 3 product categories, or up to 6 for $3,500 a month. I get you named for your core questions: fixes on your site made by me, monthly content and a weekly report.
-* **AI Shelf Report + Fixes, $1,500 a month**, and **AI Shelf Report, $1,000 a month**, month to month, covering up to 3 product categories, or up to 6 for $2,000 and $1,500 a month. Weekly testing in ChatGPT, Gemini and Google AI Mode against your competitors, with what changed and what AI gets wrong. + Fixes adds a weekly fix list for your team.
+* **AI Shelf Report + Fixes, $1,000 a month**, and **AI Shelf Report, $750 a month**, month to month, covering up to 3 product categories, or up to 6 for $1,500 and $1,250 a month. Weekly testing in ChatGPT, Gemini and Google AI Mode against your competitors, with what changed and what AI gets wrong. + Fixes adds a weekly fix list for your team.
 * **Full Store Audit, $1,997 one time.**
 
 Every option and term is on the [pricing page](/pricing). For what drives price up or down anywhere you shop, see [what AI search optimization costs](/guides/ai-search-optimization-cost-shopify).

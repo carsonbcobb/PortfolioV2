@@ -478,14 +478,17 @@ export const REPORT = {
   name: 'AI Shelf Report',
   path: '/ai-shelf-report',
   sample: '/samples/ai-shelf-weekly-sample.pdf',
+  // The + Fixes sample: the same report plus the site readiness and schema audit and the 30 day fix list.
+  sampleFixes: '/samples/ai-shelf-report-fixes-sample.pdf',
   sectionTitle: 'If your team makes the changes',
   sectionIntro:
     'The same weekly testing I run for Close the Gap clients, sent to your team. Month to month, cancel any time with 30 days notice.',
-  sampleLabel: 'See a sample weekly report',
+  sampleLabel: 'See a sample report',
+  sampleFixesLabel: 'See a sample with the fix list',
   sampleCardLabel: 'See a sample report',
   moreLabel: 'More about the AI Shelf Report',
   // The one line under the Close the Gap cards where the plan block is compact.
-  compactLead: 'Your team makes the changes? The AI Shelf Report starts at $1,000 a month for 3 categories, or $1,500 with a weekly fix list.',
+  compactLead: 'Your team makes the changes? The AI Shelf Report starts at $750 a month for 3 categories, or $1,000 with a weekly fix list.',
   compactLink: 'See the AI Shelf Report',
   guarantee: "If any weekly report in your first month doesn't arrive, you don't pay for month 2.",
 };
@@ -540,7 +543,7 @@ export const isReportPlan = (p: Plan) => p.key.startsWith('ai-shelf-report');
 export const SIZE_COMPARE = {
   title: 'Which plan fits',
   rows: [
-    ['Price', '$5,000/month', '$2,500/month, or $3,500 for 6 categories', '$1,500/month, or $2,000 for 6 categories', '$1,000/month, or $1,500 for 6 categories'],
+    ['Price', '$5,000/month', '$2,500/month, or $3,500 for 6 categories', '$1,000/month, or $1,500 for 6 categories', '$750/month, or $1,250 for 6 categories'],
     ['Product categories covered', 'Up to 6', 'Up to 3, or up to 6', 'Up to 3, or up to 6', 'Up to 3, or up to 6'],
     ['Weekly report: where you stand, what changed, competitors, sources and ChatGPT ads', 'Yes', 'Yes', 'Yes', 'Yes'],
     ['Fixes on your site', 'Done by me', 'Done by me', 'Weekly fix list for your team', 'Not included'],
@@ -891,7 +894,7 @@ export const CATEGORY_FAQ = {
 // After CATEGORY_FAQ on /pricing and /ai-shelf-report.
 export const MORE_CATEGORIES_FAQ = {
   q: 'What if we have more than 3 categories?',
-  a: 'The AI Shelf Report, the AI Shelf Report + Fixes and Focus each come in a 6 category version: $1,500, $2,000 and $3,500 a month. Full covers up to 6 at $5,000. More than 6 categories gets a custom quote.',
+  a: 'The AI Shelf Report, the AI Shelf Report + Fixes and Focus each come in a 6 category version: $1,250, $1,500 and $3,500 a month. Full covers up to 6 at $5,000. More than 6 categories gets a custom quote.',
 };
 const SIZE_FAQS = [
   IMPLEMENTATION_FAQ,
@@ -1102,10 +1105,10 @@ export const AGENCY_PARTNER_PLANS = [
   {
     tag: 'Month to month',
     name: 'AI Shelf Report, white label',
-    price: '$1,000',
+    price: '$750',
     unit: '/month',
     commit: 'Month to month',
-    other: 'AI Shelf Report, white label: $1,000/month, or $1,500 with the weekly fix list, for 3 categories. Add 3 more categories for $500 a month. Weekly reports in your branding for each client.',
+    other: 'AI Shelf Report, white label: $750/month, or $1,000 with the weekly fix list, for 3 categories. Add 3 more categories for $500 a month. Weekly reports in your branding for each client.',
     summary: 'The weekly AI Shelf Report, branded in your name, at the same prices brands pay.',
     includes: [
       "Weekly testing of what ChatGPT, Gemini and Google AI Mode recommend against your client's main competitors",
