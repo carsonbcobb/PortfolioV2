@@ -102,7 +102,7 @@ Google AI Mode put it this way for skincare brands: look for "an independent Sho
 
 ChatGPT also cited published ecommerce agency pricing of about $2,000 to $6,000 a month.
 
-For reference, my own pricing is published: the weekly AI Shelf Report is $1,000 a month, Close the Gap: Focus is $2,500 a month and Close the Gap: Full is $5,000 a month.
+For reference, my own pricing is published: the weekly AI Shelf Report is $750 a month, Close the Gap: Focus is $2,500 a month and Close the Gap: Full is $5,000 a month.
 
 ## How to choose, based on what both AIs told buyers to check
 

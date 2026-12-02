@@ -1,7 +1,7 @@
 ---
 // One plan card, the only place the cards are built: the headline price with its terms, the heading and
 // description, the included list (every bullet, however many), and Start now (/start?offer=<id>). Close the Gap
-// cards add "Get your gap report first"; AI Shelf Report cards add "See a sample report" (the sample PDF).
+// cards add "Get your gap report first"; AI Shelf Report cards add "See a sample report" (each plan's own sample PDF).
 // Used on /close-the-gap, /pricing, /ai-shelf-report, /ai-search and the industry pages.
 import { CHECK_PATH, GAP_FIRST_LABEL, REPORT, isReportPlan, type Plan } from '../data/site';
 
@@ -53,7 +53,7 @@ const report = isReportPlan(z);
           Start now
         </a>
         {report ? (
-          <a href={REPORT.sample} target="_blank" rel="noopener" data-track="sample_report" class="btn btn--small btn--outline">
+          <a href={z.key.startsWith('ai-shelf-report-fixes') ? REPORT.sampleFixes : REPORT.sample} target="_blank" rel="noopener" data-track="sample_report" class="btn btn--small btn--outline">
             {REPORT.sampleCardLabel}
           </a>
         ) : (

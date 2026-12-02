@@ -36,21 +36,21 @@ export const FACTS = {
   offers: {
     report: {
       name: 'AI Shelf Report',
-      price: 1000,
+      price: 750,
       billing: 'month to month, cancel with 30 days notice',
       fit: 'For brands with a team or developer who makes the changes, and brands under $50K a month',
       categories: 3,
       // The 6 category version: same plan, more categories tested.
-      six: { price: 1500, categories: 6 },
+      six: { price: 1250, categories: 6 },
     },
     reportFixes: {
       name: 'AI Shelf Report + Fixes',
-      price: 1500,
+      price: 1000,
       billing: 'month to month, cancel with 30 days notice',
       fit: 'For brands with a team or developer who makes the changes',
       categories: 3,
       // The 6 category version: same plan, more categories tested.
-      six: { price: 2000, categories: 6 },
+      six: { price: 1500, categories: 6 },
     },
     focus: {
       name: 'Close the Gap: Focus',

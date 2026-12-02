@@ -28,7 +28,7 @@ const rules = reports.map(({ slug, files }) => {
   return [`  - pattern: '${dirs[0]}/*.csv'`, '    headers:', `      - key: 'Link'`, `        value: '<${SITE}/${slug}>; rel="canonical"'`].join('\n');
 });
 
-// Sample files under /samples/ (the AI Shelf Report sample PDF) stay out of search, so they never compete with the
+// Sample files under /samples/ (the AI Shelf Report and + Fixes sample PDFs and their previews) stay out of search, so they never compete with the
 // page that links them.
 const noindex = [`  - pattern: '/samples/*'`, '    headers:', `      - key: 'X-Robots-Tag'`, `        value: 'noindex'`].join('\n');
 

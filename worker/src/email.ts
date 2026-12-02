@@ -28,7 +28,7 @@ export function nextStep(lead: Pick<Lead, "revenue" | "email">, site = DEFAULT_S
     return {
       lines: [
         "Close the Gap is built for brands doing $50K a month and up.",
-        "At your stage, the best next step is the AI Shelf Report: every week, where you stand in ChatGPT, Gemini and Google AI Mode against your competitors, what AI gets wrong and what changed, from $1,000 a month.",
+        "At your stage, the best next step is the AI Shelf Report: every week, where you stand in ChatGPT, Gemini and Google AI Mode against your competitors, what AI gets wrong and what changed, from $750 a month.",
         `Prefer a full conversion review? Get the Full Store Audit: ${site}/full-store-audit`,
       ],
       label: "See the AI Shelf Report",

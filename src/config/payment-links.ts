@@ -24,14 +24,14 @@ export const PAYMENT_LINKS = {
   fullStoreAudit: 'https://buy.stripe.com/6oU9AS6iS8LX6Gr5a2awo08', // $1,997 one time
 
   // AI Shelf Report: paste the Stripe Payment Link over PAYMENT_LINK_AI_SHELF_REPORT
-  aiShelfReport: 'https://buy.stripe.com/eVq14m36G5zLfcXcCuawo0b', // $1,000/month, month to month
+  aiShelfReport: 'https://buy.stripe.com/00w5kCcHg8LX3uf9qiawo0g', // $750/month, month to month
 
   // AI Shelf Report + Fixes: paste the Stripe Payment Link over PAYMENT_LINK_AI_SHELF_REPORT_FIXES
-  aiShelfReportFixes: 'https://buy.stripe.com/5kQbJ0bDc5zL8OzcCuawo0c', // $1,500/month, month to month
+  aiShelfReportFixes: 'https://buy.stripe.com/8x2eVc6iS8LX6Grbyqawo0i', // $1,000/month, month to month
 
   // The 6 category versions.
-  aiShelfReport6: 'https://buy.stripe.com/3cIbJ036G9Q1d4P31Uawo0d', // $1,500/month, month to month
-  aiShelfReportFixes6: 'https://buy.stripe.com/6oUaEWePobY94yjaumawo0e', // $2,000/month, month to month
+  aiShelfReport6: 'https://buy.stripe.com/5kQ5kC5eO2nzc0LcCuawo0h', // $1,250/month, month to month
+  aiShelfReportFixes6: 'https://buy.stripe.com/4gM4gy36GbY9d4P9qiawo0j', // $1,500/month, month to month
   focus6: 'https://buy.stripe.com/8x26oG7mW6DPe8T5a2awo0f', // $3,500/month, month to month
 } as const;
 
