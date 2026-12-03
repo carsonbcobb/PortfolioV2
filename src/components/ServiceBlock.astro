@@ -3,6 +3,7 @@
 // top: a quiet one line callout after the key findings (or the intro paragraph).
 // end: the closing landing section, in place of the generic closing call to action, before the footer's referral.
 import { blockA, blockB, type GroupKey } from '../data/audiences';
+import { CHECK_PATH, CHECK_ALT_LABEL } from '../data/site';
 
 interface Props {
   group: GroupKey;
@@ -36,8 +37,13 @@ const track = (link: string) => ({ 'data-from': `report-${slug.replace(/^reports
           <a href={b.primary.href} class="btn btn--accent" {...track('primary')}>
             {b.primary.label}
           </a>
-          <a href={b.secondary.href} class="btn btn--ghost-dark" {...track('secondary')}>
-            {b.secondary.label}
+          {b.secondary.href !== b.primary.href && (
+            <a href={b.secondary.href} class="btn btn--ghost-dark" {...track('secondary')}>
+              {b.secondary.label}
+            </a>
+          )}
+          <a href={CHECK_PATH} class="plan__alt" {...track('check')}>
+            {CHECK_ALT_LABEL}
           </a>
         </div>
       </div>

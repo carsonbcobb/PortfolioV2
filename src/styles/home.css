@@ -1455,10 +1455,12 @@ html.navmenu-open body {
   font-size: 14px;
   color: var(--body);
 }
-.plan--featured .plan__alt {
+.plan--featured .plan__alt,
+.dark .plan__alt {
   color: var(--soft);
 }
-.plan--featured .plan__alt:hover {
+.plan--featured .plan__alt:hover,
+.dark .plan__alt:hover {
   color: #fff;
 }
 

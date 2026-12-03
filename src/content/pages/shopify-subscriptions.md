@@ -110,4 +110,4 @@ Across all my work, rebuilt pages average a 2.1x conversion lift, and I've suppo
 
 If you think your subscription program should be doing more, the [Full Store Audit](/full-store-audit) covers your subscription setup along with the rest of the store. To see how often ChatGPT recommends you against your top competitor, get your gap report. It takes about a minute, no login.
 
-[Get your gap report](/ai-visibility-check)
+[See the AI Shelf Report](/ai-shelf-report). [Or run the AI Visibility Check](/ai-visibility-check).

@@ -17,8 +17,9 @@ import {
   ABOUT,
   CHECK_PATH,
   PROGRAM,
-  CTA_LABEL,
   REPORT,
+  NAV_CTA,
+  CHECK_ALT_LABEL,
 } from '../data/site';
 import { homeSchema } from '../data/schema';
 import TopReports from '../components/TopReports.astro';
@@ -67,7 +68,8 @@ const jsonLd = [homeSchema({ title, description, faqs })];
     <section class="section section--flush gapblock" aria-labelledby="gap-first">
       <div class="wrap gapblock__inner">
         <p class="gapblock__text" id="gap-first">Not sure where you stand yet? Your gap report shows it in about a minute.</p>
-        <a href={CHECK_PATH} data-track="visibility_check" class="btn btn--outline">{CTA_LABEL}</a>
+        <a href={NAV_CTA.href} data-track="ai_shelf_report" class="btn btn--outline">{NAV_CTA.label}</a>
+        <a href={CHECK_PATH} data-track="visibility_check" class="plan__alt">{CHECK_ALT_LABEL}</a>
       </div>
     </section>
 
@@ -118,7 +120,8 @@ const jsonLd = [homeSchema({ title, description, faqs })];
           </div>
         </div>
         <div class="btn-row">
-          <a href={CHECK_PATH} data-track="visibility_check" class="btn btn--accent">{CTA_LABEL}</a>
+          <a href={NAV_CTA.href} data-track="ai_shelf_report" class="btn btn--accent">{NAV_CTA.label}</a>
+          <a href={CHECK_PATH} data-track="visibility_check" class="plan__alt">{CHECK_ALT_LABEL}</a>
         </div>
       </div>
     </section>
@@ -159,7 +162,8 @@ const jsonLd = [homeSchema({ title, description, faqs })];
           </p>
           <p class="ai-sees__callout">{CHAT_MOCK.callout}</p>
           <div class="btn-row">
-            <a href={CHECK_PATH} data-track="visibility_check" class="btn btn--accent">{CTA_LABEL}</a>
+            <a href={NAV_CTA.href} data-track="ai_shelf_report" class="btn btn--accent">{NAV_CTA.label}</a>
+            <a href={CHECK_PATH} data-track="visibility_check" class="plan__alt">{CHECK_ALT_LABEL}</a>
           </div>
         </div>
         <figure class="chat" aria-label="Example of an AI shopping answer with placeholder brands">
@@ -319,7 +323,8 @@ const jsonLd = [homeSchema({ title, description, faqs })];
           top competitor. Then I send you a short video of your full gap.
         </p>
         <div class="btn-row btn-row--center">
-          <a href={CHECK_PATH} data-track="visibility_check" class="btn btn--accent">{CTA_LABEL}</a>
+          <a href={NAV_CTA.href} data-track="ai_shelf_report" class="btn btn--accent">{NAV_CTA.label}</a>
+          <a href={CHECK_PATH} data-track="visibility_check" class="plan__alt">{CHECK_ALT_LABEL}</a>
           <a href={PROGRAM.path} class="btn btn--ghost-dark">See the program</a>
         </div>
       </div>

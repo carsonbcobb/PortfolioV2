@@ -93,7 +93,7 @@ See all options on the [pricing page](/pricing).
 
 If you're planning a migration or a rebuild, [email me](mailto:carson@carsoncobb.com?subject=Shopify%20migration) your timing and where you're moving from, and I'll tell you whether the [Full Store Audit](/full-store-audit) or a quoted migration is the right next step. If it isn't a fit, I'll say so. To see how AI recommends you today, get your gap report.
 
-[Get your gap report](/ai-visibility-check)
+[See the AI Shelf Report](/ai-shelf-report). [Or run the AI Visibility Check](/ai-visibility-check).
 
 ## Sources
 

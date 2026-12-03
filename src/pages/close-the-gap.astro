@@ -4,7 +4,7 @@
 import ContentPage from '../layouts/ContentPage.astro';
 import PlanLadder from '../components/PlanLadder.astro';
 import SizeCompare from '../components/SizeCompare.astro';
-import { PROGRAM, PROGRAM_FAQS, CHECK_PATH, CTA_LABEL, FULL_AUDIT, REPORT } from '../data/site';
+import { PROGRAM, PROGRAM_FAQS, CHECK_PATH, FULL_AUDIT, REPORT, NAV_CTA, CHECK_ALT_LABEL } from '../data/site';
 import { closeTheGapSchema } from '../data/schema';
 
 const title = 'Close the Gap: Beat Competitors in AI Search | Carson Cobb';
@@ -20,7 +20,8 @@ const jsonLd = [closeTheGapSchema({ title, description, faqs: PROGRAM_FAQS })];
 <ContentPage {title} {description} {h1} {intro} trail={[{ name: 'Pricing', href: '/pricing' }, { name: PROGRAM.name }]} faqs={PROGRAM_FAQS} {jsonLd}>
   <div slot="hero" class="stack">
     <div class="btn-row">
-      <a href={CHECK_PATH} data-track="visibility_check" class="btn btn--accent">{CTA_LABEL}</a>
+      <a href={NAV_CTA.href} data-track="ai_shelf_report" class="btn btn--accent">{NAV_CTA.label}</a>
+      <a href={CHECK_PATH} data-track="visibility_check" class="plan__alt">{CHECK_ALT_LABEL}</a>
       <a href="#plans" class="btn btn--ghost-dark">See the plans</a>
     </div>
     <p class="hero__note">No calls needed. You get a video, not a sales pitch.</p>
@@ -147,7 +148,8 @@ const jsonLd = [closeTheGapSchema({ title, description, faqs: PROGRAM_FAQS })];
         }
       </div>
       <div class="btn-row">
-        <a href={CHECK_PATH} data-track="visibility_check" class="btn btn--accent">{CTA_LABEL}</a>
+        <a href={NAV_CTA.href} data-track="ai_shelf_report" class="btn btn--accent">{NAV_CTA.label}</a>
+        <a href={CHECK_PATH} data-track="visibility_check" class="plan__alt">{CHECK_ALT_LABEL}</a>
       </div>
     </div>
   </section>

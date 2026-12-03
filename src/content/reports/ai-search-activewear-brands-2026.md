@@ -155,7 +155,7 @@ Full ad data across 71 ChatGPT answers is in [ChatGPT ads in shopping answers](/
 4. **Protect your brand name questions.** If a shopper asks ChatGPT about your brand, a competitor can buy the ad under that answer. The best defense is an answer that already describes you correctly and completely.
 5. **Make sure AI shoppers convert.** You keep the sale 58% of the time in this category, so the product page AI sends people to has to close it.
 
-Want to know where your brand stands? [Check which brands AI names for your products](/ai-visibility-check), see [how Close the Gap works](/close-the-gap), or read about [AI search for apparel and activewear brands](/apparel-brands).
+Want to know where your brand stands? [Check which brands AI names for your products](/ai-visibility-check), see [how Close the Gap works](/close-the-gap), or read about [AEO for apparel and activewear brands](/apparel-brands).
 
 ## How we ran this test
 
@@ -180,5 +180,5 @@ Free to use with a link to this page.
 - [ChatGPT Ads in Shopping Answers: What 71 Answers Show (December 2026)](/reports/chatgpt-ads-shopping-answers-2026)
 - [ChatGPT, Gemini and Google AI Mode don't recommend the same brands](/reports/chatgpt-gemini-ai-mode-brand-overlap-2026)
 - [How many brands does AI recommend in a shopping answer?](/reports/how-many-brands-ai-recommends-2026)
-- [AI search for apparel and activewear brands](/apparel-brands)
+- [AEO for apparel and activewear brands](/apparel-brands)
 - [AI search optimization for Shopify brands](/ai-search)
