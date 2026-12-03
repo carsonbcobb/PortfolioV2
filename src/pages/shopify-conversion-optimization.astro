@@ -5,7 +5,7 @@ import ContentPage from '../layouts/ContentPage.astro';
 import { contentSchema } from '../data/schema';
 import { pageBySlug, toolBySlug } from '../data/pages';
 import { designedPage } from '../data/reports';
-import { CHECK_PATH, HEADER_CTA_LABEL, RESULTS, FULL_AUDIT, PROGRAM, GAP_FIRST_LABEL } from '../data/site';
+import { CHECK_PATH, RESULTS, FULL_AUDIT, PROGRAM, GAP_FIRST_LABEL, NAV_CTA, CHECK_ALT_LABEL } from '../data/site';
 import '../styles/sales.css';
 
 const slug = 'shopify-conversion-optimization';
@@ -70,7 +70,8 @@ const readMore = [
   <Fragment slot="hero">
     <div class="sales-hero__actions">
       <a href={FULL_AUDIT.path} class="btn btn--accent">Get the Full Store Audit</a>
-      <a href={CHECK_PATH} data-track="visibility_check" class="btn btn--ghost-dark">{HEADER_CTA_LABEL}</a>
+      <a href={NAV_CTA.href} data-track="ai_shelf_report" class="btn btn--ghost-dark">{NAV_CTA.label}</a>
+      <a href={CHECK_PATH} data-track="visibility_check" class="plan__alt">{CHECK_ALT_LABEL}</a>
     </div>
     <p class="sales-hero__proof">{proof.join(' · ')}</p>
   </Fragment>

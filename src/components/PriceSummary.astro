@@ -2,7 +2,7 @@
 // The compact plan block on the homepage, /ai-search and the industry pages: the AI Shelf Report plans first, then
 // "Want me to make the fixes for you?" and the Close the Gap cards, then one line naming both offers.
 import PlanLadder from './PlanLadder.astro';
-import { PROGRAM, REPORT, CHECK_PATH, CTA_LABEL } from '../data/site';
+import { PROGRAM, REPORT, CHECK_PATH, CHECK_ALT_LABEL } from '../data/site';
 
 interface Props {
   /** Heading id, for the section's aria-labelledby */
@@ -34,7 +34,7 @@ const { id, heading = 'The plans.', sand = true, flush = false, compact = false,
     </p>
     <div class="btn-row">
       <a href={REPORT.path} class="btn btn--accent">See the AI Shelf Report</a>
-      <a href={CHECK_PATH} data-track="visibility_check" class="btn btn--outline">{CTA_LABEL}</a>
+      <a href={CHECK_PATH} data-track="visibility_check" class="plan__alt">{CHECK_ALT_LABEL}</a>
     </div>
   </div>
 </section>

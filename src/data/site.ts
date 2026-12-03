@@ -885,6 +885,8 @@ export const HEADER_CTA_LABEL = 'Get your gap report';
 export const NAV_CTA = { label: 'See the AI Shelf Report', href: '/ai-shelf-report' };
 // Under every Start now button.
 export const GAP_FIRST_LABEL = 'Get your gap report first';
+// The text link that follows a See the AI Shelf Report button where a gap report button used to be.
+export const CHECK_ALT_LABEL = 'Or run the AI Visibility Check';
 
 // The one answer about calls, wherever it's asked.
 export const CALL_ANSWER =

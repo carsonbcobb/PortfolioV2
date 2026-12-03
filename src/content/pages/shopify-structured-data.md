@@ -64,4 +64,4 @@ Ratings need the same care. In my [star ratings research](/reports/star-ratings-
 
 Your gap report shows how often ChatGPT recommends you against your top competitor, what it says about your brand, and what your top product pages tell AI. It takes about a minute, no login.
 
-[Get your gap report](/ai-visibility-check)
+[See the AI Shelf Report](/ai-shelf-report). [Or run the AI Visibility Check](/ai-visibility-check).

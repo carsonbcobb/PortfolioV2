@@ -228,7 +228,10 @@ export const articlesFor = (destination: string) =>
     .filter(([, key]) => GROUPS[key].destination === destination)
     .map(([slug]) => slug);
 
-const CHECK = { label: 'Get your gap report', href: '/ai-visibility-check' };
+const CHECK = { label: 'See the AI Shelf Report', href: '/ai-shelf-report' };
+// The general AI search group's link goes to the AI Shelf Report; the product area groups keep their own page.
+const workWith = (g: Group) =>
+  g.destination === '/ai-search' ? { label: 'See the AI Shelf Report', href: '/ai-shelf-report' } : { label: `See how I work with ${g.audience}`, href: g.destination };
 
 /** Block A: the short line near the top. */
 export function blockA(key: GroupKey) {
@@ -250,7 +253,7 @@ export function blockA(key: GroupKey) {
     };
   return {
     text: `I'm Carson Cobb. I help ${g.audience} get recommended by ChatGPT, Gemini and Google AI Mode, then make sure the shoppers they send actually buy on your store.`,
-    link: { label: `See how I work with ${g.audience}`, href: g.destination },
+    link: workWith(g),
   };
 }
 
@@ -270,7 +273,7 @@ export function blockB(key: GroupKey) {
       key === 'korean'
         ? "This research comes from the same testing I run every week for the brands I work with. When US shoppers ask AI which Korean skincare to buy, a few brands take almost every answer, and most of the product links send shoppers to retailers instead of the brand's own store. I work on both: getting your brand named, and getting that sale on your site."
         : 'This research comes from the same testing I run every week for the brands I work with. I check what ChatGPT, Gemini and Google AI Mode recommend when real shoppers ask about what you sell, fix what they get wrong about your products, and make sure the shoppers they send buy on your site.',
-    primary: { label: `See how I work with ${g.audience}`, href: g.destination },
+    primary: workWith(g),
     secondary: CHECK,
   };
 }

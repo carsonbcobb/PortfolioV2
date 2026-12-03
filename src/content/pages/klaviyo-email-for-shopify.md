@@ -102,4 +102,4 @@ Across my work, I've supported more than $40M in client revenue for growing bran
 
 If your Klaviyo account hasn't been touched in a while, the [Full Store Audit](/full-store-audit) reviews your email flows along with the rest of the store. To see how often ChatGPT recommends you against your top competitor, get your gap report. It takes about a minute, no login.
 
-[Get your gap report](/ai-visibility-check)
+[See the AI Shelf Report](/ai-shelf-report). [Or run the AI Visibility Check](/ai-visibility-check).

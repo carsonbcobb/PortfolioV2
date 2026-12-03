@@ -1,5 +1,5 @@
 ---
-title: "Why ChatGPT Recommends Your Competitor Instead of You"
+title: "Why Does ChatGPT Recommend My Competitor Instead of Me? (2026)"
 description: "ChatGPT names about 4 brands per shopping answer and cites a source in 45 of 48. Those sources and your product page decide who it names. How to fix it."
 slug: "/guides/why-chatgpt-recommends-my-competitor"
 h1: "Why ChatGPT recommends your competitor instead of you"

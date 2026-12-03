@@ -44,6 +44,8 @@ faq:
 
 **By Carson Cobb. Data collected November 23 and 24, 2026.**
 
+If you run a Korean skincare brand and want to know where you stand, here is [how I help Korean skincare brands get recommended by AI in the US](/korean-skincare-brands).
+
 
 ## Key findings
 

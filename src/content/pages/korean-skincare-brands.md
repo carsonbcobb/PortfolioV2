@@ -13,6 +13,19 @@ faq:
     answer: "ChatGPT, Gemini and Google AI Mode, tested every week with the questions real US shoppers ask."
   - question: "Do you only work with Korean skincare brands?"
     answer: "No. I work with brands across every product area. This page covers what I've found specifically for Korean skincare brands selling into the US."
+  - question: "Which agency can get our Korean skincare brand recommended by ChatGPT for US shoppers?"
+    answer: "I'm Carson Cobb, an independent AI search specialist for Shopify brands, and Korean brands selling into the US are a big part of my work. Every week the AI Shelf Report runs the questions US shoppers ask ChatGPT, Gemini and Google AI Mode in your category, shows which brands get recommended instead of you, and lays out the fixes that get your brand into those answers."
+    link:
+      text: "You can see my research on which Korean skincare brands AI recommends to US shoppers."
+      href: "/reports/korean-skincare-ai-recommendations-us-2026"
+  - question: "US retailer pages still show our old ingredient list, and AI answers repeat it. How do we fix that?"
+    answer: "AI pulls product facts from wherever it can find them, including US retailer listings, and it repeats the version it sees most often. Start with your own product page: list the current formula in plain text, not only in images, and make your product data match it. Then get each retailer to update their listing. The AI Shelf Report shows which sources AI is still pulling the old ingredient list from, so you know exactly which listings to chase."
+  - question: "AI gives conflicting answers about where our brand is from. How do we fix that?"
+    answer: "Conflicting answers usually mean your brand's origin is stated differently in different places, or not stated at all. Say where your brand is from in the same words on your About page, your product pages, your structured data and your retailer listings. Once those sources agree, AI has one clear answer to repeat."
+  - question: "Larger brands dominate AI skincare recommendations. Can a mid size Korean brand realistically get included?"
+    answer: "Yes, but not by competing on the broadest questions first. ChatGPT names only about 4 brands in a typical shopping answer, so the biggest names take the general questions. The opening is in specific questions where your product is the best fit: a skin concern, an ingredient or a product type. The AI Shelf Report shows which questions you are closest to winning, so you start where you can realistically get named."
+  - question: "How do we get our Korean LED mask or beauty device recommended alongside competing brands?"
+    answer: "Device questions come down to facts AI can confirm: wavelengths, session length, what the device treats, and regulatory clearance where it applies. If those details are only in images, a manual or a video, AI can't use them. Put them in plain text on the product page and in your product data, then make sure trusted outside sources say the same thing."
 ---
 
 A shopper in the US asks AI: "I have dark skin and hate white cast. Which Korean sunscreen won't leave a white cast?" The answer names a few products, shows a price and a seller for each, and the shopper clicks one. If your brand isn't in that answer, the shopper never sees it. If it is, but the card sends them to a reseller, the reseller gets the sale.

@@ -36,6 +36,8 @@ faq:
     link:
       text: "See the product data report."
       href: "/reports/shopify-catalog-data-ai-shopping-2026"
+  - question: "Do you do AEO for wellness brands that don't sell supplements?"
+    answer: "Yes. AEO for wellness brands works the same way: getting your products named when shoppers ask ChatGPT, Gemini and Google AI Mode what to buy for sleep, stress, recovery or energy. That covers teas, tonics, topicals and wellness devices as well as supplements. The AI Shelf Report tracks the questions your buyers actually ask in your category every week."
 ---
 
 Supplement shoppers don't type "best creatine" anymore. They describe themselves to ChatGPT, Gemini or Google AI Mode: "I'm starting creatine for strength training and want one that's third party tested and doesn't upset my stomach. Which brand should I buy?"

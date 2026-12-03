@@ -8,7 +8,7 @@ import { contentSchema } from '../data/schema';
 import { pageBySlug, CONTENT_PAGES } from '../data/pages';
 import { designedPage, REPORTS, slugOf, shortVersion } from '../data/reports';
 import { guideNamed } from '../data/guides';
-import { AI_CASES, AI_CASES_NOTE, CHECK_PATH, HEADER_CTA_LABEL, HERO_PROOF, PROGRAM } from '../data/site';
+import { AI_CASES, AI_CASES_NOTE, CHECK_PATH, HERO_PROOF, PROGRAM, NAV_CTA, CHECK_ALT_LABEL } from '../data/site';
 import { FACTS } from '../data/facts';
 import '../styles/sales.css';
 
@@ -152,7 +152,8 @@ const industries = CONTENT_PAGES.filter((p) => p.kind === 'industry');
 >
   <Fragment slot="hero">
     <div class="sales-hero__actions">
-      <a href={CHECK_PATH} data-track="visibility_check" class="btn btn--accent">{HEADER_CTA_LABEL}</a>
+      <a href={NAV_CTA.href} data-track="ai_shelf_report" class="btn btn--accent">{NAV_CTA.label}</a>
+      <a href={CHECK_PATH} data-track="visibility_check" class="plan__alt">{CHECK_ALT_LABEL}</a>
       <a href="/close-the-gap" class="btn btn--ghost-dark">See the Close the Gap program</a>
     </div>
     <p class="sales-hero__proof">{HERO_PROOF.join(' · ')}</p>
