@@ -10,7 +10,7 @@ faq:
   - question: "Can you move our subscribers without them noticing?"
     answer: "That's the goal. I plan subscription moves around your billing calendar, test real subscriptions before cutover, and watch the first full billing cycle closely. I work in Recharge and Skio, and I coordinate with the app's own migration team where they offer one."
   - question: "Will our product reviews come with us?"
-    answer: "Yes, if we plan for it. I export reviews from the old system, match them to the right products and variants on the new store, and check that they display before launch. The tricky part is when product structure changes, so I map that first."
+    answer: "Yes, with planning. I export reviews from the old system, match them to the right products and variants on the new store, and check that they display before launch. The tricky part is when product structure changes, so I map that first."
   - question: "Do we need a full rebuild or just fixes?"
     answer: "Often just fixes. A lot of brands come to me wanting a new theme when the real problems are speed, product pages and the cart. I'll tell you honestly which one you need. My conversion optimization page covers the fix first approach."
   - question: "How long does a migration take?"
@@ -83,7 +83,7 @@ Launch day should be uneventful. I aim for that with a simple routine:
 
 ## How the work is packaged
 
-**[Full Store Audit](/full-store-audit), $1,997.** I review every page of the current store, cart and checkout, email flows, analytics and subscriptions, and rank every fix by what it's worth. That gives us a baseline before anything moves.
+**[Full Store Audit](/full-store-audit), $1,997.** I review every page of the current store, cart and checkout, email flows, analytics and subscriptions, and rank every fix by what it's worth. That gives you a baseline before anything moves.
 
 **The migration or rebuild, quoted as its own project.** I scope it after the audit and quote it based on your catalog, subscriptions and how much custom work the old store has. Every launch step comes to you for sign off. After launch, I check rankings, reviews and subscriptions so nothing gets dropped in the move.
 

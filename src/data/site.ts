@@ -339,7 +339,7 @@ export const ABOUT = {
 
 export const REFERRAL = {
   title: 'Know a Shopify brand that should be showing up in AI search?',
-  text: 'Introduce us. When they sign, you get 10% of their first three payments, paid once the third one clears.',
+  text: 'Make the introduction. When they sign, you get 10% of their first three payments, paid once the third one clears.',
 };
 
 // The main offer: Close the Gap, ongoing monthly work, month to month. Shown on /close-the-gap,
@@ -659,7 +659,7 @@ export const WELCOME = {
       {
         when: 'Week 1',
         title: 'Your first report',
-        text: 'In your first week: where you stand in each AI, who is named instead and what we fix first. After that, a new report every week.',
+        text: 'In your first week: where you stand in each AI, who is named instead and what gets fixed first. After that, a new report every week.',
       },
       {
         when: 'Month 1',
@@ -679,7 +679,7 @@ export const WELCOME = {
     ] as WelcomeLine[],
     scope: {
       title: 'How your plan is scoped',
-      text: 'Every fix covers your whole catalog. What the plan sets is how many product categories I test, and what we learn in each category is applied to every product in it.',
+      text: 'Every fix covers your whole catalog. What the plan sets is how many product categories I test, and what I learn in each category is applied to every product in it.',
       by: {
         focus: 'Your plan covers up to 3 product categories.',
         full: 'Your plan covers up to 6 product categories.',
@@ -944,7 +944,7 @@ export const FAQS: { q: string; a: string; link?: { href: string; text: string }
   },
   {
     q: 'Will I work with you directly?',
-    a: 'Yes. You work with me directly, and I do the work myself, with no handoff to a junior team or an offshore team. We work over email and recorded video, plus Slack if your team uses it.',
+    a: 'Yes. You work with me directly, and I do the work myself, with no handoff to a junior team or an offshore team. I work over email and recorded video, plus Slack if your team uses it.',
   },
 ];
 
@@ -1189,7 +1189,7 @@ export const AGENCY_PROMISE = [
   'I work under your brand, in your tools and email',
   "On client calls, I'm introduced as part of your team",
   'I never contact your clients outside your channels',
-  'NDA and non solicit signed before we start',
+  'NDA and non solicit signed before I start',
   'Your clients never appear in my portfolio',
 ];
 
@@ -1212,7 +1212,7 @@ export const AGENCY_FAQS = [
   },
   {
     q: 'What if the scope changes?',
-    a: "I flag it before any work changes, never after. You approve a fixed quote for the extra work or we adjust scope, so your client's bill never surprises anyone, including you.",
+    a: "I flag it before any work changes, never after. You approve a fixed quote for the extra work or I adjust the scope, so your client's bill never surprises anyone, including you.",
   },
   {
     q: 'Can you be client facing?',
@@ -1220,7 +1220,7 @@ export const AGENCY_FAQS = [
   },
   {
     q: 'Will you ever work with our clients directly?',
-    a: 'No. The NDA and non solicit are signed before we start. If one of your clients ever reaches out to me on their own, I send them straight back to you.',
+    a: 'No. The NDA and non solicit are signed before I start. If one of your clients ever reaches out to me on their own, I send them straight back to you.',
   },
   {
     q: 'How do I know the work will hold up?',

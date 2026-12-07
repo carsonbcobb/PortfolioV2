@@ -59,5 +59,5 @@ AI shoppers convert far better than other traffic because the research is alread
 ## How is AI search measured?
 
 * **Recommendations for each product.** I test the questions your buyers ask about each product that matters, repeatedly, and track how often AI recommends you, where it places you, and whether what it says is accurate.
-* **A weekly report.** Every week: your mention rate for each product on ChatGPT, Gemini and Google AI Mode, the competitors AI names instead, the sources it relies on, what it gets wrong, and what we shipped and what's next.
+* **A weekly report.** Every week: your mention rate for each product on ChatGPT, Gemini and Google AI Mode, the competitors AI names instead, the sources it relies on, what it gets wrong, what I shipped and what's next.
 * **Signals from your store data and from customers.** Analytics tools undercount AI, so referral numbers are one input, not the whole picture.

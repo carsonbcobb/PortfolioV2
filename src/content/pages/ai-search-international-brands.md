@@ -22,11 +22,60 @@ faq:
     answer: "ChatGPT, Gemini and Google AI Mode are the ones I track. A 2026 Exploding Topics survey of 1,009 US consumers found 77.6% had used AI to shop in the past six months, most often for product research."
   - question: "Do you work with brands based outside the US?"
     answer: "Yes. I work with Shopify brands anywhere, in English, by email and recorded video, so time zones don't get in the way. The work and the prices are the same as for US brands, and I work with Shopify brands in every category."
+  - question: "Which smaller agency or specialist can help a foreign beauty brand get named by AI in the US?"
+    answer: "Size matters less than who does the work. Ask to see a test of real US shopper questions, the sources behind each answer, and an example of a product page they changed. I work alone, I publish my tests, and I make the store changes myself."
+    link:
+      text: "See which agencies AI itself recommends."
+      href: "/reports/which-agency-ai-recommends-international-brands-us-2026"
+  - question: "US shoppers ask AI whether our foreign brand is legitimate. What should we do?"
+    answer: "AI answers that from whatever identifies you. Keep an About page with your company name, country and history, a list of official US sellers, and a US return policy and contact details. Use the same brand name everywhere. If the only English pages about you belong to resellers, they decide how you're described."
+  - question: "US shoppers ask AI where our brand is from and get different answers. How do we fix that?"
+    answer: "Pick one sentence that says where the brand was founded and where products are made, since those can differ. Use it on your About page, product pages, structured data and retailer listings. Then correct the pages that disagree. AI can keep repeating an old version for a while after the sources change."
+  - question: "We rank well on Google at home but never appear in US AI answers. Why?"
+    answer: "Home market rankings are earned with home market pages, links and reviews, often in another language. US answers draw on US retailers, American editors and English language threads. Treat the US as a new market: complete US product pages first, then the sources AI shows for US questions."
+  - question: "AI uses our home language pages when US shoppers ask. Can that be fixed?"
+    answer: "Usually the site isn't telling AI and search engines which version is for the US. Separate market URLs, hreflang tags, and a price and language that match on each version make it clear. It also helps when the US page has at least as much detail as the original."
+    link:
+      text: "See how Shopify brands handle hreflang."
+      href: "/reports/shopify-international-hreflang-2026"
+  - question: "We're launching on Amazon US. Will AI recommend us?"
+    answer: "An Amazon listing gives AI a place to send a shopper, and it doesn't by itself give AI a reason to pick you. Across 48 ChatGPT shopping answers I checked, Amazon was never a visible source. Launch with your own US product page live as well, carrying the same facts as the listing and more detail."
+    link:
+      text: "See the sources ChatGPT cites."
+      href: "/reports/sources-chatgpt-cites-2026"
+  - question: "Amazon ads are our only way to reach US shoppers. How do we start showing up in AI?"
+    answer: "Begin with what you already know from Amazon. The questions and reviews on your listing tell you what US shoppers worry about. Answer those on your own product pages in plain English, then see which reviews and articles AI uses for your kind of product. Ads and AI recommendations are separate, so one doesn't buy the other."
+  - question: "AI sends US shoppers to importers and resellers instead of our store. Why?"
+    answer: "They're often easier to confirm as a US seller. In my Japanese skincare test, resellers sold 207 of 316 products AI showed. If your store shows dollar prices only after a script runs, or hides US shipping until checkout, AI may not be able to tell that you sell here. I fix that on the store side."
+    link:
+      text: "See the Japanese skincare test."
+      href: "/reports/japanese-skincare-ai-recommendations-us-2026"
+  - question: "AI tells US shoppers we ship from overseas. How do we correct that?"
+    answer: "If you have US stock, say so with delivery times on every product page, in your shipping policy and in your structured data, then track down older pages that say otherwise. If you do ship from abroad, be plain about time, cost and duties. A clear answer gives AI less reason to guess."
+  - question: "Our English pages are direct translations. Does that hurt us in AI answers?"
+    answer: "It can, when the translation keeps home market terms, sizes and assumptions. A US shopper asks in ounces and in their own words for a problem. Pages rewritten for US questions are easier for AI to match. You don't need to redo the whole site, so start with your best sellers."
+  - question: "US buyers ask AI about our claims and certifications, and the answer is wrong. What do we change?"
+    answer: "Put the claim where AI can read it, in English text on the product page, with who certified or tested it and when. A home market certification may mean nothing to a US shopper, so explain what it covers. Keep every claim within US rules, and correct retailer pages that say something else."
+  - question: "US shoppers ask AI about LED masks and rarely hear our brand. Can a device brand get in?"
+    answer: "It's possible, and it starts with facts AI can check: wavelengths, session length, what the device is for, warranty and any US regulatory clearance you actually hold. Those are often locked in a manual or a video. Write them on the product page, then look at which testers and editors AI relies on for devices."
+  - question: "Can a smaller brand compete with big brands in US AI answers?"
+    answer: "On the broadest questions, it's hard. Four brands appeared in 56 of 60 answers in my Korean skincare test. Narrower questions are more open, and Gemini named 33 brands that neither of the other two AIs mentioned. Find the skin type, use or problem your product answers best, and work there first."
+    link:
+      text: "See the Korean skincare test."
+      href: "/reports/korean-skincare-ai-recommendations-us-2026"
 ---
 
 A shopper in Ohio asks ChatGPT: "Which Korean moisturizer is gentle enough for really sensitive skin, and can I get it shipped fast in the US?" The answer names a few products and a reason for each. If your brand is the one shoppers at home already love but American shoppers can't find, that answer goes to someone else.
 
 The same thing happens to a Japanese sunscreen, a UK supplement or an Australian skincare line. I test what ChatGPT, Gemini and Google AI Mode tell US shoppers about brands like yours, then fix what stands between you and the answer. I work with Shopify brands in every category, wherever they're based.
+
+## Which agency can help a Korean brand get recommended by AI in the US?
+
+Korean brands ask me this most directly, and the answer is the same for a brand from Japan, Europe, the UK or Australia. I'm an independent specialist, so you work with me and nobody else. I test what US shoppers are told about products like yours, fix your US pages and structured data on Shopify, and give your team a clear list of outside listings to correct.
+
+If you sell Korean skincare, I have [a page just for Korean skincare brands](/korean-skincare-brands), built on [my test of 20 US shopper questions](/reports/korean-skincare-ai-recommendations-us-2026). I also asked the AIs [who they'd recommend for this work](/reports/which-agency-ai-recommends-international-brands-us-2026), so you can see how thin their own answers are. I won't promise you a mention. You'll see what AI says now, what I changed and whether the answers moved.
+
+<p class="btn-row"><a class="btn btn--accent" href="/pricing">See plans and pricing</a><a class="btn btn--outline" href="/start">Start online</a></p>
 
 ## What's different when US shoppers ask AI?
 

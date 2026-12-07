@@ -2,9 +2,9 @@
 title: "AEO for Supplement and Wellness Brands | Carson Cobb"
 description: "AEO for supplement and wellness brands: AI named 14 of 123 Shopify supplement stores in my tests, and Google AI Mode sent 28% of links to health sources. What it takes."
 slug: "/supplement-brands"
-h1: "AEO for supplement brands: get recommended by ChatGPT, Gemini and Google AI Mode"
-answer: "AEO for supplement brands means getting your products named when shoppers ask ChatGPT, Gemini and Google AI Mode which supplement or wellness product to buy. It comes down to product pages and data AI can read and trust, within what your brand can legally claim, and a presence in the health and expert sources AI leans on."
-dateModified: 2026-12-01
+h1: "AEO for supplement and wellness brands: get recommended by ChatGPT, Gemini and Google AI Mode"
+answer: "AEO for supplement brands means getting your products named when shoppers ask ChatGPT, Gemini and Google AI Mode which supplement to buy. AEO for wellness brands is the same work for teas, topicals, devices and everything else people buy to feel better. It comes down to product pages and data AI can read and trust, within what your brand can legally claim, and a presence in the health and expert sources AI leans on."
+dateModified: 2026-12-06
 faq:
   - question: "What is AEO for supplement brands?"
     answer: "AEO, or answer engine optimization, for supplement brands is the work of getting your products named when shoppers ask AI tools like ChatGPT, Gemini and Google AI Mode which supplement to buy. In practice that means product pages that say who a product is for, the dose and how it is tested, product data AI can read, and coverage in the health and expert sources AI cites. The same work applies to wellness brands."
@@ -38,6 +38,11 @@ faq:
       href: "/reports/shopify-catalog-data-ai-shopping-2026"
   - question: "Do you do AEO for wellness brands that don't sell supplements?"
     answer: "Yes. AEO for wellness brands works the same way: getting your products named when shoppers ask ChatGPT, Gemini and Google AI Mode what to buy for sleep, stress, recovery or energy. That covers teas, tonics, topicals and wellness devices as well as supplements. The AI Shelf Report tracks the questions your buyers actually ask in your category every week."
+  - question: "Does AEO work for wellness brands that aren't supplements?"
+    answer: "Yes, the same things decide it: what your product page says, whether AI can read your product data, and what trusted sources say about you. The difference is the question. Wellness shoppers often describe a feeling instead of a product, and AI sometimes answers with advice and no brand. I look for the questions in your category where AI does recommend products, and start there."
+    link:
+      text: "See how often the three AIs agree."
+      href: "/reports/chatgpt-gemini-ai-mode-brand-overlap-2026"
 ---
 
 Supplement shoppers don't type "best creatine" anymore. They describe themselves to ChatGPT, Gemini or Google AI Mode: "I'm starting creatine for strength training and want one that's third party tested and doesn't upset my stomach. Which brand should I buy?"
@@ -62,6 +67,14 @@ In November 2026 I asked ChatGPT, Gemini and Google AI Mode the questions supple
 AEO, or answer engine optimization, is getting your product into the answer when a shopper asks AI what to buy. For supplements it takes three things: product pages that answer the shopper's exact question, product data AI can read, and a presence in the health and expert sources AI leans on for supplements.
 
 One rule shapes all of it. Product claims on the page have to stay within what your brand can legally say about the product, and AI quotes the page. Stronger claims are not the fix. Specific ones are: who it's for, dose and timing, what was tested and by whom, written in plain words your team has signed off on. That gives AI accurate facts to repeat, and keeps what it repeats about you safe.
+
+## AEO for wellness brands
+
+Wellness is wider than capsules and powders. Teas, tonics, bath and body products, sleep aids, recovery tools and wearable devices all get the same kind of question: "What actually helps me wind down at night?" The shopper describes how they feel, and the AI decides which type of product to suggest before it picks a brand.
+
+That first step is where wellness brands get lost. For questions about perimenopause and a drink for focus, [none of the three AIs named a single brand](/reports/chatgpt-gemini-ai-mode-brand-overlap-2026) in my November 2026 check. They gave general advice. So a wellness page has to say plainly what the product is, who uses it, when and how, and what it's been tested for, without claiming more than you can legally claim.
+
+After that, the work is the same as for supplements: product data AI can read, and a presence in the sources it trusts for health. If AI does name brands for your question and yours isn't one, my guide explains [why ChatGPT recommends your competitor](/guides/why-chatgpt-recommends-my-competitor).
 
 ## What AI looks for on your product pages
 

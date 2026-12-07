@@ -1,11 +1,11 @@
 ---
-title: "Agentic Commerce Statistics 2026: 21 Data Points and the 2030 Forecasts"
-description: "21 sourced agentic commerce statistics for 2026: McKinsey's forecast of up to $1 trillion in US retail orchestrated by AI agents by 2030, adoption, trust and Shopify store readiness."
+title: "Agentic Commerce Statistics (2026): 21 Data Points and the 2030 Forecasts"
+description: "21 data points with sources: the 2030 forecasts ($1 trillion in US retail, $3 to $5 trillion worldwide), the 17% of US AI users who have bought with AI, and more."
 slug: "/reports/agentic-commerce-statistics-2026"
 h1: "Agentic commerce statistics for 2026, with sources"
 answer: "In McKinsey's survey fielded June 2026, 17% of US AI users had completed a purchase with AI, up from 10% a year earlier. Shopify reported that orders from AI searches grew 3.3 times year over year. In my scan of 617 Shopify brand stores, 100% responded on the UCP agent file, but only 23% put a GTIN in product structured data."
 datePublished: 2026-11-17
-dateModified: 2026-12-01
+dateModified: 2026-12-06
 reportStores: 617
 faq:
   - question: "How many people buy things through AI agents?"
@@ -18,6 +18,8 @@ faq:
     answer: "The access is there, the data is thin. In my scan of 617 Shopify brand stores in November 2026, 100% responded on the UCP agent file and 97% had agents.md, but only 23% put GTINs and 11% return or shipping terms in product structured data."
 ---
 
+**Updated December 2026.**
+
 Agentic commerce means an AI agent doing part of the shopping: finding, comparing and sometimes buying. The numbers below are the ones that hold up, each with who measured it and when, plus my own scan of how ready Shopify stores are.
 
 ## Key numbers
@@ -29,6 +31,8 @@ Agentic commerce means an AI agent doing part of the shopping: finding, comparin
 | US AI users who completed a purchase with AI | 17%, up from 10% a year earlier | McKinsey, survey fielded June 2026 |
 | Orders from AI searches on Shopify, year over year | 3.3 times | Shopify Q3 2026 |
 | Shopify brand stores with a GTIN in product structured data | 23% | My scan of 617 stores, November 2026 |
+
+<aside class="service-line" aria-label="What this means for your brand"><p><strong>If AI doesn't name your Shopify brand today,</strong> an agent shopping for someone has little reason to pick it tomorrow. Here's <a href="/guides/why-chatgpt-recommends-my-competitor">why ChatGPT recommends your competitor</a>, and <a href="/pricing">what it costs to have the gap found and fixed</a>.</p></aside>
 
 ## What McKinsey forecasts for agentic commerce by 2030
 

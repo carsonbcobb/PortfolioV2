@@ -4,13 +4,15 @@
 // product area page. A new report needs one line in ARTICLE_GROUPS; the build fails when an article is missing.
 // No imports: astro.config.mjs reads this file too.
 
-export type GroupKey = 'korean' | 'international' | 'beauty' | 'food' | 'pet' | 'supplements' | 'apparel' | 'ai' | 'conversion' | 'subscriptions';
+export type GroupKey = 'korean' | 'international' | 'beauty' | 'food' | 'pet' | 'supplements' | 'apparel' | 'activewear' | 'ai' | 'conversion' | 'subscriptions';
 
 export interface Group {
   /** [AUDIENCE] in the copy */
   audience: string;
   /** [DESTINATION]: the page the blocks and the in body link send the reader to */
   destination: string;
+  /** The words the blocks' link uses, when not "See how I work with [AUDIENCE]" */
+  linkLabel?: string;
   /** Which copy the blocks use */
   kind: 'ai' | 'cro' | 'subscriptions';
   /** The words the in body link goes on, tried in order: the first pattern found in the copy gets the link,
@@ -61,6 +63,13 @@ export const GROUPS: Record<GroupKey, Group> = {
     kind: 'ai',
     match: [/\b(apparel brands|apparel stores|apparel)\b/i, /\b(clothing|clothes)\b/i],
   },
+  activewear: {
+    audience: 'activewear brands',
+    destination: '/activewear-brands',
+    linkLabel: 'AEO for activewear brands',
+    kind: 'ai',
+    match: [/\b(activewear brands?|activewear)\b/i],
+  },
   ai: {
     audience: 'Shopify brands',
     destination: '/ai-search',
@@ -103,7 +112,7 @@ export const ARTICLE_GROUPS: Record<string, GroupKey> = {
   'reports/ai-search-pet-brands-2026': 'pet',
   'reports/ai-search-supplement-brands-2026': 'supplements',
   'reports/ai-search-apparel-brands-2026': 'apparel',
-  'reports/ai-search-activewear-brands-2026': 'apparel',
+  'reports/ai-search-activewear-brands-2026': 'activewear',
   // Subscriptions
   'reports/ai-subscription-prices-shopify-2026': 'subscriptions',
   'reports/shopify-subscription-benchmarks-2026': 'subscriptions',
@@ -231,7 +240,7 @@ export const articlesFor = (destination: string) =>
 const CHECK = { label: 'See the AI Shelf Report', href: '/ai-shelf-report' };
 // The general AI search group's link goes to the AI Shelf Report; the product area groups keep their own page.
 const workWith = (g: Group) =>
-  g.destination === '/ai-search' ? { label: 'See the AI Shelf Report', href: '/ai-shelf-report' } : { label: `See how I work with ${g.audience}`, href: g.destination };
+  g.destination === '/ai-search' ? { label: 'See the AI Shelf Report', href: '/ai-shelf-report' } : { label: g.linkLabel ?? `See how I work with ${g.audience}`, href: g.destination };
 
 /** Block A: the short line near the top. */
 export function blockA(key: GroupKey) {

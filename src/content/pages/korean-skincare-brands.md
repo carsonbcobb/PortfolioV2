@@ -26,11 +26,54 @@ faq:
     answer: "Yes, but not by competing on the broadest questions first. ChatGPT names only about 4 brands in a typical shopping answer, so the biggest names take the general questions. The opening is in specific questions where your product is the best fit: a skin concern, an ingredient or a product type. The AI Shelf Report shows which questions you are closest to winning, so you start where you can realistically get named."
   - question: "How do we get our Korean LED mask or beauty device recommended alongside competing brands?"
     answer: "Device questions come down to facts AI can confirm: wavelengths, session length, what the device treats, and regulatory clearance where it applies. If those details are only in images, a manual or a video, AI can't use them. Put them in plain text on the product page and in your product data, then make sure trusted outside sources say the same thing."
+  - question: "US shoppers ask AI if our Korean brand is legitimate. How do we fix that?"
+    answer: "Give AI something official to point to. Publish who makes your products, where, and a page listing every place they're sold officially in the US. Keep those names the same on your store, your Amazon storefront and your retailer listings. When I asked Gemini which Korean brands to trust and how to avoid fakes, 6 of 8 product cards went to the brand's own store."
+    link:
+      text: "See the Korean skincare test."
+      href: "/reports/korean-skincare-ai-recommendations-us-2026"
+  - question: "Which smaller agencies can help a Korean beauty brand get named by AI?"
+    answer: "I'm about as small as it gets: I work alone, and you deal with me directly. Whoever you consider, ask them to show you what US shoppers are told today in ChatGPT, Gemini and Google AI Mode, and ask who makes the changes on your store. When I asked the three AIs for a recommendation, they agreed on only 2 of 57 providers, so compare the work and not the list."
+    link:
+      text: "See which agencies AI itself recommends."
+      href: "/reports/which-agency-ai-recommends-international-brands-us-2026"
+  - question: "US shoppers ask AI where to buy our Korean products and get sent to resellers. What can we do?"
+    answer: "Make your own store the easiest seller to confirm. That means dollar prices, US stock, shipping times and shipping costs in text on the product page and in your structured data. Resellers often win because they state all of that. In my test, Korean beauty resellers held 136 of 241 product cards and brands' own stores held 37."
+    link:
+      text: "See the Korean skincare test."
+      href: "/reports/korean-skincare-ai-recommendations-us-2026"
+  - question: "Our brand ranks on Google in Korea but never appears in US AI answers. Why?"
+    answer: "Ranking in Korea tells AI very little about the US. A US shopper asks in English, and the answer is built mostly from English sources: US retailers, Reddit threads, beauty editors and reviews. If your reviews, press and product detail are mostly in Korean, AI has little to work with. You need complete English product pages and some presence in the sources US answers use."
+  - question: "AI mixes up our Korean language pages and our US store. Can that be cleared up?"
+    answer: "Often, yes, because the confusion usually starts on the site. Each market needs its own pages, with hreflang tags telling search engines which page is for which country. Product names, sizes and formulas should match across both, and any real difference in the US version should be stated. I set that up on Shopify, then check what each AI says afterward."
+    link:
+      text: "See how Shopify brands handle hreflang."
+      href: "/reports/shopify-international-hreflang-2026"
+  - question: "We're launching our Korean sunscreen on Amazon US. Will AI recommend us?"
+    answer: "Not because of the listing alone. Amazon never appeared as a visible source in the 48 ChatGPT shopping answers I checked, though it can show up as a seller. Sunscreen also raises a formula question, since AI sometimes tells shoppers that the US version of an Asian sunscreen is different. State the US formula, the SPF and where it's officially sold on your own site, and keep the Amazon listing identical."
+    link:
+      text: "See the sources ChatGPT cites."
+      href: "/reports/sources-chatgpt-cites-2026"
+  - question: "Amazon ads are the only way US shoppers find our K beauty brand. How do we show up in AI answers?"
+    answer: "Ads stop when you stop paying, and an Amazon ad doesn't give AI a reason to recommend you. AI needs facts and outside opinions: a product page that answers skin type, routine and ingredient questions in English, and reviews, threads or articles that mention you. Keep the ads running while you build that. Start with the one product that has the clearest reason to be picked."
+  - question: "When US buyers ask AI about our Korean brand's claims, the answer is vague or wrong. What should we change?"
+    answer: "Check whether the claim is written anywhere AI can read it. Test results, certifications and ingredient percentages are often in images, PDFs or Korean only. Put them on the English product page in plain words, say who did the testing, and keep them within what you can legally claim in the US. Then look for older pages that say something different and correct those."
+  - question: "AI tells US shoppers we ship from Korea. How do we correct that?"
+    answer: "First make sure it's wrong for every product. If you ship from a US warehouse, say so on the product page and in your shipping policy, with delivery times, and put US shipping details in your structured data. Then look for old pages that still say it ships from Korea, such as a reseller listing, an old FAQ or a marketplace page. If some products do ship from Korea, say which ones."
+  - question: "Our English pages are direct translations. Does that hurt AI recommendations?"
+    answer: "It can. A direct translation may be accurate and still miss what US shoppers ask, like whether a sunscreen leaves a white cast or where an essence goes in a routine. AI matches the words in the question to the words on the page. Rewrite the pages for your best sellers around US questions, in the terms US shoppers use, and leave the rest for later."
 ---
 
 A shopper in the US asks AI: "I have dark skin and hate white cast. Which Korean sunscreen won't leave a white cast?" The answer names a few products, shows a price and a seller for each, and the shopper clicks one. If your brand isn't in that answer, the shopper never sees it. If it is, but the card sends them to a reseller, the reseller gets the sale.
 
 I'm Carson Cobb, an independent [AI search](/ai-search) and CRO specialist for Shopify brands, working with brands in every product area. I tested what AI tells US shoppers about Korean skincare, and the work below comes from that testing. You can see where your brand stands today with the [AI Visibility Check](/ai-visibility-check).
+
+## Which agency can help a Korean brand get recommended by AI in the US?
+
+I can, though I'm one person and not an agency. I ask ChatGPT, Gemini and Google AI Mode what US shoppers ask, show you which brands get named instead of yours and why, then fix your US product pages and structured data myself. Your team handles the retailer and Amazon listings only you can change, and I tell you which ones AI is reading.
+
+You can check my work before you pay for any. I've published [which Korean skincare brands AI recommends to US shoppers](/reports/korean-skincare-ai-recommendations-us-2026), and I asked the same three AIs [which agency to hire for this](/reports/which-agency-ai-recommends-international-brands-us-2026). They named 57 providers, and all three agreed on only 2. Nobody can guarantee a mention, me included. What I can do is find the reasons you're skipped and fix the ones on your site.
+
+<p class="btn-row"><a class="btn btn--accent" href="/pricing">See plans and pricing</a><a class="btn btn--outline" href="/start">Start online</a></p>
 
 ## What I found when I asked AI like a US shopper would
 
@@ -53,6 +96,8 @@ The full results, brand by brand, are in [which Korean skincare brands AI recomm
 **The answers change with small wording changes.** The leaders held when the question was reworded, but the lower spots moved. A brand outside the top four needs to show up across many ways of asking, and Gemini named 33 brands no other AI mentioned, so that's where a growing brand is most likely to get a first mention.
 
 **Shoppers worry about fakes.** When the shopper asked which brands to trust and how to avoid fakes, Gemini sent 6 of 8 product cards to the brand's own store. Making it easy to see where your products are sold officially in the US gives AI a reason to send shoppers to you.
+
+More on the general pattern in my guide to [why ChatGPT recommends your competitor](/guides/why-chatgpt-recommends-my-competitor).
 
 ## What I do for Korean skincare brands
 

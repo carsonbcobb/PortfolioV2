@@ -155,6 +155,11 @@
     "status": "301"
   },
   {
+    "source": "/activewear-brands/",
+    "target": "/activewear-brands",
+    "status": "301"
+  },
+  {
     "source": "/agencies/",
     "target": "/agencies",
     "status": "301"
