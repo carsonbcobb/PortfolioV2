@@ -5,7 +5,7 @@ slug: "/reports/how-chatgpt-chooses-products-2026"
 h1: "How ChatGPT chooses which products to recommend"
 answer: "ChatGPT chooses products mostly from what independent sources say, matched to the shopper's situation. In my November 2026 tests, it showed sources in 45 of 48 shopping answers, led by review and testing sites and magazines, and gave a specific reason for every pick. Clean product data decides whether it gets the facts right, not whether a brand is named."
 datePublished: 2026-11-17
-dateModified: 2026-11-28
+dateModified: 2026-12-06
 reportStores: 617
 faq:
   - question: "How does ChatGPT decide which products to recommend?"
@@ -19,6 +19,12 @@ faq:
 ---
 
 **By Carson Cobb. Research from November 4 to 17, 2026.**
+
+## How does ChatGPT decide which products to recommend?
+
+ChatGPT mostly goes by what independent sources say about a product, matched to the situation the shopper describes. In my tests it showed sources in 45 of 48 shopping answers, led by review and testing sites and magazines, and gave a specific reason for every pick. Clean product data helps it get your price and other facts right, but it didn't decide which brands got named.
+
+## How I measured it
 
 OpenAI doesn't publish how ChatGPT picks products. But you can measure what it does. Over two weeks I asked it 48 shopping questions across six product areas, repeated questions to see what stays the same, checked its facts against real product pages, and scanned 617 Shopify brand stores to see what the brands it names have in common. This is what decides the pick, in order of how much it seems to matter.
 

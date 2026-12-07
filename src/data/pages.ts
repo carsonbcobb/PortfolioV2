@@ -10,6 +10,8 @@ export interface ContentPageInfo {
   kind: PageKind;
   /** Short name for breadcrumbs, the footer and llms.txt */
   label: string;
+  /** The footer's link text, when it should say more than the label */
+  footerLabel?: string;
   /** One line summary for llms.txt */
   summary: string;
   /** Service and industry pages: the Service entry in the JSON-LD */
@@ -169,11 +171,24 @@ export const CONTENT_PAGES: ContentPageInfo[] = [
     slug: 'apparel-brands',
     kind: 'industry',
     label: 'Apparel brands',
-    summary: 'Getting apparel recommended by ChatGPT, Gemini and Google AI Mode for fit, fabric and sizing questions, then turning that traffic into orders.',
+    summary: 'Getting apparel and fashion recommended by ChatGPT, Gemini and Google AI Mode for fit, fabric and sizing questions, then turning that traffic into orders.',
     service: {
       name: 'AI search and CRO for apparel brands',
       serviceType: 'AI search and conversion optimization',
       audience: 'Apparel brands on Shopify',
+      offers: 'only',
+    },
+  },
+  {
+    slug: 'activewear-brands',
+    kind: 'industry',
+    label: 'Activewear brands',
+    footerLabel: 'AEO for activewear brands',
+    summary: 'AEO for activewear brands: getting leggings, sports bras and training gear recommended by ChatGPT, Gemini and Google AI Mode, then turning that traffic into orders.',
+    service: {
+      name: 'AI search and CRO for activewear brands',
+      serviceType: 'AI search and conversion optimization',
+      audience: 'Activewear brands on Shopify',
       offers: 'only',
     },
   },
@@ -186,8 +201,8 @@ export const CONTENT_PAGES: ContentPageInfo[] = [
   {
     slug: 'recharge-vs-skio-vs-loop',
     kind: 'guide',
-    label: 'Recharge vs Skio vs Loop',
-    summary: 'Real fees, features and migration support for Recharge, Skio and Loop, with Smartrr, Stay AI, Bold and Shopify Subscriptions.',
+    label: 'Recharge vs Skio vs Smartrr vs Loop',
+    summary: 'Real fees, features and migration support for Recharge, Skio, Smartrr and Loop, with Stay AI, Bold and Shopify Subscriptions.',
   },
   {
     slug: 'recharge-skio-acquisition',

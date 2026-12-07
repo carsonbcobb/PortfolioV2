@@ -1,10 +1,10 @@
 ---
-title: "AI Search (AEO and GEO) for Pet Brands | Carson Cobb"
-description: "AI search (AEO and GEO) for pet brands: AI named 10 of 41 Shopify pet brands in my tests, and Google AI Mode sent 34% of pet links to brand sites. What gets you named."
+title: "AI Search and AEO for Pet Brands | Carson Cobb"
+description: "AI search and AEO for pet brands: AI named 10 of 41 Shopify pet brands in my tests, and Google AI Mode sent 34% of pet links to brand sites. What gets you named."
 slug: "/pet-brands"
-h1: "AI search (AEO and GEO) for pet brands: get recommended by AI, then sold on your site"
-answer: "AI search for pet brands, also called AEO or GEO, means getting your pet products named when owners ask ChatGPT, Gemini and Google AI Mode what to buy. Carson Cobb is an independent AI search and CRO specialist for Shopify brands in every product area, pet brands among them. AI recommends pet products whose pages say which pet they are for, what is in them, how to feed or use them and how they fit. In his November 2026 check, Google AI Mode sent 34% of its pet links to brand websites and 20% to retailers."
-dateModified: 2026-12-01
+h1: "AI for pet brands: get recommended in AI search, then sold on your site"
+answer: "AI for pet brands now starts with the shopper: owners ask ChatGPT, Gemini and Google AI Mode what to buy, and AI search work, also called AEO or GEO, is how your products get named. Carson Cobb is an independent AI search and CRO specialist for Shopify brands in every product area, pet brands among them. AI recommends pet products whose pages say which pet they are for, what is in them, how to feed or use them and how they fit. In his November 2026 check, Google AI Mode sent 34% of its pet links to brand websites and 20% to retailers."
+dateModified: 2026-12-06
 faq:
   - question: "What is AI search (AEO and GEO) for pet brands?"
     answer: "AI search for pet brands, also called AEO (answer engine optimization) or GEO (generative engine optimization), is the work of getting your products named when pet owners ask AI tools like ChatGPT, Gemini and Google AI Mode what to buy. It means product pages that say which pet a product is for, what is in it and how it fits, product data AI can read, and a presence in the retailer, review and community sources AI cites for pets."
@@ -36,6 +36,11 @@ faq:
     link:
       text: "See the product page report."
       href: "/reports/do-product-pages-answer-ai-shopper-questions"
+  - question: "How is AI changing how people shop for pet products?"
+    answer: "Owners can now describe their own animal and get a few products back with a reason for each. In a 2026 Exploding Topics survey of 1,009 US consumers, 77.6% had used AI to shop in the past six months. That survey covers all shopping, not pet alone. In my November 2026 tests, AI named 10 of 41 Shopify pet brands, 24%, against 11% across all six product areas, and the three AIs agreed on only 17% of the pet brands named."
+    link:
+      text: "See which pet brands AI recommends."
+      href: "/reports/ai-search-pet-brands-2026"
 ---
 
 Pet owners ask AI about their own animal: "My dog has a sensitive stomach and I'm thinking about switching to fresh dog food, but it needs to be worth the price." Or: "My rescue dog panics during thunderstorms. I want a calming chew that actually helps before trying medication."
@@ -54,6 +59,14 @@ In November 2026 I asked ChatGPT, Gemini and Google AI Mode the questions pet ow
 - **Pages skip fit and use.** [Only 13% of pet product pages I checked explained how to use the product](/reports/do-product-pages-answer-ai-shopper-questions), and 20% had a size or fit guide, even though fit and use are what dog owners ask about.
 - **Some products are hard to match.** [20% of pet products I checked had no barcode on any variant](/reports/shopify-catalog-data-ai-shopping-2026), which makes it harder for Google to connect your product to the same product on retailer and review sites.
 - **AI gets ratings wrong.** ChatGPT, Gemini and Google AI Mode got a product's rating and review count right on all three for [only 7 of 22 products](/reports/what-ai-gets-wrong-about-products-2026).
+
+## AI for pet brands and pet retail
+
+Most talk about AI in pet retail is about tools for running the business. The bigger change is on the shopper's side. An owner describes their dog to an assistant and gets a short list, often before they've opened a store or a search page.
+
+Pet is also where retailers hold the most ground. They got [20% of Google AI Mode's links in pet answers](/reports/where-ai-sends-shoppers-2026), against 34% for brand websites. So a pet brand is up against other brands for the mention, and against retailers for the click. Your own page has to say more about the product than the retailer listing does: which pet it's for, how much to give, how it fits.
+
+The good news is that pet brands get in more often than most. If yours isn't one of them yet, start with [why ChatGPT recommends your competitor](/guides/why-chatgpt-recommends-my-competitor).
 
 ## What AI looks for on your product pages
 

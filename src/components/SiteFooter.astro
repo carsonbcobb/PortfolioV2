@@ -4,7 +4,10 @@ import { EMAIL, LINKEDIN_URL, REFERRAL, CHECK_PATH, BIO_SENTENCE } from '../data
 import { CONTENT_PAGES } from '../data/pages';
 
 const year = new Date().getFullYear();
-const link = (slug: string) => ({ href: `/${slug}`, label: CONTENT_PAGES.find((p) => p.slug === slug)!.label });
+const link = (slug: string) => {
+  const p = CONTENT_PAGES.find((x) => x.slug === slug)!;
+  return { href: `/${slug}`, label: p.footerLabel ?? p.label };
+};
 
 const columns = [
   {

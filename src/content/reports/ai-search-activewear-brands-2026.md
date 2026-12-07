@@ -4,7 +4,7 @@ description: "60 answers to 20 real activewear questions. Lululemon showed up in
 slug: "/reports/ai-search-activewear-brands-2026"
 h1: "Which Activewear Brands ChatGPT, Gemini and Google AI Mode Recommend (2026)"
 datePublished: 2026-12-01
-dateModified: 2026-12-01
+dateModified: 2026-12-06
 dataFiles:
   - path: "/data/reports/ai-search-activewear-brands-2026/activewear_answers.csv"
     name: "activewear_answers.csv"
@@ -30,13 +30,15 @@ faq:
   - question: "What is AEO for activewear brands?"
     answer: "AEO (answer engine optimization) is the work of getting your products named when shoppers ask AI tools like ChatGPT, Gemini and Google AI Mode what to buy. For activewear it mostly comes down to fit, fabric and use case: making those facts readable on your product pages and in the sources each AI trusts, then making sure the shoppers AI sends actually buy."
     link:
-      text: "Here is how I approach it for apparel and activewear brands."
-      href: "/apparel-brands"
+      text: "Here is how I approach AEO for activewear brands."
+      href: "/activewear-brands"
   - question: "Can a smaller activewear brand get recommended over Lululemon?"
     answer: "For broad questions, rarely. For specific ones, yes. In this test brands like Superfit Hero, SHEFIT, Janji and Ten Thousand were recommended next to the big names when the question matched what they do best."
 ---
 
 **By Carson Cobb. Data collected December 1, 2026.**
+
+If you run one of these brands, or compete with them, here is what it takes to get named: [AEO for activewear brands](/activewear-brands).
 
 ## Key findings
 
@@ -44,7 +46,7 @@ faq:
 - **Eight brands took most of the space.** At least one of Lululemon, Nike, Alo, Vuori, Athleta, Gymshark, Under Armour or adidas appeared in 50 of 60 answers (83%).
 - **Below the top, every AI has its own list.** AI named 124 different brands, and 77 of them (62%) appeared in only one AI. Gemini alone named 36 brands nobody else did.
 - **Specific questions open the door.** Smaller brands like Superfit Hero, SHEFIT, Panache, Janji, Tracksmith, Ten Thousand and Girlfriend Collective got in through specific questions about plus size, sports bras, cold weather running, men's training shorts and sustainability.
-- **Activewear brands keep the sale.** 58% of the 283 product cards AI showed linked to the brand's own store. (In our Japanese skincare test, the figure was 18%.)
+- **Activewear brands keep the sale.** 58% of the 283 product cards AI showed linked to the brand's own store. (In my Japanese skincare test, the figure was 18%.)
 - **ChatGPT ran an ad under 19 of 20 answers.** Fabletics and On each bought 5 placements. Fabletics was named in ChatGPT's answers only twice.
 - **Brand questions get competitor ads.** When a shopper asked "are alo yoga leggings worth the money", the ad under ChatGPT's answer was for Rhoback leggings.
 
@@ -155,9 +157,9 @@ Full ad data across 71 ChatGPT answers is in [ChatGPT ads in shopping answers](/
 4. **Protect your brand name questions.** If a shopper asks ChatGPT about your brand, a competitor can buy the ad under that answer. The best defense is an answer that already describes you correctly and completely.
 5. **Make sure AI shoppers convert.** You keep the sale 58% of the time in this category, so the product page AI sends people to has to close it.
 
-Want to know where your brand stands? [Check which brands AI names for your products](/ai-visibility-check), see [how Close the Gap works](/close-the-gap), or read about [AEO for apparel and activewear brands](/apparel-brands).
+Want to know where your brand stands? [Check which brands AI names for your products](/ai-visibility-check), see [how Close the Gap works](/close-the-gap), or read about [AEO for activewear brands](/activewear-brands).
 
-## How we ran this test
+## How I ran this test
 
 - **Questions:** 20 activewear questions written the way US shoppers ask them, from "what are the best activewear brands right now" to "best tennis skirt with shorts underneath".
 - **AIs:** Google AI Mode (US English, signed in), Gemini (signed in, default model) and ChatGPT (logged out, default model). Each question in a fresh conversation.
@@ -180,5 +182,6 @@ Free to use with a link to this page.
 - [ChatGPT Ads in Shopping Answers: What 71 Answers Show (December 2026)](/reports/chatgpt-ads-shopping-answers-2026)
 - [ChatGPT, Gemini and Google AI Mode don't recommend the same brands](/reports/chatgpt-gemini-ai-mode-brand-overlap-2026)
 - [How many brands does AI recommend in a shopping answer?](/reports/how-many-brands-ai-recommends-2026)
-- [AEO for apparel and activewear brands](/apparel-brands)
+- [AEO for activewear brands](/activewear-brands)
+- [AEO for apparel and fashion brands](/apparel-brands)
 - [AI search optimization for Shopify brands](/ai-search)

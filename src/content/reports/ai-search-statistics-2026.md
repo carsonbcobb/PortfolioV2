@@ -1,11 +1,11 @@
 ---
-title: "AI Search Statistics 2026: Shopping, Traffic and Brands"
+title: "AI Search Statistics 2026: 50+ Data Points on AI Shopping and Traffic"
 description: "77.6% of US shoppers used AI to shop, AI traffic to retail converted 90% better and ChatGPT names a median of 4 brands. 2026 AI search stats, sourced."
 slug: "/reports/ai-search-statistics-2026"
 h1: "AI search statistics for ecommerce, 2026"
 answer: "AI is now part of how most US shoppers buy. 77.6% of US consumers used AI to shop in the past six months, AI traffic to US retail sites converted 90% better than other traffic in September 2026, and Google AI Mode passed 1 billion monthly users. But AI recommends very few brands: ChatGPT names a median of about 4 per shopping answer, and in my latest test four Korean skincare brands appeared in 93% of answers. Below are the most useful AI search statistics for ecommerce brands in 2026, with sources, plus my own research."
 datePublished: 2026-11-06
-dateModified: 2026-11-28
+dateModified: 2026-12-06
 reportStores: 94
 faq:
   - question: "How much retail traffic comes from AI in 2026?"
@@ -19,6 +19,8 @@ faq:
   - question: "How many brands does AI recommend per answer?"
     answer: "Few. In my November 2026 tests of 48 buyer questions, the median answer named 4 brands on ChatGPT and 5 on both Gemini and Google AI Mode. Only 23% of the brands named came from all three."
 ---
+
+**Updated December 2026.**
 
 A lot of what gets written about AI search is opinion. This page collects the numbers: what the big platforms and analytics companies have published about AI search and AI shopping in 2026, and what my own tests of ChatGPT, Gemini and Google AI Mode found. Every figure has a date and a source. I'll keep it updated.
 
@@ -35,12 +37,14 @@ A lot of what gets written about AI search is opinion. This page collects the nu
 
 Sources for each are linked in the sections below.
 
+<aside class="service-line" aria-label="What this means for your brand"><p><strong>If your Shopify brand isn't being named,</strong> this traffic is going to the few brands that are. Here's <a href="/guides/why-chatgpt-recommends-my-competitor">why ChatGPT recommends your competitor</a>, and <a href="/pricing">what it costs to have the gap found and fixed</a>.</p></aside>
+
 ## How many people use AI search?
 
 - **Google AI Mode passed 1 billion monthly users,** and the **Gemini app reached 950 million monthly users,** Alphabet said on its Q2 2026 earnings call in July 2026. ([MarketBeat](https://www.marketbeat.com/instant-alerts/alphabet-q2-earnings-call-highlights-2026-07-22/))
 - **ChatGPT had about 900 million weekly users and about 50 million paying subscribers** in early 2026, according to OpenAI's head of ChatGPT. ([ROIC](https://www.roic.ai/news/openais-chatgpt-surpasses-900-million-weekly-users-50-million-paying-subscribers-02-27-2026))
 
-## How do shoppers use AI?
+## AI shopping statistics 2026
 
 From a 2026 survey of 1,009 US consumers by Exploding Topics, a Semrush company ([Search Engine Land](https://searchengineland.com/new-data-77-use-ai-to-shop-nearly-1-in-3-wont-let-it-spend-475614)):
 
