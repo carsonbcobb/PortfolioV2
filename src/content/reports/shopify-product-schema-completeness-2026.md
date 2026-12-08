@@ -106,4 +106,4 @@ Filling these fields from your catalog, variant by variant, is part of my [Shopi
 
 Related: [How to name products for Google and AI](/reports/naming-products-for-google-and-ai), [Shopify product data for AI shopping](/reports/shopify-catalog-data-ai-shopping-2026), [What AI gets wrong about products](/reports/what-ai-gets-wrong-about-products-2026).
 
-No store is named in this report. [Run the AI Visibility Check](/ai-visibility-check) to see what AI reads from your product pages.
+No store is named in this report. [Get your gap report](/ai-visibility-check) to see what AI reads from your product pages.

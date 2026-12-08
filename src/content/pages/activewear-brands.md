@@ -24,7 +24,7 @@ faq:
   - question: "How do I get my leggings recommended by ChatGPT?"
     answer: "Give it facts it can match to the question. If a shopper asks for leggings that don't go see through when they squat, the product page has to say so in words, along with the fabric, the inseam options, the compression and who they fit. Then the same facts need to show up in reviews and in the articles ChatGPT reads. The first step is seeing which of your products AI names today."
     link:
-      text: "Run the AI Visibility Check."
+      text: "Get your gap report."
       href: "/ai-visibility-check"
   - question: "Where does AI send activewear shoppers to buy?"
     answer: "Often to the brand. 58% of the 283 product cards AI showed in my activewear test linked to the brand's own store: 66% in ChatGPT, 65% in Google AI Mode and 54% in Gemini. So the product page AI sends people to has to close the sale."
@@ -42,7 +42,7 @@ Activewear shoppers tell AI what went wrong with the last pair: "What are the be
 
 The AI answers with a few brands and a reason for each. If your product isn't one of them, that shopper never sees your site. If it is, they arrive expecting leggings that hold up in a squat, and your product page has to confirm it fast.
 
-I'm Carson Cobb, an independent [AI search](/ai-search) and CRO specialist for Shopify brands, working with brands in every product area. I look at how AI answers the questions your buyers ask, category by category, then make the store turn those visitors into orders. You can see where you stand today with the [AI Visibility Check](/ai-visibility-check).
+I'm Carson Cobb, an independent [AI search](/ai-search) and CRO specialist for Shopify brands, working with brands in every product area. I look at how AI answers the questions your buyers ask, category by category, then make the store turn those visitors into orders. You can see where you stand today with the [gap report](/ai-visibility-check).
 
 ## What activewear shoppers ask AI
 

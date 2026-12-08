@@ -38,7 +38,7 @@ function rehypeExternalLinks() {
   return walk;
 }
 
-// Guides end with a line linking the AI Visibility Check. That link becomes the standard accent
+// Guides end with a line linking the gap report. That link becomes the standard accent
 // button on its own line, after the closing paragraph. (Reports get the ReportCta card instead.)
 const CHECK_HREF = '/ai-visibility-check';
 function rehypeReportCta() {
@@ -93,7 +93,7 @@ function rehypeReportCta() {
 // replaces them, with a question that only leads into one. Any other sentence in the same paragraph
 // ("No store is named in this report.") stays.
 const SERVICE_LINK = /^\/(ai-search|ai-visibility-check|close-the-gap|full-store-audit)(?:[?#]|$)/;
-const CTA_ANCHOR = /^(Close the Gap|Full Store Audit|AI Visibility Check|Run the AI Visibility Check)$/;
+const CTA_ANCHOR = /^(Close the Gap|Full Store Audit|gap report|Get your gap report)$/;
 const METHOD_HEADING = /^(How this was (done|compiled)|About these numbers|Method)$/;
 const isReportFile = (path = '') =>
   (/[\\/]content[\\/]reports[\\/]/.test(path) && !/[\\/]index\.md$/.test(path)) ||

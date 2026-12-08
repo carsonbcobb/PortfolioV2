@@ -13,7 +13,7 @@ faq:
   - question: "Which product area is most ready for AI search?"
     answer: "It depends on the measure. Apparel stores had the best structured data, supplements stores the most testing and how to use content, and pet stores published the most. Pet stores were also the most often named by AI in my tests."
   - question: "How do I compare my store with these benchmarks?"
-    answer: "Check your homepage and a top product page source for the items in the table, and compare with your product area's column. The AI Visibility Check on my site gives a quick first look."
+    answer: "Check your homepage and a top product page source for the items in the table, and compare with your product area's column. The gap report on my site gives a quick first look."
 ---
 
 **By Carson Cobb. Data collected November 16 and 17, 2026.**
@@ -69,7 +69,7 @@ Shares for GTIN, policies and ProductGroup are of product pages with Product str
 
 The access layer is solved for almost everyone, thanks to Shopify's defaults. The differences are in product data and content. Every area has a weak spot: beauty on identifiers and variants, food and drink on structured data and policies, apparel on publishing and duplicate Product blocks, supplements on proof that never reaches the data. Each area's report goes deeper: [supplements](/reports/ai-search-supplement-brands-2026), [beauty](/reports/ai-search-beauty-brands-2026), [food and drink](/reports/ai-search-food-beverage-brands-2026), [pet](/reports/ai-search-pet-brands-2026), [home](/reports/ai-search-home-brands-2026), [apparel](/reports/ai-search-apparel-brands-2026).
 
-Benchmarking your store against these numbers is part of [Close the Gap](/close-the-gap). The [AI Visibility Check](/ai-visibility-check) is a quick first look.
+Benchmarking your store against these numbers is part of [Close the Gap](/close-the-gap). The [gap report](/ai-visibility-check) is a quick first look.
 
 ## How this was done
 

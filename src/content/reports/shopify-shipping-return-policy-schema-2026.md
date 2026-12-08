@@ -59,7 +59,7 @@ My earlier [return policy benchmarks](/reports/shopify-store-benchmarks-2026#ret
 3. **Add shippingDetails to product offers** if delivery times or costs vary by product.
 4. **Keep every source the same.** The policy page, the product page text, Merchant Center and the structured data should all say the same window and cost.
 
-Making your policies readable to AI is part of [Close the Gap](/close-the-gap). The [AI Visibility Check](/ai-visibility-check) is a quick first look.
+Making your policies readable to AI is part of [Close the Gap](/close-the-gap). The [gap report](/ai-visibility-check) is a quick first look.
 
 ## How this was done
 

@@ -1,6 +1,6 @@
 ---
 // The call to action on research reports and the /reports hub. Two variants, picked per report with the
-// `cta` frontmatter field: "ai" (the default) leads with the AI Visibility Check, "cro" with the Close the Gap plans.
+// `cta` frontmatter field: "ai" (the default) leads with the gap report, "cro" with the Close the Gap plans.
 // The compact size sits after "The short version": one line and the primary button. The full size ends the report.
 // Every link carries data-from="report-{slug}" (not a ?from= parameter, which made Google crawl a new URL per report).
 // Clicks fire the GA4 event report_cta_click, and SiteHead passes the source on to the next page (see SiteHead).
@@ -23,7 +23,7 @@ const { variant = 'ai', size = 'full', slug, position, headline, body, from: fro
 
 const COPY = structuredClone({
   ai: {
-    eyebrow: 'AI Visibility Check',
+    eyebrow: 'Gap report',
     headline: 'Is AI recommending your competitor instead of you?',
     body: 'See who ChatGPT recommends for products like yours, and how often it picks you.',
     primary: { label: 'Get your gap report', href: '/ai-visibility-check' },

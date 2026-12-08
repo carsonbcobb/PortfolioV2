@@ -60,7 +60,7 @@ More on the pattern across all six areas in [what AI named Shopify brands have i
 
 For how I turn findings like these into work for a brand, see [AEO for supplement brands](/supplement-brands).
 
-Finding where AI names your brand, and why it skips you, is part of [Close the Gap](/close-the-gap). The [AI Visibility Check](/ai-visibility-check) is a quick first look.
+Finding where AI names your brand, and why it skips you, is part of [Close the Gap](/close-the-gap). The [gap report](/ai-visibility-check) is a quick first look.
 
 ## How this was done
 

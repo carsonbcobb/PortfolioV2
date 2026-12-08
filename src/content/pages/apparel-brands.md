@@ -9,7 +9,7 @@ faq:
   - question: "How do I get my apparel brand recommended by ChatGPT?"
     answer: "ChatGPT recommends clothing it can match to the shopper's question: the fit, the fabric, the body type, the climate, the occasion. That comes from product pages that state those facts in words, structured data that carries them for every variant, and the fit reviewers and real wearers AI already reads. It works category by category, so the first step is seeing which of your products AI names today and who it names instead."
     link:
-      text: "Run the AI Visibility Check."
+      text: "Get your gap report."
       href: "/ai-visibility-check"
   - question: "Why don't AI tools recommend more apparel brands?"
     answer: "Apparel questions are about fit and durability, which AI answers from reviews and testers as much as from product data. In my November 2026 research, apparel stores had the best structured data of any area, but only 6 of 96 apparel stores were named, 6%, against 11% across all six product areas."
@@ -37,7 +37,7 @@ Apparel shoppers describe the fit before they ever see a brand: "Breathable line
 
 The AI answers with a few products and a reason for each. If your product isn't one of them, that shopper never sees your site. If it is, they arrive expecting the exact fit and fabric AI described, and your product page has to confirm it fast.
 
-I'm Carson Cobb, an independent [AI search](/ai-search) and CRO specialist for Shopify brands, working with brands in every product area. I look at how AI answers the questions your buyers ask, category by category, then make the store turn those visitors into orders. You can see where you stand today with the [AI Visibility Check](/ai-visibility-check).
+I'm Carson Cobb, an independent [AI search](/ai-search) and CRO specialist for Shopify brands, working with brands in every product area. I look at how AI answers the questions your buyers ask, category by category, then make the store turn those visitors into orders. You can see where you stand today with the [gap report](/ai-visibility-check).
 
 ## What I found when I tested products like yours
 
@@ -65,7 +65,7 @@ What I do for apparel brands:
 
 ## If you sell activewear
 
-Activewear is its own contest. Lululemon appeared in 35 of 60 answers in [my activewear test](/reports/ai-search-activewear-brands-2026), and smaller brands got in through specific questions about support, body type and sport. I cover what that takes on its own page: [AEO for activewear brands](/activewear-brands).
+Activewear is its own contest. Lululemon appeared in 35 of 60 answers in [my activewear test](/reports/ai-search-activewear-brands-2026), and smaller brands got in through specific questions about support, body type and sport. I cover what that takes on its own page: [activewear brands](/activewear-brands).
 
 ## What AI looks for on your product pages
 

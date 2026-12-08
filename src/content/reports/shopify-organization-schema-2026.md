@@ -72,7 +72,7 @@ Who's behind the brand matters on the page as well as in the code. See [how many
 4. **Add a founding date and a contact point.** They're small, and almost nobody has them.
 5. **Validate.** One broken bracket means none of the block is read.
 
-Fixing what AI can read about your brand is part of [Close the Gap](/close-the-gap). The [AI Visibility Check](/ai-visibility-check) is a quick first look.
+Fixing what AI can read about your brand is part of [Close the Gap](/close-the-gap). The [gap report](/ai-visibility-check) is a quick first look.
 
 ## How this was done
 

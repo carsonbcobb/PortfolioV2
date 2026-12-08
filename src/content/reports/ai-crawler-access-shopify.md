@@ -105,4 +105,4 @@ Crawler access is the first check. What AI reads once it gets in is covered on m
 - **Crawler roles:** from OpenAI's crawler documentation and Vercel's "The rise of the AI crawler" (December 2024).
 - **November 17, 2026 update:** 617 Shopify brand stores, my full dataset of 620 minus client stores and one store that blocked automated reads, scanned November 16 and 17, 2026.
 
-No store is named in this report. [Run the AI Visibility Check](/ai-visibility-check) to see whether AI can read your product pages.
+No store is named in this report. [Get your gap report](/ai-visibility-check) to see whether AI can read your product pages.

@@ -70,7 +70,7 @@ That's why I test many question variations, not one. I covered how much wording 
 3. **Track which questions you're in, not a single score.**
 4. **Go after the questions you're closest to.** Where you're named by one engine, find what the source behind it says, and earn the same coverage elsewhere.
 
-Testing where AI names you is part of [Close the Gap](/close-the-gap). The [AI Visibility Check](/ai-visibility-check) is a quick first look.
+Testing where AI names you is part of [Close the Gap](/close-the-gap). The [gap report](/ai-visibility-check) is a quick first look.
 
 For a newer category test, see [which activewear brands AI recommends](/reports/ai-search-activewear-brands-2026), where eight big brands appeared in 50 of 60 answers.
 

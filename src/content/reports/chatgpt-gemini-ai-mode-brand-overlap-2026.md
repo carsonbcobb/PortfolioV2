@@ -145,7 +145,7 @@ Different inputs produce different shortlists. A brand that is well covered by e
 
 If the brands named by all three are always your competitors, my guide on [why ChatGPT recommends your competitor](/guides/why-chatgpt-recommends-my-competitor) covers the usual reasons. Getting into that shared core on each AI is what my [AI search optimization for Shopify brands](/ai-search) is built around.
 
-If you want to see where your products stand on all three, that's what [Close the Gap](/close-the-gap) covers. Or start with the [AI Visibility Check](/ai-visibility-check).
+If you want to see where your products stand on all three, that's what [Close the Gap](/close-the-gap) covers. Or start with the [gap report](/ai-visibility-check).
 
 The same split shows up in newer tests. In [activewear](/reports/ai-search-activewear-brands-2026), 77 of the 124 brands named (62%) appeared in only one AI.
 
