@@ -3,24 +3,27 @@
 // description, the included list (every bullet, however many), and Start now (/start?offer=<id>). Close the Gap
 // cards add "Get your gap report first"; AI Shelf Report cards add "See a sample report" (each plan's own sample PDF).
 // Used on /close-the-gap, /pricing, /ai-shelf-report, /ai-search and the industry pages.
-import { CHECK_PATH, GAP_FIRST_LABEL, REPORT, isReportPlan, type Plan } from '../data/site';
+import { CHECK_PATH, GAP_FIRST_LABEL, REPORT, hoursLine, isReportPlan, type Plan } from '../data/site';
 
 interface Props {
   size: Plan;
   /** Hide the buttons */
   noButtons?: boolean;
   id?: string;
+  /** No badge and no dark card, where another plan is the recommended one */
+  plain?: boolean;
 }
 
-const { size: z, noButtons = false, id } = Astro.props;
+const { size: z, noButtons = false, id, plain = false } = Astro.props;
+const featured = z.featured && !plain;
 const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
 const report = isReportPlan(z);
 ---
 
-<div class:list={['card', 'plan', { 'plan--featured': z.featured }]} id={id}>
-  {z.label && <span class="plan__badge">{z.label}</span>}
+<div class:list={['card', 'plan', { 'plan--featured': featured }]} id={id}>
+  {z.label && !plain && <span class="plan__badge">{z.label}</span>}
   <div class="plan__head">
-    <span class:list={['tag', { 'tag--dim': z.featured }]}>{z.fit}</span>
+    <span class:list={['tag', { 'tag--dim': featured }]}>{z.fit}</span>
     <h3 class="h3">{z.name}</h3>
     <div class="plan__price">
       {usd(z.monthly)}<span>/month</span>
@@ -33,6 +36,7 @@ const report = isReportPlan(z);
         </p>
       )
     }
+    {z.hours && <p class="plan__commit">{hoursLine(z)}</p>}
     <p class="plan__summary"><strong>{z.tagline}</strong></p>
     <p class="plan__summary">{z.desc}</p>
   </div>
@@ -49,7 +53,7 @@ const report = isReportPlan(z);
   {
     !noButtons && (
       <div class="plan__foot">
-        <a href={`/start?offer=${z.key}`} data-track="start_now" class:list={['btn', z.featured ? 'btn--accent' : 'btn--outline']}>
+        <a href={`/start?offer=${z.key}`} data-track="start_now" class:list={['btn', featured ? 'btn--accent' : 'btn--outline']}>
           Start now
         </a>
         {report ? (
@@ -57,7 +61,7 @@ const report = isReportPlan(z);
             {REPORT.sampleCardLabel}
           </a>
         ) : (
-          <a href={CHECK_PATH} data-track="visibility_check" class:list={['btn', 'btn--small', z.featured ? 'btn--ghost-dark' : 'btn--outline']}>
+          <a href={CHECK_PATH} data-track="visibility_check" class:list={['btn', 'btn--small', featured ? 'btn--ghost-dark' : 'btn--outline']}>
             {GAP_FIRST_LABEL}
           </a>
         )}

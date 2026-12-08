@@ -4,21 +4,20 @@
 // is treated as missing, and the button falls back to an email to carson@carsoncobb.com instead.
 //
 // In Stripe, set each link's "After payment" redirect to:
-//   Focus links:             https://www.carsoncobb.com/welcome?offer=focus
-//   Full links:              https://www.carsoncobb.com/welcome?offer=full
+//   Fix the Leaks:           https://www.carsoncobb.com/welcome?offer=fix-the-leaks
+//   Boost Sales:             https://www.carsoncobb.com/welcome?offer=boost-sales
+//   Maximize Sales:          https://www.carsoncobb.com/welcome?offer=maximize-sales
 //   Full Store Audit link:   https://www.carsoncobb.com/welcome?offer=full-store-audit
 //   AI Shelf Report:         https://www.carsoncobb.com/welcome?offer=ai-shelf-report
 //   AI Shelf Report + Fixes: https://www.carsoncobb.com/welcome?offer=ai-shelf-report-fixes
-//   Focus, 6 categories:                   https://www.carsoncobb.com/welcome?offer=focus-6
 //   AI Shelf Report, 6 categories:         https://www.carsoncobb.com/welcome?offer=ai-shelf-report-6
 //   AI Shelf Report + Fixes, 6 categories: https://www.carsoncobb.com/welcome?offer=ai-shelf-report-fixes-6
 
 export const PAYMENT_LINKS = {
-  // Close the Gap: Focus
-  focus: 'https://buy.stripe.com/eVq5kC22C1jvaWH7iaawo0a', // $2,500/month, month to month
-
-  // Close the Gap: Full
-  full: 'https://buy.stripe.com/00waEWbDc6DP6Grbyqawo09', // $5,000/month, month to month
+  // Close the Gap, three plans, month to month
+  fixTheLeaks: 'https://buy.stripe.com/7sYdR8dLkaU5gh16e6awo0k', // $1,500/month
+  boostSales: 'https://buy.stripe.com/eVq5kC22C1jvaWH7iaawo0a', // $2,500/month
+  maximizeSales: 'https://buy.stripe.com/00waEWbDc6DP6Grbyqawo09', // $5,000/month
 
   // Full Store Audit
   fullStoreAudit: 'https://buy.stripe.com/6oU9AS6iS8LX6Gr5a2awo08', // $1,997 one time
@@ -32,7 +31,6 @@ export const PAYMENT_LINKS = {
   // The 6 category versions.
   aiShelfReport6: 'https://buy.stripe.com/5kQ5kC5eO2nzc0LcCuawo0h', // $1,250/month, month to month
   aiShelfReportFixes6: 'https://buy.stripe.com/4gM4gy36GbY9d4P9qiawo0j', // $1,500/month, month to month
-  focus6: 'https://buy.stripe.com/8x26oG7mW6DPe8T5a2awo0f', // $3,500/month, month to month
 } as const;
 
 // The email subject while a link is still a placeholder. Offers not listed here use "Start <offer name>".
@@ -41,7 +39,13 @@ const FALLBACK_SUBJECTS: Partial<Record<keyof typeof PAYMENT_LINKS, string>> = {
   aiShelfReportFixes: 'Starting the AI Shelf Report + Fixes',
   aiShelfReport6: 'Starting the AI Shelf Report, 6 categories',
   aiShelfReportFixes6: 'Starting the AI Shelf Report + Fixes, 6 categories',
-  focus6: 'Starting Close the Gap: Focus, 6 categories',
+};
+
+// Retired offer keys that are still in emails and messages already sent, and the plan each one opens now.
+// Used by /start and /welcome. Both pages also accept the key with "close-the-gap-" in front.
+export const OFFER_ALIASES: Record<string, string> = {
+  focus: 'boost-sales',
+  full: 'maximize-sales',
 };
 
 export type PaymentKey = keyof typeof PAYMENT_LINKS;

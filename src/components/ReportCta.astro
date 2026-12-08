@@ -1,6 +1,6 @@
 ---
 // The call to action on research reports and the /reports hub. Two variants, picked per report with the
-// `cta` frontmatter field: "ai" (the default) leads with the AI Visibility Check, "cro" with the Full Store Audit.
+// `cta` frontmatter field: "ai" (the default) leads with the AI Visibility Check, "cro" with the Close the Gap plans.
 // The compact size sits after "The short version": one line and the primary button. The full size ends the report.
 // Every link carries data-from="report-{slug}" (not a ?from= parameter, which made Google crawl a new URL per report).
 // Clicks fire the GA4 event report_cta_click, and SiteHead passes the source on to the next page (see SiteHead).
@@ -26,15 +26,15 @@ const COPY = structuredClone({
     eyebrow: 'AI Visibility Check',
     headline: 'Is AI recommending your competitor instead of you?',
     body: 'See who ChatGPT recommends for products like yours, and how often it picks you.',
-    primary: { label: 'Run the AI Visibility Check', href: '/ai-visibility-check' },
-    secondary: { label: 'Or see the Close the Gap program', href: '/close-the-gap' },
+    primary: { label: 'Get your gap report', href: '/ai-visibility-check' },
+    secondary: { label: 'See the plans', href: '/pricing' },
   },
   cro: {
-    eyebrow: 'Full Store Audit',
-    headline: 'Find the leaks costing your store sales',
-    body: 'Every page on mobile and desktop, your cart, checkout, email flows and analytics, with every fix ranked by impact. Back to you in 2 business days.',
-    primary: { label: 'Get the Full Store Audit', href: '/full-store-audit' },
-    secondary: { label: 'Or run the AI Visibility Check', href: '/ai-visibility-check' },
+    eyebrow: 'Close the Gap',
+    headline: 'Find and fix the leaks costing your store sales',
+    body: 'Every month I find where shoppers drop off and fix it myself: product pages, the cart, offers, mobile and speed, plus what stops AI from recommending you.',
+    primary: { label: 'See the plans', href: '/pricing' },
+    secondary: { label: 'Get your gap report', href: '/ai-visibility-check' },
   },
 }[variant]);
 if (headline) COPY.headline = headline;

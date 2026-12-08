@@ -1,5 +1,5 @@
 ---
-// "Which plan fits": all four monthly plans side by side (Report, Report + Fixes, Focus, Full), on
+// "Which plan fits": all five monthly plans side by side (the three Close the Gap plans, then the AI Shelf Report plans), on
 // /close-the-gap and /pricing. On phones the row labels stay put and the table scrolls inside its box.
 import { SIZE_COMPARE, ALL_PLANS } from '../data/site';
 ---
@@ -11,7 +11,7 @@ import { SIZE_COMPARE, ALL_PLANS } from '../data/site';
       <thead>
         <tr>
           <th scope="col"><span class="visually-hidden">What you get</span></th>
-          {ALL_PLANS.map((p) => <th scope="col">{p.name}</th>)}
+          {ALL_PLANS.map((p) => <th scope="col">{p.name.replace('Close the Gap: ', '')}</th>)}
         </tr>
       </thead>
       <tbody>
@@ -47,7 +47,7 @@ import { SIZE_COMPARE, ALL_PLANS } from '../data/site';
   }
   table {
     width: 100%;
-    min-width: 760px;
+    min-width: 960px;
     border-collapse: separate;
     border-spacing: 0;
     font-size: 15px;
@@ -82,7 +82,7 @@ import { SIZE_COMPARE, ALL_PLANS } from '../data/site';
     min-width: 160px;
     border-right: 1px solid var(--line);
   }
-  /* + Fixes, the recommended plan, is shaded. */
+  /* Boost Sales, the recommended plan, is shaded. */
   td:nth-child(3),
   thead th:nth-child(3) {
     background: var(--sand);
@@ -94,7 +94,7 @@ import { SIZE_COMPARE, ALL_PLANS } from '../data/site';
   }
   @media (max-width: 520px) {
     table {
-      min-width: 640px;
+      min-width: 820px;
     }
     th,
     td {

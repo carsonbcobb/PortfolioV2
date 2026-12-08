@@ -237,10 +237,10 @@ export const articlesFor = (destination: string) =>
     .filter(([, key]) => GROUPS[key].destination === destination)
     .map(([slug]) => slug);
 
-const CHECK = { label: 'See the AI Shelf Report', href: '/ai-shelf-report' };
-// The general AI search group's link goes to the AI Shelf Report; the product area groups keep their own page.
+const PLANS = { label: 'See the plans', href: '/pricing' };
+// The general AI search group's link goes to the plans; the product area groups keep their own page.
 const workWith = (g: Group) =>
-  g.destination === '/ai-search' ? { label: 'See the AI Shelf Report', href: '/ai-shelf-report' } : { label: g.linkLabel ?? `See how I work with ${g.audience}`, href: g.destination };
+  g.destination === '/ai-search' ? PLANS : { label: g.linkLabel ?? `See how I work with ${g.audience}`, href: g.destination };
 
 /** Block A: the short line near the top. */
 export function blockA(key: GroupKey) {
@@ -261,7 +261,7 @@ export function blockA(key: GroupKey) {
       link: { label: 'See how I work', href: g.destination },
     };
   return {
-    text: `I'm Carson Cobb. I help ${g.audience} get recommended by ChatGPT, Gemini and Google AI Mode, then make sure the shoppers they send actually buy on your store.`,
+    text: `I'm Carson Cobb. I help ${g.audience} turn more of their visitors into buyers, and get their products recommended by ChatGPT, Gemini and Google AI Mode.`,
     link: workWith(g),
   };
 }
@@ -273,16 +273,16 @@ export function blockB(key: GroupKey) {
     return {
       title: 'Want more of your shoppers to buy?',
       body: 'This research comes from the same work I do every month for the Shopify brands I work with: finding what stops shoppers from buying, fixing it on the site myself, and testing what lifts conversion. I also make sure your products get recommended by ChatGPT, Gemini and Google AI Mode, since those shoppers convert well above the rest.',
-      primary: { label: 'See how I work', href: g.destination },
-      secondary: CHECK,
+      primary: PLANS,
+      secondary: { label: 'See how I work', href: g.destination },
     };
   return {
-    title: 'Want your brand to be the one AI recommends?',
+    title: 'Want to be the brand AI recommends, and the store that gets the sale?',
     body:
       key === 'korean'
         ? "This research comes from the same testing I run every week for the brands I work with. When US shoppers ask AI which Korean skincare to buy, a few brands take almost every answer, and most of the product links send shoppers to retailers instead of the brand's own store. I work on both: getting your brand named, and getting that sale on your site."
         : 'This research comes from the same testing I run every week for the brands I work with. I check what ChatGPT, Gemini and Google AI Mode recommend when real shoppers ask about what you sell, fix what they get wrong about your products, and make sure the shoppers they send buy on your site.',
-    primary: workWith(g),
-    secondary: CHECK,
+    primary: PLANS,
+    secondary: g.destination === '/ai-search' ? { label: 'See how I do AI search', href: g.destination } : workWith(g),
   };
 }

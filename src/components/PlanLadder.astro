@@ -1,64 +1,81 @@
 ---
-// Every monthly plan, in the order the offer is sold: the AI Shelf Report plans first (Report, then + Fixes,
-// marked Recommended), the sample links, then "Want me to make the fixes for you?" and the Close the Gap cards
-// (Focus, then Full), then the upgrade line. Used on /pricing, /close-the-gap and, with compact, on the homepage,
-// /ai-search and the industry pages (through PriceSummary).
+// The monthly plans in the order they're sold: the three Close the Gap cards (Boost Sales marked Recommended) and
+// the hours fine print. The full version (/pricing) then shows the AI Shelf Report plans as a smaller section.
+// The compact version (the homepage, /close-the-gap, the service and industry pages) ends on one line about the report.
 import SizeCard from './SizeCard.astro';
-import { PROGRAM, PROGRAM_SIZES, REPORT, REPORT_PLANS } from '../data/site';
+import { HOURS_ANSWER, PROGRAM_SIZES, REPORT, REPORT_PLANS, UPGRADE_CREDIT } from '../data/site';
 
 interface Props {
-  /** The short version: no sample links, no upgrade line */
   compact?: boolean;
 }
 const { compact = false } = Astro.props;
+const from = `$${REPORT_PLANS[0].monthly.toLocaleString('en-US')}`;
 ---
 
-<div class="grid grid--320 plans ladder__plans" id="ai-shelf-report">
-  {REPORT_PLANS.map((z) => <SizeCard size={z} id={compact ? undefined : z.key} />)}
+<div class="grid grid--three plans ladder__plans">
+  {PROGRAM_SIZES.map((z) => <SizeCard size={z} id={compact ? undefined : z.key} />)}
 </div>
+<p class="lock__terms plans__note">{HOURS_ANSWER}</p>
 {
-  !compact && (
-    <div class="btn-row">
-      <a href={REPORT.sample} target="_blank" rel="noopener" data-sample="sample" data-track="sample_report" class="btn btn--outline btn--small">
-        {REPORT.sampleLabel}
-      </a>
-      <a href={REPORT.sampleFixes} target="_blank" rel="noopener" data-sample="sample-fixes" data-track="sample_report" class="btn btn--outline btn--small">
-        {REPORT.sampleFixesLabel}
-      </a>
-      <a href={REPORT.path} class="btn btn--outline btn--small">{REPORT.moreLabel}</a>
+  compact ? (
+    <p class="ladder__teaser">
+      {REPORT.teaser} <a href={REPORT.path}>The weekly AI Shelf Report</a> starts at {from} a month.
+    </p>
+  ) : (
+    <div class="ladder__report stack" id="ai-shelf-report-plans">
+      <div class="head">
+        <h3 class="h3">{REPORT.sectionTitle}</h3>
+        <p class="lede">{REPORT.sectionIntro}</p>
+      </div>
+      <div class="grid grid--320 plans">
+        {REPORT_PLANS.map((z) => <SizeCard size={z} id={z.key} plain />)}
+      </div>
+      <div class="btn-row">
+        <a href={REPORT.sampleFixes} target="_blank" rel="noopener" data-sample="sample-fixes" data-track="sample_report" class="btn btn--outline btn--small">
+          {REPORT.sampleFixesLabel}
+        </a>
+        <a href={REPORT.path} class="btn btn--outline btn--small">{REPORT.moreLabel}</a>
+      </div>
+      <p class="lock__terms plans__note">{UPGRADE_CREDIT}</p>
     </div>
   )
 }
-<div class="ladder__ctg stack" id={compact ? undefined : 'close-the-gap-plans'}>
-  <div class="head">
-    <h3 class="h3">{REPORT.ctgDivider}</h3>
-    <p class="lede">{REPORT.ctgDividerText}</p>
-  </div>
-  <div class="grid grid--320 plans">
-    {PROGRAM_SIZES.map((z) => <SizeCard size={z} id={compact ? undefined : z.key} />)}
-  </div>
-  <p class="lock__terms plans__note">{PROGRAM.plansNote}</p>
-</div>
-{!compact && <p class="lock__terms plans__note">{PROGRAM.upgrade}</p>}
 
 <style>
   .ladder__plans {
     padding-top: 14px;
   }
-  .ladder__ctg {
+  .ladder__teaser {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--body);
+  }
+  .ladder__teaser a {
+    font-weight: 600;
+    color: var(--accent-text);
+    text-underline-offset: 3px;
+  }
+  .ladder__report {
     padding: 32px;
     border: 1px solid var(--line);
     border-radius: 20px;
     background: var(--sand);
   }
-  :global(.section--sand) .ladder__ctg {
+  :global(.section--sand) .ladder__report {
     background: #fff;
   }
-  .ladder__ctg :global(.card) {
+  .ladder__report :global(.card) {
     background: #fff;
+  }
+  @media (max-width: 1023px) {
+    .ladder__plans {
+      grid-template-columns: minmax(0, 560px);
+      row-gap: 32px;
+    }
   }
   @media (max-width: 720px) {
-    .ladder__ctg {
+    .ladder__report {
       padding: 20px 16px;
     }
   }

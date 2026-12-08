@@ -1,6 +1,6 @@
 ---
 // Footer for every page: link columns, then the contact and trademark line.
-import { EMAIL, LINKEDIN_URL, REFERRAL, CHECK_PATH, BIO_SENTENCE } from '../data/site';
+import { EMAIL, LINKEDIN_URL, REFERRAL, CHECK_PATH, NAV_CTA, CHECK_ALT_LABEL, BIO_SENTENCE } from '../data/site';
 import { CONTENT_PAGES } from '../data/pages';
 
 const year = new Date().getFullYear();
@@ -13,28 +13,28 @@ const columns = [
   {
     title: 'Services',
     links: [
-      { href: '/ai-shelf-report', label: 'AI Shelf Report' },
       { href: '/close-the-gap', label: 'Close the Gap' },
-      { href: '/full-store-audit', label: 'Full Store Audit' },
-      { href: '/ai-search', label: 'AI search optimization' },
-      { href: '/ai-search-international-brands', label: 'International brands in the US' },
-      { href: '/shopify-conversion-optimization', label: 'Conversion optimization' },
-      { href: '/shopify-structured-data', label: 'Shopify structured data' },
       { href: '/pricing', label: 'Pricing' },
+      { href: '/shopify-conversion-optimization', label: 'Conversion optimization' },
+      { href: '/ai-search', label: 'AI search optimization' },
+      { href: '/ai-shelf-report', label: 'AI Shelf Report' },
+      { href: '/full-store-audit', label: 'Full Store Audit' },
+      { href: '/shopify-structured-data', label: 'Shopify structured data' },
+      { href: '/ai-search-international-brands', label: 'International brands in the US' },
     ],
   },
   {
     title: 'By product area',
     links: [
       ...CONTENT_PAGES.filter((p) => p.kind === 'industry').map((p) => link(p.slug)),
-      { href: '/ai-search', label: 'Every other product area' },
+      { href: '/shopify-conversion-optimization', label: 'Every other product area' },
     ],
   },
   {
     title: 'Resources',
     links: [
-      { href: '/ai-shelf-report', label: 'See the AI Shelf Report' },
-      { href: CHECK_PATH, label: 'Or run the AI Visibility Check' },
+      { href: NAV_CTA.href, label: NAV_CTA.label },
+      { href: CHECK_PATH, label: CHECK_ALT_LABEL },
       { href: '/reports', label: 'Reports' },
       { href: '/guides', label: 'Guides' },
       { href: '/reports/chatgpt-gemini-ai-mode-brand-overlap-2026', label: 'ChatGPT vs Gemini vs AI Mode' },
