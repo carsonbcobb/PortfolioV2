@@ -1,18 +1,18 @@
 ---
 title: "How Much Does AI Search Optimization Cost for Shopify?"
-description: "My real prices: the AI Shelf Report from $750 a month, Close the Gap at $2,500 on Focus or $5,000 on Full, and a $1,997 Full Store Audit. What drives the price and what each level gets."
+description: "My prices: Close the Gap at $1,500, $2,500 or $5,000 a month, and the AI Shelf Report from $750. What drives the price and what each level gets."
 slug: "/guides/ai-search-optimization-cost-shopify"
 h1: "How much does AI search optimization cost for a Shopify brand?"
-answer: "AI search optimization for a Shopify brand costs what the scope demands: catalog size, how many competitors you're up against, and how much conversion and outside work is included. As a reference, my weekly AI Shelf Report is $750 a month, or $1,000 with a fix list, my Close the Gap program is $2,500 a month on Focus and $5,000 a month on Full, month to month, and the Full Store Audit is $1,997 one time."
+answer: "AI search optimization for a Shopify brand costs what the scope demands: catalog size, how many competitors you're up against, and how much conversion and outside work is included. As a reference, my Close the Gap plans, where I do the AI search and conversion work myself, are $1,500, $2,500 and $5,000 a month, month to month. My weekly AI Shelf Report is $750 a month, or $1,000 with a fix list."
 datePublished: 2026-11-09
-dateModified: 2026-11-28
+dateModified: 2026-12-07
 faq:
   - question: "How much does AI search optimization cost for a Shopify store?"
-    answer: "It depends on catalog size and who does the work. As a reference, my weekly AI Shelf Report is $750 a month, or $1,000 with a fix list your team applies. Close the Gap, where I do the work, is $2,500 a month on Focus, covering up to 3 product categories, or $5,000 a month on Full, covering up to 6, with new comparison and gift pages, conversion work and AI revenue reporting added. Agencies that also run outreach to the review sites and articles AI cites usually charge the most."
+    answer: "It depends on catalog size and who does the work. As a reference, Close the Gap, where I do the AI search and conversion work myself, is $1,500 a month for Fix the Leaks, $2,500 for Boost Sales and $5,000 for Maximize Sales. My weekly AI Shelf Report is $750 a month, or $1,000 with a fix list your team applies. Agencies that also run outreach to the review sites and articles AI cites usually charge the most."
   - question: "What drives the price of AI search work?"
     answer: "Three things: how many active products need their pages and product data fixed, whether off site work is included, and how many buyer questions and AI tools are tracked each month."
   - question: "Is AI search optimization worth it for a small Shopify brand?"
-    answer: "It's worth it once a brand has steady sales and products people compare before buying. I work with brands doing about $50,000 a month and up. For newer brands, basic product page and product data fixes are enough to start, and the gap report shows where you stand."
+    answer: "It's worth it once a brand has steady sales and products people compare before buying. My monthly plans start at brands doing about $25,000 a month. For newer brands, basic product page and product data fixes are enough to start, and the gap report shows where you stand."
   - question: "Can I do AI search optimization myself?"
     answer: "Some of it. Filling barcodes and product types, writing fuller product descriptions and checking your Agentic sales channel settings are all doable in house. Tracking buyer questions across several AIs, fixing product data in theme code and off site outreach are where most brands bring in help."
 ---
@@ -35,14 +35,15 @@ Across the market, AI search work is sold three ways:
 - **One time builds.** A project that fixes the store: product data, product pages for top sellers, crawler access, and conversion on the pages AI sends people to. The store improves, but nobody is watching whether AI's answers change.
 - **Monthly programs.** Tracking, new fixes as answers shift, and off site outreach, month after month.
 
-Here's how I sell it: four monthly plans, all month to month. The AI Shelf Report plans are the measurement and the fix list. Close the Gap is the work done for you.
+Here's how I sell it: five monthly plans, all month to month. Close the Gap is three plans where I do the work, on conversion as well as AI search. The AI Shelf Report plans are the weekly picture and the fix list.
 
-- **[Close the Gap](/close-the-gap): Full, $5,000 a month,** covers up to 6 product categories: everything in Focus, plus new comparison, alternatives and gift pages every month, conversion work on the pages AI sends shoppers to, and a monthly AI revenue report.
-- **Close the Gap: Focus, $2,500 a month,** covers up to 3 product categories, or up to 6 for $3,500 a month: I get you named for your core questions, with fixes on your site made by me, monthly content and a weekly report.
+- **[Close the Gap: Fix the Leaks](/close-the-gap), $1,500 a month.** Up to 12 hours of my work a month. I find and fix your biggest conversion leaks, and the product data that stops AI from recommending you.
+- **[Close the Gap: Boost Sales](/close-the-gap), $2,500 a month.** Up to 20 hours. Everything in Fix the Leaks, plus A/B tests, content that gets you recommended for your core shopper questions, and the weekly AI Shelf Report.
+- **[Close the Gap: Maximize Sales](/close-the-gap), $5,000 a month.** Up to 40 hours. Everything in Boost Sales, plus development, subscriptions, email flows, new landing pages, continuous testing and a monthly revenue report.
 - **[AI Shelf Report](/ai-shelf-report) + Fixes, $1,000 a month,** covers up to 3 product categories, or up to 6 for $1,500 a month: the weekly AI Shelf Report, plus a fix list your team can apply straight away.
-- **AI Shelf Report, $750 a month,** covers up to 3 product categories, or up to 6 for $1,250 a month: every week, where you stand in ChatGPT, Gemini and Google AI Mode against your competitors, what changed and what AI gets wrong.
+- **AI Shelf Report, $750 a month,** covers up to 3 product categories, or up to 6 for $1,250 a month: where you rank against your competitors in ChatGPT, Gemini and Google AI Mode every week, why the brands ahead get picked, and what AI gets wrong.
 
-One product category? Every plan covers your whole store. Every price is on the [pricing page](/pricing). To see where you stand first, the [gap report](/ai-visibility-check) takes about a minute, no login.
+Close the Gap covers your whole store, however many categories you sell. Every price is on the [pricing page](/pricing). To see where you stand first, the [gap report](/ai-visibility-check) takes about a minute, no login.
 
 ## What cheap offers usually leave out
 

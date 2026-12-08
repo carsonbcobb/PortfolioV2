@@ -1,6 +1,6 @@
 ---
 title: "Shopify Conversion Rate Optimization | Carson Cobb"
-description: "Conversion rate optimization for Shopify brands, built for high intent AI traffic and everyone else. Rebuilt pages average a 2.1x conversion lift."
+description: "I find and fix what stops your Shopify visitors from buying, every month, and get your products recommended by AI. Rebuilt pages average a 2.1x conversion lift."
 slug: "/shopify-conversion-optimization"
 h1: "Conversion rate optimization for Shopify brands"
 faq:
@@ -15,7 +15,7 @@ faq:
   - question: "How long before I see results?"
     answer: "Fixes to speed and product pages usually show up in conversion within the first few weeks, because every visitor sees them right away. Testing builds on that over the following months."
   - question: "How do we get started?"
-    answer: "Most brands start with the $1,997 Full Store Audit, where I review every page on mobile and desktop, cart and checkout, email flows, analytics and subscriptions, then rank every fix by what it's worth. It's delivered within 2 business days of getting store access. You can start online, no call needed."
+    answer: "With a Close the Gap plan. Fix the Leaks is $1,500 a month and goes after your biggest conversion leaks. Boost Sales is $2,500 and adds A/B tests and AI search work. Maximize Sales is $5,000 and covers the whole store. They run month to month, you start online, and work starts the day after payment."
 ---
 <!-- The page layout lives in src/pages/shopify-conversion-optimization.astro. Only these sections render from here,
 as collapsed "Read more" disclosures, found by their headings. -->

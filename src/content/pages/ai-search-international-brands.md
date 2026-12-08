@@ -3,7 +3,7 @@ title: "AI Search for International Brands Selling in the US | Carson Cobb"
 description: "For brands from Korea, Japan, Europe, the UK, Australia and beyond: get named when US shoppers ask ChatGPT, Gemini and Google AI Mode, and fix the outdated listings AI repeats."
 slug: "/ai-search-international-brands"
 h1: "Get your international brand recommended by AI to US shoppers"
-answer: "I'm Carson Cobb, an independent AI search and CRO specialist for Shopify brands. I help brands from outside the US get named when American shoppers ask ChatGPT, Gemini and Google AI Mode what to buy: I fix your US product pages and structured data myself, work with your team to correct retailer and distributor listings, and go after the US sources each AI cites."
+answer: "I'm Carson Cobb, an independent Shopify CRO and AI search specialist. I help brands from outside the US get named when American shoppers ask ChatGPT, Gemini and Google AI Mode what to buy: I fix your US product pages and structured data myself, work with your team to correct retailer and distributor listings, and go after the US sources each AI cites."
 faq:
   - question: "Which agency can help an international brand get recommended by ChatGPT in the US?"
     answer: "Look for someone who tests the exact questions US shoppers ask in ChatGPT, Gemini and Google AI Mode, shows you who gets named instead of you, and fixes your product pages, structured data and listings rather than only reporting on them. When I asked the three AIs this question, they named 57 different providers and agreed on almost none, so the AI's own list is a weak guide. This is the work I do for international brands selling into the US."
