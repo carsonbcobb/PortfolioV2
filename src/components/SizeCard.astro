@@ -49,6 +49,14 @@ const report = isReportPlan(z);
         </li>
       ))
     }
+    {
+      z.more && (
+        <li>
+          <span aria-hidden="true">→</span>
+          {z.more}
+        </li>
+      )
+    }
   </ul>
   {
     !noButtons && (

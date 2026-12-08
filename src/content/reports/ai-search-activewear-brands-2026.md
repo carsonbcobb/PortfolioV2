@@ -30,7 +30,7 @@ faq:
   - question: "What is AEO for activewear brands?"
     answer: "AEO (answer engine optimization) is the work of getting your products named when shoppers ask AI tools like ChatGPT, Gemini and Google AI Mode what to buy. For activewear it mostly comes down to fit, fabric and use case: making those facts readable on your product pages and in the sources each AI trusts, then making sure the shoppers AI sends actually buy."
     link:
-      text: "Here is how I approach AEO for activewear brands."
+      text: "Here is how I work with activewear brands."
       href: "/activewear-brands"
   - question: "Can a smaller activewear brand get recommended over Lululemon?"
     answer: "For broad questions, rarely. For specific ones, yes. In this test brands like Superfit Hero, SHEFIT, Janji and Ten Thousand were recommended next to the big names when the question matched what they do best."
@@ -38,7 +38,7 @@ faq:
 
 **By Carson Cobb. Data collected December 1, 2026.**
 
-If you run one of these brands, or compete with them, here is what it takes to get named: [AEO for activewear brands](/activewear-brands).
+If you run one of these brands, or compete with them, here is what it takes to get named: [how I work with activewear brands](/activewear-brands).
 
 ## Key findings
 
@@ -157,7 +157,7 @@ Full ad data across 71 ChatGPT answers is in [ChatGPT ads in shopping answers](/
 4. **Protect your brand name questions.** If a shopper asks ChatGPT about your brand, a competitor can buy the ad under that answer. The best defense is an answer that already describes you correctly and completely.
 5. **Make sure AI shoppers convert.** You keep the sale 58% of the time in this category, so the product page AI sends people to has to close it.
 
-Want to know where your brand stands? [Check which brands AI names for your products](/ai-visibility-check), see [how Close the Gap works](/close-the-gap), or read about [AEO for activewear brands](/activewear-brands).
+Want to know where your brand stands? [Check which brands AI names for your products](/ai-visibility-check), see [how Close the Gap works](/close-the-gap), or read about [how I work with activewear brands](/activewear-brands).
 
 ## How I ran this test
 
@@ -182,6 +182,6 @@ Free to use with a link to this page.
 - [ChatGPT Ads in Shopping Answers: What 71 Answers Show (December 2026)](/reports/chatgpt-ads-shopping-answers-2026)
 - [ChatGPT, Gemini and Google AI Mode don't recommend the same brands](/reports/chatgpt-gemini-ai-mode-brand-overlap-2026)
 - [How many brands does AI recommend in a shopping answer?](/reports/how-many-brands-ai-recommends-2026)
-- [AEO for activewear brands](/activewear-brands)
+- [Activewear brands](/activewear-brands)
 - [AEO for apparel and fashion brands](/apparel-brands)
 - [AI search optimization for Shopify brands](/ai-search)

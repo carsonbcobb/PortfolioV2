@@ -61,7 +61,7 @@ Most ChatGPT statistics pages repeat each other's numbers without dates. This on
 
 ChatGPT has become a place where people decide what to buy, then buy wherever they're comfortable. OpenAI's own March 2026 shift toward discovery and merchant checkout fits that. For a brand, the job is to be in the short list, which is a median of four names, and to have the landing page confirm what the answer said.
 
-Finding out where ChatGPT names you is part of [Close the Gap](/close-the-gap). The [AI Visibility Check](/ai-visibility-check) is a quick first look.
+Finding out where ChatGPT names you is part of [Close the Gap](/close-the-gap). The [gap report](/ai-visibility-check) is a quick first look.
 
 ChatGPT now shows ads in many shopping answers. In my [test of ChatGPT ads in shopping answers](/reports/chatgpt-ads-shopping-answers-2026), 65 of 71 answers carried an ad, and in 62 of those the advertiser wasn't named in the answer itself.
 

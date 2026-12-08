@@ -1,4 +1,4 @@
-// End to end tests for the AI Visibility Check worker.
+// End to end tests for the gap report worker.
 // Starts the mock OpenAI server and `wrangler dev` (local mode, local KV) itself.
 // Crawler and readiness checks hit the real stores; OpenAI calls hit the mock.
 //
@@ -109,7 +109,7 @@ async function check(body, ip = IP_A) {
   return { status: res.status, headers: res.headers, text, lines, json, ms };
 }
 
-const form = (url) => ({ url, competitor: "Northvale", revenue: "150k_plus", name: "Test Person", email: "test@example.com", token: "XXXX.DUMMY.TOKEN.XXXX" });
+const form = (url) => ({ url, competitor: "Northvale", revenue: "200k_plus", name: "Test Person", email: "test@example.com", token: "XXXX.DUMMY.TOKEN.XXXX" });
 const done = (r) => r.lines.find((l) => l.type === "done");
 const mock = (p, body) =>
   fetch(`http://127.0.0.1:${MOCK_PORT}${p}`, { method: body ? "POST" : "GET", body: body && JSON.stringify(body) }).then((r) => r.json());
@@ -148,10 +148,11 @@ async function emailChecks() {
   const lead = (revenue) => ({ email: "pat@brand.com", name: "Pat Lee", revenue, source: null });
   const banned = /[–—]|\s-\s|\bfree\b|share of voice|intelligence|roadmap|answer first|AEO|\bcategory\b|intro call|book|20 minute|\bhours?\b/i;
   const link = "http://localhost:4321/ai-visibility-check?result=x&step=3";
-  for (const [rev, label, button] of [
-    ["under_50k", "Under $50K", "See the plans"],
-    ["50k_150k", "$50K to $150K", "See the plans"],
-    ["150k_plus", "$150K+", "See the plans"],
+  for (const [rev, label] of [
+    ["under_25k", "Under $25K"],
+    ["25k_75k", "$25K to $75K"],
+    ["75k_200k", "$75K to $200K"],
+    ["200k_plus", "$200K+"],
   ]) {
     const v = visitorEmail(report, lead(rev), link);
     const o = ownerEmail(report, lead(rev), { domain: report.domain, typed: "Northvale", cached: false, link });
@@ -160,13 +161,13 @@ async function emailChecks() {
     record(
       `Emails for ${label}`,
       o.subject === `Gap report: ${report.domain} vs Northvale (${label})` &&
-        v.text.includes(button) && v.html.includes(button) &&
-        (rev !== "under_50k" ? v.text.includes("Your gap video is on its way") && v.text.includes("pat@brand.com") : v.text.includes("Fix the Leaks")) &&
+        v.text.includes("See the plans: ") && v.html.includes("See the plans") &&
+        !/video|business day/i.test(v.text + v.html + ownerText) &&
         ["Revenue range: " + label, "Name: Pat Lee", "Email: pat@brand.com", "Head to head: Northvale 2 of 3", "Full result: " + link].every((x) => o.text.includes(x)) &&
         !banned.test(v.text) && !banned.test(ownerText),
       `${o.subject} | ${v.subject}`,
     );
-    if (rev === "150k_plus") {
+    if (rev === "200k_plus") {
       fs.writeFileSync(path.join(out, "email-visitor.html"), v.html);
       fs.writeFileSync(path.join(out, "email-visitor.txt"), `Subject: ${v.subject}\n\n${v.text}\n`);
       fs.writeFileSync(path.join(out, "email-owner.html"), o.html);
@@ -284,14 +285,14 @@ async function main() {
       const saved = JSON.parse(text)?.report;
       record(
         `Saved result reopens with the visitor's competitor and no lead data ${domain}`,
-        res.status === 200 && saved?.headToHead?.name === s.competitor && !/test@example\.com|150k_plus|Test Person/.test(text),
+        res.status === 200 && saved?.headToHead?.name === s.competitor && !/test@example\.com|200k_plus|Test Person/.test(text),
         `${res.status}, ${saved?.headToHead?.name}`,
       );
     } else record(`Saved result reopens ${domain}`, false, "no result id on done line");
     const subjects = await ownerSubjects();
     record(
       `Owner email for every submission ${domain}`,
-      subjects.includes(`Gap report: ${domain} vs ${s.competitor} ($150K+)`),
+      subjects.includes(`Gap report: ${domain} vs ${s.competitor} ($200K+)`),
       subjects.at(-1),
     );
     fs.writeFileSync(path.join(out, `${domain}.ndjson`), r.text);
@@ -359,15 +360,15 @@ async function main() {
     const pub = await (await fetch(base + "/report?domain=allbirds.com", { headers: { origin: ORIGIN } })).json().catch(() => null);
     const h = pub?.report?.headToHead;
     record("Cached report keeps the most named competitor, not an earlier visitor's", h?.source === "top", JSON.stringify(h));
-    record("Cached report carries no lead data", !!pub && !/test@example\.com|150k_plus|Test Person|referrer/.test(JSON.stringify(pub)));
+    record("Cached report carries no lead data", !!pub && !/test@example\.com|200k_plus|Test Person|referrer/.test(JSON.stringify(pub)));
     const before = (await ownerSubjects()).length;
-    const k = await check({ ...form(STORES[0].url), competitor: "Kestrel & Co", revenue: "under_50k" }, IP_A);
+    const k = await check({ ...form(STORES[0].url), competitor: "Kestrel & Co", revenue: "under_25k" }, IP_A);
     const hk = k.lines[0]?.report?.headToHead;
     record("Cache hit counts a new competitor on the saved answers", k.lines[0]?.cached === true && hk?.source === "visitor" && hk.name === "Kestrel & Co" && hk.theirs === 2, JSON.stringify(hk));
     const after = await ownerSubjects();
     record(
       "Owner email fires on a cache hit",
-      after.length > before && after.at(-1) === "Gap report: allbirds.com vs Kestrel & Co (Under $50K)",
+      after.length > before && after.at(-1) === "Gap report: allbirds.com vs Kestrel & Co (Under $25K)",
       after.at(-1),
     );
     const u = await check({ ...form(STORES[0].url), competitor: "https://www.brooklinen.com/" }, IP_A);
@@ -387,7 +388,7 @@ async function main() {
       `${stopped?.reason}: ${stopped?.message} (mock calls ${stats.calls})`,
     );
     const subj = await ownerSubjects();
-    record("Owner email fires when the check stops", subj.at(-1) === "Gap report: example.com vs Northvale ($150K+)", subj.at(-1));
+    record("Owner email fires when the check stops", subj.at(-1) === "Gap report: example.com vs Northvale ($200K+)", subj.at(-1));
   }
 
   // One section failing (search calls return 500). IP A: check 3.
@@ -435,7 +436,7 @@ async function main() {
       JSON.stringify(r.json),
     );
     const subj = await ownerSubjects();
-    record("Owner email fires when checks are paused", subj.at(-1) === "Gap report: brooklinen.com vs Northvale ($150K+)", subj.at(-1));
+    record("Owner email fires when checks are paused", subj.at(-1) === "Gap report: brooklinen.com vs Northvale ($200K+)", subj.at(-1));
   }
   stop(w);
   await new Promise((r) => setTimeout(r, 1500));

@@ -53,4 +53,4 @@ What decides it:
 4. Fix duplicate or detached rating data from your review app.
 5. Track 20 to 40 buyer questions across ChatGPT, Gemini and Google AI Mode, and go after the sources that keep naming your competitors.
 
-Want to know where you stand? Run the [AI Visibility Check](/ai-visibility-check). If you want someone to handle steps 2 to 5, [here's how I work](/ai-search).
+Want to know where you stand? Get your [gap report](/ai-visibility-check). If you want someone to handle steps 2 to 5, [here's how I work](/ai-search).

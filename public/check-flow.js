@@ -19,7 +19,7 @@
   const FIRST_RESULT = 3;
   const LAST = 8;
   const TITLES = { 1: 'Your store', 2: 'Running your gap report', 3: 'Your gap', 4: 'AI visibility', 5: 'Brand accuracy', 6: 'Crawler access', 7: 'Site readiness', 8: 'Your next step' };
-  const REVENUES = ['under_50k', '50k_150k', '150k_plus'];
+  const REVENUES = ['under_25k', '25k_75k', '75k_200k', '200k_plus'];
 
   // Element helper: el('p', {class: 'x'}, 'text', child). Strings always become text nodes.
   const el = (tag, attrs, ...kids) => {
@@ -80,7 +80,7 @@
     domain: '',
     /** The visitor's top competitor, required: a website or a brand name. */
     rival: '',
-    /** under_50k, 50k_150k or 150k_plus. Empty when a saved report is opened without it. */
+    /** One of REVENUES. Empty when a saved report is opened without it. */
     revenue: '',
     name: '',
     email: '',
@@ -810,10 +810,8 @@
 
   // Step 8: the next step for the visitor's revenue range.
   const renderNext = () => {
-    const which = S.revenue === 'under_50k' ? 'under' : S.revenue ? 'fit' : 'none';
+    const which = S.revenue || 'none';
     $$('.next', flow).forEach((b) => (b.hidden = b.dataset.next !== which));
-    const e = $('#next-email');
-    if (e) e.textContent = S.email || 'you';
   };
 
   const renderReport = () => {

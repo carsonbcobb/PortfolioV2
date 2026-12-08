@@ -83,7 +83,7 @@ Then the story, the brand voice and the lifestyle copy. Nothing is lost for the 
 2. **Write from real questions.** Pull them from support tickets, reviews and post purchase surveys, not from keyword tools.
 3. **Put facts in text, not images.** Ingredient panels and size charts as images are invisible to most crawlers.
 4. **Mark up the FAQs you already have.** One structured data block per product page, matching the questions shown on the page.
-5. **Check what AI says now.** The [AI Visibility Check](/ai-visibility-check) shows how AI currently describes your products.
+5. **Check what AI says now.** The [gap report](/ai-visibility-check) shows how AI currently describes your products.
 
 Turning product facts into structured attributes AI can read is part of my [Shopify structured data](/shopify-structured-data) work.
 
@@ -93,4 +93,4 @@ Turning product facts into structured attributes AI can read is part of my [Shop
 - **Facts in descriptions:** 94 stores and 10,772 products, up to 250 products per store, checked for ingredient mentions, usage directions (how to use, directions, suggested use) and common certification terms. Text matching, so a mention counts whether it's detailed or brief.
 - **FAQ markup:** from the 94 store structured data scan described in the [AI Readiness Index](/reports/shopify-ai-readiness-index-2026). FAQ page share is from the 606 store dataset.
 
-No store is named in this report. [Run the AI Visibility Check](/ai-visibility-check).
+No store is named in this report. [Get your gap report](/ai-visibility-check).

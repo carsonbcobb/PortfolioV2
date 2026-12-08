@@ -7,7 +7,7 @@
 import HomeLayout from '../layouts/HomeLayout.astro';
 import SiteNav from '../components/SiteNav.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-import { CHECK_API_URL, TURNSTILE_SITE_KEY, CHECK_FAQS } from '../data/site';
+import { CHECK_API_URL, TURNSTILE_SITE_KEY, CHECK_FAQS, PROGRAM_SIZES, REPORT } from '../data/site';
 import { checkSchema } from '../data/schema';
 import '../styles/content.css';
 import '../styles/check.css';
@@ -59,6 +59,15 @@ const MATTERS = [
   { value: '29%', text: 'of Shopify stores publish duplicate product data.', href: '/reports/duplicate-product-schema-ai-visibility', go: 'Read the report →' },
 ];
 
+// Step 8: the Close the Gap plan for each revenue range on the form. Under $25K gets the AI Shelf Report.
+const NEXT_PLANS = (
+  [
+    ['25k_75k', 'fix-the-leaks'],
+    ['75k_200k', 'boost-sales'],
+    ['200k_plus', 'maximize-sales'],
+  ] as const
+).map(([range, key]) => ({ range, plan: PROGRAM_SIZES.find((p) => p.key === key)! }));
+
 const jsonLd = [checkSchema({ title, description, faqs: CHECK_FAQS })];
 ---
 
@@ -76,8 +85,7 @@ const jsonLd = [checkSchema({ title, description, faqs: CHECK_FAQS })];
           <h1 class="flow__h1" tabindex="-1">See who AI recommends instead of you.</h1>
           <p class="flow__sub">
             Enter your store and your top competitor. In about a minute you'll see how often ChatGPT recommends each of
-            you. For brands doing $50K a month or more, I'll follow up with a short video of your full gap and what it's
-            worth.
+            you.
           </p>
           {
             ready ? (
@@ -95,9 +103,10 @@ const jsonLd = [checkSchema({ title, description, faqs: CHECK_FAQS })];
                     <label for="store-revenue">Monthly revenue</label>
                     <select id="store-revenue" name="revenue" required>
                       <option value="" selected disabled>Choose a range</option>
-                      <option value="under_50k">Under $50K</option>
-                      <option value="50k_150k">$50K to $150K</option>
-                      <option value="150k_plus">$150K+</option>
+                      <option value="under_25k">Under $25K</option>
+                      <option value="25k_75k">$25K to $75K</option>
+                      <option value="75k_200k">$75K to $200K</option>
+                      <option value="200k_plus">$200K+</option>
                     </select>
                   </div>
                   <div class="gapform__field">
@@ -188,31 +197,30 @@ const jsonLd = [checkSchema({ title, description, faqs: CHECK_FAQS })];
         <div class="wrap flow__inner flow__inner--center">
           <div class="close__text">
             <p class="eyebrow">Your next step <span class="close__score" id="close-score"></span></p>
-            <div class="next" data-next="fit" hidden>
-              <h2 class="flow__h2" tabindex="-1">Your gap video is on its way.</h2>
+            <div class="next" data-next="under_25k" hidden>
+              <h2 class="flow__h2" tabindex="-1">Close the Gap starts at $25K a month in revenue.</h2>
               <p class="flow__body">
-                I'll email it to <strong class="next__email" id="next-email">you</strong> within 1 business day. It covers
-                how your top products compare with your competitors, roughly what the gap is worth each month, and the plan that
-                fits.
+                Until then, the weekly AI Shelf Report shows where you stand in AI, starting at $750 a month.
               </p>
               <div class="flow__actions">
-                <a class="btn btn--accent" href="/pricing" data-from="gap-report" data-track="see_plans">See the plans</a>
+                <a class="btn btn--accent" href={REPORT.path} data-from="gap-report" data-track="ai_shelf_report">See the AI Shelf Report</a>
+                <a class="btn btn--outline-dark" href="/pricing" data-from="gap-report" data-track="see_plans">Compare the plans</a>
               </div>
             </div>
-            <div class="next" data-next="under" hidden>
-              <h2 class="flow__h2" tabindex="-1">This is one of two places you lose sales.</h2>
-              <p class="flow__body">
-                The other is shoppers who land and leave without buying. Close the Gap: Fix the Leaks covers both. Every month
-                I find and fix your biggest conversion leaks, and what stops AI from recommending your products. It's $1,500 a
-                month, for brands doing about $25K to $75K a month.
-              </p>
-              <div class="flow__actions">
-                <a class="btn btn--accent" href="/pricing" data-from="gap-report" data-track="see_plans">See the plans</a>
-              </div>
-              <p class="flow__body next__alt">
-                Only want to see where you stand in AI? <a href="/ai-shelf-report" data-from="gap-report" data-track="ai_shelf_report">The AI Shelf Report</a> starts at $750 a month.
-              </p>
-            </div>
+            {
+              NEXT_PLANS.map(({ range, plan }) => (
+                <div class="next" data-next={range} hidden>
+                  <h2 class="flow__h2" tabindex="-1">{plan.name}</h2>
+                  <p class="flow__body">
+                    <strong>${plan.monthly.toLocaleString('en-US')} a month.</strong> {plan.tagline}
+                  </p>
+                  <div class="flow__actions">
+                    <a class="btn btn--accent" href={`/start?offer=${plan.key}`} data-from="gap-report" data-track="start_now">Start {plan.short}</a>
+                    <a class="btn btn--outline-dark" href="/pricing" data-from="gap-report" data-track="see_plans">Compare the plans</a>
+                  </div>
+                </div>
+              ))
+            }
             <div class="next" data-next="none" hidden>
               <h2 class="flow__h2" tabindex="-1">This is one run. Your buyers ask far more.</h2>
               <p class="flow__body">
@@ -221,7 +229,7 @@ const jsonLd = [checkSchema({ title, description, faqs: CHECK_FAQS })];
                 $25K a month and up.
               </p>
               <div class="flow__actions">
-                <a class="btn btn--accent" href="/pricing" data-from="gap-report" data-track="see_plans">See the plans</a>
+                <a class="btn btn--accent" href="/pricing" data-from="gap-report" data-track="see_plans">Compare the plans</a>
               </div>
             </div>
             <p class="flow__fine" id="sent-line"></p>
@@ -354,4 +362,4 @@ const jsonLd = [checkSchema({ title, description, faqs: CHECK_FAQS })];
   )
 }
 
-<script is:inline src="/check-flow.js" data-api={CHECK_API_URL} data-sitekey={TURNSTILE_SITE_KEY} defer></script>
+<script is:inline src="/check-flow.js?v=2" data-api={CHECK_API_URL} data-sitekey={TURNSTILE_SITE_KEY} defer></script>

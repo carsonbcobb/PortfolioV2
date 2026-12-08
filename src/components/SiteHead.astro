@@ -129,7 +129,7 @@ const ogImage = new URL(og.path, SITE_URL).href;
   } catch (err) {}
 </script>
 <script is:inline>
-  // First visit source for the AI Visibility Check: referrer, landing page and UTMs, saved once.
+  // First visit source for the gap report: referrer, landing page and UTMs, saved once.
   try {
     if (!localStorage.getItem('cc_src')) {
       var q = new URLSearchParams(location.search);

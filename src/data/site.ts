@@ -56,8 +56,8 @@ export const OG_BY_PATH: Record<string, OgImage> = {
     height: 627,
   },
   '/ai-visibility-check': {
-    path: '/og/og-check.png',
-    alt: 'AI Visibility Check. Does ChatGPT recommend your brand? Results in about a minute.',
+    path: '/og/og-gap-report.png',
+    alt: 'Gap report. Does ChatGPT recommend your brand? Results in about a minute.',
     width: 1200,
     height: 627,
   },
@@ -140,7 +140,7 @@ const publicFile = (p: string) => fs.existsSync(path.join(process.cwd(), 'public
 // Headshot: drop a photo at public/carson.jpg. Until then a neutral gray box is shown.
 export const HEADSHOT = publicFile('carson.jpg') ? '/carson.jpg' : null;
 
-// Every visibility button on the site goes to the AI Visibility Check.
+// Every visibility button on the site goes to the gap report.
 export const CHECK_PATH = '/ai-visibility-check';
 
 // Header nav on every page: real pages only, no same page anchors.
@@ -162,7 +162,7 @@ export const MENU_LINKS = [...NAV_LINKS, ...NAV_MORE];
 
 // Homepage
 
-export const HOME_STATS = [FACTS.stats.lift, FACTS.stats.stores, FACTS.stats.aiProjects, FACTS.stats.aiSites];
+export const HOME_STATS = [FACTS.stats.lift, FACTS.stats.stores, FACTS.stats.aiProjects];
 
 // Examples of product areas, never a specialty: Carson works with Shopify brands in every category.
 export const VERTICALS = ['Supplements', 'Skincare', 'Food', 'Apparel', 'Pet', 'Home', 'Travel', 'and every other product category'];
@@ -177,7 +177,7 @@ export const TOP_REPORTS = [
   'reports/who-chatgpt-recommends-2026',
   'reports/sources-chatgpt-cites-2026',
 ];
-export const HERO_PROOF = [stat('aiProjects'), stat('aiSites'), stat('stores')];
+export const HERO_PROOF = [stat('aiProjects'), stat('stores')];
 
 // "What gets a product recommended": the four things AI weighs, then the sale.
 export const RECOMMENDED = {
@@ -417,7 +417,7 @@ export const PROGRAM = {
   upgrade: UPGRADE_CREDIT,
   startSteps: [
     { title: 'Pick your plan', text: 'Start online. You see what happens next and the terms before you pay.' },
-    { title: 'Give me access', text: "Within 1 business day, I send a Shopify collaborator request and your kickoff email. I answer it with a recorded video of what I'm fixing first." },
+    { title: 'Give me access', text: "Within 1 business day, I send a Shopify collaborator request and your kickoff email. Once you reply, I send a recorded video of what I'm fixing first." },
     { title: 'I start on the biggest leaks', text: 'Work starts the day after payment. Your first recap comes after month 1: what shipped, what it changed and the hours used.' },
   ],
 };
@@ -436,6 +436,8 @@ export type Plan = {
   tagline: string;
   desc: string;
   items: string[];
+  /** The last bullet, for something that is not included and starts on another plan. It gets an arrow, not a check. */
+  more?: string;
   monthly: number;
   featured: boolean;
   label?: string;
@@ -472,6 +474,7 @@ export const PROGRAM_SIZES: Plan[] = [
       'A short monthly recap: what I shipped, what it changed, and the hours used',
       'Replies within 2 business days',
     ],
+    more: 'Want the weekly AI Shelf Report with competitor tracking too? That starts on Boost Sales.',
     monthly: LEAKS.price,
     hours: LEAKS.hours,
     featured: false,
@@ -523,7 +526,7 @@ export const REPORT = {
   name: 'AI Shelf Report',
   path: '/ai-shelf-report',
   sample: '/samples/ai-shelf-weekly-sample.pdf',
-  // The + Fixes sample: the same report plus the site readiness and schema audit and the 30 day fix list.
+  // The + Fixes sample: the same report plus the site readiness and schema audit and the weekly fix list.
   sampleFixes: '/samples/ai-shelf-report-fixes-sample.pdf',
   // The secondary section on /pricing, and the one line under the Close the Gap cards everywhere else.
   sectionTitle: 'Only want the weekly AI report?',
@@ -596,6 +599,7 @@ export const SIZE_COMPARE = {
     ['Conversion fixes: product pages, cart, offers, mobile and speed', 'The biggest leaks, every month', 'Yes', 'Yes', 'No', 'No'],
     ['A/B tests', 'No', 'On the pages that drive your revenue', 'A continuous program', 'No', 'No'],
     ['Product data and structured data fixes for AI', 'Done by me', 'Done by me', 'Done by me', 'No', 'Weekly fix list for your team'],
+    ['Weekly competitor tracking in all three AIs', 'No', 'Yes, the weekly AI Shelf Report', 'Yes, the weekly AI Shelf Report', 'Yes', 'Yes, plus the weekly fix list'],
     ['Content for your core shopper questions', 'No', 'Yes', 'Yes', 'No', 'No'],
     ['Comparison, alternatives, gift and "is it legit" pages', 'No', 'No', 'New pages every month', 'No', 'No'],
     ['Development, subscriptions, email flows and landing pages', 'No', 'No', 'Yes', 'No', 'No'],
@@ -607,7 +611,7 @@ export const SIZE_COMPARE = {
 };
 
 // The cancellation line, on /start and /welcome.
-export const SIZE_TERMS = 'Month to month. Cancel any time with 30 days notice.';
+export const SIZE_TERMS = 'Month to month. Cancel any time with 30 days written notice.';
 
 // The CRO offer: one time, on /pricing and its own page at /full-store-audit.
 export const FULL_AUDIT = {
@@ -871,7 +875,7 @@ export const WELCOME = {
   },
 };
 
-// The AI Visibility Check, as an offer on /pricing.
+// The gap report, as an offer on /pricing.
 export const CHECK_OFFER = {
   name: 'Gap report',
   summary: 'See how often ChatGPT recommends you and your top competitor, in about a minute.',
@@ -943,7 +947,7 @@ const DIFF_ANSWER =
   "How much of the store I take on. Fix the Leaks finds and fixes the biggest conversion leaks every month, and the product data that stops AI from recommending you. Boost Sales adds an ongoing roadmap with A/B tests, content that gets you recommended for your core shopper questions, and the weekly AI Shelf Report. Maximize Sales covers the whole store: development, subscriptions, email flows, new landing pages, continuous testing and a monthly revenue report.";
 const REPORT_DIFF_FAQ = {
   q: "What's the difference between Fix the Leaks and the AI Shelf Report + Fixes?",
-  a: 'Who does the work, and what it covers. With the AI Shelf Report + Fixes, your own team gets a weekly list of AI search fixes to apply. With Fix the Leaks, I do the work myself, and it covers conversion as well as what AI reads about your products.',
+  a: "Who does the work, and what you see each week. The AI Shelf Report + Fixes is a weekly report: where you rank against your competitors in ChatGPT, Gemini and Google AI Mode, what they're doing that you aren't, and the exact fixes, ready to paste into Claude, ChatGPT or Cursor or hand to your team. Your team makes the changes. With Fix the Leaks, I make the changes on your store myself every month, on conversion and on what AI reads about your products, but it doesn't include the weekly report or competitor tracking. Boost Sales includes both: I do the work, and you get the weekly AI Shelf Report.",
 };
 const MEASURE_ANSWER =
   "Tracked AI sales are a floor, not the total. Many shoppers who get a recommendation from AI type the site in directly or come back later, so their visit shows up as direct. So the monthly revenue report on Maximize Sales combines referral data from the AI tools, your post purchase survey, and signals like direct traffic rising while search falls, with those visitors converting well above the rest.";
@@ -1045,15 +1049,15 @@ export const PRICING_FAQS = [
 export const CHECK_FAQS = [
   {
     q: 'What happens after I submit?',
-    a: "The gap report reads your store, asks ChatGPT the questions a shopper would ask about products like yours, and counts how often it recommends you and your competitor. Your results open on the page in about a minute, and a copy goes to your email. If your store does $50K a month or more, I follow up within 1 business day with a short video of your full gap and what it's worth.",
+    a: "The gap report reads your store, asks ChatGPT the questions a shopper would ask about products like yours, and counts how often it recommends you and your competitor. Your results open on the page in about a minute, and a copy goes to your email.",
   },
   {
     q: 'Do I need a call?',
-    a: 'No. You get the video by email and can start straight from it.',
+    a: "No. Your results open on the page, and a copy goes to your email. When you're ready, you can start a plan online.",
   },
   {
     q: 'What do you do with my email?',
-    a: 'Send your report and video. No newsletter unless you ask.',
+    a: 'Send you your report. No newsletter unless you ask.',
   },
   {
     q: 'Does ChatGPT recommend my brand?',

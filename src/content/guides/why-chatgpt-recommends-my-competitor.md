@@ -52,7 +52,7 @@ To check properly:
 - **Check ChatGPT, Gemini and Google AI Mode.** They [agree less than you'd think](/reports/chatgpt-gemini-ai-mode-brand-overlap-2026): only 23% of the brands named came from all three. You can be invisible in ChatGPT and doing fine in AI Mode, or the reverse.
 - **Write down the sources each answer cites.** Those are the pages deciding who gets named.
 
-The fast way to do the first pass is the [AI Visibility Check](/ai-visibility-check): it shows how often ChatGPT recommends you against your top competitor, in about a minute.
+The fast way to do the first pass is the [gap report](/ai-visibility-check): it shows how often ChatGPT recommends you against your top competitor, in about a minute.
 
 ## What makes ChatGPT recommend one brand over another?
 

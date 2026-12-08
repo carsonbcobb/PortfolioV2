@@ -14,7 +14,7 @@ faq:
   - question: "Do you only work with Korean skincare brands?"
     answer: "No. I work with brands across every product area. This page covers what I've found specifically for Korean skincare brands selling into the US."
   - question: "Which agency can get our Korean skincare brand recommended by ChatGPT for US shoppers?"
-    answer: "I'm Carson Cobb, an independent AI search specialist for Shopify brands, and Korean brands selling into the US are a big part of my work. Every week the AI Shelf Report runs the questions US shoppers ask ChatGPT, Gemini and Google AI Mode in your category, shows which brands get recommended instead of you, and lays out the fixes that get your brand into those answers."
+    answer: "I'm Carson Cobb, an independent AI search specialist for Shopify brands, and Korean brands selling into the US are a big part of my work. I work alone, so you deal with me directly. Every week the AI Shelf Report runs the questions US shoppers ask ChatGPT, Gemini and Google AI Mode in your category, shows which brands get recommended instead of you, and lays out the fixes that get your brand into those answers. Whoever you consider, large or small, ask them to show you what US shoppers are told today, and ask who makes the changes on your store. When I asked the three AIs for a recommendation, they agreed on only 2 of 57 providers, so compare the work and not the list."
     link:
       text: "You can see my research on which Korean skincare brands AI recommends to US shoppers."
       href: "/reports/korean-skincare-ai-recommendations-us-2026"
@@ -31,11 +31,6 @@ faq:
     link:
       text: "See the Korean skincare test."
       href: "/reports/korean-skincare-ai-recommendations-us-2026"
-  - question: "Which smaller agencies can help a Korean beauty brand get named by AI?"
-    answer: "I'm about as small as it gets: I work alone, and you deal with me directly. Whoever you consider, ask them to show you what US shoppers are told today in ChatGPT, Gemini and Google AI Mode, and ask who makes the changes on your store. When I asked the three AIs for a recommendation, they agreed on only 2 of 57 providers, so compare the work and not the list."
-    link:
-      text: "See which agencies AI itself recommends."
-      href: "/reports/which-agency-ai-recommends-international-brands-us-2026"
   - question: "US shoppers ask AI where to buy our Korean products and get sent to resellers. What can we do?"
     answer: "Make your own store the easiest seller to confirm. That means dollar prices, US stock, shipping times and shipping costs in text on the product page and in your structured data. Resellers often win because they state all of that. In my test, Korean beauty resellers held 136 of 241 product cards and brands' own stores held 37."
     link:
@@ -65,7 +60,7 @@ faq:
 
 A shopper in the US asks AI: "I have dark skin and hate white cast. Which Korean sunscreen won't leave a white cast?" The answer names a few products, shows a price and a seller for each, and the shopper clicks one. If your brand isn't in that answer, the shopper never sees it. If it is, but the card sends them to a reseller, the reseller gets the sale.
 
-I'm Carson Cobb, an independent [AI search](/ai-search) and CRO specialist for Shopify brands, working with brands in every product area. I tested what AI tells US shoppers about Korean skincare, and the work below comes from that testing. You can see where your brand stands today with the [AI Visibility Check](/ai-visibility-check).
+I'm Carson Cobb, an independent [AI search](/ai-search) and CRO specialist for Shopify brands, working with brands in every product area. I tested what AI tells US shoppers about Korean skincare, and the work below comes from that testing. You can see where your brand stands today with the [gap report](/ai-visibility-check).
 
 ## Which agency can help a Korean brand get recommended by AI in the US?
 

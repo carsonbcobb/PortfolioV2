@@ -10,8 +10,6 @@ export interface ContentPageInfo {
   kind: PageKind;
   /** Short name for breadcrumbs, the footer and llms.txt */
   label: string;
-  /** The footer's link text, when it should say more than the label */
-  footerLabel?: string;
   /** One line summary for llms.txt */
   summary: string;
   /** Service and industry pages: the Service entry in the JSON-LD */
@@ -184,8 +182,7 @@ export const CONTENT_PAGES: ContentPageInfo[] = [
     slug: 'activewear-brands',
     kind: 'industry',
     label: 'Activewear brands',
-    footerLabel: 'AEO for activewear brands',
-    summary: 'AEO for activewear brands: getting leggings, sports bras and training gear recommended by ChatGPT, Gemini and Google AI Mode, then turning that traffic into orders.',
+    summary: 'Getting leggings, sports bras and training gear recommended by ChatGPT, Gemini and Google AI Mode, then turning that traffic into orders.',
     service: {
       name: 'AI search and CRO for activewear brands',
       serviceType: 'AI search and conversion optimization',

@@ -144,7 +144,7 @@ All 8 ChatGPT answers showed an ad. Semrush bought 5. Conductor, seoClarity and 
 
 ## If you want help
 
-This is the work I do for Shopify brands, and it works the same way for an international brand selling into the US. I test what ChatGPT, Gemini and Google AI Mode say about your products every month, show you which questions you are missing from and who is named instead, and fix the product pages, structured data and sources behind it myself. [See how it works for international brands](/ai-search-international-brands) or [run the AI Visibility Check](/ai-visibility-check).
+This is the work I do for Shopify brands, and it works the same way for an international brand selling into the US. I test what ChatGPT, Gemini and Google AI Mode say about your products every month, show you which questions you are missing from and who is named instead, and fix the product pages, structured data and sources behind it myself. [See how it works for international brands](/ai-search-international-brands) or [get your gap report](/ai-visibility-check).
 
 ## How we ran this test
 
@@ -170,4 +170,4 @@ Free to use with a link to this page.
 - [ChatGPT Ads in Shopping Answers: What 71 Answers Show (December 2026)](/reports/chatgpt-ads-shopping-answers-2026)
 - [AI search for international brands selling in the US](/ai-search-international-brands)
 - [The Close the Gap plans](/close-the-gap)
-- [The AI Visibility Check: see which brands AI names for your products](/ai-visibility-check)
+- [The gap report: see which brands AI names for your products](/ai-visibility-check)

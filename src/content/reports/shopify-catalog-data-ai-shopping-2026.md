@@ -97,7 +97,7 @@ Images were the strongest part of most catalogs. AI product cards lead with an i
 4. **Give every product at least 3 images,** including one that shows scale or the product in use.
 5. **Check your feed, not just your page.** Look at what Google Merchant Center and your Shopify catalog actually contain for your best sellers.
 
-Product data and feed findings for Google and ChatGPT are part of [Close the Gap](/close-the-gap). For a quick read on one page, run the [AI Visibility Check](/ai-visibility-check).
+Product data and feed findings for Google and ChatGPT are part of [Close the Gap](/close-the-gap). For a quick read on one page, get your [gap report](/ai-visibility-check).
 
 Filling these gaps from metafields, variant by variant, is part of my [Shopify structured data](/shopify-structured-data) work.
 

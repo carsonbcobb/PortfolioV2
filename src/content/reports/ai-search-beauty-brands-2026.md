@@ -62,7 +62,7 @@ For how I turn findings like these into work for a brand, see [AEO for beauty an
 
 **Related research:** [which Korean skincare brands AI recommends to US shoppers](/reports/korean-skincare-ai-recommendations-us-2026), and where those product cards send the click, plus the same test for [Japanese skincare](/reports/japanese-skincare-ai-recommendations-us-2026) and [Australian skincare](/reports/australian-skincare-ai-recommendations-us-2026).
 
-Finding where AI names your brand, and why it skips you, is part of [Close the Gap](/close-the-gap). The [AI Visibility Check](/ai-visibility-check) is a quick first look.
+Finding where AI names your brand, and why it skips you, is part of [Close the Gap](/close-the-gap). The [gap report](/ai-visibility-check) is a quick first look.
 
 ## How this was done
 

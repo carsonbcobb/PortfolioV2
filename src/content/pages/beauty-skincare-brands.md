@@ -7,14 +7,14 @@ answer: "AEO for beauty brands, skincare included, means getting your products n
 dateModified: 2026-12-06
 faq:
   - question: "What is AEO for beauty and skincare brands?"
-    answer: "AEO, or answer engine optimization, for beauty and skincare brands is the work of getting your products named when shoppers ask AI tools like ChatGPT, Gemini and Google AI Mode what to buy for their skin. It means product pages that say skin type, concern and key ingredients in plain words, product data AI can read, and a presence in the community and editorial sources AI cites for beauty. It applies to skincare, cosmetics and beauty tools alike."
+    answer: "AEO, or answer engine optimization, for beauty and skincare brands is the work of getting your products named when shoppers describe their skin to AI tools like ChatGPT, Gemini and Google AI Mode and ask what to buy. It means product pages that say skin type, concern and key ingredients in plain words, product data AI can read, and reviews, videos, threads and articles that back it up in the sources AI cites for beauty. It applies to skincare, cosmetics and beauty tools alike."
     link:
       text: "See which beauty brands AI recommends."
       href: "/reports/ai-search-beauty-brands-2026"
   - question: "How do I get my skincare brand recommended by ChatGPT?"
-    answer: "ChatGPT recommends skincare it can match to the shopper's skin and concern: sensitive, acne prone, dry, redness. That comes from product pages that say who the product is for, what's in it and how it fits into a routine, and from the community and editorial sites AI already reads. It works category by category, so the first step is seeing which of your products AI names today and who it names instead."
+    answer: "ChatGPT recommends skincare it can match to the shopper's skin and concern: sensitive, acne prone, dry, redness. Start with the questions your product answers best. Say on the product page, in words, who it's for, what's in it and how it fits into a routine, keep claims within what you can legally say, and add an honest comparison. Then look at which threads, videos and articles AI links to for those questions, and work on being in them. It works category by category, so the first step is seeing which of your products AI names today and who it names instead."
     link:
-      text: "Run the AI Visibility Check."
+      text: "Get your gap report."
       href: "/ai-visibility-check"
   - question: "Which sources does AI use for beauty and skincare?"
     answer: "Community sources like Reddit and YouTube got the largest share of Google AI Mode's links in beauty and skincare answers, 30% in my November 2026 check, ahead of brand websites at 28%. That means what people say about your products in forums and videos shapes how AI describes them, alongside your own pages."
@@ -36,25 +36,18 @@ faq:
     link:
       text: "See what AI gets wrong about products."
       href: "/reports/what-ai-gets-wrong-about-products-2026"
-  - question: "What is AEO for skincare?"
-    answer: "AEO, or answer engine optimization, for skincare is getting your product named when a shopper describes their skin to an AI assistant and asks what to buy. It depends on product pages that state skin type, concern and key ingredients in plain words, product data AI can read, and reviews, videos and threads that back it up."
   - question: "Is there an AEO tool for beauty and cosmetics brands?"
     answer: "There are tools that track how often AI mentions a brand, and they're useful for seeing where you stand. A tool won't rewrite a product page or correct a source, though. Someone still has to find out why a competitor gets picked and fix the pages and sources behind it. My AI Shelf Report shows you the gap and the reasons every week, and with Close the Gap I make the fixes on your store."
     link:
       text: "See what the AI Shelf Report covers."
       href: "/ai-shelf-report"
-  - question: "How do beauty brands improve AI discoverability?"
-    answer: "Start with the questions your product answers best, like a skin type, a concern or an ingredient to avoid. State those facts on the product page in words, keep claims within what you can legally say, and add an honest comparison. Then look at which threads, videos and articles AI links to for those questions, and work on being in them."
-    link:
-      text: "See where AI sends shoppers."
-      href: "/reports/where-ai-sends-shoppers-2026"
 ---
 
 Skincare shoppers describe their skin to AI before they ever see a brand: "My skin gets red and stings with most moisturizers. Which Korean moisturizer is gentle enough for really sensitive skin?" Or: "I'm 28 and still getting breakouts. I want an exfoliating cleanser that helps without drying my skin out."
 
 The AI answers with a few products and a reason for each. If your product isn't one of them, that shopper never sees your site. If it is, they arrive expecting a product made for their skin, and your product page has to confirm it fast.
 
-I'm Carson Cobb, an independent [AI search](/ai-search) and conversion specialist for Shopify brands, working with brands in every product area. I look at how AI answers the questions your buyers ask, category by category, then make the store turn those visitors into orders. You can see where you stand today with the [AI Visibility Check](/ai-visibility-check).
+I'm Carson Cobb, an independent [AI search](/ai-search) and conversion specialist for Shopify brands, working with brands in every product area. I look at how AI answers the questions your buyers ask, category by category, then make the store turn those visitors into orders. You can see where you stand today with the [gap report](/ai-visibility-check).
 
 ## What I found when I tested products like yours
 

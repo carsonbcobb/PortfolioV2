@@ -254,8 +254,8 @@ export interface VisitSource {
   utm_campaign: string;
 }
 
-/** The monthly revenue range the visitor picked. Decides the next step shown after the report. */
-export type RevenueRange = "under_50k" | "50k_150k" | "150k_plus";
+/** The monthly revenue range the visitor picked. Decides the plan the page shows after the report. */
+export type RevenueRange = "under_25k" | "25k_75k" | "75k_200k" | "200k_plus";
 
 /**
  * Who asked for the gap report. Saved with the check data in KV and sent in the emails, but never put on

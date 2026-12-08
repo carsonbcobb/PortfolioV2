@@ -1024,10 +1024,6 @@
   flex-direction: column;
   gap: 16px;
 }
-.next__email {
-  color: #fff;
-  overflow-wrap: anywhere;
-}
 .close__text .eyebrow {
   margin: 0;
 }

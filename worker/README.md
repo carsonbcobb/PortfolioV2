@@ -1,6 +1,6 @@
-# AI Visibility Check (Cloudflare Worker)
+# Gap report (Cloudflare Worker)
 
-Backend for the gap report (the AI Visibility Check page) on carsoncobb.com. A visitor enters their Shopify store, their top competitor, their monthly revenue range and their email. The Worker runs four checks in parallel, counts the head to head on the same answers, streams progress as NDJSON, returns a scored report, and emails the visitor their report and you a notification.
+Backend for the gap report on carsoncobb.com. A visitor enters their Shopify store, their top competitor, their monthly revenue range and their email. The Worker runs four checks in parallel, counts the head to head on the same answers, streams progress as NDJSON, returns a scored report, and emails the visitor their report and you a notification.
 
 This folder is self contained. It is not part of the Astro build or the Amplify deploy.
 
@@ -26,9 +26,9 @@ Two extras, not scored:
 
 `GET /status` returns `{"paused": boolean, "limit": number}`.
 
-`POST /check` (the gap report) with `{"url","competitor","revenue","email","token"}` plus optional `"name"`, `"brand"` and `"source"` (`referrer`, `landing`, `utm_source`, `utm_medium`, `utm_campaign`, saved by the site on the first visit). `competitor` is a website or brand name, `revenue` is `under_50k`, `50k_150k` or `150k_plus`, and token is the Turnstile response. Errors are JSON `{"error","message"}`: 400 `bad_request`, 400 `invalid_url`, 403 `turnstile`, 429 `rate_limited`, 503 `paused`. Success is a 200 `application/x-ndjson` stream of `progress` lines (visibility questions carry an `id`), `tick` lines (`{"type":"tick","id"}` when one question's answer is back), `section` lines and a final `done` line with a `result` id. Cached reports stream a single `{"type":"done","report":...,"cached":true,"result":...}` line.
+`POST /check` (the gap report) with `{"url","competitor","revenue","email","token"}` plus optional `"name"`, `"brand"` and `"source"` (`referrer`, `landing`, `utm_source`, `utm_medium`, `utm_campaign`, saved by the site on the first visit). `competitor` is a website or brand name, `revenue` is `under_25k`, `25k_75k`, `75k_200k` or `200k_plus`, and token is the Turnstile response. Errors are JSON `{"error","message"}`: 400 `bad_request`, 400 `invalid_url`, 403 `turnstile`, 429 `rate_limited`, 503 `paused`. Success is a 200 `application/x-ndjson` stream of `progress` lines (visibility questions carry an `id`), `tick` lines (`{"type":"tick","id"}` when one question's answer is back), `section` lines and a final `done` line with a `result` id. Cached reports stream a single `{"type":"done","report":...,"cached":true,"result":...}` line.
 
-Every submission emails the owner (`NOTIFY_EMAIL`) with the subject `Gap report: store vs competitor (revenue range)`: store, competitor, revenue range, name, email, the head to head and a link to the full result. That includes cached reports, and stopped, failed or paused checks (those have no report link). The visitor gets their report with the next step for their revenue range (a gap video and the plans at $50K a month and up, Close the Gap: Fix the Leaks under that, with the AI Shelf Report as the second option).
+Every submission emails the owner (`NOTIFY_EMAIL`) with the subject `Gap report: store vs competitor (revenue range)`: store, competitor, revenue range, name, email, the head to head and a link to the full result. That includes cached reports, and stopped, failed or paused checks (those have no report link). The visitor gets their report and a link to the plans, and nothing is promised or scheduled after it. The page shows the plan that fits their revenue range.
 
 The lead (email, name, revenue range, source) is saved in KV with the result (`result:<id>`, 90 days) and sent in the emails, and never put on the report, which is cached and public by domain.
 

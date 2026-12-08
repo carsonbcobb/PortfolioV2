@@ -123,7 +123,7 @@
   color: var(--ink);
 }
 
-/* The closing AI Visibility Check button on reports: the standard accent button, not a prose link. */
+/* The closing gap report button on reports: the standard accent button, not a prose link. */
 .prose .report-cta {
   margin-top: 28px;
 }

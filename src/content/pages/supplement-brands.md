@@ -14,7 +14,7 @@ faq:
   - question: "How do I get my supplement brand recommended by ChatGPT?"
     answer: "ChatGPT recommends supplements it can match to the shopper's situation and trust from more than one source. That comes from product pages that say who the product is for, how to use it and how it's tested, and from the sites AI already reads for supplements. It works category by category, so the first step is seeing which of your products AI names today and who it names instead."
     link:
-      text: "Run the AI Visibility Check."
+      text: "Get your gap report."
       href: "/ai-visibility-check"
   - question: "Which sources does AI use for supplements?"
     answer: "Google AI Mode leans on health and expert sources for supplements more than for any other product type. In my November 2026 check, 28% of its links in supplement answers went to health and expert sources, and only 17% went to brand websites. Editorial sites and community sources like Reddit and YouTube got links too."
@@ -36,10 +36,8 @@ faq:
     link:
       text: "See the product data report."
       href: "/reports/shopify-catalog-data-ai-shopping-2026"
-  - question: "Do you do AEO for wellness brands that don't sell supplements?"
-    answer: "Yes. AEO for wellness brands works the same way: getting your products named when shoppers ask ChatGPT, Gemini and Google AI Mode what to buy for sleep, stress, recovery or energy. That covers teas, tonics, topicals and wellness devices as well as supplements. The AI Shelf Report tracks the questions your buyers actually ask in your category every week."
-  - question: "Does AEO work for wellness brands that aren't supplements?"
-    answer: "Yes, the same things decide it: what your product page says, whether AI can read your product data, and what trusted sources say about you. The difference is the question. Wellness shoppers often describe a feeling instead of a product, and AI sometimes answers with advice and no brand. I look for the questions in your category where AI does recommend products, and start there."
+  - question: "Does this work for wellness brands that don't sell supplements?"
+    answer: "Yes. It covers teas, tonics, topicals and wellness devices as well as supplements, and the same things decide it: what your product page says, whether AI can read your product data, and what trusted sources say about you. The difference is the question. Wellness shoppers often describe a feeling, like poor sleep, stress or low energy, instead of a product, and AI sometimes answers with advice and no brand. I look for the questions in your category where AI does name products, and start there."
     link:
       text: "See how often the three AIs agree."
       href: "/reports/chatgpt-gemini-ai-mode-brand-overlap-2026"
@@ -49,7 +47,7 @@ Supplement shoppers don't type "best creatine" anymore. They describe themselves
 
 The AI answers with a few brands and a reason for each. If your product isn't one of them, that shopper never sees your site. If it is, they arrive already half convinced, and your product page has to confirm what the AI told them.
 
-I'm Carson Cobb, an independent [AI search](/ai-search) and conversion specialist for Shopify brands, working with brands in every product area. I look at how AI answers the questions your buyers ask, category by category, then make the store turn those visitors into orders. You can see where you stand today with the [AI Visibility Check](/ai-visibility-check).
+I'm Carson Cobb, an independent [AI search](/ai-search) and conversion specialist for Shopify brands, working with brands in every product area. I look at how AI answers the questions your buyers ask, category by category, then make the store turn those visitors into orders. You can see where you stand today with the [gap report](/ai-visibility-check).
 
 ## What I found when I tested products like yours
 

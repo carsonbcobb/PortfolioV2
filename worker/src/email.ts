@@ -1,7 +1,7 @@
 import { escapeHtml } from "./html";
 import { isError } from "./scoring";
 import type { Env, HeadToHead, Lead, Report, SectionKey, VisitSource } from "./types";
-import { REVENUE_LABELS, underFit } from "./validate";
+import { REVENUE_LABELS } from "./validate";
 
 export const SECTION_LABELS: Record<SectionKey, string> = {
   visibility: "ChatGPT recommendations",
@@ -20,28 +20,6 @@ export function siteUrl(env: Pick<Env, "SITE_URL">): string {
 /** The page that reopens one saved gap report, with the visitor's own competitor. */
 export function resultUrl(env: Pick<Env, "SITE_URL">, id: string): string {
   return `${siteUrl(env)}/ai-visibility-check?result=${encodeURIComponent(id)}&step=3`;
-}
-
-/** The next step after the report, by monthly revenue. Same copy as the page. */
-export function nextStep(lead: Pick<Lead, "revenue" | "email">, site = DEFAULT_SITE): { lines: string[]; label: string; url: string } {
-  if (underFit(lead.revenue))
-    return {
-      lines: [
-        "This is one of two places you lose sales.",
-        "The other is shoppers who land and leave without buying. Close the Gap: Fix the Leaks covers both. Every month I find and fix your biggest conversion leaks, and what stops AI from recommending your products. It's $1,500 a month, for brands doing about $25K to $75K a month.",
-        `Only want to see where you stand in AI? The AI Shelf Report starts at $750 a month: ${site}/ai-shelf-report`,
-      ],
-      label: "See the plans",
-      url: `${site}/pricing?from=gap-email`,
-    };
-  return {
-    lines: [
-      "Your gap video is on its way.",
-      `I'll email it to ${lead.email} within 1 business day. It covers how your top products compare with your competitors, roughly what the gap is worth each month, and the plan that fits.`,
-    ],
-    label: "See the plans",
-    url: `${site}/pricing?from=gap-email`,
-  };
 }
 
 /** The competitor as the owner email names it: the resolved name, else what the visitor typed. */
@@ -105,7 +83,7 @@ export function visitorEmail(r: Report, lead: Lead, link: string | null, site = 
   const subject = rival ? `Your gap report: ${r.brand} vs ${rival}` : `Your gap report for ${r.brand}`;
   const color = scoreColor(r.overall.score);
   const font = "font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;";
-  const next = nextStep(lead, site);
+  const plans = `${site}/pricing?from=gap-email`;
   const hello = lead.name ? `Hi ${lead.name.split(" ")[0]}, here is your gap report.` : "Here is your gap report.";
 
   const findings = r.overall.findings
@@ -150,7 +128,7 @@ ${
 ${r.overall.note ? `<p style="margin:8px 0 0 0;font-size:14px;line-height:20px;color:#6b7280;">${escapeHtml(r.overall.note)}</p>` : ""}
 </td></tr>
 <tr><td style="padding:24px 32px 4px 32px;${font}">
-<h2 style="margin:0 0 12px 0;font-size:16px;color:#111827;">What we found</h2>
+<h2 style="margin:0 0 12px 0;font-size:16px;color:#111827;">What the report found</h2>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${findings}</table>
 </td></tr>
 <tr><td style="padding:12px 32px 8px 32px;${font}">
@@ -158,14 +136,10 @@ ${r.overall.note ? `<p style="margin:8px 0 0 0;font-size:14px;line-height:20px;c
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${rows}</table>
 ${link ? `<p style="margin:12px 0 0 0;font-size:14px;"><a href="${escapeHtml(link)}" target="_blank" style="color:#111827;font-weight:bold;">Open your full gap report</a></p>` : ""}
 </td></tr>
-<tr><td style="padding:28px 32px 8px 32px;${font}">
-<h2 style="margin:0 0 8px 0;font-size:18px;line-height:24px;color:#111827;">${escapeHtml(next.lines[0])}</h2>
-<p style="margin:0;font-size:15px;line-height:22px;color:#374151;">${escapeHtml(next.lines[1])}</p>
-</td></tr>
 <tr><td align="center" style="padding:20px 32px 32px 32px;">
 <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
 <td align="center" bgcolor="#111827" style="border-radius:6px;">
-<a href="${escapeHtml(next.url)}" target="_blank" style="display:inline-block;padding:14px 28px;${font}font-size:16px;font-weight:bold;color:#ffffff;text-decoration:none;border-radius:6px;">${escapeHtml(next.label)}</a>
+<a href="${escapeHtml(plans)}" target="_blank" style="display:inline-block;padding:14px 28px;${font}font-size:16px;font-weight:bold;color:#ffffff;text-decoration:none;border-radius:6px;">See the plans</a>
 </td></tr></table>
 </td></tr>
 </table>
@@ -183,7 +157,7 @@ ${link ? `<p style="margin:12px 0 0 0;font-size:14px;"><a href="${escapeHtml(lin
     r.overall.verdict,
     ...(r.overall.note ? [r.overall.note] : []),
     "",
-    "What we found:",
+    "What the report found:",
     ...r.overall.findings.map((f) => `* ${f}`),
     "",
     "Your scores:",
@@ -193,9 +167,7 @@ ${link ? `<p style="margin:12px 0 0 0;font-size:14px;"><a href="${escapeHtml(lin
     }),
     ...(link ? ["", `Open your full gap report: ${link}`] : []),
     "",
-    ...next.lines,
-    "",
-    `${next.label}: ${next.url}`,
+    `See the plans: ${plans}`,
   ].join("\n");
 
   return { subject, html, text };

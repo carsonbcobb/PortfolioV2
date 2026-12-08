@@ -37,6 +37,7 @@ type Offer = {
   tagline?: string;
   desc?: string;
   items: string[];
+  more?: string;
   steps: string[];
   terms: string[];
   options: Option[];
@@ -109,6 +110,7 @@ const planOffer = (z: Plan): Offer => {
     tagline: z.tagline,
     desc: z.desc,
     items: z.items,
+    more: z.more,
     steps: AFTER_PAY[z.key],
     terms: report
       ? [
@@ -284,6 +286,12 @@ const ICONS = [
                     {i}
                   </li>
                 ))}
+                {o.more && (
+                  <li>
+                    <span aria-hidden="true">→</span>
+                    {o.more}
+                  </li>
+                )}
               </ul>
             </div>
 

@@ -11,8 +11,6 @@ export interface Group {
   audience: string;
   /** [DESTINATION]: the page the blocks and the in body link send the reader to */
   destination: string;
-  /** The words the blocks' link uses, when not "See how I work with [AUDIENCE]" */
-  linkLabel?: string;
   /** Which copy the blocks use */
   kind: 'ai' | 'cro' | 'subscriptions';
   /** The words the in body link goes on, tried in order: the first pattern found in the copy gets the link,
@@ -66,7 +64,6 @@ export const GROUPS: Record<GroupKey, Group> = {
   activewear: {
     audience: 'activewear brands',
     destination: '/activewear-brands',
-    linkLabel: 'AEO for activewear brands',
     kind: 'ai',
     match: [/\b(activewear brands?|activewear)\b/i],
   },
@@ -240,7 +237,7 @@ export const articlesFor = (destination: string) =>
 const PLANS = { label: 'See the plans', href: '/pricing' };
 // The general AI search group's link goes to the plans; the product area groups keep their own page.
 const workWith = (g: Group) =>
-  g.destination === '/ai-search' ? PLANS : { label: g.linkLabel ?? `See how I work with ${g.audience}`, href: g.destination };
+  g.destination === '/ai-search' ? PLANS : { label: `See how I work with ${g.audience}`, href: g.destination };
 
 /** Block A: the short line near the top. */
 export function blockA(key: GroupKey) {

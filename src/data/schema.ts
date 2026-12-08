@@ -213,7 +213,7 @@ const sizeOffer = (z: Plan) => ({
   '@type': 'Offer',
   '@id': `${planUrl(z)}#offer-${z.key}`,
   name: z.name,
-  description: `${z.tagline} ${z.desc} ${sentenceList(z.items)} ${usd(z.monthly)}/month. ${z.terms}${z.hours ? ` ${hoursLine(z)}` : ''} Cancel any time with 30 days written notice.`,
+  description: `${z.tagline} ${z.desc} ${sentenceList(z.items)}${z.more ? ` ${z.more}` : ''} ${usd(z.monthly)}/month. ${z.terms}${z.hours ? ` ${hoursLine(z)}` : ''} Cancel any time with 30 days written notice.`,
   url: planUrl(z),
   itemOffered: ref(isReportPlan(z) ? PLAN.report : PLAN.program),
   seller: ref(ID.business),
@@ -316,7 +316,7 @@ const summaryOffers = (base: string, service: string) =>
 
 const BRAND_AUDIENCE = audience(FIT_LINE);
 
-const CHECK_CHANNEL = { '@type': 'ServiceChannel', serviceUrl: `${SITE_URL}${CHECK_PATH}`, name: 'AI Visibility Check', availableLanguage: english };
+const CHECK_CHANNEL = { '@type': 'ServiceChannel', serviceUrl: `${SITE_URL}${CHECK_PATH}`, name: 'Gap report', availableLanguage: english };
 
 // The AI search and CRO services: what the work produces, in the page's own words.
 const BRAND_OUTPUT = output(
