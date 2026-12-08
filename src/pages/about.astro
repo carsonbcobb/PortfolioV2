@@ -6,14 +6,14 @@ import { aboutSchema } from '../data/schema';
 import { HEADSHOT, GHOST_REVENUE_URL, LINKEDIN_URL } from '../data/site';
 import { FACTS, FACTS_SENTENCE } from '../data/facts';
 
-const title = 'About Carson Cobb | AI Search, SEO and CRO for Shopify Brands';
+const title = 'About Carson Cobb | Shopify CRO and AI Search';
 const description =
-  'Carson Cobb is an independent AI search and CRO specialist for Shopify brands, with 6+ years of Shopify development and conversion work. What he does and how.';
-const jsonLd = [aboutSchema({ title, description, dateModified: '2026-12-06' })];
+  'Carson Cobb is an independent Shopify CRO and AI search specialist, with 6+ years of Shopify development and conversion work. What he does and how he works.';
+const jsonLd = [aboutSchema({ title, description, dateModified: '2026-12-07' })];
 const stats = Object.values(FACTS.stats);
 ---
 
-<ContentPage {title} {description} h1="About Carson Cobb" intro={`${FACTS_SENTENCE} I get products recommended in ChatGPT, Gemini and Google AI Mode, then make sure the pages AI sends shoppers to turn that traffic into sales. I work with Shopify brands in every product category, and I do the work myself.`} trail={[{ name: 'About' }]} {jsonLd}>
+<ContentPage {title} {description} h1="About Carson Cobb" intro={`${FACTS_SENTENCE} I turn Shopify stores into conversion machines AI recommends: more of your visitors buy, and ChatGPT, Gemini and Google AI Mode send you more of the right ones. I work with Shopify brands in every product category, and I do the work myself.`} trail={[{ name: 'About' }]} {jsonLd}>
   <section class="section page-body">
     <div class="wrap">
       <article class="prose">
@@ -26,11 +26,11 @@ const stats = Object.values(FACTS.stats);
 
         <h2>What I do</h2>
         <p>
-          I'm an independent AI search and CRO specialist for Shopify brands. When shoppers ask ChatGPT, Gemini and Google AI
-          Mode what to buy, they get a short list. I find where your competitors make that list and you don't, category by
-          category, then close the gap: product data and <a href="/shopify-structured-data">structured data</a> AI can read,
-          product pages that answer the questions shoppers ask, and conversion work on the pages AI sends shoppers to. Every
-          week I also show you which outside sources AI relies on, and where you're missing.
+          I'm an independent Shopify CRO and AI search specialist. Most stores lose sales in two places. Some shoppers land and
+          leave without buying, so I fix the product pages, the cart, the offers, the mobile experience and the speed, and
+          test what's worth testing. Other shoppers never arrive, because they asked ChatGPT, Gemini or Google AI Mode what to
+          buy and it named a competitor. So I also fix the product data and
+          <a href="/shopify-structured-data">structured data</a> AI reads, and the pages that answer what shoppers ask it.
         </p>
         <p>
           I work with Shopify brands in every product category: {FACTS.categories}. If people compare your product before
@@ -40,7 +40,7 @@ const stats = Object.values(FACTS.stats);
         <h2 id="who-does-the-work">I implement the work</h2>
         <p>{FACTS.implementation.what}</p>
         <p>
-          {FACTS.implementation.focus} {FACTS.implementation.full} Every price is on the
+          {FACTS.implementation.plans} Every price is on the
           <a href="/pricing">pricing page</a>.
         </p>
 
@@ -59,10 +59,11 @@ const stats = Object.values(FACTS.stats);
           live without your sign off. {FACTS.location.serves}
         </p>
         <p>
-          Most brands start with the <a href="/ai-visibility-check">AI Visibility Check</a>. When you want the gap
-          closed, that's <a href="/close-the-gap">Close the Gap</a>. More on the work itself on my
-          <a href="/ai-search">AI search optimization</a> page, and if you're still working out the problem, start with
-          <a href="/guides/why-chatgpt-recommends-my-competitor">why ChatGPT recommends your competitor</a>.
+          The way to hire me is <a href="/close-the-gap">Close the Gap</a>, three monthly plans that cover both leaks. More on
+          the work itself is on my <a href="/shopify-conversion-optimization">conversion optimization</a> and
+          <a href="/ai-search">AI search optimization</a> pages. If you're still working out the AI side, start with
+          <a href="/guides/why-chatgpt-recommends-my-competitor">why ChatGPT recommends your competitor</a>, or get your
+          <a href="/ai-visibility-check">gap report</a>.
         </p>
 
         <h2>Background</h2>

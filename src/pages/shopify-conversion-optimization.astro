@@ -2,10 +2,11 @@
 // /shopify-conversion-optimization as a designed sales page. Title, description and FAQ come from
 // src/content/pages/shopify-conversion-optimization.md, whose sections are the collapsed "Read more" disclosures.
 import ContentPage from '../layouts/ContentPage.astro';
+import PriceSummary from '../components/PriceSummary.astro';
 import { contentSchema } from '../data/schema';
 import { pageBySlug, toolBySlug } from '../data/pages';
 import { designedPage } from '../data/reports';
-import { CHECK_PATH, RESULTS, FULL_AUDIT, PROGRAM, GAP_FIRST_LABEL, NAV_CTA, CHECK_ALT_LABEL } from '../data/site';
+import { CHECK_PATH, RESULTS, FULL_AUDIT, PROGRAM, NAV_CTA, CHECK_ALT_LABEL } from '../data/site';
 import '../styles/sales.css';
 
 const slug = 'shopify-conversion-optimization';
@@ -39,7 +40,7 @@ const fixes = [
 ];
 
 const steps = [
-  { title: 'Audit', text: 'The Full Store Audit finds where the store loses buyers, ranked by what each fix is worth.' },
+  { title: 'Find the leaks', text: 'I go through the store on a phone first, with your analytics open, and rank every leak by what it costs you.' },
   { title: 'Fix in priority order', text: 'Ship the biggest leaks first: product pages, cart, speed and tracking.' },
   { title: 'Test and measure', text: 'Test what is worth testing, keep the winners and track the lift.' },
 ];
@@ -60,18 +61,17 @@ const readMore = [
   title={fm.title}
   description={fm.description}
   h1={fm.h1}
-  intro="I'm Carson Cobb, an independent AI search and CRO specialist for Shopify brands. I turn the traffic you already have, from ads, search and AI, into more orders: faster pages, product pages that answer what buyers ask, stronger offers and tested changes. Across my work, rebuilt pages average a 2.1x conversion lift."
+  intro="I'm Carson Cobb, an independent Shopify CRO and AI search specialist. I turn the traffic you already have, from ads, search and AI, into more orders: faster pages, product pages that answer what buyers ask, stronger offers and tested changes. Across my work, rebuilt pages average a 2.1x conversion lift."
   trail={[{ name: info.label }]}
   {faqs}
   faqCollapsed
-  ctaTitle="See where you stand, then fix what costs you sales."
+  ctaTitle="Stop paying for visitors who leave."
   {jsonLd}
 >
   <Fragment slot="hero">
     <div class="sales-hero__actions">
-      <a href={FULL_AUDIT.path} class="btn btn--accent">Get the Full Store Audit</a>
-      <a href={NAV_CTA.href} data-track="ai_shelf_report" class="btn btn--ghost-dark">{NAV_CTA.label}</a>
-      <a href={CHECK_PATH} data-track="visibility_check" class="plan__alt">{CHECK_ALT_LABEL}</a>
+      <a href={NAV_CTA.href} data-track="see_plans" class="btn btn--accent">{NAV_CTA.label}</a>
+      <a href={CHECK_PATH} data-track="visibility_check" class="btn btn--ghost-dark">{CHECK_ALT_LABEL}</a>
     </div>
     <p class="sales-hero__proof">{proof.join(' · ')}</p>
   </Fragment>
@@ -83,7 +83,8 @@ const readMore = [
         <p class="bridge__title" id="bridge">Why does AI traffic need a store that converts?</p>
         <p>
           A shopper from ChatGPT arrives ready to buy. If the page doesn't confirm what AI told them, you lose your best
-          visitor of the day. That's why Close the Gap includes making your product pages convert the shoppers AI sends.
+          visitor of the day. That's why every Close the Gap plan covers both: the pages that close the sale, and what gets you
+          recommended in the first place.
         </p>
       </div>
       <a class="bridge__link" href={PROGRAM.path}>See Close the Gap →</a>
@@ -185,7 +186,7 @@ const readMore = [
     <div class="wrap stack">
       <div class="head">
         <p class="eyebrow">How it works</p>
-        <h2 class="h2" id="how">Audit, fix, then test.</h2>
+        <h2 class="h2" id="how">Find, fix, then test.</h2>
       </div>
       <ol class="process" style="--steps: 3">
         {
@@ -221,37 +222,13 @@ const readMore = [
     </div>
   </section>
 
-  <!-- The offer: the Full Store Audit -->
-  <section class="section section--flush" aria-labelledby="cro-offer">
-    <div class="wrap stack">
-      <div class="head">
-        <p class="eyebrow">Start here</p>
-        <h2 class="h2" id="cro-offer">The Full Store Audit.</h2>
-      </div>
-      <div class="grid plans" style="max-width: 720px">
-        <div class="card plan plan--featured">
-          <div class="plan__head">
-            <span class="tag tag--dim">One time</span>
-            <h3 class="h3">{FULL_AUDIT.name}</h3>
-            <div class="plan__price">{usd(FULL_AUDIT.price)}</div>
-            <p class="plan__summary">{FULL_AUDIT.summary}</p>
-          </div>
-          <ul class="plan__list">
-            {
-              FULL_AUDIT.includes.map((i) => (
-                <li>
-                  <span aria-hidden="true">✓</span>
-                  {i}
-                </li>
-              ))
-            }
-          </ul>
-          <div class="plan__foot">
-            <a href="/start?offer=full-store-audit" data-track="start_now" class="btn btn--accent">Start now</a>
-            <a href={CHECK_PATH} data-track="visibility_check" class="btn btn--ghost-dark btn--small">{GAP_FIRST_LABEL}</a>
-          </div>
-        </div>
-      </div>
+  <!-- The offer: the Close the Gap plans -->
+  <PriceSummary id="cro-offer" eyebrow="How to hire me" heading="Conversion work, done every month." />
+  <section class="section section--tight">
+    <div class="wrap">
+      <p class="research">
+        Only want a one time review for your own team? The <a href={FULL_AUDIT.path}>{FULL_AUDIT.name}</a> is {usd(FULL_AUDIT.price)}.
+      </p>
     </div>
   </section>
 </ContentPage>
