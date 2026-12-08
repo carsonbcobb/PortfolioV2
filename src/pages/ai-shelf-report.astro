@@ -9,10 +9,10 @@ import { aiShelfReportSchema } from '../data/schema';
 
 const title = 'AI Shelf Report: Weekly AI Search Tracking for Shopify | Carson Cobb';
 const description =
-  'Every week, see who ChatGPT, Gemini and Google AI Mode recommend instead of you, what changed and what AI gets wrong. From $750 a month, or $1,000 with a fix list.';
-const h1 = 'See exactly where you stand in AI, every week.';
+  'See where you rank against competitors in ChatGPT, Gemini and Google AI Mode every week, and why the brands ahead get picked. From $750 a month.';
+const h1 = 'See where you rank in AI, and why the brands ahead get picked.';
 const intro =
-  "AI answers change week to week as competitors move and AI picks up new sources. The AI Shelf Report tracks what ChatGPT, Gemini and Google AI Mode recommend when real shoppers ask about what you sell, and shows you where you stand against your competitors, what changed and what AI gets wrong. It's the same weekly testing I run for Close the Gap clients, built for brands with a team that makes the changes.";
+  "AI answers change week to week as competitors move and AI picks up new sources. The AI Shelf Report shows where you rank against your competitors in ChatGPT, Gemini and Google AI Mode, why the brands ahead of you get picked, and what AI gets wrong about your products. With + Fixes, you also get the exact changes that move you up, written for your own team.";
 
 // "What's in every weekly report": the bold lead, then the rest of the paragraph.
 const contents = [
@@ -46,7 +46,7 @@ const samples = [
 ];
 
 const startSteps = [
-  'Start online and pay. No call needed.',
+  'Start online and pay.',
   'Within 1 business day, I confirm your categories and competitors by email. No store access needed.',
   'Your first report arrives within your first week, then every week.',
 ];
@@ -54,7 +54,7 @@ const startSteps = [
 const faqs = [
   {
     q: 'Do you need access to my store?',
-    a: "No. The tests run in ChatGPT, Gemini and Google AI Mode the way a shopper asks, and I read your public pages. If you move to Close the Gap, I'll ask for store access then.",
+    a: "No. I work from what the three engines show shoppers and from your public pages. If you move to Close the Gap, I'll ask for store access then.",
   },
   {
     q: 'Which AI tools do you test?',
@@ -62,11 +62,11 @@ const faqs = [
   },
   {
     q: 'How is it different from the gap report?',
-    a: 'The gap report is one run of ChatGPT against one competitor. The AI Shelf Report tests all three AIs against your main competitors, every week, in each of your product categories, and tracks what changes.',
+    a: 'The gap report is one run of ChatGPT against one competitor. The AI Shelf Report covers all three engines against your main competitors, every week, in each of your product categories, with the reasons the brands ahead get picked.',
   },
   {
     q: 'What does the fix list look like?',
-    a: "Each fix says what to change, where, and which shopper questions it unlocks, ranked by what it's worth. It includes the exact product data, structured data and page copy, plus ready to paste prompts for ChatGPT, Claude or Cursor, so your team can apply it without guessing.",
+    a: "Each fix says what to change, where, and which shopper questions it helps you win, ranked by what it's worth. It includes the exact product data, structured data and page copy, plus ready to paste prompts for ChatGPT, Claude or Cursor, so your team can apply it without guessing.",
   },
   {
     q: 'Can my agency use it?',
@@ -92,7 +92,7 @@ const jsonLd = [aiShelfReportSchema({ title, description, faqs: faqs.map((f) => 
       <a href="/start?offer=ai-shelf-report-fixes" data-track="start_now" class="btn btn--accent">Start now</a>
       <a href={REPORT.sample} target="_blank" rel="noopener" data-track="sample_report" class="btn btn--ghost-dark">{REPORT.sampleCardLabel}</a>
     </div>
-    <p class="hero__note">No calls needed. Your first report arrives within your first week.</p>
+    <p class="hero__note">Your first report arrives within your first week.</p>
   </div>
 
   <!-- What's in every weekly report -->
@@ -161,10 +161,11 @@ const jsonLd = [aiShelfReportSchema({ title, description, faqs: faqs.map((f) => 
     <div class="wrap stack">
       <div class="head">
         <p class="eyebrow">Who it's for</p>
-        <h2 class="h2" id="fit">Brands with a team that makes the changes.</h2>
+        <h2 class="h2" id="fit">Brands that want the weekly picture.</h2>
         <p class="lede">
-          Brands with a team, developer or agency who makes the changes, and brands under $50K a month who want to see where
-          they stand before they invest more. If you'd rather have the fixes done for you, that's <a href={PROGRAM.path}>Close the Gap</a>.
+          Brands of any size that want to know where they stand in AI, and brands with a team, developer or agency who makes the
+          changes. If you'd rather I make them, along with the conversion fixes on the same pages, that's
+          <a href={PROGRAM.path}>Close the Gap</a>. Its Boost Sales and Maximize Sales plans include this report.
         </p>
       </div>
     </div>
@@ -174,7 +175,7 @@ const jsonLd = [aiShelfReportSchema({ title, description, faqs: faqs.map((f) => 
   <section class="section" aria-labelledby="start-title">
     <div class="wrap stack">
       <div class="head">
-        <p class="eyebrow">No call needed</p>
+        <p class="eyebrow">Getting started</p>
         <h2 class="h2" id="start-title">How it starts</h2>
       </div>
       <div class="grid grid--300">
@@ -199,15 +200,14 @@ const jsonLd = [aiShelfReportSchema({ title, description, faqs: faqs.map((f) => 
         <p class="lede">{UPGRADE_CREDIT}</p>
       </div>
       <div class="btn-row">
-        <a href={PROGRAM.path} class="btn btn--outline">See Close the Gap</a>
-        <a href="/pricing" class="btn btn--outline">See pricing</a>
+        <a href="/pricing" data-track="see_plans" class="btn btn--accent">See the plans</a>
       </div>
     </div>
   </section>
 
   <section slot="closing" class="dark cta">
     <div class="wrap cta__inner">
-      <h2 class="h2 cta__title">See who AI recommends instead of you.</h2>
+      <h2 class="h2 cta__title">See where you rank, and why.</h2>
       <div class="btn-row btn-row--center">
         <a href="/start?offer=ai-shelf-report-fixes" data-track="start_now" class="btn btn--accent">Start now</a>
         <a href={CHECK_PATH} data-track="visibility_check" class="btn btn--ghost-dark">{CTA_LABEL}</a>

@@ -1,10 +1,11 @@
 ---
-// /pricing: Close the Gap (Full and Focus), the AI Shelf Report plans, the Full Store Audit and the AI Visibility
-// Check, the month 1 guarantee, Fit and terms, and a short FAQ. Prices come from site.ts, the same data the schema uses.
+// /pricing: the three Close the Gap plans, the AI Shelf Report plans as a smaller section, the comparison table, the
+// month 1 guarantee, the Full Store Audit and the gap report, Fit and terms, and the FAQ. Prices come from site.ts,
+// the same data the schema uses.
 import ContentPage from '../layouts/ContentPage.astro';
 import PlanLadder from '../components/PlanLadder.astro';
 import SizeCompare from '../components/SizeCompare.astro';
-import { PROGRAM, REPORT, FULL_AUDIT, CHECK_OFFER, PRICING_FAQS, TERMS_LIST, CHECK_PATH, CTA_LABEL, GAP_FIRST_LABEL } from '../data/site';
+import { PROGRAM, FULL_AUDIT, CHECK_OFFER, PRICING_FAQS, TERMS_LIST, CHECK_PATH, CTA_LABEL, GAP_FIRST_LABEL } from '../data/site';
 import { pricingSchema } from '../data/schema';
 import TopReports from '../components/TopReports.astro';
 import Testimonials from '../components/Testimonials.astro';
@@ -12,39 +13,33 @@ import { FACTS } from '../data/facts';
 
 const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
 
-const title = 'Pricing: AI Shelf Report and Close the Gap | Carson Cobb';
+const title = 'Pricing: Monthly Shopify CRO and AI Search Plans | Carson Cobb';
 const description =
-  "Close the Gap is $5,000 a month (Full) or from $2,500 a month (Focus). The weekly AI Shelf Report starts at $750 a month, or $1,000 with fixes. Month to month. Every price, and what's in it.";
+  'Close the Gap: Fix the Leaks $1,500, Boost Sales $2,500 or Maximize Sales $5,000 a month. I fix conversion and AI search on your Shopify store myself. Month to month.';
 const h1 = 'Pricing';
 const intro =
-  "The weekly AI Shelf Report shows where your products stand in ChatGPT, Gemini and Google AI Mode, what changed and what to fix. It's $750 a month, or $1,000 with a weekly fix list your team or AI coding tools can apply directly. If you'd rather I make the changes, Close the Gap is $2,500 a month for Focus or $5,000 for Full. Every plan is month to month and covers 3 product categories, or 6 for a little more (Full always covers 6). The Full Store Audit, a one time conversion audit, is $1,997. Start online, no call needed.";
-
+  "Your store loses sales in two places: shoppers who land and leave, and shoppers who never arrive because AI recommends a competitor. Close the Gap is me fixing both, every month. It's $1,500 for Fix the Leaks, $2,500 for Boost Sales or $5,000 for Maximize Sales, month to month. If you only want to see where you stand in AI, the weekly AI Shelf Report starts at $750 a month.";
 
 // The Fit and terms items are visible Q&A too, so they join the page's FAQPage.
 const jsonLd = [pricingSchema({ title, description, faqs: [...PRICING_FAQS, ...TERMS_LIST] })];
 ---
 
 <ContentPage {title} {description} {h1} {intro} trail={[{ name: 'Pricing' }]} faqs={PRICING_FAQS} {jsonLd}>
-  <!-- The plans: the AI Shelf Report first, then Close the Gap -->
+  <!-- The plans: Close the Gap first, then the AI Shelf Report -->
   <section class="section" id="plans" aria-labelledby="plans-title">
     <div class="wrap stack">
       <div class="head">
         <p class="eyebrow">The plans</p>
-        <h2 class="h2" id="plans-title">{REPORT.name} and {PROGRAM.name}</h2>
-        <p class="lede">{REPORT.sectionIntro}</p>
+        <h2 class="h2" id="plans-title">{PROGRAM.name}</h2>
+        <p class="lede">{PROGRAM.plansIntro}</p>
       </div>
       <PlanLadder />
-
-      <div class="head">
-        <h3 class="h3">{PROGRAM.scopeTitle}</h3>
-        <p class="lede">{PROGRAM.scopeText}</p>
-      </div>
 
       <SizeCompare />
 
       <div class="head">
         <h3 class="h3" id="who-does-the-work">Who does the work</h3>
-        <p class="lede">{FACTS.implementation.headline} {FACTS.implementation.what} {FACTS.implementation.focus} {FACTS.implementation.full} {FACTS.implementation.fixes} {FACTS.implementation.audit}</p>
+        <p class="lede">{FACTS.implementation.headline} {FACTS.implementation.what} {FACTS.implementation.plans} {FACTS.implementation.fixes} {FACTS.implementation.audit}</p>
       </div>
 
       <div class="lock">
@@ -103,7 +98,7 @@ const jsonLd = [pricingSchema({ title, description, faqs: [...PRICING_FAQS, ...T
 
         <div class="card plan" id="check">
           <div class="plan__head">
-            <span class="tag">Start here</span>
+            <span class="tag">About a minute, no login</span>
             <h3 class="h3">{CHECK_OFFER.name}</h3>
             <p class="plan__summary">{CHECK_OFFER.summary}</p>
           </div>
@@ -114,7 +109,7 @@ const jsonLd = [pricingSchema({ title, description, faqs: [...PRICING_FAQS, ...T
             <li><span aria-hidden="true">✓</span>{CHECK_OFFER.note}</li>
           </ul>
           <div class="plan__foot">
-            <a href={CHECK_PATH} data-track="visibility_check" class="btn btn--accent">{CTA_LABEL}</a>
+            <a href={CHECK_PATH} data-track="visibility_check" class="btn btn--outline">{CTA_LABEL}</a>
           </div>
         </div>
       </div>

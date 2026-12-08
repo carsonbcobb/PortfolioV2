@@ -1,5 +1,5 @@
 ---
-// Dark top nav on every page. Wide screens: the brand, five page links and the AI Shelf Report button on one row.
+// Dark top nav on every page. Wide screens: the brand, five page links and the See the plans button on one row.
 // Below 960px (they need about 890px, so this keeps room to spare): the brand and a menu button, which opens a full
 // width dark panel from the top with every link (NAV_LINKS, then NAV_MORE) and the button.
 import { NAV_LINKS, MENU_LINKS, NAV_CTA } from '../data/site';
@@ -20,7 +20,7 @@ const here = Astro.url.pathname.replace(/(\.html|\/)$/, '') || '/';
         ))
       }
     </div>
-    {!hideCta && <a href={NAV_CTA.href} data-track="nav_ai_shelf_report" class="btn btn--accent nav__cta">{NAV_CTA.label}</a>}
+    {!hideCta && <a href={NAV_CTA.href} data-track="nav_see_plans" class="btn btn--accent nav__cta">{NAV_CTA.label}</a>}
     <button type="button" class="nav__toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
       <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
     </button>
@@ -47,7 +47,7 @@ const here = Astro.url.pathname.replace(/(\.html|\/)$/, '') || '/';
             ))
           }
         </ul>
-        {!hideCta && <a href={NAV_CTA.href} data-track="nav_ai_shelf_report" class="btn btn--accent navmenu__cta">{NAV_CTA.label}</a>}
+        {!hideCta && <a href={NAV_CTA.href} data-track="nav_see_plans" class="btn btn--accent navmenu__cta">{NAV_CTA.label}</a>}
       </div>
     </div>
   </div>

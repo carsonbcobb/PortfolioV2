@@ -3,14 +3,14 @@ title: "Klaviyo Flows for Shopify: What Every Store Needs"
 description: "Every Shopify store needs welcome, browse, cart, post purchase, back in stock and winback flows in Klaviyo. I build and fix them, plus subscriber flows."
 slug: "/klaviyo-email-for-shopify"
 h1: "Klaviyo email for Shopify, built around how your store sells"
-answer: "Carson Cobb is an independent AI search and CRO specialist for Shopify brands who builds and fixes Klaviyo email flows. Every Shopify store needs welcome, browse abandonment, cart and checkout abandonment, post purchase, back in stock and winback flows. Brands that sell subscriptions also need subscriber flows for upcoming orders, failed payments and cancellations, timed to how their customers actually reorder."
+answer: "Carson Cobb is an independent Shopify CRO and AI search specialist who builds and fixes Klaviyo email flows. Every Shopify store needs welcome, browse abandonment, cart and checkout abandonment, post purchase, back in stock and winback flows. Brands that sell subscriptions also need subscriber flows for upcoming orders, failed payments and cancellations, timed to how their customers actually reorder."
 faq:
   - question: "Which Klaviyo flows should every Shopify store have?"
     answer: "Start with these: welcome, browse abandonment, cart and checkout abandonment, post purchase, back in stock and winback. If you sell subscriptions, add subscriber flows for upcoming orders, failed payments and cancellations."
   - question: "Do you write the emails too?"
     answer: "Yes. I write and build the emails in your brand's templates, in your brand's voice. Photography and new brand design come from you or your designer. If you have a copywriter you like, I'll work with them and handle the flow logic and setup."
   - question: "Can I hire you just for email?"
-    answer: "Email work is quoted as a project, usually after the Full Store Audit reviews your flows. I build and fix the flows myself. Email isn't sold as a monthly service on its own."
+    answer: "Email flows are part of Close the Gap: Maximize Sales, at $5,000 a month, or I quote them as a project. I build and fix the flows myself. Email isn't sold as a monthly service on its own."
   - question: "We don't use Klaviyo yet. Can you set it up?"
     answer: "Yes. I can set up Klaviyo from scratch."
   - question: "Can you fix our existing flows instead of starting over?"
@@ -22,7 +22,7 @@ faq:
   - question: "What do you report on?"
     answer: "Flow and campaign revenue, email's share of store revenue, list growth and subscriber churn, in the monthly report."
   - question: "How do we get started?"
-    answer: "Most brands start with the $1,997 Full Store Audit, where I review every page, cart and checkout, your email flows, analytics and subscriptions, and rank every fix by what it's worth."
+    answer: "If you want email handled along with the rest of the store, that's Close the Gap: Maximize Sales at $5,000 a month. If you only want a review for your own team, the $1,997 Full Store Audit covers your email flows along with every page of the store."
 ---
 
 Most Shopify brands I work with already pay for Klaviyo. A welcome series runs. A cart email goes out. And then nobody touches it for two years.
@@ -102,4 +102,4 @@ Across my work, I've supported more than $40M in client revenue for growing bran
 
 If your Klaviyo account hasn't been touched in a while, the [Full Store Audit](/full-store-audit) reviews your email flows along with the rest of the store. To see how often ChatGPT recommends you against your top competitor, get your gap report. It takes about a minute, no login.
 
-[See the AI Shelf Report](/ai-shelf-report). [Or run the AI Visibility Check](/ai-visibility-check).
+[See the plans](/pricing). [Get your gap report](/ai-visibility-check).

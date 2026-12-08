@@ -1,11 +1,11 @@
 ---
-title: "AI Search and CRO Results for Shopify | Carson Cobb"
-description: "AI search and CRO results for Shopify brands: 50+ AI search projects, 30+ sites optimized for AI search, and conversion, testing and subscription wins."
+title: "Shopify CRO and AI Search Results | Carson Cobb"
+description: "CRO and AI search results for Shopify brands: 2.1x average conversion lift on rebuilt pages, 50+ stores, 50+ AI search projects, and testing and subscription wins."
 slug: "/results"
 h1: "Results"
 ---
 
-I'm Carson Cobb, an independent AI search and CRO specialist for Shopify brands. I get brands recommended by AI and turn that traffic into sales. I've done the work behind both for seed stage startups and for billion dollar companies, across supplements, skincare, food, apparel, travel and more, for 6+ years.
+I'm Carson Cobb, an independent Shopify CRO and AI search specialist. I turn more of a store's visitors into buyers, and get its products recommended by AI. I've done the work behind both for seed stage startups and for billion dollar companies, across supplements, skincare, food, apparel, travel and more, for 6+ years.
 
 Clients are anonymous under NDA. Results are from real engagements.
 

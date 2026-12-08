@@ -1,8 +1,8 @@
 ---
-// The compact plan block on the homepage, /ai-search and the industry pages: the AI Shelf Report plans first, then
-// "Want me to make the fixes for you?" and the Close the Gap cards, then one line naming both offers.
+// The compact plan block on the homepage, the service pages and the industry pages: the three Close the Gap cards, the
+// hours fine print, one line about the AI Shelf Report, then See the plans and the gap report.
 import PlanLadder from './PlanLadder.astro';
-import { PROGRAM, REPORT, CHECK_PATH, CHECK_ALT_LABEL } from '../data/site';
+import { PROGRAM, NAV_CTA, CHECK_PATH, CHECK_ALT_LABEL } from '../data/site';
 
 interface Props {
   /** Heading id, for the section's aria-labelledby */
@@ -25,16 +25,12 @@ const { id, heading = 'The plans.', sand = true, flush = false, compact = false,
     <div class="head">
       <p class="eyebrow">{eyebrow}</p>
       <h2 class="h2" id={id}>{heading}</h2>
-      {!compact && <p class="lede">{REPORT.sectionIntro}</p>}
+      {!compact && <p class="lede">{PROGRAM.plansIntro}</p>}
     </div>
     <PlanLadder compact />
-    <p class="lock__terms plans__note">
-      Start with the <a href={REPORT.path}>AI Shelf Report</a>: from $750 a month, or $1,000 with a weekly fix list. No team
-      to make the fixes? <a href={PROGRAM.path}>Close the Gap</a> does it for you, from $2,500 a month.
-    </p>
     <div class="btn-row">
-      <a href={REPORT.path} class="btn btn--accent">See the AI Shelf Report</a>
-      <a href={CHECK_PATH} data-track="visibility_check" class="plan__alt">{CHECK_ALT_LABEL}</a>
+      <a href={NAV_CTA.href} data-track="see_plans" class="btn btn--accent">Compare the plans</a>
+      <a href={CHECK_PATH} data-track="visibility_check" class="btn btn--outline">{CHECK_ALT_LABEL}</a>
     </div>
   </div>
 </section>

@@ -91,9 +91,10 @@ For what that looks like on the structured data side, see [Shopify structured da
 
 Real prices from my own plans, so you have a benchmark:
 
-* **Close the Gap: Full, $5,000 a month**, month to month, covering up to 6 product categories. Everything in Focus, plus new comparison, alternatives and gift pages every month, conversion work on the pages AI sends shoppers to, and a monthly AI revenue report.
-* **Close the Gap: Focus, $2,500 a month**, month to month, covering up to 3 product categories, or up to 6 for $3,500 a month. I get you named for your core questions: fixes on your site made by me, monthly content and a weekly report.
-* **AI Shelf Report + Fixes, $1,000 a month**, and **AI Shelf Report, $750 a month**, month to month, covering up to 3 product categories, or up to 6 for $1,500 and $1,250 a month. Weekly testing in ChatGPT, Gemini and Google AI Mode against your competitors, with what changed and what AI gets wrong. + Fixes adds a weekly fix list for your team.
+* **[Close the Gap: Fix the Leaks](/close-the-gap), $1,500 a month.** Up to 12 hours of my work a month. I find and fix your biggest conversion leaks, and the product data that stops AI from recommending you.
+* **[Close the Gap: Boost Sales](/close-the-gap), $2,500 a month.** Up to 20 hours. Everything in Fix the Leaks, plus A/B tests, content that gets you recommended for your core shopper questions, and the weekly AI Shelf Report.
+* **[Close the Gap: Maximize Sales](/close-the-gap), $5,000 a month.** Up to 40 hours. Everything in Boost Sales, plus development, subscriptions, email flows, new landing pages, continuous testing and a monthly revenue report.
+* **AI Shelf Report + Fixes, $1,000 a month**, and **AI Shelf Report, $750 a month**, month to month, covering up to 3 product categories, or up to 6 for $1,500 and $1,250 a month. Where you rank against your competitors in ChatGPT, Gemini and Google AI Mode every week, why the brands ahead get picked, and what AI gets wrong. + Fixes adds a weekly fix list for your team.
 * **Full Store Audit, $1,997 one time.**
 
 Every option and term is on the [pricing page](/pricing). For what drives price up or down anywhere you shop, see [what AI search optimization costs](/guides/ai-search-optimization-cost-shopify).

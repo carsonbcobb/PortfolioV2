@@ -33,7 +33,7 @@ let jsonLd: object[];
 let dates: { published?: string; modified?: string } | undefined;
 // Reports and guides: the /ai-search and competitor guide lines the copy is missing.
 const standard = report || pageBySlug(slug).kind === 'guide' ? standardLinks(page) : [];
-// Industry pages: the pricing cards after the body, and a closing call to action that ends on the audit.
+// Industry pages: the pricing cards after the body, and the shared closing call to action.
 const industry = !report && pageBySlug(slug).kind === 'industry';
 // Reports and article style pages: their audience group (src/data/audiences.ts) fills the two service blocks.
 const group = report || pageBySlug(slug).kind === 'guide' ? groupOf(slug) : undefined;
@@ -181,7 +181,7 @@ if (report) {
 }
 ---
 
-<ContentPage title={fm.title} description={fm.description} h1={fm.h1} intro={fm.answer} {trail} {dates} {faqs} {jsonLd} ctaAudit={industry}>
+<ContentPage title={fm.title} description={fm.description} h1={fm.h1} intro={fm.answer} {trail} {dates} {faqs} {jsonLd}>
   <section class="section page-body">
     <div class="wrap">
       <article class="prose">

@@ -37,11 +37,11 @@ const faqs = [
   },
   {
     q: 'Does it cover AI search?',
-    a: `It checks how AI sees your products: whether AI can read your product pages and what they tell it. Measuring how often AI recommends you against your competitors every week is the AI Shelf Report. Closing that gap for you is ${PROGRAM.name}.`,
+    a: `It checks how AI sees your products: whether AI can read your product pages and what they tell it. Where you rank against your competitors every week is the AI Shelf Report. Having me fix both, every month, is ${PROGRAM.name}.`,
   },
   {
     q: 'What happens after the audit?',
-    a: 'You can hand the ranked fixes to your own team, or ask me to quote the ones you want me to implement.',
+    a: 'You can hand the ranked fixes to your own team, or have me make them on a Close the Gap plan.',
   },
   { q: 'Who owns the audit?', a: `The audit is yours to keep and use with any team. ${TERMS.ownership}` },
 ];
@@ -55,7 +55,7 @@ const jsonLd = [fullStoreAuditSchema({ title, description, faqs })];
       <a href={START} data-track="start_now" class="btn btn--accent">Start now</a>
       <a href={EMAIL_ME} class="btn btn--ghost-dark">Email me</a>
     </div>
-    <p class="hero__note">No calls needed. Start online and get your audit back within 2 business days of access.</p>
+    <p class="hero__note">Back to you within 2 business days of access.</p>
   </div>
 
   <section class="section">
@@ -88,8 +88,8 @@ const jsonLd = [fullStoreAuditSchema({ title, description, faqs })];
         </div>
       </div>
       <p class="lede">
-        Measuring how often AI recommends you against your competitors every week is the <a href="/ai-shelf-report">AI Shelf Report</a>.
-        Closing that gap for you is <a href={PROGRAM.path}>{PROGRAM.name}</a>.
+        The audit is for brands whose own team makes the changes. If you'd rather I find the leaks and fix them myself, every
+        month, that's <a href={PROGRAM.path}>{PROGRAM.name}</a>, and you don't need an audit first.
       </p>
     </div>
   </section>

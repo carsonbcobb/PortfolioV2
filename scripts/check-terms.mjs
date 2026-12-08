@@ -10,10 +10,16 @@ const BANNED = [
   // Retired plans, hourly terms, and positioning (Round 3).
   /Essentials/,
   /Full Ownership/,
-  // $2,500 is allowed: it is the Close the Gap Focus price.
+  // $1,500, $2,500 and $5,000 are the Close the Gap prices (Fix the Leaks, Boost Sales, Maximize Sales, Dec 7, 2026).
   // $1,000 and $1,500 are allowed again: the AI Shelf Report prices (offer ladder, Dec 1, 2026).
-  // $2,000 and $3,500 are allowed: the 6 category prices of AI Shelf Report + Fixes and Focus (Dec 2026).
-  // $2,000 used to be an old audit price and $3,500 an old program price; both are real prices now.
+  // The old Close the Gap tiers, their 6 category price and its Stripe link (retired Dec 7, 2026).
+  /Close the Gap: (Focus|Full)\b/,
+  /\b([Oo]n|[Ii]n|[Ff]or) (Focus|Full)\b(?! Store| service)/,
+  /\bFull and Focus\b/,
+  /\$3,500\b/,
+  /close-the-gap-(focus|full)/,
+  /offer=(focus|full)\b(?!-store)/,
+  /8x26oG7mW6DPe8T5a2awo0f/,
   // $750, $1,000 and $1,250 are allowed: the AI Shelf Report prices after the Dec 2026 price change ($750 and
   // $1,250 for the report, $1,000 for + Fixes). $1,250 used to be the old audit price; it is a real price now.
   // Retired offers (Close the Gap repositioning, Nov 18, 2026): the audit, the Build and the retainers.
@@ -28,8 +34,7 @@ const BANNED = [
   /hours per month/i,
   /whole team/i,
   /Store Operator/i,
-  // No hourly pricing anywhere (AI search and CRO repositioning).
-  /\$125\b/,
+  // Extra Close the Gap work is $125 an hour, stated only in the hours line (Dec 7, 2026). Plans are never sold by the hour.
   /hour block/i,
   /\bhourly\b/i,
   /per hour/i,
@@ -57,15 +62,13 @@ const BANNED = [
   /\bNovi\b/,
   /\bMexico\b/,
   /AI search and conversion specialist/i,
-  // Close the Gap plan copy (Nov 27, 2026): Focus covers up to 3 product categories, Full up to 6, and Carson
-  // makes the on site fixes himself on both. No old scopes, handoff wording or retired report cadences.
+  // Plan copy (Nov 27, 2026): no old scopes, handoff wording or retired report cadences.
   /up to 5 product categories/i,
   /tracked against up to/i,
   /ready (for your team )?to ship/i,
   /every week or two/i,
   /model watch/i,
   /share of voice/i,
-  /\broadmap\b/i,
   /AEO audits?/i,
   /pay upfront/i,
   /minimum commitment/i,

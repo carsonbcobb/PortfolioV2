@@ -1,14 +1,13 @@
 ---
-// /start?offer=full|focus|ai-shelf-report-fixes|ai-shelf-report|full-store-audit: what they're starting, what
-// happens after paying, the terms, and its price. "Continue to payment" opens the matching link from
-// src/config/payment-links.ts, or an email while that link is still a placeholder. Not in the nav, noindex.
-// Focus and both AI Shelf Report plans have a 3 or 6 category choice: /start?offer=focus-6 (or
-// ?offer=focus&categories=6) opens Focus with 6 selected. Choosing updates the price, terms line and link.
+// /start?offer=fix-the-leaks|boost-sales|maximize-sales|ai-shelf-report|ai-shelf-report-fixes|full-store-audit: what
+// they're starting, what happens after paying, the terms, and its price. "Continue to payment" opens the matching link
+// from src/config/payment-links.ts, or an email while that link is still a placeholder. Not in the nav, noindex.
+// Retired keys (OFFER_ALIASES) open the plan that replaced them. Only the AI Shelf Report plans have a 3 or 6 category
+// choice: /start?offer=ai-shelf-report-6 (or &categories=6) opens the plan with 6 selected.
 // Layout: the plan on the left and a sticky dark price card on the right; on phones the price card comes right
 // after the plan name, and a pay bar sticks to the bottom once the card has scrolled away.
 import ContentPage from '../layouts/ContentPage.astro';
 import {
-  PROGRAM,
   ALL_PLANS,
   FULL_AUDIT,
   TERMS,
@@ -17,10 +16,12 @@ import {
   REPORT,
   isReportPlan,
   startGuarantee,
+  hoursLine,
+  HOURS_ANSWER,
   UPGRADE_CREDIT,
   type Plan,
 } from '../data/site';
-import { paymentHref, type PaymentKey } from '../config/payment-links';
+import { OFFER_ALIASES, paymentHref, type PaymentKey } from '../config/payment-links';
 
 const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
 
@@ -31,6 +32,8 @@ type Offer = {
   kind: Kind;
   name: string;
   fit: string;
+  /** Recommended, on the plan that is */
+  label?: string;
   tagline?: string;
   desc?: string;
   items: string[];
@@ -48,14 +51,14 @@ type Offer = {
 
 // Each plan's Stripe link in src/config/payment-links.ts.
 const PAY_KEY: Record<Plan['key'], PaymentKey> = {
-  full: 'full',
-  focus: 'focus',
+  'fix-the-leaks': 'fixTheLeaks',
+  'boost-sales': 'boostSales',
+  'maximize-sales': 'maximizeSales',
   'ai-shelf-report': 'aiShelfReport',
   'ai-shelf-report-fixes': 'aiShelfReportFixes',
 };
 // The 6 category version's link, for the plans that have one.
 const PAY_KEY_6: Partial<Record<Plan['key'], PaymentKey>> = {
-  focus: 'focus6',
   'ai-shelf-report': 'aiShelfReport6',
   'ai-shelf-report-fixes': 'aiShelfReportFixes6',
 };
@@ -81,8 +84,7 @@ const SAMPLES: Record<string, Offer['sample']> = {
 
 const MONTHLY_TERMS = 'Month to month. Cancel any time with 30 days written notice.';
 const SECURE = 'Secure checkout with Stripe';
-// Start timing from AFTER_PAY: the first weekly report arrives within the first week; Close the Gap work
-// starts the day after payment (PROGRAM.startSteps).
+// Start timing from AFTER_PAY and PROGRAM.startSteps.
 const ASSURE: Record<Kind, string[]> = {
   report: [SECURE, 'Month to month, cancel any time', 'First report within your first week'],
   ctg: [SECURE, 'Month to month, cancel any time', 'Work starts the day after payment'],
@@ -96,15 +98,14 @@ const HERO: Record<Kind | 'choose', string> = {
 };
 
 const TERMS_LINE = (z: { monthly: number }) => `Terms: ${usd(z.monthly)} a month, month to month. Cancel any time with 30 days written notice.`;
-const cover = (n: number) => `Covers up to ${n} product categories.`;
 const planOffer = (z: Plan): Offer => {
   const report = isReportPlan(z);
-  const cats = Number(z.terms.match(/up to (\d+)/)?.[1]) || 3;
   return {
     key: z.key,
     kind: report ? 'report' : 'ctg',
     name: z.name,
     fit: z.fit,
+    label: report ? undefined : z.label,
     tagline: z.tagline,
     desc: z.desc,
     items: z.items,
@@ -116,21 +117,21 @@ const planOffer = (z: Plan): Offer => {
           `Upgrade: ${UPGRADE_CREDIT}`,
           `Refunds: ${TERMS.refunds}`,
         ]
-      : [TERMS_LINE(z), startGuarantee(), `Scope: ${PROGRAM.scope}`, `Refunds: ${TERMS.refunds}`],
+      : [TERMS_LINE(z), `Hours: ${HOURS_ANSWER}`, startGuarantee(z), `Not included: ${TERMS.costs}`, `Refunds: ${TERMS.refunds}`],
     categories: !!z.six,
     options: z.six
       ? [
           { id: '3', label: '3 categories', amount: usd(z.monthly), per: '/month', key: PAY_KEY[z.key], terms: TERMS_LINE(z) },
           { id: '6', label: '6 categories', amount: usd(z.six.monthly), per: '/month', key: PAY_KEY_6[z.key]!, terms: TERMS_LINE(z.six) },
         ]
-      : [{ id: 'monthly', label: 'Monthly', amount: usd(z.monthly), per: '/month', cover: cover(cats), key: PAY_KEY[z.key] }],
+      : [{ id: 'monthly', label: 'Monthly', amount: usd(z.monthly), per: '/month', cover: `Covers your whole store. ${hoursLine(z)}`, key: PAY_KEY[z.key] }],
     termsLine: MONTHLY_TERMS,
     assure: ASSURE[report ? 'report' : 'ctg'],
     sample: SAMPLES[z.key],
   };
 };
 
-// The "What are you starting?" order: the plans as sold (Report, + Fixes, Focus, Full), then the Full Store Audit.
+// The "What are you starting?" order: the Close the Gap plans, the AI Shelf Report plans, then the Full Store Audit.
 const OFFERS: Offer[] = [
   ...ALL_PLANS.map(planOffer),
   {
@@ -155,7 +156,7 @@ const OFFERS: Offer[] = [
 const optName = (o: Offer, op: Option) => (o.options.length > 1 ? `${o.name} (${op.label.toLowerCase()})` : o.name);
 
 const title = 'Start | Carson Cobb';
-const description = 'Start Close the Gap, the AI Shelf Report or the Full Store Audit online: what you get, what happens after you pay, and the terms.';
+const description = 'Start a Close the Gap plan, the AI Shelf Report or the Full Store Audit online: what you get, what happens after you pay, and the terms.';
 const questions = `mailto:${EMAIL}?subject=${encodeURIComponent('Question before starting')}`;
 
 // Small line icons for the reassurance lines: a lock, a calendar, a clock.
@@ -188,10 +189,11 @@ const ICONS = [
         {
           OFFERS.map((o) => (
             <a href={`/start?offer=${o.key}`} class="card start-pick">
-              <span class="tag">{o.kind === 'audit' ? 'One time' : 'Monthly'}</span>
+              <span class="tag">{o.kind === 'audit' ? 'One time' : 'Monthly'}{o.label && ` · ${o.label}`}</span>
               <span class="start-pick__name">{o.name}</span>
+              {o.kind === 'ctg' && <span class="start-pick__fit">{o.fit}</span>}
               <span class="start-pick__price">
-                From {o.options[0].amount}
+                {o.options.length > 1 && 'From '}{o.options[0].amount}
                 <span>{o.options[0].per}</span>
               </span>
             </a>
@@ -348,14 +350,15 @@ const ICONS = [
   </div>
 </ContentPage>
 
-<script is:inline>
+<script is:inline define:vars={{ ALIASES: OFFER_ALIASES }}>
   (function () {
     var q = new URLSearchParams(location.search);
-    var want = q.get('offer') || '';
-    // focus-6, ai-shelf-report-6 and ai-shelf-report-fixes-6 open the plan with 6 categories selected.
+    var want = (q.get('offer') || '').replace(/^close-the-gap-/, '');
+    // ai-shelf-report-6 and ai-shelf-report-fixes-6 open the plan with 6 categories selected.
     var six = q.get('categories') === '6';
     var m = want.match(/^(.+)-6$/);
     if (m) { want = m[1]; six = true; }
+    if (Object.prototype.hasOwnProperty.call(ALIASES, want)) want = ALIASES[want];
     var blocks = document.querySelectorAll('.start-offer');
     var known = Array.prototype.some.call(blocks, function (b) { return b.dataset.offer === want; });
     var show = known ? want : 'choose';
@@ -633,6 +636,11 @@ const ICONS = [
     font-size: 22px;
     font-weight: 700;
     letter-spacing: -0.02em;
+  }
+  .start-pick__fit {
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--muted);
   }
   .start-pick__price {
     font-size: 16px;

@@ -37,13 +37,11 @@ const track = (link: string) => ({ 'data-from': `report-${slug.replace(/^reports
           <a href={b.primary.href} class="btn btn--accent" {...track('primary')}>
             {b.primary.label}
           </a>
-          {b.secondary.href !== b.primary.href && (
-            <a href={b.secondary.href} class="btn btn--ghost-dark" {...track('secondary')}>
-              {b.secondary.label}
-            </a>
-          )}
-          <a href={CHECK_PATH} class="plan__alt" {...track('check')}>
+          <a href={CHECK_PATH} class="btn btn--ghost-dark" {...track('check')}>
             {CHECK_ALT_LABEL}
+          </a>
+          <a href={b.secondary.href} class="plan__alt" {...track('secondary')}>
+            {b.secondary.label}
           </a>
         </div>
       </div>

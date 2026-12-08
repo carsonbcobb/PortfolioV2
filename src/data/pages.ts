@@ -61,11 +61,12 @@ export const CONTENT_PAGES: ContentPageInfo[] = [
     kind: 'service',
     label: 'Conversion rate optimization',
     summary:
-      'Conversion rate optimization built for high intent AI traffic and everyone else: product pages, cart, checkout, mobile speed and testing.',
+      'Finding and fixing what stops Shopify visitors from buying: product pages, cart, checkout, offers, mobile speed and testing.',
     service: {
       name: 'Conversion rate optimization for Shopify brands',
       serviceType: 'Conversion rate optimization',
       audience: 'Shopify brands',
+      offers: true,
       plans: ['fullAudit'],
     },
   },

@@ -1,42 +1,43 @@
 ---
 // /welcome: where the Stripe payment links send buyers after checkout. Not in the nav or the sitemap,
 // noindex, nofollow, and the header's gap report button is hidden.
-// ?offer=full-store-audit shows the audit version. ?offer=focus or ?offer=full shows that plan's lines,
-// and no offer shows the Close the Gap version with both plans' lines. ?offer=ai-shelf-report and
-// ?offer=ai-shelf-report-fixes show the AI Shelf Report version. Every line is in WELCOME (site.ts).
-// ?offer=focus-6, ai-shelf-report-6 and ai-shelf-report-fixes-6 show the same version as the 3 category plan,
-// with the 6 category price and scope line (elements marked data-cats="3" or "6").
+// ?offer=fix-the-leaks, boost-sales and maximize-sales show that Close the Gap plan's lines, and no offer shows the
+// general Close the Gap version. ?offer=ai-shelf-report and ai-shelf-report-fixes show the AI Shelf Report version
+// (with -6 on the end, the 6 category price), and ?offer=full-store-audit the audit. Retired keys (OFFER_ALIASES) show
+// the plan that replaced them. Every line is in WELCOME (site.ts).
 // The page renders the no offer version, and the inline script switches it for the offer in the URL.
 import ContentPage from '../layouts/ContentPage.astro';
-import { WELCOME, ALL_PLANS, SIZE_TERMS } from '../data/site';
+import { WELCOME, ALL_PLANS, SIZE_TERMS, PROGRAM_SIZES } from '../data/site';
+import { OFFER_ALIASES } from '../config/payment-links';
 
 const title = "You're in | Carson Cobb";
 const description = 'What happens next after you start Close the Gap, the AI Shelf Report or the Full Store Audit.';
 const { program, report, audit } = WELCOME;
 
-// Each block lists the offers it shows for. Close the Gap blocks list both, focus and full.
-const PROGRAM_V = 'both focus full';
-const SIZES = ['focus', 'full', 'both'] as const;
+// Each block lists the offers it shows for. `all` is the version with no offer in the URL.
+const SIZES = [...PROGRAM_SIZES.map((z) => z.key as string), 'all'];
+const PROGRAM_V = SIZES.join(' ');
 // The AI Shelf Report version: report for ai-shelf-report, fixes for ai-shelf-report-fixes.
 const REPORT_V = ['report', 'fixes'] as const;
 const pick = (t: unknown, k: string) => (t as Record<string, string>)[k];
 // The welcome variant each plan's price card shows for.
 const planV = (key: string) => (key === 'ai-shelf-report' ? 'report' : key === 'ai-shelf-report-fixes' ? 'fixes' : key);
-// A line with only: 'full' shows on Full and on the no offer version.
-const onlyV = (l: { only?: string }) => (l.only === 'full' ? 'full both' : undefined);
+// A line with `only` shows for those plans, and with no offer, where it names the plans.
+const onlyV = (l: { only?: string[] }) => (l.only ? [...l.only, 'all'].join(' ') : undefined);
+const onlyNames = (l: { only?: string[] }) => PROGRAM_SIZES.filter((z) => l.only?.includes(z.key)).map((z) => z.short).join(' and ');
 const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
 
 const sets = [
-  { key: 'program', v: PROGRAM_V, d: program, keys: SIZES as readonly string[], base: 'both' },
+  { key: 'program', v: PROGRAM_V, d: program, keys: SIZES as readonly string[], base: 'all' },
   { key: 'report', v: 'report fixes', d: report, keys: REPORT_V as readonly string[], base: 'report' },
   { key: 'audit', v: 'audit', d: audit, keys: [] as readonly string[], base: '' },
 ] as const;
-const shown = (v: string) => v.split(' ').includes('both');
+const shown = (v: string) => v.split(' ').includes('all');
 ---
 
 <ContentPage {title} {description} h1="You're in." eyebrow="Welcome" trail={[{ name: 'Welcome' }]} hideCta hideNavCta jsonLd={[]}>
   <Fragment slot="hero">
-    {SIZES.map((k) => <p class="hero__sub" data-v={k} hidden={k !== 'both'}>{pick(program.sub, k)}</p>)}
+    {SIZES.map((k) => <p class="hero__sub" data-v={k} hidden={k !== 'all'}>{pick(program.sub, k)}</p>)}
     {REPORT_V.map((k) => <p class="hero__sub" data-v={k} hidden>{pick(report.sub, k)}</p>)}
     {
       ALL_PLANS.flatMap((z) =>
@@ -75,7 +76,7 @@ const shown = (v: string) => v.split(' ').includes('both');
                     <p class="tag tag--accent">{st.when}</p>
                     <h3 class="step__title">
                       {st.title}
-                      {st.only && <strong class="tag welcome__only" data-v="both">Full</strong>}
+                      {st.only && <strong class="tag welcome__only" data-v="all">{onlyNames(st)}</strong>}
                     </h3>
                     {typeof st.text === 'string' ? (
                       <p class="step__text">{st.text}</p>
@@ -95,15 +96,12 @@ const shown = (v: string) => v.split(' ').includes('both');
               <aside class="welcome__scope" aria-labelledby={`scope-${s.key}`}>
                 <p class="eyebrow">Your plan</p>
                 <h3 class="h3" id={`scope-${s.key}`}>{s.d.scope.title}</h3>
-                <p>{s.d.scope.text}</p>
                 {SIZES.map((k) => (
-                  <p class="welcome__scope-size" data-v={k} data-cats={k === 'focus' ? '3' : undefined} hidden={k !== 'both'}>
+                  <p class="welcome__scope-size" data-v={k} hidden={k !== 'all'}>
                     {pick(s.d.scope.by, k)}
                   </p>
                 ))}
-                <p class="welcome__scope-size" data-v="focus" data-cats="6" hidden>
-                  {s.d.scope.six}
-                </p>
+                <p>{s.d.scope.text}</p>
               </aside>
             )}
           </div>
@@ -119,11 +117,11 @@ const shown = (v: string) => v.split(' ').includes('both');
             <div class="card welcome__card">
               <ul class="plan__list welcome__list">
                 {s.d.checklist.map((c) => (
-                  <li data-v={'only' in c ? 'full both' : undefined}>
+                  <li data-v={'only' in c ? onlyV(c) : undefined}>
                     <span aria-hidden="true">✓</span>
                     <div>
                       {c.text}
-                      {'only' in c && <strong class="tag tag--accent welcome__only" data-v="both">Full</strong>}
+                      {'only' in c && <strong class="tag tag--accent welcome__only" data-v="all">{onlyNames(c)}</strong>}
                     </div>
                   </li>
                 ))}
@@ -137,7 +135,7 @@ const shown = (v: string) => v.split(' ').includes('both');
           <div class="wrap stack">
             <div class="head">
               <p class="eyebrow">How I work</p>
-              <h2 class="h2">No calls needed</h2>
+              <h2 class="h2">What working with me is like</h2>
             </div>
             <div class={`grid ${s.d.work.length === 3 ? 'grid--three' : 'grid--320'}`}>
               {s.d.work.map((w) => (
@@ -186,18 +184,19 @@ const shown = (v: string) => v.split(' ').includes('both');
   }
 </ContentPage>
 
-<script is:inline>
+<script is:inline define:vars={{ ALIASES: OFFER_ALIASES, PLANS: PROGRAM_SIZES.map((z) => z.key) }}>
   (function () {
-    var o = new URLSearchParams(location.search).get('offer') || '';
-    // The 6 category plans show their 3 category version, with the 6 category price and scope line.
+    var o = (new URLSearchParams(location.search).get('offer') || '').replace(/^close-the-gap-/, '');
+    // The 6 category AI Shelf Report plans show their 3 category version, with the 6 category price.
     var six = /-6$/.test(o);
     if (six) o = o.slice(0, -2);
+    if (Object.prototype.hasOwnProperty.call(ALIASES, o)) o = ALIASES[o];
     var v =
       o === 'full-store-audit' ? 'audit'
       : o === 'ai-shelf-report' ? 'report'
       : o === 'ai-shelf-report-fixes' ? 'fixes'
-      : o === 'focus' || o === 'full' ? o
-      : 'both';
+      : PLANS.indexOf(o) >= 0 ? o
+      : 'all';
     // A block shows when its list has this offer.
     document.querySelectorAll('[data-v]').forEach(function (el) {
       el.hidden = el.dataset.v.split(' ').indexOf(v) < 0 || (el.dataset.cats ? el.dataset.cats !== (six ? '6' : '3') : false);

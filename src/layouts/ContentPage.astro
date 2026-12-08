@@ -5,7 +5,7 @@ import HomeLayout from './HomeLayout.astro';
 import SiteNav from '../components/SiteNav.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import SampleViewer from '../components/SampleViewer.astro';
-import { EMAIL, CHECK_PATH, NAV_CTA, CHECK_ALT_LABEL } from '../data/site';
+import { CHECK_PATH, NAV_CTA, CHECK_ALT_LABEL } from '../data/site';
 import { monthYear, sameMonth } from '../data/reports';
 import '../styles/content.css';
 
@@ -31,8 +31,6 @@ interface Props {
   ctaTitle?: string;
   /** Hide the closing call to action (the AI Visibility Check page has its own). A "closing" slot replaces it. */
   hideCta?: boolean;
-  /** Closing call to action: the check, then Close the Gap (instead of the email button) */
-  ctaAudit?: boolean;
   /** Start every FAQ answer collapsed (default: the first one is open) */
   faqCollapsed?: boolean;
   jsonLd: object[];
@@ -49,12 +47,13 @@ const {
   trail,
   dates,
   faqs = [],
-  ctaTitle = 'See who AI recommends instead of you.',
+  ctaTitle = 'Two leaks. One person to fix them.',
   hideCta = false,
-  ctaAudit = false,
   faqCollapsed = false,
   jsonLd,
 } = Astro.props;
+// On /pricing itself, See the plans goes up to the cards.
+const plansHref = /^\/pricing(\.html|\/)?$/.test(Astro.url.pathname) ? '#plans' : NAV_CTA.href;
 const updated = dates?.modified ?? dates?.published;
 const published =
   dates?.published && updated && !sameMonth(updated, dates.published) ? dates.published : undefined;
@@ -85,7 +84,7 @@ const published =
           updated && (
             <p class="page-hero__dates">
               <span>
-                By <a href="/about" rel="author">Carson Cobb</a>, independent AI search and CRO specialist for Shopify brands
+                By <a href="/about" rel="author">Carson Cobb</a>, independent Shopify CRO and AI search specialist
               </span>
               {published && (
                 <span>
@@ -136,26 +135,16 @@ const published =
           <div class="wrap cta__inner">
             <h2 class="h2 cta__title">{ctaTitle}</h2>
             <p class="cta__sub">
-              Get your gap report. It takes about a minute, no login, and shows how often ChatGPT recommends you against
-              your top competitor. Brands doing $50K a month or more also get a short video of the full gap.
-              {ctaAudit && ' When you want to close it across your product categories and main competitors, see Close the Gap.'}
+              I fix what stops your visitors from buying, and what stops ChatGPT, Gemini and Google AI Mode from recommending
+              you. Pick a plan, or get your gap report first: it takes about a minute, no login.
             </p>
             <div class="btn-row btn-row--center">
-              <a href={NAV_CTA.href} data-track="ai_shelf_report" class="btn btn--accent">
+              <a href={plansHref} data-track="see_plans" class="btn btn--accent">
                 {NAV_CTA.label}
               </a>
-              <a href={CHECK_PATH} data-track="visibility_check" class="plan__alt">
+              <a href={CHECK_PATH} data-track="visibility_check" class="btn btn--ghost-dark">
                 {CHECK_ALT_LABEL}
               </a>
-              {ctaAudit ? (
-                <a href="/close-the-gap" class="btn btn--ghost-dark">
-                  See Close the Gap
-                </a>
-              ) : (
-                <a href={`mailto:${EMAIL}`} class="btn btn--ghost-dark">
-                  Email me
-                </a>
-              )}
             </div>
           </div>
         </section>

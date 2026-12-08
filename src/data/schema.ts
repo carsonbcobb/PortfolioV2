@@ -15,6 +15,7 @@ import {
   REPORT_PLANS,
   ALL_PLANS,
   isReportPlan,
+  hoursLine,
   type Plan,
   FULL_AUDIT,
   TERMS,
@@ -212,7 +213,7 @@ const sizeOffer = (z: Plan) => ({
   '@type': 'Offer',
   '@id': `${planUrl(z)}#offer-${z.key}`,
   name: z.name,
-  description: `${z.tagline} ${z.desc} ${sentenceList(z.items)} ${usd(z.monthly)}/month. ${z.terms} Cancel any time with 30 days written notice.`,
+  description: `${z.tagline} ${z.desc} ${sentenceList(z.items)} ${usd(z.monthly)}/month. ${z.terms}${z.hours ? ` ${hoursLine(z)}` : ''} Cancel any time with 30 days written notice.`,
   url: planUrl(z),
   itemOffered: ref(isReportPlan(z) ? PLAN.report : PLAN.program),
   seller: ref(ID.business),
@@ -245,7 +246,7 @@ const planServices: Record<PlanKey, () => object> = {
     '@type': 'Service',
     '@id': PLAN.program,
     name: PROGRAM.name,
-    serviceType: 'AI search optimization against competitors',
+    serviceType: 'Conversion rate optimization and AI search optimization',
     description: `${PROGRAM.summary} ${PROGRAM.after}`,
     url: PROGRAM_URL,
     provider: ref(ID.business),
@@ -253,7 +254,7 @@ const planServices: Record<PlanKey, () => object> = {
     audience: audience(FIT_LINE),
     availableChannel: channel(),
     serviceOutput: output(
-      'AI testing, on site fixes, new content and a report every week on every plan',
+      'Conversion fixes, product data fixes, testing and a recap every month',
       sentenceList([...PROGRAM.months.flatMap((m) => m.items), ...PROGRAM.always.items]),
     ),
     offers: withSix(PROGRAM_SIZES).map(sizeOffer),
@@ -264,7 +265,7 @@ const planServices: Record<PlanKey, () => object> = {
     name: REPORT.name,
     serviceType: 'Weekly AI search tracking',
     description:
-      "Every week, Carson tests what ChatGPT, Gemini and Google AI Mode recommend when real shoppers ask about what the brand sells, and reports where it stands against its competitors, what changed, what AI gets wrong, the sources AI relied on and who runs ChatGPT ads. + Fixes adds a weekly fix list for the brand's team.",
+      "Where a brand ranks against its competitors in ChatGPT, Gemini and Google AI Mode every week, why the brands ahead get picked, what AI gets wrong, the sources AI relied on and who runs ChatGPT ads. + Fixes adds the exact changes for the brand's own team to apply.",
     url: REPORT_URL,
     provider: ref(ID.business),
     areaServed: AREAS,
@@ -319,8 +320,8 @@ const CHECK_CHANNEL = { '@type': 'ServiceChannel', serviceUrl: `${SITE_URL}${CHE
 
 // The AI search and CRO services: what the work produces, in the page's own words.
 const BRAND_OUTPUT = output(
-  'Gap report, implementation and reports',
-  'Weekly testing of what ChatGPT, Gemini and Google AI Mode recommend against your main competitors, the on site fixes made by me on Close the Gap, new content, and a report every week on every plan.',
+  'Conversion fixes, AI search fixes and a monthly recap',
+  'On Close the Gap: the biggest conversion leaks found and fixed by me every month, the product data and structured data AI reads, and a recap of what shipped and what it changed. Boost Sales and Maximize Sales add A/B tests, content and the weekly AI Shelf Report.',
 );
 
 export function homeSchema(meta: { title: string; description: string; faqs: { q: string; a: string }[] }) {
@@ -345,10 +346,10 @@ export function homeSchema(meta: { title: string; description: string; faqs: { q
       {
         '@type': 'Service',
         '@id': ID.brandService,
-        name: 'AI Search and CRO for Shopify Brands',
-        serviceType: 'AI search optimization and conversion rate optimization',
+        name: 'Shopify CRO and AI Search',
+        serviceType: 'Conversion rate optimization and AI search optimization',
         description:
-          'I show Shopify brands exactly where their competitors beat them in ChatGPT, Gemini and Google AI Mode, category by category, and what it is costing them. Then I close the gap, and make sure the shoppers AI sends actually buy. Founders stay in control: I propose, you decide.',
+          'I turn Shopify stores into conversion machines AI recommends. I fix the two places a store loses sales: shoppers who land and leave without buying, and shoppers who never arrive because AI recommends a competitor. Founders stay in control: I propose, you decide.',
         provider: ref(ID.business),
         areaServed: AREAS,
         audience: BRAND_AUDIENCE,
@@ -387,10 +388,10 @@ export function pricingSchema(meta: { title: string; description: string; faqs: 
       {
         '@type': 'Service',
         '@id': ID.pricingService,
-        name: 'AI Search and CRO for Shopify Brands',
-        serviceType: 'AI search optimization and conversion rate optimization',
+        name: 'Shopify CRO and AI Search',
+        serviceType: 'Conversion rate optimization and AI search optimization',
         description:
-          'Close the Gap (Full and Focus), the weekly AI Shelf Report (with or without fixes), the Full Store Audit, and the AI Visibility Check.',
+          'Close the Gap (Fix the Leaks, Boost Sales and Maximize Sales), the weekly AI Shelf Report (with or without fixes), the Full Store Audit, and the gap report.',
         url: PRICING_URL,
         provider: ref(ID.business),
         areaServed: AREAS,
@@ -402,7 +403,7 @@ export function pricingSchema(meta: { title: string; description: string; faqs: 
       {
         '@type': 'OfferCatalog',
         '@id': ID.pricingCatalog,
-        name: 'AI search and CRO plans for Shopify brands',
+        name: 'CRO and AI search plans for Shopify brands',
         itemListElement: [...withSix(ALL_PLANS).map(sizeOffer), fullAuditOffer()],
       },
       faqPage(`${PRICING_URL}#faq`, pageId, meta.faqs),
@@ -498,7 +499,7 @@ export function checkSchema(meta: { title: string; description: string; faqs: { 
 }
 
 export const AGENCY_DESCRIPTION =
-  'Agencies sell AI search and conversion work to their Shopify clients, and I implement it under their name: competitor head to heads, product data, product pages that answer buyer questions, off site work and conversion testing. White label, NDA signed upfront.';
+  'Agencies sell conversion and AI search work to their Shopify clients, and I implement it under their name: product pages, cart and offer fixes, A/B tests, product data and competitor head to heads in AI. White label, NDA signed upfront.';
 
 export function agenciesSchema(meta: { title: string; description: string }) {
   const url = `${AGENCIES}#pricing`;

@@ -3,7 +3,6 @@ import HomeLayout from '../layouts/HomeLayout.astro';
 import SiteNav from '../components/SiteNav.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import {
-  EMAIL,
   HEADSHOT,
   HOME_STATS,
   VERTICALS,
@@ -16,22 +15,19 @@ import {
   FAQS,
   ABOUT,
   CHECK_PATH,
-  PROGRAM,
-  REPORT,
   NAV_CTA,
   CHECK_ALT_LABEL,
 } from '../data/site';
 import { homeSchema } from '../data/schema';
 import TopReports from '../components/TopReports.astro';
 import PriceSummary from '../components/PriceSummary.astro';
-import SampleViewer from '../components/SampleViewer.astro';
 import Testimonials from '../components/Testimonials.astro';
 import { IMPLEMENTATION_TEXT } from '../data/facts';
 import '../styles/content.css';
 
-const title = 'Carson Cobb | AI Search, SEO and CRO for Shopify Brands';
+const title = 'Carson Cobb | Shopify CRO and AI Search';
 const description =
-  'See who ChatGPT, Gemini and Google AI Mode recommend instead of you, every week, and exactly what to fix. The AI Shelf Report from $750 a month, or have me make the fixes with Close the Gap.';
+  'I turn Shopify stores into conversion machines AI recommends. I fix what stops your visitors from buying, and what stops ChatGPT from recommending you. From $1,500 a month.';
 
 const faqs = FAQS;
 
@@ -42,34 +38,35 @@ const jsonLd = [homeSchema({ title, description, faqs })];
   <SiteNav />
 
   <main id="main">
-    <!-- Hero: the AI Shelf Report, the main offer -->
+    <!-- Hero, with the two lead results right under it -->
     <section class="dark" aria-label="Introduction">
       <div class="wrap hero hero--solo">
         <div class="hero__text">
-          <p class="eyebrow">The AI Shelf Report</p>
-          <h1 class="hero__h1">See who AI recommends instead of you, <span class="accent">every week.</span></h1>
+          <p class="eyebrow">Shopify CRO and AI search</p>
+          <h1 class="hero__h1">I turn Shopify stores into <span class="accent">conversion machines</span> AI recommends.</h1>
           <p class="hero__sub">
-            Every week you see where your products stand in ChatGPT, Gemini and Google AI Mode against your competitors, what
-            changed, what AI gets wrong about your products, and exactly what to fix. From $750 a month, month to month.
+            Most Shopify stores lose sales twice: shoppers who land and leave without buying, and shoppers who never arrive
+            because ChatGPT recommends a competitor. I fix both myself, every month.
           </p>
           <div class="btn-row">
-            <a href={REPORT.path} data-track="hero_ai_shelf_report" class="btn btn--accent"
-              >See the AI Shelf Report
+            <a href={NAV_CTA.href} data-track="see_plans" class="btn btn--accent"
+              >{NAV_CTA.label}
               <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
             </a>
-            <a href={REPORT.sample} target="_blank" rel="noopener" data-sample="sample" data-track="sample_report" class="btn btn--ghost-dark">{REPORT.sampleLabel}</a>
+            <a href={CHECK_PATH} data-track="visibility_check" class="btn btn--ghost-dark">{CHECK_ALT_LABEL}</a>
           </div>
-          <p class="hero__note">No team to make the fixes? I'll make them for you with <a href={PROGRAM.path}>Close the Gap</a>.</p>
         </div>
       </div>
-    </section>
-
-    <!-- Gap report: moved out of the hero -->
-    <section class="section section--flush gapblock" aria-labelledby="gap-first">
-      <div class="wrap gapblock__inner">
-        <p class="gapblock__text" id="gap-first">Not sure where you stand yet? Your gap report shows it in about a minute.</p>
-        <a href={NAV_CTA.href} data-track="ai_shelf_report" class="btn btn--outline">{NAV_CTA.label}</a>
-        <a href={CHECK_PATH} data-track="visibility_check" class="plan__alt">{CHECK_ALT_LABEL}</a>
+      <div class="wrap heroproof">
+        {
+          HOME_RESULTS.slice(0, 2).map((r) => (
+            <div class="heroproof__item">
+              <span class="tag tag--dim">{r.tag}</span>
+              <div class="heroproof__stat">{r.stat}</div>
+              <p class="heroproof__label">{r.statLabel}</p>
+            </div>
+          ))
+        }
       </div>
     </section>
 
@@ -101,6 +98,21 @@ const jsonLd = [homeSchema({ title, description, faqs })];
           <p class="eyebrow">{GAP_COST.eyebrow}</p>
           <h2 class="h2" id="gap-cost">{GAP_COST.heading}</h2>
         </div>
+        <div class="grid grid--320">
+          {
+            GAP_COST.leaks.map((l) => (
+              <div class="card leakcard">
+                <span class="tag">{l.tag}</span>
+                <h3 class="h3">{l.title}</h3>
+                <p class="step__text">{l.text}</p>
+                <p class="leakcard__more"><a href={l.link.href}>{l.link.text} →</a></p>
+              </div>
+            ))
+          }
+        </div>
+        <div class="head">
+          <h3 class="h3">{GAP_COST.aiHeading}</h3>
+        </div>
         <div class="gapcost">
           <figure class="card gapcost__example" aria-label="Worked example">
             <span class="tag tag--accent">{GAP_COST.example.label}</span>
@@ -123,8 +135,8 @@ const jsonLd = [homeSchema({ title, description, faqs })];
           </div>
         </div>
         <div class="btn-row">
-          <a href={NAV_CTA.href} data-track="ai_shelf_report" class="btn btn--accent">{NAV_CTA.label}</a>
-          <a href={CHECK_PATH} data-track="visibility_check" class="plan__alt">{CHECK_ALT_LABEL}</a>
+          <a href={NAV_CTA.href} data-track="see_plans" class="btn btn--accent">{NAV_CTA.label}</a>
+          <a href={CHECK_PATH} data-track="visibility_check" class="btn btn--outline">{CHECK_ALT_LABEL}</a>
         </div>
       </div>
     </section>
@@ -134,7 +146,7 @@ const jsonLd = [homeSchema({ title, description, faqs })];
       <div class="wrap stack">
         <div class="head">
           <p class="eyebrow">How it works</p>
-          <h2 class="h2">See the gap. Close it. Watch it move.</h2>
+          <h2 class="h2">Find the leaks. Fix them. Build on it.</h2>
         </div>
         <div class="grid grid--300">
           {
@@ -154,19 +166,23 @@ const jsonLd = [homeSchema({ title, description, faqs })];
       </div>
     </section>
 
+    <!-- The three Close the Gap plans, then one line about the AI Shelf Report -->
+    <PriceSummary id="pricing-summary" sand={false} heading="Pick how much of it I take on." />
+
     <!-- What AI sees -->
-    <section class="section" aria-labelledby="ai-sees">
+    <section class="section section--sand" aria-labelledby="ai-sees">
       <div class="wrap ai-sees">
         <div class="head ai-sees__text">
           <p class="eyebrow">What AI sees</p>
           <h2 class="h2" id="ai-sees">This is the new shelf.</h2>
           <p class="lede">
-            When a shopper asks ChatGPT what to buy, it names a few brands and moves on. There is no page two.
+            Other CRO work starts when the shopper lands on your store. Mine starts one step earlier. When a shopper asks
+            ChatGPT what to buy, it names a few brands and moves on. There is no page two.
           </p>
           <p class="ai-sees__callout">{CHAT_MOCK.callout}</p>
           <div class="btn-row">
-            <a href={NAV_CTA.href} data-track="ai_shelf_report" class="btn btn--accent">{NAV_CTA.label}</a>
-            <a href={CHECK_PATH} data-track="visibility_check" class="plan__alt">{CHECK_ALT_LABEL}</a>
+            <a href={NAV_CTA.href} data-track="see_plans" class="btn btn--accent">{NAV_CTA.label}</a>
+            <a href={CHECK_PATH} data-track="visibility_check" class="btn btn--outline">{CHECK_ALT_LABEL}</a>
           </div>
         </div>
         <figure class="chat" aria-label="Example of an AI shopping answer with placeholder brands">
@@ -192,7 +208,7 @@ const jsonLd = [homeSchema({ title, description, faqs })];
     </section>
 
     <!-- What gets a product recommended -->
-    <section class="section section--sand" aria-labelledby="recommended">
+    <section class="section" aria-labelledby="recommended">
       <div class="wrap stack">
         <div class="head">
           <p class="eyebrow">{RECOMMENDED.eyebrow}</p>
@@ -232,11 +248,11 @@ const jsonLd = [homeSchema({ title, description, faqs })];
     </section>
 
     <!-- Proof -->
-    <section id="results" class="section">
+    <section id="results" class="section section--sand">
       <div class="wrap stack">
         <div class="head">
           <p class="eyebrow">Proof</p>
-          <h2 class="h2">Recommended by AI. Chosen at checkout.</h2>
+          <h2 class="h2">More visitors buying. More shoppers arriving.</h2>
           <p class="lede">Real outcomes from past clients. Names withheld, since most of my work is under NDA or white label.</p>
         </div>
         <div class="grid grid--330">
@@ -267,9 +283,6 @@ const jsonLd = [homeSchema({ title, description, faqs })];
     </section>
 
     <Testimonials />
-
-    <!-- Pricing: the AI Shelf Report plans first, then Close the Gap -->
-    <PriceSummary id="pricing-summary" />
 
     <TopReports />
 
@@ -320,20 +333,18 @@ const jsonLd = [homeSchema({ title, description, faqs })];
     <!-- Final CTA -->
     <section id="start" class="dark cta">
       <div class="wrap cta__inner">
-        <h2 class="h2 cta__title">See who AI recommends instead of you.</h2>
+        <h2 class="h2 cta__title">Two leaks. One person to fix them.</h2>
         <p class="cta__sub">
-          Get your gap report. It takes about a minute, no login, and shows how often ChatGPT recommends you against your
-          top competitor. Then I send you a short video of your full gap.
+          Pick a plan and work starts the day after payment. Or get your gap report first: it takes about a minute, no login,
+          and shows how often ChatGPT recommends you against your top competitor.
         </p>
         <div class="btn-row btn-row--center">
-          <a href={NAV_CTA.href} data-track="ai_shelf_report" class="btn btn--accent">{NAV_CTA.label}</a>
-          <a href={CHECK_PATH} data-track="visibility_check" class="plan__alt">{CHECK_ALT_LABEL}</a>
-          <a href={PROGRAM.path} class="btn btn--ghost-dark">See the program</a>
+          <a href={NAV_CTA.href} data-track="see_plans" class="btn btn--accent">{NAV_CTA.label}</a>
+          <a href={CHECK_PATH} data-track="visibility_check" class="btn btn--ghost-dark">{CHECK_ALT_LABEL}</a>
         </div>
       </div>
     </section>
   </main>
 
   <SiteFooter />
-  <SampleViewer />
 </HomeLayout>

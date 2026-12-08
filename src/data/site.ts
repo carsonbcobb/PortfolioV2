@@ -13,8 +13,8 @@ export interface OgImage {
   height: number;
 }
 export const OG_DEFAULT: OgImage = {
-  path: '/og/og-home.png',
-  alt: 'AI search and CRO for Shopify. More customers from AI. More sales from every visit. Carson Cobb.',
+  path: '/og/og-home-cro.png',
+  alt: 'I turn Shopify stores into conversion machines AI recommends. Carson Cobb, Shopify CRO and AI search.',
   width: 1200,
   height: 627,
 };
@@ -144,25 +144,25 @@ export const HEADSHOT = publicFile('carson.jpg') ? '/carson.jpg' : null;
 export const CHECK_PATH = '/ai-visibility-check';
 
 // Header nav on every page: real pages only, no same page anchors.
-// The AI Shelf Report is the main offer, so it leads the nav, with Close the Gap (done for you) right after.
+// Close the Gap is the main offer, so it leads the nav.
 // The desktop nav. The menu (below the nav breakpoint) adds NAV_MORE after these; the footer links all of them too.
 export const NAV_LINKS = [
-  { href: '/ai-shelf-report', label: 'AI Shelf Report' },
   { href: '/close-the-gap', label: 'Close the Gap' },
+  { href: '/ai-shelf-report', label: 'AI Shelf Report' },
   { href: '/results', label: 'Results' },
   { href: '/reports', label: 'Reports' },
   { href: '/pricing', label: 'Pricing' },
 ];
 export const NAV_MORE = [
-  { href: '/ai-search', label: 'AI Search' },
   { href: '/shopify-conversion-optimization', label: 'CRO' },
+  { href: '/ai-search', label: 'AI Search' },
   { href: '/guides', label: 'Guides' },
 ];
 export const MENU_LINKS = [...NAV_LINKS, ...NAV_MORE];
 
 // Homepage
 
-export const HOME_STATS = [FACTS.stats.aiProjects, FACTS.stats.aiSites, FACTS.stats.stores, FACTS.stats.lift];
+export const HOME_STATS = [FACTS.stats.lift, FACTS.stats.stores, FACTS.stats.aiProjects, FACTS.stats.aiSites];
 
 // Examples of product areas, never a specialty: Carson works with Shopify brands in every category.
 export const VERTICALS = ['Supplements', 'Skincare', 'Food', 'Apparel', 'Pet', 'Home', 'Travel', 'and every other product category'];
@@ -183,7 +183,7 @@ export const HERO_PROOF = [stat('aiProjects'), stat('aiSites'), stat('stores')];
 export const RECOMMENDED = {
   eyebrow: 'How AI decides',
   heading: 'What gets a product recommended.',
-  text: "AI recommends the brands it can read, trust and verify. That comes down to four things, and then the store has to close the sale. I fix everything on your site, show you which outside sources matter, and measure whether AI's answers change, category by category.",
+  text: "AI recommends the brands it can read, trust and verify. That comes down to four things, and then the store has to close the sale. I fix everything on your site, show you which outside sources matter, and measure whether AI's answers change.",
   cards: [
     { title: 'Complete product data', text: 'Every product described fully and consistently, so AI never has to guess.' },
     {
@@ -199,16 +199,27 @@ export const RECOMMENDED = {
   wide: { title: 'Conversion: turning AI shoppers into orders', text: 'AI sends shoppers ready to buy, and your product pages decide whether they do.' },
 };
 
-export const APPROACH_FAQ = {
-  q: 'What makes your approach different?',
-  a: "I work category by category. In each category that matters, I find the questions its buyers actually ask, which competing products AI recommends instead and why, and what AI gets wrong about your products. Then I fix the store side myself, from product data built for each product to the pages that close the sale, and measure whether AI's answers change. The store work and the conversion work are done by the same person, so the traffic AI sends actually turns into orders.",
-};
-
-// "What the gap costs you" on the homepage. A worked example, clearly labeled, then three points.
+// "What the gap costs you" on the homepage: the two leaks, then the AI one worked through as a labeled example
+// and three points.
 // Text is HTML: every number links to its source.
 export const GAP_COST = {
   eyebrow: 'What the gap costs you',
-  heading: "Your competitor is getting your AI customers. Here's roughly what that's worth.",
+  heading: 'Your store loses sales in two places.',
+  leaks: [
+    {
+      tag: 'Leak one',
+      title: 'Shoppers who land and leave',
+      text: "You already paid for these visitors, with ads, email or years of SEO. They open a product page on a phone, can't find the answer or the offer, and go. Every one of them is a sale you were close to.",
+      link: { href: '/shopify-conversion-optimization', text: 'How I fix conversion' },
+    },
+    {
+      tag: 'Leak two',
+      title: 'Shoppers who never arrive',
+      text: "They asked ChatGPT, Gemini or Google AI Mode what to buy, and it recommended your competitor. They're some of the best buyers online, and they never show up in your analytics.",
+      link: { href: '/ai-search', text: 'How I get you recommended' },
+    },
+  ],
+  aiHeading: "Here's roughly what the second leak is worth.",
   example: {
     label: 'Example',
     brand: 'A brand doing $200K a month',
@@ -235,23 +246,21 @@ export const GAP_COST = {
   ],
 };
 
-// "Close the gap, then close the sale." AI search first, CRO second.
+// The two leaks and how each gets fixed, for llms.txt.
 export const ENGINES = [
   {
-    tag: 'Step one',
-    title: 'Close the gap.',
-    text: 'I find exactly why AI recommends your competitor, category by category, on ChatGPT, Gemini and Google AI Mode. Then I fix everything on your site and show you which outside sources AI relies on.',
-    link: { href: '/close-the-gap', text: 'See the program' },
-  },
-  {
-    tag: 'Step two',
-    title: 'Close the sale.',
-    text: 'A product page that confirms what AI told the shopper, so they buy. The same goes for everyone else who lands on it.',
+    tag: 'Leak one',
+    title: 'Shoppers who land and leave without buying.',
+    text: 'I find where the store loses buyers and fix it: product pages, the cart, offers and bundles, mobile experience and speed, then test what lifts sales.',
     link: { href: '/shopify-conversion-optimization', text: 'How I approach CRO' },
   },
+  {
+    tag: 'Leak two',
+    title: 'Shoppers who never arrive because AI recommends a competitor.',
+    text: 'I find why ChatGPT, Gemini and Google AI Mode recommend your competitor, fix the product data, structured data and pages they read, and show you which outside sources they rely on.',
+    link: { href: '/ai-search', text: 'How I approach AI search' },
+  },
 ];
-export const ENGINES_NOTE =
-  'Winning the recommendation is step one. Step two is a product page that confirms what AI told the shopper, so they buy.';
 
 // The mock ChatGPT answer in "What AI sees". Placeholder brands only.
 export const CHAT_MOCK = {
@@ -317,10 +326,10 @@ export const RESULTS = [
   },
 ];
 
-// Homepage proof cards: two AI search cases and one conversion case. Same facts as /results.
+// Homepage proof cards, conversion first. The first two also show right under the hero. Same facts as /results.
 export const HOME_RESULTS = [
-  RESULTS[0],
   RESULTS[1],
+  RESULTS[0],
   {
     tag: 'Growing brand · Skincare',
     stat: '+212%',
@@ -333,84 +342,83 @@ export const HOME_RESULTS = [
 
 export const ABOUT = {
   heading: 'Why me.',
-  text: `I'm Carson Cobb, an independent AI search and CRO specialist for Shopify brands, with ${FACTS.experience}. I work with Shopify brands in every product category, from seed stage startups to billion dollar companies: ${FACTS.categories}. I do the work myself. I write the structured data, edit the theme, restructure the product data and ship the fixes, and I've run A/B tests for DTC brands for six years. That combination is the point: I know what makes AI recommend a brand, and I know what makes the visitor buy.`,
+  text: `I'm Carson Cobb, an independent Shopify CRO and AI search specialist, with ${FACTS.experience}. My job is the number that matters to you: more of your visitors buying, and more of the right shoppers arriving. I've run A/B tests for DTC brands for six years, and I come from the technical side, so I don't hand you a list and leave. I edit the theme, rebuild the page, fix the product data and write the structured data myself. I work with Shopify brands in every product category, from seed stage startups to billion dollar companies: ${FACTS.categories}.`,
   where: `${FACTS.location.serves} In English.`,
 };
 
 export const REFERRAL = {
-  title: 'Know a Shopify brand that should be showing up in AI search?',
+  title: 'Know a Shopify brand that should be selling more?',
   text: 'Make the introduction. When they sign, you get 10% of their first three payments, paid once the third one clears.',
 };
 
-// The main offer: Close the Gap, ongoing monthly work, month to month. Shown on /close-the-gap,
-// /pricing, the homepage and /ai-search, and described in the structured data from the same lines.
+const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
+const { fixTheLeaks: LEAKS, boostSales: BOOST, maximizeSales: MAX, extraHour: EXTRA_HOUR } = FACTS.offers;
+
+// How the included hours work: in the plan fine print and the FAQs, word for word.
+export const HOURS_ANSWER = `Each plan includes a set number of hours of my work a month: ${LEAKS.hours} on Fix the Leaks, ${BOOST.hours} on Boost Sales and ${MAX.hours} on Maximize Sales. You get a short recap each month with what shipped and the hours used. If you need more in a month, extra work is ${usd(EXTRA_HOUR)} an hour, or you can move up a plan. Unused hours roll over one month: hours left from a month's plan carry into the next month only, and expire if they aren't used then.`;
+export const HOURS_FAQ = { q: 'How do the included hours work?', a: HOURS_ANSWER };
+
+// The main offer: Close the Gap, ongoing monthly work in three plans, month to month. Shown on /close-the-gap,
+// /pricing, the homepage, the service pages and the industry pages, and in the structured data from the same lines.
 export const PROGRAM = {
   name: 'Close the Gap',
   path: '/close-the-gap',
   promise:
-    "I can't control what AI says. Nobody can. What I can do is find exactly why your competitor gets picked, fix everything on your site, show your team which outside sources matter, and show you how it moves every week.",
+    "I can't control what a shopper does or what AI says. Nobody can. What I can do is find exactly where your store loses sales, fix it myself, test what's worth testing, and show you every month what shipped and what it changed.",
   summary:
-    'Ongoing monthly work: I show you where your competitors beat you in ChatGPT, Gemini and Google AI Mode, category by category, fix what AI gets wrong on your site, get you named for your core questions, and send a report every week on every plan.',
+    "Ongoing monthly work on a Shopify store's two leaks: shoppers who land and leave without buying, and shoppers who never arrive because AI recommends a competitor. I fix both myself, every month.",
   months: [
     {
-      when: 'First',
-      title: 'Find the gap and fix your site',
+      when: 'Every plan',
+      title: 'Fix the biggest leaks first',
       items: [
-        "I test what ChatGPT, Gemini and Google AI Mode recommend when real shoppers ask about what you sell, in each of your product categories: how often you're named, who's named instead, and which sources drive each pick.",
-        'I fix what AI gets wrong about your products, on your site, myself: product data and structured data, and product pages that answer the questions buyers ask AI.',
-        'On Full, I also start conversion work on the pages AI sends shoppers to, tested and implemented by me.',
+        'I find where your store loses the most sales and fix it myself: product pages, the cart, offers and bundles, mobile experience and speed.',
+        'I fix what stops AI from recommending your products: product data, structured data, and wrong or conflicting facts about your products.',
       ],
     },
     {
-      when: 'Next',
-      title: 'Get named for your core questions',
+      when: 'Boost Sales and up',
+      title: 'Test, and get recommended',
       items: [
-        "Every month, I add or update content on your site that answers the follow up questions AI asks shoppers about your products, starting with your core questions: what shoppers ask when they know what they need but haven't picked a brand yet.",
+        'An ongoing conversion roadmap, with A/B tests on the pages that drive your revenue, implemented by me.',
+        'I get you recommended for your core shopper questions in ChatGPT, Gemini and Google AI Mode, and add content that answers the follow up questions AI asks shoppers about your products.',
       ],
     },
     {
-      when: 'Then',
-      title: 'Get named everywhere shoppers ask (Full)',
+      when: 'Maximize Sales',
+      title: 'Run the whole store for sales',
       items: [
-        'On Full, I build new pages every month for the questions after the core ones: comparisons with your competitors, alternatives to your competitors, gift questions and "is this brand legit."',
+        'Development, subscriptions, email flows and new landing pages, not just fixes.',
+        'New pages every month for comparisons with your competitors, alternatives to your competitors, gift questions and "is this brand legit", and continuous testing on the pages AI and ads send shoppers to.',
       ],
     },
   ],
   always: {
-    title: 'Every week, a report',
+    title: 'You always know what you paid for',
     items: [
-      "Every plan gets a weekly report: where you stand in each AI against your competitors, what changed, what AI gets wrong, the outside sources AI relied on and where you're missing, who's running ChatGPT ads under your shoppers' questions, and what I shipped.",
-      "On Full, a monthly AI revenue report and a short recorded video on what moved and what's next.",
+      'Every month, a short recap: what I shipped, what it changed, and the hours used.',
+      'On Boost Sales and Maximize Sales, the weekly AI Shelf Report: where you stand against your competitors in all three engines, what changed, and what I shipped.',
+      "On Maximize Sales, a monthly revenue report, including sales from AI, with a short recorded video on what moved and what's next.",
     ],
   },
   after:
-    "It keeps running every month, because AI answers don't stay fixed. They change week to week as competitors move and AI picks up new sources.",
-  guarantee: "If I don't deliver everything listed for month 1, you don't pay for month 2.",
-  guaranteeNote: "The guarantee covers the month 1 deliverables listed above, not what AI says. No one controls AI answers.",
+    "It runs every month because the work builds on itself. A product page fix lifts every visit after it, each test makes the next one smarter, and AI answers keep changing as competitors move.",
   // The guarantee across every monthly plan, on /pricing, /close-the-gap and in the terms.
   guaranteeAll:
-    "On Close the Gap, if I don't deliver everything listed for month 1, you don't pay for month 2. On the AI Shelf Report, if any weekly report in your first month doesn't arrive, you don't pay for month 2. The guarantee covers deliverables, not what AI says. No one controls AI answers.",
-  scope: 'More than 6 product categories, or more markets, get a custom quote.',
-  // The line above the Close the Gap cards, and the note under them.
+    "On Close the Gap, month 1 delivers your first round of fixes and your month 1 recap, plus the weekly AI Shelf Report on Boost Sales and Maximize Sales. If I don't deliver that, you don't pay for month 2. On the AI Shelf Report, if any weekly report in your first month doesn't arrive, you don't pay for month 2. The guarantee covers deliverables, not what AI says. No one controls AI answers.",
+  scope: `Paid ads management, photography and app fees aren't part of Close the Gap. Work past your plan's hours is ${usd(EXTRA_HOUR)} an hour, or you can move up a plan. On the AI Shelf Report, more than 6 product categories, or more markets, get a custom quote.`,
   plansIntro:
-    'Close the Gap is the work done for you. Both plans are month to month with 30 days notice, and work starts the day after payment.',
-  plansNote: 'One product category? Every plan covers your whole store. More than 6 categories, or more markets, get a custom quote.',
-  // How scope works: one explanation, reused on /pricing and /close-the-gap.
-  scopeTitle: 'Your whole catalog, tracked by category',
-  scopeText:
-    'Every fix covers your whole catalog. I group your products the way shoppers compare them (for example walking pads, or cleansers), and test what AI recommends in each category. Full covers up to 6 product categories. The other plans cover 3, or 6 for a little more. What I learn and fix in a category is applied to every product in it.',
+    'Three monthly plans. Each one covers your whole store, and I do the work myself. Month to month, cancel any time with 30 days written notice.',
   continues: 'Every plan runs month to month. Cancel any time with 30 days written notice.',
-  fit: 'Close the Gap is for brands doing about $50K a month and up, competing with brands their own size or a few times bigger.',
-  fitNote:
-    'Brands whose competitors are household names on every question are slower to move, so I focus on the specific questions real shoppers ask, where a focused brand can win.',
+  fit: 'Close the Gap is for Shopify brands doing about $25K a month and up, in every product category.',
   under:
-    'Brands under $50K a month should start with the AI Shelf Report, or the Full Store Audit if you want your whole store reviewed for conversion.',
-  // The upgrade credit, under both plan sections and on the AI Shelf Report page.
+    'Not there yet? The AI Shelf Report shows you where you stand in AI, at any size.',
+  // The upgrade credit, under the AI Shelf Report cards and on the AI Shelf Report page.
   upgrade: UPGRADE_CREDIT,
   startSteps: [
-    { title: 'Get your gap report', text: 'See how often AI recommends you against your top competitor.' },
-    { title: 'Watch your gap video', text: "I'll send a short video of your full gap and what it's worth, within 1 business day." },
-    { title: 'Start', text: 'Pick your plan and start online. Work starts the day after payment.' },
+    { title: 'Pick your plan', text: 'Start online. You see what happens next and the terms before you pay.' },
+    { title: 'Give me access', text: "Within 1 business day, I send a Shopify collaborator request and your kickoff email. I answer it with a recorded video of what I'm fixing first." },
+    { title: 'I start on the biggest leaks', text: 'Work starts the day after payment. Your first recap comes after month 1: what shipped, what it changed and the hours used.' },
   ],
 };
 
@@ -420,7 +428,7 @@ export const CORE_QUESTIONS_ANSWER =
 export const CORE_QUESTIONS_FAQ = { q: 'What are core questions?', a: CORE_QUESTIONS_ANSWER };
 
 export type Plan = {
-  key: 'full' | 'focus' | 'ai-shelf-report-fixes' | 'ai-shelf-report';
+  key: 'fix-the-leaks' | 'boost-sales' | 'maximize-sales' | 'ai-shelf-report' | 'ai-shelf-report-fixes';
   name: string;
   short: string;
   fit: string;
@@ -431,7 +439,9 @@ export type Plan = {
   monthly: number;
   featured: boolean;
   label?: string;
-  /** The 6 category version (AI Shelf Report, + Fixes and Focus). Full has one price, up to 6 categories. */
+  /** Close the Gap only: the hours of work included each month */
+  hours?: number;
+  /** The AI Shelf Report plans only: the 6 category version */
   six?: { key: string; monthly: number; terms: string };
 };
 
@@ -441,42 +451,69 @@ const sixOf = (key: string, o: { six: { price: number; categories: number } }) =
   terms: `Month to month. Covers up to ${o.six.categories} product categories.`,
 });
 
-// Close the Gap, Focus then Full, shown after the AI Shelf Report plans. monthly is the one price, month to month. The same lines show on /close-the-gap,
-// /pricing, /ai-search, the industry pages and /start: terms under the price, then the heading, the description and the list.
+/** The one small line about hours on every Close the Gap card. */
+export const hoursLine = (p: Plan) => (p.hours ? `Includes up to ${p.hours} hours of my work a month.` : '');
+
+// Close the Gap: the three plans. monthly is the one price, month to month. The same lines show on every plan card,
+// on /start, and in the structured data.
+const CTG_TERMS = 'Month to month. Covers your whole store.';
 export const PROGRAM_SIZES: Plan[] = [
   {
-    key: 'focus',
-    name: FACTS.offers.focus.name,
-    short: 'Focus',
-    fit: FACTS.offers.focus.fit,
-    terms: `Month to month. Covers up to ${FACTS.offers.focus.categories} product categories.`,
-    tagline: 'I get you named for your core questions.',
-    desc: `Core questions are what shoppers ask when they know what they need but haven't picked a brand yet, like "what's the best moisturizer for really dry, sensitive skin?" That's where most sales start, and where most brands aren't showing up. I set yours at kickoff from your top products and the needs they solve.`,
+    key: 'fix-the-leaks',
+    name: LEAKS.name,
+    short: 'Fix the Leaks',
+    fit: LEAKS.fit,
+    terms: CTG_TERMS,
+    tagline: 'I find and fix the biggest leaks first.',
+    desc: 'Your store already gets visitors. I find where the sales slip away and fix it, starting with what costs you the most.',
     items: [
-      'The weekly AI Shelf Report, plus what I shipped each week and what it changed',
-      'I make the fixes on your site myself: product data, structured data, wrong or conflicting facts, and product pages that answer what AI needs before it picks you',
-      'Every month I add or update content on your site that answers the follow up questions AI asks shoppers about your products',
+      'Every month I find the biggest conversion leaks on your store and fix them myself: product pages, the cart, offers and bundles, mobile experience and speed',
+      'I fix what stops AI from recommending your products: product data, structured data, and wrong or conflicting facts about your products',
+      'A short monthly recap: what I shipped, what it changed, and the hours used',
+      'Replies within 2 business days',
     ],
-    monthly: FACTS.offers.focus.price,
+    monthly: LEAKS.price,
+    hours: LEAKS.hours,
     featured: false,
-    six: sixOf('focus', FACTS.offers.focus),
   },
   {
-    key: 'full',
-    name: FACTS.offers.full.name,
-    short: 'Full',
-    fit: FACTS.offers.full.fit,
-    terms: `Month to month. Covers up to ${FACTS.offers.full.categories} product categories.`,
-    tagline: 'I get you named everywhere shoppers ask, and make that traffic buy.',
-    desc: 'Core questions are where it starts. After that, shoppers compare brands, look for alternatives, buy gifts and check whether a brand is legit. Across the brands I work with, visitors from AI often convert at 2.6x the site average. Full gets you into those answers too, then makes sure those shoppers buy.',
+    key: 'boost-sales',
+    name: BOOST.name,
+    short: 'Boost Sales',
+    fit: BOOST.fit,
+    terms: CTG_TERMS,
+    tagline: 'Ongoing conversion and AI search work that compounds every month.',
+    desc: 'More of your visitors buy, and more of the right shoppers arrive, because AI starts recommending you for the questions your buyers ask.',
     items: [
-      'Everything in Focus',
-      'New pages on your site every month for the questions after the core ones: comparisons with your competitors, alternatives to your competitors, gift questions and "is this brand legit"',
-      'Conversion work on the pages AI sends shoppers to, tested and implemented by me',
-      "A monthly AI revenue report, measured from referral data, a post purchase survey, and signals like direct traffic rising while search falls with visitors converting well above the rest, plus a short recorded video on what moved and what's next",
+      'Everything in Fix the Leaks',
+      'An ongoing conversion roadmap, with A/B tests on the pages that drive your revenue, implemented by me',
+      'I get you recommended for your core shopper questions in ChatGPT, Gemini and Google AI Mode, and add content that answers the follow up questions AI asks shoppers about your products',
+      'The weekly AI Shelf Report: where you stand against your competitors in all three engines, what changed, and what I shipped',
+      'Replies within 1 business day',
+    ],
+    monthly: BOOST.price,
+    hours: BOOST.hours,
+    featured: true,
+    label: 'Recommended',
+  },
+  {
+    key: 'maximize-sales',
+    name: MAX.name,
+    short: 'Maximize Sales',
+    fit: MAX.fit,
+    terms: CTG_TERMS,
+    tagline: 'Your whole store, run for sales.',
+    desc: 'One person on the whole path from the question a shopper asks to the order, and the next order after that.',
+    items: [
+      'Everything in Boost Sales',
+      'Your whole store: development, subscriptions, email flows and new landing pages, not just fixes',
+      'New pages every month for the questions shoppers ask after the core ones: comparisons with your competitors, alternatives to your competitors, gift questions and "is this brand legit"',
+      'A continuous testing program across the pages AI and ads send shoppers to',
+      "A monthly revenue report, including sales from AI (measured from referral data, a post purchase survey, and direct traffic signals), with a short recorded video on what moved and what's next",
       'Same business day replies',
     ],
-    monthly: FACTS.offers.full.price,
+    monthly: MAX.price,
+    hours: MAX.hours,
     featured: false,
   },
 ];
@@ -488,24 +525,21 @@ export const REPORT = {
   sample: '/samples/ai-shelf-weekly-sample.pdf',
   // The + Fixes sample: the same report plus the site readiness and schema audit and the 30 day fix list.
   sampleFixes: '/samples/ai-shelf-report-fixes-sample.pdf',
-  sectionTitle: 'If your team makes the changes',
+  // The secondary section on /pricing, and the one line under the Close the Gap cards everywhere else.
+  sectionTitle: 'Only want the weekly AI report?',
   sectionIntro:
-    'The same weekly testing I run for Close the Gap clients, sent to your team. Month to month, cancel any time with 30 days notice.',
+    "See where you rank against your competitors in ChatGPT, Gemini and Google AI Mode, and why the brands ahead of you get picked. + Fixes adds the exact changes that move you up, written for your own team to apply. If you'd rather I make the changes, that's Close the Gap.",
+  teaser: 'Just want to see where you stand in AI?',
   sampleLabel: 'See a sample report',
   sampleFixesLabel: 'See a sample with the fix list',
   sampleCardLabel: 'See a sample report',
   moreLabel: 'More about the AI Shelf Report',
-  // The one line under the Close the Gap cards where the plan block is compact.
-  // The divider above the Close the Gap cards, wherever the plans show as a set.
-  ctgDivider: 'Want me to make the fixes for you?',
-  ctgDividerText:
-    'Close the Gap is for teams without the developer time, the AI expertise or the capacity to make the changes every week. I make them myself, every month.',
   guarantee: "If any weekly report in your first month doesn't arrive, you don't pay for month 2.",
 };
 
 const REPORT_ITEMS = [
-  'Every week I test what ChatGPT, Gemini and Google AI Mode recommend when real shoppers ask about what you sell, in each of your product categories',
-  'Where you stand against your main competitors in each AI, and what changed since last week',
+  'Where you rank against your main competitors in ChatGPT, Gemini and Google AI Mode, in each of your product categories, and what changed since last week',
+  'Why the brands ahead of you get picked, traced to the pages and sources behind each recommendation',
   'What AI gets wrong about your products, like prices, ratings, ingredients or claims, and where each mistake comes from',
   "The outside sources AI relied on this week, and where you're missing from them",
   "Who's running ChatGPT ads under your shoppers' questions",
@@ -519,8 +553,8 @@ export const REPORT_PLANS: Plan[] = [
     short: 'Report',
     fit: FACTS.offers.report.fit,
     terms: `Month to month. Covers up to ${FACTS.offers.report.categories} product categories.`,
-    tagline: 'See exactly where you stand in AI, every week.',
-    desc: 'Every week you see who ChatGPT, Gemini and Google AI Mode recommend when shoppers ask about what you sell, where you stand against your competitors, and what changed.',
+    tagline: 'Where you rank in AI, and why the brands ahead get picked.',
+    desc: 'Your position against your competitors in all three engines every week, what moved, and the reasons behind it.',
     items: REPORT_ITEMS,
     monthly: FACTS.offers.report.price,
     featured: false,
@@ -532,8 +566,8 @@ export const REPORT_PLANS: Plan[] = [
     short: 'Report + Fixes',
     fit: FACTS.offers.reportFixes.fit,
     terms: `Month to month. Covers up to ${FACTS.offers.reportFixes.categories} product categories.`,
-    tagline: 'Know where you stand, and exactly what to fix.',
-    desc: 'The weekly AI Shelf Report, plus a fix list your team can apply straight away.',
+    tagline: 'The exact changes that move you up, for your team to apply.',
+    desc: 'The weekly AI Shelf Report, plus a fix list your own team can apply straight away.',
     items: [
       'Everything in the AI Shelf Report',
       "A fix list every week, ranked by what each fix is worth",
@@ -546,26 +580,30 @@ export const REPORT_PLANS: Plan[] = [
   },
 ];
 
-/** Every monthly plan, in page order: Report, Report + Fixes, Focus, Full. */
-export const ALL_PLANS: Plan[] = [...REPORT_PLANS, ...PROGRAM_SIZES];
+/** Every monthly plan, in the order they're sold: the three Close the Gap plans, then the AI Shelf Report plans. */
+export const ALL_PLANS: Plan[] = [...PROGRAM_SIZES, ...REPORT_PLANS];
 export const isReportPlan = (p: Plan) => p.key.startsWith('ai-shelf-report');
 
-// "Which plan fits": the four column comparison on /close-the-gap and /pricing, in ALL_PLANS order.
+// "Which plan fits": the comparison on /close-the-gap and /pricing, in ALL_PLANS order.
+const planPrice = (p: Plan) => `${usd(p.monthly)}/month${p.six ? `, or ${usd(p.six.monthly)} for 6 categories` : ''}`;
 export const SIZE_COMPARE = {
   title: 'Which plan fits',
   rows: [
-    ['Price', '$750/month, or $1,250 for 6 categories', '$1,000/month, or $1,500 for 6 categories', '$2,500/month, or $3,500 for 6 categories', '$5,000/month'],
-    ['Product categories covered', 'Up to 3, or up to 6', 'Up to 3, or up to 6', 'Up to 3, or up to 6', 'Up to 6'],
-    ['Weekly report: where you stand, what changed, competitors, sources and ChatGPT ads', 'Yes', 'Yes', 'Yes', 'Yes'],
-    ['Fixes on your site', 'Not included', 'Weekly fix list for your team', 'Done by me', 'Done by me'],
-    ['Named for your core questions', 'Tracked', 'Your team, from the fix list', 'Yes, done by me', 'Yes, done by me'],
-    ["Monthly content that answers AI's follow up questions", 'No', 'No', 'Yes', 'Yes'],
-    ['Comparison, alternatives, gift and "is it legit" pages', 'No', 'No', 'No', 'New pages every month'],
-    ['Conversion work on the pages AI sends shoppers to', 'No', 'No', 'No', 'Yes, tested and implemented by me'],
-    ['Monthly AI revenue report and video', 'No', 'No', 'No', 'Yes'],
-    ['Replies', 'Within 2 business days', 'Within 2 business days', 'Within 2 business days', 'Same business day'],
+    ['Price', ...ALL_PLANS.map(planPrice)],
+    ['Best for', '$25K to $75K a month', '$75K to $200K a month', '$200K a month and up', 'Seeing where you stand in AI', 'Teams that make their own changes'],
+    ['Who does the work', 'I do', 'I do', 'I do', 'No changes included', 'Your team, from my fix list'],
+    ['What it covers', 'Your whole store', 'Your whole store', 'Your whole store', 'Up to 3 product categories, or up to 6', 'Up to 3 product categories, or up to 6'],
+    ['Conversion fixes: product pages, cart, offers, mobile and speed', 'The biggest leaks, every month', 'Yes', 'Yes', 'No', 'No'],
+    ['A/B tests', 'No', 'On the pages that drive your revenue', 'A continuous program', 'No', 'No'],
+    ['Product data and structured data fixes for AI', 'Done by me', 'Done by me', 'Done by me', 'No', 'Weekly fix list for your team'],
+    ['Content for your core shopper questions', 'No', 'Yes', 'Yes', 'No', 'No'],
+    ['Comparison, alternatives, gift and "is it legit" pages', 'No', 'No', 'New pages every month', 'No', 'No'],
+    ['Development, subscriptions, email flows and landing pages', 'No', 'No', 'Yes', 'No', 'No'],
+    ['Reporting', 'Monthly recap', 'Monthly recap and the weekly AI Shelf Report', 'Monthly recap, the weekly AI Shelf Report, and a revenue report with video', 'The weekly AI Shelf Report', 'The weekly AI Shelf Report'],
+    ['Hours of my work', ...PROGRAM_SIZES.map((p) => `Up to ${p.hours} a month`), 'Not applicable', 'Not applicable'],
+    ['Replies', 'Within 2 business days', 'Within 1 business day', 'Same business day', 'Within 2 business days', 'Within 2 business days'],
   ],
-  note: 'The AI Shelf Report shows where you stand. + Fixes tells your team exactly what to change. Focus gets you named for your core questions. Full gets you named everywhere shoppers ask, and makes that traffic buy.',
+  note: "Pick by where your store is today. Fix the Leaks if the basics are costing you sales. Boost Sales if they're solid and you want steady testing and AI recommendations. Maximize Sales if you want the whole store handled. You can move up a plan when you need more.",
 };
 
 // The cancellation line, on /start and /welcome.
@@ -595,22 +633,23 @@ export const FULL_AUDIT = {
 };
 
 // What happens after paying: on /start before the payment button, and on /welcome after checkout.
-const AFTER_PAY_FIRST =
-  'Within 1 business day, I send a Shopify collaborator request and a short email to confirm your product categories and your main competitors.';
-const AFTER_PAY_AUDIT =
-  'I start testing what ChatGPT, Gemini and Google AI Mode recommend in your categories, and reviewing how your site describes your products.';
-// The guarantee on /start, which names the month 1 deliverables because that page doesn't list month 1.
-export const startGuarantee = () =>
-  "Month 1 delivery guarantee: If I don't deliver your first weekly reports and the first round of on site fixes in month 1, you don't pay for month 2. The guarantee covers these deliverables, not what AI says. No one controls AI answers.";
-const CTG_THIRD = 'Your first weekly report arrives within your first week, and I start fixing what AI gets wrong about your products on your site.';
+const CTG_STEPS = (last: string) => [
+  'Within 1 business day, I send a Shopify collaborator request and your kickoff email, with a few short questions about your goals, best sellers and main competitors.',
+  "I go through your store and send a recorded video of what I'm fixing first and why. Work starts the day after payment.",
+  last,
+];
+// The guarantee on /start, which names the plan's own month 1 deliverables.
+export const startGuarantee = (p: Plan) =>
+  `Month 1 delivery guarantee: If I don't deliver your first round of fixes${p.key === 'fix-the-leaks' ? '' : ', your weekly AI Shelf Reports'} and your month 1 recap, you don't pay for month 2. The guarantee covers these deliverables, not what AI says. No one controls AI answers.`;
 const REPORT_STEPS = [
   'Within 1 business day, I email you to confirm your product categories and your main competitors. No store access needed.',
-  'I set up your questions and run your first tests in ChatGPT, Gemini and Google AI Mode.',
+  'I map where you and your competitors rank in ChatGPT, Gemini and Google AI Mode today.',
   'Your first weekly report arrives within your first week, then every week after that.',
 ];
 export const AFTER_PAY = {
-  full: [AFTER_PAY_FIRST, AFTER_PAY_AUDIT, CTG_THIRD],
-  focus: [AFTER_PAY_FIRST, AFTER_PAY_AUDIT, CTG_THIRD],
+  'fix-the-leaks': CTG_STEPS('After month 1, your first recap: what I shipped, what it changed and the hours used.'),
+  'boost-sales': CTG_STEPS('Your first AI Shelf Report arrives within your first week. After month 1, your first recap: what I shipped, what it changed and the hours used.'),
+  'maximize-sales': CTG_STEPS('Your first AI Shelf Report arrives within your first week. After month 1, your first recap and revenue report, with a recorded video on what moved and what\'s next.'),
   'ai-shelf-report': REPORT_STEPS,
   'ai-shelf-report-fixes': [...REPORT_STEPS.slice(0, 2), `${REPORT_STEPS[2]} Each one includes your fix list.`],
   audit: [
@@ -619,10 +658,10 @@ export const AFTER_PAY = {
     'You get a recorded video walking through every fix.',
   ],
 };
-// /welcome: where the payment links land. Lines with `by` change with the offer in the URL: focus, full, or
-// both (no offer). Lines with `only: 'full'` show for full and both.
-type ByOffer = { focus: string; full: string; both: string };
-type WelcomeLine = { title: string; text: string | ByOffer | { report: string; fixes: string }; when?: string; only?: 'full' };
+// /welcome: where the payment links land. Text keyed by plan changes with the offer in the URL; `all` is the version
+// with no offer. A line with `only` shows for those plans, and with no offer.
+type ByOffer = { 'fix-the-leaks': string; 'boost-sales': string; 'maximize-sales': string; all: string };
+type WelcomeLine = { title: string; text: string | ByOffer | { report: string; fixes: string }; when?: string; only?: Plan['key'][] };
 const COLLAB_STEP: WelcomeLine = {
   when: 'Within 1 business day',
   title: 'Approve my collaborator request',
@@ -635,79 +674,86 @@ const WELCOME_CLOSING = {
   href: `mailto:${EMAIL}?subject=Question%20about%20getting%20started`,
 };
 const welcomeSub = (name: string) =>
-  `Thanks for starting ${name}. Here's exactly what happens over the next two weeks, and the few things I need from you. Your receipt is on its way from Stripe.`;
+  `Thanks for starting ${name}. Here's exactly what happens in your first month, and the few things I need from you. Your receipt is on its way from Stripe.`;
 export const WELCOME = {
   program: {
     sub: {
-      focus: welcomeSub('Close the Gap: Focus'),
-      full: welcomeSub('Close the Gap: Full'),
-      both: welcomeSub('Close the Gap'),
+      'fix-the-leaks': welcomeSub(LEAKS.name),
+      'boost-sales': welcomeSub(BOOST.name),
+      'maximize-sales': welcomeSub(MAX.name),
+      all: welcomeSub('Close the Gap'),
     } as ByOffer,
     timelineTitle: 'Your first month, step by step',
     timeline: [
       COLLAB_STEP,
       {
-        when: 'Same email',
-        title: 'Confirm your categories',
-        text: "I'll confirm the product categories you entered at checkout, or suggest them if you left it blank, along with the lead product I'll track in each. Reply with any changes.",
+        when: 'Within 1 business day',
+        title: 'Reply to your kickoff email',
+        text: "A few short questions: your goals, your best sellers, your main competitors, and anything you already have planned. Reply when it suits you.",
       },
       {
         when: 'Week 1',
-        title: 'I test your categories and review your site',
-        text: 'I review your whole catalog the way AI reads it: product data, structured data, product pages, and the facts AI looks for before it recommends a product. Then I run the questions your shoppers ask through ChatGPT, Gemini and Google AI Mode, category by category, and record who gets recommended and why.',
+        title: 'Your kickoff video',
+        text: "I go through your store the way a shopper does, on a phone first, and check what AI can read about your products. Then I send a recorded video of the biggest leaks and what I'm fixing first.",
       },
       {
         when: 'Week 1',
-        title: 'Your first report',
-        text: 'In your first week: where you stand in each AI, who is named instead and what gets fixed first. After that, a new report every week.',
+        title: 'Your first AI Shelf Report',
+        text: 'Where you stand against your competitors in ChatGPT, Gemini and Google AI Mode, and why the brands ahead get picked. After that, a new one every week.',
+        only: ['boost-sales', 'maximize-sales'],
       },
       {
         when: 'Month 1',
-        title: 'The fixes start',
+        title: 'The fixes go live',
         text: {
-          focus: 'I fix what AI gets wrong about your products, on your site, myself, and start the content that answers the follow up questions AI asks shoppers. Every fix in a category applies to every product in it.',
-          full: 'I fix what AI gets wrong about your products, on your site, myself, and start the conversion work on the pages AI sends shoppers to. From month 2, I add new comparison, alternatives and gift pages every month. Every fix in a category applies to every product in it.',
-          both: 'I fix what AI gets wrong about your products, on your site, myself. On Full, I also start the conversion work on the pages AI sends shoppers to, and from month 2 add new comparison, alternatives and gift pages every month. Every fix in a category applies to every product in it.',
+          'fix-the-leaks': 'I fix the biggest conversion leaks first, along with the product data and structured data AI reads. You sign off before anything goes live.',
+          'boost-sales': 'I fix the biggest conversion leaks first, along with the product data and structured data AI reads. Then I set your conversion roadmap and start on the content for your core shopper questions. You sign off before anything goes live.',
+          'maximize-sales': 'I fix the biggest conversion leaks first, along with the product data and structured data AI reads. Then I plan the bigger work with you: tests, new landing pages, subscriptions and email flows. You sign off before anything goes live.',
+          all: 'I fix the biggest conversion leaks first, along with the product data and structured data AI reads. You sign off before anything goes live.',
         },
       },
       {
-        when: 'Every month',
-        title: 'Your AI revenue report and strategy video',
-        text: 'Each month you get a report on the revenue AI is driving and a short recorded video on what moved, what\'s next, and what your team should approve.',
-        only: 'full',
+        when: 'After month 1',
+        title: 'Your first recap',
+        text: {
+          'fix-the-leaks': 'What I shipped, what it changed, the hours used, and what comes next. You get one every month.',
+          'boost-sales': 'What I shipped, what it changed, the hours used, and what comes next. You get one every month.',
+          'maximize-sales': "What I shipped, what it changed and the hours used, plus your revenue report, including sales from AI, and a recorded video on what moved and what's next. You get all of it every month.",
+          all: 'What I shipped, what it changed, the hours used, and what comes next. You get one every month.',
+        },
       },
     ] as WelcomeLine[],
     scope: {
-      title: 'How your plan is scoped',
-      text: 'Every fix covers your whole catalog. What the plan sets is how many product categories I test, and what I learn in each category is applied to every product in it.',
+      title: 'Your whole store is covered',
       by: {
-        focus: 'Your plan covers up to 3 product categories.',
-        full: 'Your plan covers up to 6 product categories.',
-        both: 'Focus covers up to 3 product categories, or 6 on the 6 category plan. Full covers up to 6.',
+        'fix-the-leaks': `Your plan includes up to ${LEAKS.hours} hours of my work a month.`,
+        'boost-sales': `Your plan includes up to ${BOOST.hours} hours of my work a month.`,
+        'maximize-sales': `Your plan includes up to ${MAX.hours} hours of my work a month.`,
+        all: 'Your plan includes a set number of hours of my work a month.',
       } as ByOffer,
-      // Focus, 6 categories.
-      six: 'Your plan covers up to 6 product categories.',
+      text: `Your monthly recap shows the hours used. If you need more in a month, extra work is ${usd(EXTRA_HOUR)} an hour, or you can move up a plan. Hours left from a month's plan carry into the next month only, and expire if they aren't used then.`,
     },
     checklistIntro: "Here's the full list, so nothing surprises you.",
     checklist: [
       { text: 'Approve the Shopify collaborator request' },
       { text: `Google Analytics 4: add ${EMAIL} as a Viewer` },
       { text: `Google Search Console: add ${EMAIL} as a user` },
-      { text: 'Confirm your categories and competitors' },
-      { text: 'Access to your post purchase survey app, if you use one', only: 'full' as const },
+      { text: 'Reply to the kickoff email with your goals, best sellers and main competitors' },
+      { text: 'Access to your email platform, subscription app and post purchase survey app, for the ones you use', only: ['maximize-sales'] as Plan['key'][] },
     ],
     checklistNote: 'You can do all of this from the emails I send.',
     work: [
       {
         title: 'Updates by email and video',
-        text: 'You get written reports and recorded videos you can watch when it suits you. No meetings to schedule.',
+        text: 'You get written updates and recorded videos you can watch when it suits you.',
       },
       {
         title: 'Fast replies',
         text: {
-          focus: 'Replies within 2 business days.',
-          full: 'Same business day replies.',
-          both: 'Same business day replies on Full, within 2 business days on Focus.',
+          'fix-the-leaks': 'Replies within 2 business days.',
+          'boost-sales': 'Replies within 1 business day.',
+          'maximize-sales': 'Same business day replies.',
+          all: 'Within 2 business days on Fix the Leaks, 1 business day on Boost Sales, and the same business day on Maximize Sales.',
         },
       },
       {
@@ -719,7 +765,7 @@ export const WELCOME = {
     terms: [
       'Your plan bills on the same date each month. Your receipt and invoice come from Stripe, with the business name and tax ID you entered at checkout.',
       `Month to month. Cancel any time with 30 days written notice by email to ${EMAIL}.`,
-      "If I don't deliver everything listed for month 1, you don't pay for month 2.",
+      "Month 1 delivery guarantee: if I don't deliver your first round of fixes, your month 1 recap, and the weekly AI Shelf Reports on plans that include them, you don't pay for month 2.",
       'No refunds once a month has started.',
     ],
     closing: {
@@ -762,7 +808,7 @@ export const WELCOME = {
     work: [
       {
         title: 'Updates by email',
-        text: 'Your report arrives by email every week, to read when it suits you. No meetings to schedule.',
+        text: 'Your report arrives by email every week, to read when it suits you.',
       },
       { title: 'Fast replies', text: 'Replies within 2 business days.' },
       {
@@ -834,12 +880,12 @@ export const CHECK_OFFER = {
 
 // Fit and terms, shown under the pricing cards. The structured data reuses these lines.
 export const TERMS = {
-  bestFit: `${PROGRAM.fit} ${PROGRAM.fitNote} The AI Shelf Report fits brands of any size with a team or developer who makes the changes. Brands under $50K a month should start with the AI Shelf Report, or the Full Store Audit for conversion.`,
+  bestFit: `${PROGRAM.fit} Fix the Leaks fits about $25K to $75K a month, Boost Sales about $75K to $200K, and Maximize Sales about $200K and up. The AI Shelf Report fits brands of any size that only want to see where they stand in AI, or whose own team makes the changes.`,
   notFit:
-    'You need paid ads management, one off development tasks, a brand new store with no traffic yet, or someone who guarantees a ChatGPT ranking. Stores not on Shopify get partial service.',
+    'You need paid ads management, a one off development task, a brand new store with no traffic yet, or someone who guarantees a ChatGPT ranking. Stores not on Shopify get partial service.',
   start:
-    'For Close the Gap: store collaborator access, your product categories and your main competitors. For the AI Shelf Report: your store, your product categories and your main competitors. No store access needed.',
-  startProgram: 'Store collaborator access, your product categories and your main competitors.',
+    'For Close the Gap: store collaborator access, analytics access, your goals and your main competitors. For the AI Shelf Report: your store, your product categories and your main competitors. No store access needed.',
+  startProgram: 'Store collaborator access, analytics access, your goals and your main competitors. After that, your sign off before changes go live.',
   who: 'You work with me directly. I do the work myself, with no handoff to a junior team or an offshore team. If something needs a specialist skill like photography, I tell you up front and either quote it or recommend someone you hire directly.',
   cancel: 'Yes. Every plan runs month to month. Cancel any time with 30 days written notice.',
   refunds: 'No refunds once a month has started.',
@@ -864,80 +910,85 @@ export const TERMS_LIST = [
 export const STEPS = [
   {
     when: 'Step 1',
-    title: 'See the gap',
-    text: 'Get your gap report: your store against your top competitor, in about a minute. Then I send you a short video of your full gap.',
+    title: 'Find the leaks',
+    text: 'I go through your store the way your shoppers do, check what AI says about you, and rank what costs you the most sales.',
   },
   {
     when: 'Step 2',
-    title: 'Close the gap',
-    text: 'Fix what AI gets wrong on your site, get named for your core questions, then expand to every question shoppers ask.',
+    title: 'Fix them',
+    text: 'I make the changes myself, biggest first: product pages, cart, offers, speed, and the product data AI reads before it recommends anyone.',
   },
   {
     when: 'Step 3',
-    title: 'Watch it move',
-    text: 'A report every week, so you always know where you stand.',
+    title: 'Build on it every month',
+    text: 'Test what is worth testing, keep what sells, and see every month what shipped and what it changed.',
   },
 ];
 
 export const CTA_LABEL = 'Get your gap report';
 export const HEADER_CTA_LABEL = 'Get your gap report';
-// The nav's button: the AI Shelf Report, the main offer.
-export const NAV_CTA = { label: 'See the AI Shelf Report', href: '/ai-shelf-report' };
+// The primary button in the nav and every repeated call to action. The gap report is the second one.
+export const NAV_CTA = { label: 'See the plans', href: '/pricing' };
 // Under every Start now button.
 export const GAP_FIRST_LABEL = 'Get your gap report first';
-// The text link that follows a See the AI Shelf Report button where a gap report button used to be.
-export const CHECK_ALT_LABEL = 'Or run the AI Visibility Check';
+// The second call to action, next to See the plans.
+export const CHECK_ALT_LABEL = 'Get your gap report';
 
 // The one answer about calls, wherever it's asked.
 export const CALL_ANSWER =
-  "No. You get your gap report and a recorded video walking through it, and you can start straight from there. Everything after that happens by email and recorded video, so nothing waits on finding a time on everyone's calendar. If you'd still like to talk before starting, email me.";
+  "No. You can start online, and everything runs by email and recorded video, so nothing waits on finding a time on everyone's calendar. If you'd like to talk something through before starting, email me.";
 export const CALL_FAQ = { q: 'Do we need a call to get started?', a: CALL_ANSWER };
 
 const DIFF_ANSWER =
-  "Every plan gets the same weekly report: where you stand in ChatGPT, Gemini and Google AI Mode against your competitors, what changed, what AI gets wrong, the sources it relied on and who's running ChatGPT ads under your shoppers' questions. The AI Shelf Report is just that report. + Fixes adds a weekly fix list for your team. Focus is where I do the work: I get you named for your core questions, the ones shoppers ask when they know what they need but haven't picked a brand. Full gets you named everywhere shoppers ask, with new comparison, alternatives and gift pages every month, conversion work on the pages AI sends shoppers to, and a monthly AI revenue report.";
-const ONE_CATEGORY_FAQ = {
-  q: 'I only sell one type of product. Which plan fits?',
-  a: 'Any of them. A single category brand is fully covered on every plan at the 3 category price. The choice comes down to who makes the changes, and whether you want the extra pages and conversion work in Full.',
+  "How much of the store I take on. Fix the Leaks finds and fixes the biggest conversion leaks every month, and the product data that stops AI from recommending you. Boost Sales adds an ongoing roadmap with A/B tests, content that gets you recommended for your core shopper questions, and the weekly AI Shelf Report. Maximize Sales covers the whole store: development, subscriptions, email flows, new landing pages, continuous testing and a monthly revenue report.";
+const REPORT_DIFF_FAQ = {
+  q: "What's the difference between Fix the Leaks and the AI Shelf Report + Fixes?",
+  a: 'Who does the work, and what it covers. With the AI Shelf Report + Fixes, your own team gets a weekly list of AI search fixes to apply. With Fix the Leaks, I do the work myself, and it covers conversion as well as what AI reads about your products.',
 };
 const MEASURE_ANSWER =
-  "Tracked AI sales are a floor, not the total. Many shoppers who get a recommendation from AI type the site in directly or come back later, so their visit shows up as direct. So the monthly AI revenue report on Full combines referral data from the AI tools, your post purchase survey, and signals like direct traffic rising while search falls, with those visitors converting well above the rest.";
-// Plans are scoped by category, not product count. On /pricing and /close-the-gap, and in their FAQPage data.
-export const CATEGORY_FAQ = {
-  q: 'Do I only get help on a few products?',
-  a: 'No. Every fix covers your whole catalog. The plan sets how many product categories I test: up to 6 on Full, and 3 or 6 on the other plans. What I learn and fix in each category is applied to every product in it.',
-};
-// After CATEGORY_FAQ on /pricing and /ai-shelf-report.
+  "Tracked AI sales are a floor, not the total. Many shoppers who get a recommendation from AI type the site in directly or come back later, so their visit shows up as direct. So the monthly revenue report on Maximize Sales combines referral data from the AI tools, your post purchase survey, and signals like direct traffic rising while search falls, with those visitors converting well above the rest.";
+// On /pricing and /ai-shelf-report: the 6 category versions of the AI Shelf Report plans.
 export const MORE_CATEGORIES_FAQ = {
-  q: 'What if we have more than 3 categories?',
-  a: 'The AI Shelf Report, the AI Shelf Report + Fixes and Focus each come in a 6 category version: $1,250, $1,500 and $3,500 a month. Full covers up to 6 at $5,000. More than 6 categories gets a custom quote.',
+  q: 'What if we have more than 3 categories on the AI Shelf Report?',
+  a: 'The AI Shelf Report and the AI Shelf Report + Fixes each come in a 6 category version, at $1,250 and $1,500 a month. More than 6 categories gets a custom quote. Close the Gap covers your whole store, however many categories you sell.',
+};
+const WHICH_PLAN_FAQ = {
+  q: 'Which plan fits my store?',
+  a: "Go by monthly revenue. About $25K to $75K a month: Fix the Leaks. About $75K to $200K: Boost Sales, the plan I recommend most. About $200K and up: Maximize Sales. If you only want to see where you stand in AI, that's the AI Shelf Report. You can move up a plan when you need more.",
 };
 const SIZE_FAQS = [
-  IMPLEMENTATION_FAQ,
+  WHICH_PLAN_FAQ,
   { q: "What's the difference between the plans?", a: DIFF_ANSWER },
+  HOURS_FAQ,
+  IMPLEMENTATION_FAQ,
   CORE_QUESTIONS_FAQ,
-  ONE_CATEGORY_FAQ,
-  CATEGORY_FAQ,
-  { q: 'How do you measure AI traffic when most of it shows up as direct?', a: MEASURE_ANSWER },
+  REPORT_DIFF_FAQ,
+  { q: 'How do you measure sales from AI when most of it shows up as direct?', a: MEASURE_ANSWER },
   {
-    q: 'Which AI tools do you track?',
-    a: "ChatGPT, Gemini and Google AI Mode, because that's where shoppers ask for product recommendations today. If shopping moves to another tool, the tracking moves with it.",
+    q: 'Which AI tools do you work on?',
+    a: "ChatGPT, Gemini and Google AI Mode, because that's where shoppers ask for product recommendations today. If shopping moves to another tool, the work moves with it.",
   },
 ];
 
-const WHO_FOR = `Close the Gap is for Shopify brands doing about $50K a month and up, competing with brands their own size or a few times bigger. Under $50K a month, or if your team makes the changes, start with the AI Shelf Report. It isn't a fit if you need paid ads management, one off development tasks, a brand new store with no traffic yet, or someone who guarantees a ChatGPT ranking.`;
+const WHO_FOR = `Shopify brands doing about $25K a month and up, in every product category. It isn't a fit if you need paid ads management, a one off development task, a brand new store with no traffic yet, or someone who guarantees a ChatGPT ranking.`;
 const GUARANTEE_ANSWER =
-  "No one can. What I do guarantee: everything listed for month 1, or you don't pay for month 2, and honest numbers in every report.";
+  "No one can. What I do guarantee is the month 1 work: your first round of fixes and your month 1 recap, or you don't pay for month 2. I report what moved and what didn't.";
 
 export const FAQS: { q: string; a: string; link?: { href: string; text: string } }[] = [
   {
     q: 'What is Close the Gap?',
-    a: 'Ongoing monthly work for Shopify brands. I show you where your competitors beat you in ChatGPT, Gemini and Google AI Mode, category by category, fix what AI gets wrong on your site, get you named for your core questions, and send a report every week so you can see it move. On Full, I also build the pages that get you named everywhere shoppers ask, and make that traffic buy.',
+    a: "My monthly plans for Shopify brands. Your store loses sales in two places: shoppers who land and leave without buying, and shoppers who never arrive because AI recommends a competitor. I fix both myself, every month. There are three plans: Fix the Leaks at $1,500 a month, Boost Sales at $2,500 and Maximize Sales at $5,000.",
   },
+  WHICH_PLAN_FAQ,
+  HOURS_FAQ,
   IMPLEMENTATION_FAQ,
-  { q: 'Do we need a call?', a: CALL_ANSWER },
-  { q: 'Can you guarantee ChatGPT will recommend us?', a: GUARANTEE_ANSWER },
+  {
+    q: 'Is this CRO or AI search?',
+    a: 'Both, because they work on the same pages. Conversion work turns more of the visitors you already have into buyers. AI search work gets your products recommended by ChatGPT, Gemini and Google AI Mode, which sends you shoppers who already know why you fit. One person doing both means nothing gets lost in between.',
+  },
   { q: 'Who is it for?', a: WHO_FOR },
-  { q: 'How do you measure AI traffic when most of it shows up as direct?', a: MEASURE_ANSWER },
+  { q: 'Can you guarantee ChatGPT will recommend us?', a: GUARANTEE_ANSWER },
+  { q: 'Do we need a call to get started?', a: CALL_ANSWER },
   {
     q: 'Do I stay in control?',
     a: 'Always. I propose, you decide, and nothing goes live without your sign off.',
@@ -950,31 +1001,24 @@ export const FAQS: { q: string; a: string; link?: { href: string; text: string }
 
 // The /close-the-gap FAQ, also in its FAQPage structured data.
 export const PROGRAM_FAQS = [
-  CALL_FAQ,
-  {
-    q: 'What does the gap report show?',
-    a: "How often ChatGPT recommends you against your top competitor, for questions built from your best sellers, plus what AI says about your brand and whether it can read your store. Brands doing $50K a month or more also get a short recorded video of the full gap: how your top products compare with your competitors, roughly what it's worth each month, and which plan fits.",
-  },
-  {
-    q: 'How do you estimate what the gap is worth?',
-    a: "From your store's revenue, the share of shopping that now starts in AI, and how often each competitor gets recommended instead of you. It's always shown as an estimate, with the math.",
-  },
   ...SIZE_FAQS,
-  { q: 'What do you need from our team?', a: TERMS.startProgram },
+  {
+    q: 'How soon will I see a difference?',
+    a: 'Fixes to speed and product pages usually show up in conversion within the first few weeks, because every visitor sees them right away. AI recommendations usually take 60 to 90 days to move. Testing builds on both.',
+  },
+  { q: 'What do you need from us?', a: TERMS.startProgram },
+  { q: 'What does the month 1 guarantee cover?', a: TERMS.guarantee },
   { q: 'Can you guarantee ChatGPT will recommend us?', a: GUARANTEE_ANSWER },
   {
     q: 'Do you get us placed on outside sites?',
-    a: "No. Every weekly report shows which outside sources AI relied on and where you're missing, so your team can decide which ones to go after. My work is on your site, where you have full control and changes show fastest.",
+    a: "No. The weekly AI Shelf Report, included in Boost Sales and Maximize Sales, shows which outside sources AI relied on and where you're missing, so your team can decide which ones to go after. My work is on your site, where you have full control and changes show fastest.",
   },
+  CALL_FAQ,
 ];
 
 export const PRICING_FAQS = [
-  CALL_FAQ,
-  {
-    q: 'Where should I start?',
-    a: "With your gap report. It takes about a minute, no login, and shows how often ChatGPT recommends you against your top competitor. Brands doing $50K a month or more get a short video of the full gap and the plan that fits. If your team makes the changes, start with the AI Shelf Report. If you'd rather have every page of your store reviewed for conversion, that's the Full Store Audit.",
-  },
-  ...SIZE_FAQS.flatMap((f) => (f === CATEGORY_FAQ ? [f, MORE_CATEGORIES_FAQ] : [f])),
+  ...SIZE_FAQS,
+  MORE_CATEGORIES_FAQ,
   {
     q: 'How do I pay?',
     a: 'Press Start now on the plan you want. You see what happens after you pay and the terms, and pay online. Questions first? Email me.',
@@ -985,7 +1029,7 @@ export const PRICING_FAQS = [
   },
   {
     q: 'Can you guarantee results?',
-    a: 'No one controls AI answers. I measure how often each brand gets recommended for the questions your buyers ask, before and during the work, so you can see what moved.',
+    a: "No. No one controls what shoppers do or what AI answers. I guarantee the month 1 work, and every recap shows you what shipped and what it changed, good or bad.",
   },
   {
     q: 'How do I lock in 2026 pricing?',
@@ -995,6 +1039,7 @@ export const PRICING_FAQS = [
     q: 'Can I start with the AI Shelf Report and upgrade later?',
     a: `Yes. ${UPGRADE_CREDIT}`,
   },
+  CALL_FAQ,
 ];
 
 export const CHECK_FAQS = [
@@ -1012,7 +1057,7 @@ export const CHECK_FAQS = [
   },
   {
     q: 'Does ChatGPT recommend my brand?',
-    a: "The gap report asks questions built from your best sellers through OpenAI, using a smaller, faster OpenAI model with web search on. That shows how AI answers with live search, but it isn't the exact model a shopper gets in the ChatGPT app. Answers also vary by wording, person and day, so treat the result as a snapshot. Close the Gap tracks the lead product in each of your categories against your main competitors, question by question.",
+    a: "The gap report asks questions built from your best sellers through OpenAI, using a smaller, faster OpenAI model with web search on. That shows how AI answers with live search, but it isn't the exact model a shopper gets in the ChatGPT app. Answers also vary by wording, person and day, so treat the result as a snapshot. The weekly AI Shelf Report covers all three engines against your main competitors, and comes with Close the Gap: Boost Sales and up.",
   },
   {
     q: 'How does the gap report work?',
@@ -1024,7 +1069,7 @@ export const CHECK_FAQS = [
   },
   {
     q: 'Why are my results different from what I see in ChatGPT?',
-    a: 'AI answers change with the exact wording, location, chat history and day. Close the Gap tests your products on the questions your buyers ask, with retests every week, to get a reliable picture.',
+    a: 'AI answers change with the exact wording, location, chat history and day. The weekly AI Shelf Report covers far more questions, in all three engines, so you get a reliable picture instead of one run.',
   },
   {
     q: 'Does it work for stores that are not on Shopify?',
@@ -1032,11 +1077,11 @@ export const CHECK_FAQS = [
   },
   {
     q: 'How do I improve my score?',
-    a: "The three findings at the top of your report show where you're losing the most. Some gaps close quickly once they're found. Visibility takes longer, because it depends on what your store tells AI about each product and on the sources AI relies on for products like yours. Close the Gap works through all of it.",
+    a: "The three findings at the top of your report show where you're losing the most. Some gaps close quickly once they're found. Visibility takes longer, because it depends on what your store tells AI about each product and on the sources AI relies on for products like yours. With Close the Gap, I fix the store side for you, along with the pages that lose shoppers after they arrive.",
   },
 ];
 
-// Agencies page: AI search and CRO implementation partner, white label.
+// Agencies page: CRO and AI search implementation partner, white label.
 
 export const AGENCY_TICKET_STATS = [
   { label: 'Avg turnaround', value: '1.4 days' },
@@ -1074,7 +1119,7 @@ export const AGENCY_PAINS = [
   {
     tag: '03',
     title: 'You hire full time',
-    text: 'A senior AI search and CRO specialist on payroll only works if the work is steady every single month.',
+    text: 'A senior CRO and AI search specialist on payroll only works if the work is steady every single month.',
   },
 ];
 
@@ -1136,16 +1181,16 @@ export const AGENCY_PARTNER_PLANS = [
   {
     tag: 'Month to month',
     name: 'Close the Gap, white label',
-    price: '$2,500',
+    price: '$1,500',
     unit: '/month',
     commit: 'Month to month',
-    other: 'Full $5,000/month, up to 6 product categories. Focus $2,500/month, up to 3 product categories, or $3,500 for up to 6. Both run month to month, at the same prices brands pay.',
-    summary: 'Same program, reported in your branding.',
+    other: 'Fix the Leaks $1,500/month, up to 12 hours of my work. Boost Sales $2,500/month, up to 20 hours. Maximize Sales $5,000/month, up to 40 hours. All three run month to month, at the same prices brands pay.',
+    summary: 'The same three plans brands buy, delivered in your branding.',
     includes: [
-      "Weekly testing of what AI recommends against your client's main competitors in each of their product categories",
-      "I fix what AI gets wrong about your client's products on their site myself, on both plans",
-      'On Full, new comparison, alternatives and gift pages every month, conversion work and a monthly AI revenue report',
-      'Weekly reports in your branding on every plan',
+      "Every plan: I fix your client's biggest conversion leaks, and the product data and structured data AI reads",
+      'On Boost Sales, A/B tests, content for core shopper questions and the weekly AI Shelf Report',
+      'On Maximize Sales, the whole store: development, subscriptions, email flows, new pages and a monthly revenue report',
+      'A monthly recap in your branding on every plan',
     ],
     featured: true,
   },

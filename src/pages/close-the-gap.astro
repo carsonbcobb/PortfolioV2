@@ -1,18 +1,48 @@
 ---
-// /close-the-gap: the main offer. Every line comes from PROGRAM and PROGRAM_SIZES in site.ts, the same data
-// the pricing page, the homepage and the structured data use.
+// /close-the-gap: the main sales page. The two leaks, how I fix both, the three plans, proof, how it starts and the
+// FAQ. Plan lines come from PROGRAM and PROGRAM_SIZES in site.ts, the same data /pricing, the homepage and the
+// structured data use.
 import ContentPage from '../layouts/ContentPage.astro';
 import PlanLadder from '../components/PlanLadder.astro';
 import SizeCompare from '../components/SizeCompare.astro';
-import { PROGRAM, PROGRAM_FAQS, CHECK_PATH, FULL_AUDIT, REPORT, NAV_CTA, CHECK_ALT_LABEL } from '../data/site';
+import { PROGRAM, PROGRAM_FAQS, CHECK_PATH, CHECK_ALT_LABEL, GAP_COST, HOME_RESULTS } from '../data/site';
 import { closeTheGapSchema } from '../data/schema';
 
-const title = 'Close the Gap: Beat Competitors in AI Search | Carson Cobb';
+const title = 'Close the Gap: Monthly Shopify CRO and AI Search | Carson Cobb';
 const description =
-  'Close the Gap gets your brand recommended by ChatGPT, Gemini and Google AI Mode and turns AI shoppers into sales. Full $5,000/month, Focus $2,500/month, month to month.';
+  'I fix the two places your Shopify store loses sales: visitors who leave without buying, and shoppers AI sends to a competitor. Three monthly plans from $1,500.';
 const h1 = 'Close the Gap';
 const intro =
-  "AI is picking the winners in every product market, and right now it's picking your competitor. I show you exactly where your competitors beat you in ChatGPT, Gemini and Google AI Mode, category by category, and what that's costing you. Then I close the gap.";
+  "There's a gap between what your store sells today and what it should. Part of it is shoppers who land and leave without buying. The rest never arrive, because ChatGPT, Gemini or Google AI Mode recommended a competitor. I fix both myself, every month.";
+
+// The two sides of the work, on every plan.
+const sides = [
+  {
+    tag: 'Leak one',
+    title: 'Turn more visitors into buyers',
+    items: [
+      'Product pages that give the price, the reason to buy and the button on the first phone screen',
+      'Reviews, shipping and returns where the doubt shows up',
+      'A cart that raises order value and then gets out of the way',
+      'Offers, bundles and subscribe and save that are easy to choose',
+      'Faster pages, with the app scripts and image weight that slow them cut',
+    ],
+    link: { href: '/shopify-conversion-optimization', text: 'More on my conversion work' },
+  },
+  {
+    tag: 'Leak two',
+    title: 'Get recommended by AI',
+    items: [
+      'Product data that is complete, so AI can say what each product is and who it suits',
+      'Structured data built into your theme, with one clear version of the facts',
+      'Wrong or conflicting prices, ratings and claims corrected on your store',
+      'Product pages that answer what shoppers ask AI before they buy',
+      'Pages that confirm what AI told the shopper, so the visit becomes an order',
+    ],
+    link: { href: '/ai-search', text: 'More on my AI search work' },
+  },
+];
+const proof = HOME_RESULTS.slice(0, 2);
 
 const jsonLd = [closeTheGapSchema({ title, description, faqs: PROGRAM_FAQS })];
 ---
@@ -20,66 +50,64 @@ const jsonLd = [closeTheGapSchema({ title, description, faqs: PROGRAM_FAQS })];
 <ContentPage {title} {description} {h1} {intro} trail={[{ name: 'Pricing', href: '/pricing' }, { name: PROGRAM.name }]} faqs={PROGRAM_FAQS} {jsonLd}>
   <div slot="hero" class="stack">
     <div class="btn-row">
-      <a href={NAV_CTA.href} data-track="ai_shelf_report" class="btn btn--accent">{NAV_CTA.label}</a>
-      <a href={CHECK_PATH} data-track="visibility_check" class="plan__alt">{CHECK_ALT_LABEL}</a>
-      <a href="#plans" class="btn btn--ghost-dark">See the plans</a>
+      <a href="#plans" data-track="see_plans" class="btn btn--accent">See the plans</a>
+      <a href={CHECK_PATH} data-track="visibility_check" class="btn btn--ghost-dark">{CHECK_ALT_LABEL}</a>
     </div>
-    <p class="hero__note">No calls needed. You get a video, not a sales pitch.</p>
+    <p class="hero__note">From $1,500 a month. Month to month, and I do the work myself.</p>
   </div>
 
-  <!-- The promise -->
-  <section class="section">
+  <!-- The two leaks -->
+  <section class="section" aria-labelledby="leaks">
     <div class="wrap stack">
       <div class="head">
-        <p class="eyebrow">The promise</p>
-        <h2 class="h2">What I can and can't do.</h2>
-        <p class="lede">{PROGRAM.promise}</p>
+        <p class="eyebrow">The problem</p>
+        <h2 class="h2" id="leaks">{GAP_COST.heading}</h2>
+        <p class="lede">
+          Most people you could hire fix one of them. A CRO agency works on the visitors you have. An AI search agency works on
+          the ones you don't. Both jobs happen on the same product pages, so I do them together.
+        </p>
+      </div>
+      <div class="grid grid--320">
+        {
+          GAP_COST.leaks.map((l) => (
+            <div class="card leakcard">
+              <span class="tag">{l.tag}</span>
+              <h3 class="h3">{l.title}</h3>
+              <p class="step__text">{l.text}</p>
+            </div>
+          ))
+        }
       </div>
     </div>
   </section>
 
-  <!-- The program -->
-  <section class="section section--sand" aria-labelledby="program">
+  <!-- How I fix both -->
+  <section class="section section--sand" aria-labelledby="work">
     <div class="wrap stack">
       <div class="head">
         <p class="eyebrow">The work</p>
-        <h2 class="h2" id="program">How it works</h2>
+        <h2 class="h2" id="work">How I fix both.</h2>
       </div>
-      <div class="grid grid--three plans">
+      <div class="grid grid--320 plans">
         {
-          PROGRAM.months.map((m) => (
+          sides.map((s) => (
             <div class="card plan">
               <div class="plan__head">
-                <span class="tag">{m.when}</span>
-                <h3 class="h3">{m.title}</h3>
+                <span class="tag">{s.tag}</span>
+                <h3 class="h3">{s.title}</h3>
               </div>
               <ul class="plan__list">
-                {m.items.map((i) => (
+                {s.items.map((i) => (
                   <li>
                     <span aria-hidden="true">✓</span>
                     {i}
                   </li>
                 ))}
               </ul>
+              <p class="leakcard__more"><a href={s.link.href}>{s.link.text} →</a></p>
             </div>
           ))
         }
-      </div>
-      <div class="card plan">
-        <div class="plan__head">
-          <span class="tag">The whole time</span>
-          <h3 class="h3">{PROGRAM.always.title}</h3>
-        </div>
-        <ul class="plan__list">
-          {
-            PROGRAM.always.items.map((i) => (
-              <li>
-                <span aria-hidden="true">✓</span>
-                {i}
-              </li>
-            ))
-          }
-        </ul>
       </div>
       <p class="lede">{PROGRAM.after}</p>
     </div>
@@ -89,17 +117,11 @@ const jsonLd = [closeTheGapSchema({ title, description, faqs: PROGRAM_FAQS })];
   <section class="section" id="plans" aria-labelledby="plans-title">
     <div class="wrap stack">
       <div class="head">
-        <p class="eyebrow">Pricing</p>
-        <h2 class="h2" id="plans-title">The plans.</h2>
+        <p class="eyebrow">The plans</p>
+        <h2 class="h2" id="plans-title">Pick how much of it I take on.</h2>
+        <p class="lede">{PROGRAM.plansIntro}</p>
       </div>
-      <PlanLadder />
-
-      <div class="head">
-        <h3 class="h3">{PROGRAM.scopeTitle}</h3>
-        <p class="lede">{PROGRAM.scopeText}</p>
-      </div>
-
-      <SizeCompare />
+      <PlanLadder compact />
 
       <div class="lock">
         <div class="lock__pill">
@@ -109,32 +131,66 @@ const jsonLd = [closeTheGapSchema({ title, description, faqs: PROGRAM_FAQS })];
           <p><strong>Month 1 delivery guarantee.</strong> {PROGRAM.guaranteeAll}</p>
         </div>
       </div>
-      <p class="lock__terms plans__note">{PROGRAM.continues}</p>
     </div>
   </section>
 
-  <!-- Who it's for -->
-  <section class="section section--sand" aria-labelledby="fit">
+  <!-- Proof -->
+  <section class="section section--sand" aria-labelledby="proof">
     <div class="wrap stack">
       <div class="head">
-        <p class="eyebrow">Who it's for</p>
-        <h2 class="h2" id="fit">Brands that want to beat a specific competitor.</h2>
-        <p class="lede">{PROGRAM.fit} {PROGRAM.under}</p>
-        <p class="lede">{PROGRAM.fitNote}</p>
+        <p class="eyebrow">Proof</p>
+        <h2 class="h2" id="proof">One result from each side.</h2>
       </div>
-      <div class="btn-row">
-        <a href={FULL_AUDIT.path} class="btn btn--outline">See the Full Store Audit</a>
-        <a href={REPORT.path} class="btn btn--outline">See the AI Shelf Report</a>
+      <div class="grid grid--330">
+        {
+          proof.map((r) => (
+            <article class="card result">
+              <div class="result__top">
+                <span class="tag tag--dim">{r.tag}</span>
+                <div class="result__stat">{r.stat}</div>
+                <div class="result__stat-label">{r.statLabel}</div>
+              </div>
+              <div class="result__body">
+                <h3 class="result__title">{r.title}</h3>
+                <div class="result__row">
+                  <strong>Before:</strong> {r.before}
+                </div>
+                <div class="result__row">
+                  <strong>After:</strong> {r.after}
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+      <div class="btn-row"><a href="/results" class="btn btn--outline">See all results</a></div>
+      <p class="fineprint">Past client outcomes, shown as examples. Not a guarantee of results for any other store.</p>
+    </div>
+  </section>
+
+  <!-- Compare, fit and the promise -->
+  <section class="section" aria-labelledby="fit">
+    <div class="wrap stack">
+      <SizeCompare />
+      <div class="grid grid--320">
+        <div class="head">
+          <h2 class="h2 h2--36" id="fit">Who it's for</h2>
+          <p class="lede">{PROGRAM.fit} {PROGRAM.under}</p>
+        </div>
+        <div class="head">
+          <h2 class="h2 h2--36">What I can and can't promise</h2>
+          <p class="lede">{PROGRAM.promise}</p>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- How to start -->
-  <section class="section" id="start" aria-labelledby="start-title">
+  <section class="section section--flush" id="start" aria-labelledby="start-title">
     <div class="wrap stack">
       <div class="head">
-        <p class="eyebrow">No call needed</p>
-        <h2 class="h2" id="start-title">How to start</h2>
+        <p class="eyebrow">Getting started</p>
+        <h2 class="h2" id="start-title">What happens when you start</h2>
       </div>
       <div class="grid grid--300">
         {
@@ -146,10 +202,6 @@ const jsonLd = [closeTheGapSchema({ title, description, faqs: PROGRAM_FAQS })];
             </div>
           ))
         }
-      </div>
-      <div class="btn-row">
-        <a href={NAV_CTA.href} data-track="ai_shelf_report" class="btn btn--accent">{NAV_CTA.label}</a>
-        <a href={CHECK_PATH} data-track="visibility_check" class="plan__alt">{CHECK_ALT_LABEL}</a>
       </div>
     </div>
   </section>

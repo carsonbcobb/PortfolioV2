@@ -25,7 +25,7 @@ const current = Astro.url.pathname.replace(/(\.html|\/)$/, '') || '/';
     <a href="/" class="site-header__brand">Carson Cobb</a>
 
     <div class="site-header__cta">
-      <Button href={NAV_CTA.href} size="md" track="nav_ai_shelf_report">{NAV_CTA.label}</Button>
+      <Button href={NAV_CTA.href} size="md" track="nav_see_plans">{NAV_CTA.label}</Button>
     </div>
 
     <button class="site-header__toggle" popovertarget="mobile-menu" aria-label="Open menu">
@@ -48,7 +48,7 @@ const current = Astro.url.pathname.replace(/(\.html|\/)$/, '') || '/';
         }
       </ul>
     </nav>
-    <Button href={NAV_CTA.href} track="nav_ai_shelf_report">{NAV_CTA.label}</Button>
+    <Button href={NAV_CTA.href} track="nav_see_plans">{NAV_CTA.label}</Button>
   </div>
 </header>
 

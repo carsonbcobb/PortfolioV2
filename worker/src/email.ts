@@ -27,20 +27,20 @@ export function nextStep(lead: Pick<Lead, "revenue" | "email">, site = DEFAULT_S
   if (underFit(lead.revenue))
     return {
       lines: [
-        "Close the Gap is built for brands doing $50K a month and up.",
-        "At your stage, the best next step is the AI Shelf Report: every week, where you stand in ChatGPT, Gemini and Google AI Mode against your competitors, what AI gets wrong and what changed, from $750 a month.",
-        `Prefer a full conversion review? Get the Full Store Audit: ${site}/full-store-audit`,
+        "This is one of two places you lose sales.",
+        "The other is shoppers who land and leave without buying. Close the Gap: Fix the Leaks covers both. Every month I find and fix your biggest conversion leaks, and what stops AI from recommending your products. It's $1,500 a month, for brands doing about $25K to $75K a month.",
+        `Only want to see where you stand in AI? The AI Shelf Report starts at $750 a month: ${site}/ai-shelf-report`,
       ],
-      label: "See the AI Shelf Report",
-      url: `${site}/ai-shelf-report?from=gap-email`,
+      label: "See the plans",
+      url: `${site}/pricing?from=gap-email`,
     };
   return {
     lines: [
       "Your gap video is on its way.",
-      `I'll email it to ${lead.email} within 1 business day. It covers how your top products compare with your competitors, roughly what the gap is worth each month, and the program that fits.`,
+      `I'll email it to ${lead.email} within 1 business day. It covers how your top products compare with your competitors, roughly what the gap is worth each month, and the plan that fits.`,
     ],
-    label: "See Close the Gap",
-    url: `${site}/close-the-gap?from=gap-email`,
+    label: "See the plans",
+    url: `${site}/pricing?from=gap-email`,
   };
 }
 
