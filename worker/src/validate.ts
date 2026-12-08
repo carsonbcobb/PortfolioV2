@@ -2,20 +2,16 @@
 import type { RevenueRange } from "./types";
 
 export const REVENUE_LABELS: Record<RevenueRange, string> = {
-  under_50k: "Under $50K",
-  "50k_150k": "$50K to $150K",
-  "150k_plus": "$150K+",
+  under_25k: "Under $25K",
+  "25k_75k": "$25K to $75K",
+  "75k_200k": "$75K to $200K",
+  "200k_plus": "$200K+",
 };
 
 /** The monthly revenue range from the form, or a message for the visitor. */
 export function parseRevenue(input: unknown): { revenue: RevenueRange } | { problem: string } {
   if (typeof input === "string" && Object.prototype.hasOwnProperty.call(REVENUE_LABELS, input)) return { revenue: input as RevenueRange };
   return { problem: "Please choose your monthly revenue." };
-}
-
-/** True for brands under $50K a month: they get the Fix the Leaks next step instead of a gap video. */
-export function underFit(revenue: RevenueRange): boolean {
-  return revenue === "under_50k";
 }
 
 /** The optional name field: control characters out, spaces collapsed. Null when it is too long. */

@@ -19,8 +19,8 @@ await build({ entryPoints: [path.join(root, "src/email.ts")], bundle: true, form
 const { visitorEmail, ownerEmail } = await import(pathToFileURL(bundle).href + "?t=" + Date.now());
 fs.unlinkSync(bundle);
 
-// Usage: node test/render-emails.mjs [report.json] [under_50k|50k_150k|150k_plus]
-const lead = { email: "visitor@example.com", name: "Pat Lee", revenue: process.argv[3] || "150k_plus", source: null };
+// Usage: node test/render-emails.mjs [report.json] [under_25k|25k_75k|75k_200k|200k_plus]
+const lead = { email: "visitor@example.com", name: "Pat Lee", revenue: process.argv[3] || "200k_plus", source: null };
 const link = "https://www.carsoncobb.com/ai-visibility-check?result=00000000-0000-4000-8000-000000000000&step=3";
 const v = visitorEmail(report, lead, link);
 const o = ownerEmail(report, lead, { domain: report.domain, typed: report.headToHead?.input || "", cached: false, link });
