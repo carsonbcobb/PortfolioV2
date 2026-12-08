@@ -20,6 +20,14 @@ const BANNED = [
   /close-the-gap-(focus|full)/,
   /offer=(focus|full)\b(?!-store)/,
   /8x26oG7mW6DPe8T5a2awo0f/,
+  // The gap report promises no video or follow up, and has one name (Dec 8, 2026).
+  /gap video/i,
+  /video of (your|the) full gap/i,
+  /\$50K a month or more/,
+  /AI Visibility Check/,
+  /30 day fix list/i,
+  /30\+(<\/strong>)? sites optimized/i,
+  /30 days notice/i,
   // $750, $1,000 and $1,250 are allowed: the AI Shelf Report prices after the Dec 2026 price change ($750 and
   // $1,250 for the report, $1,000 for + Fixes). $1,250 used to be the old audit price; it is a real price now.
   // Retired offers (Close the Gap repositioning, Nov 18, 2026): the audit, the Build and the retainers.
@@ -39,7 +47,7 @@ const BANNED = [
   /\bhourly\b/i,
   /per hour/i,
   /\/hr\b/,
-  // No calls (close without calls, Nov 19, 2026): buyers go from the gap report to a video to paying online.
+  // No calls (close without calls, Nov 19, 2026): buyers go from the gap report to paying online.
   /intro call/i,
   /book a call/i,
   /book an intro/i,

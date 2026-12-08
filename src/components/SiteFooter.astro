@@ -6,7 +6,7 @@ import { CONTENT_PAGES } from '../data/pages';
 const year = new Date().getFullYear();
 const link = (slug: string) => {
   const p = CONTENT_PAGES.find((x) => x.slug === slug)!;
-  return { href: `/${slug}`, label: p.footerLabel ?? p.label };
+  return { href: `/${slug}`, label: p.label };
 };
 
 const columns = [

@@ -57,10 +57,10 @@ const head = () => [
   // The three Close the Gap plans, then the AI Shelf Report plans, from the same plan data as the cards.
   ...ALL_PLANS.map(
     (z) =>
-      `- **${z.name}** (${url(isReportPlan(z) ? REPORT.path : PROGRAM.path)}): ${usd(z.monthly)} a month, month to month, cancel with 30 days notice. ${z.terms}${z.hours ? ` ${hoursLine(z)}` : ''}${z.six ? ` Also available for up to 6 product categories at ${usd(z.six.monthly)} a month.` : ''} ${z.fit}. ${z.tagline} ${z.desc} Includes: ${z.items.join('; ')}.`,
+      `- **${z.name}** (${url(isReportPlan(z) ? REPORT.path : PROGRAM.path)}): ${usd(z.monthly)} a month, month to month, cancel with 30 days written notice. ${z.terms}${z.hours ? ` ${hoursLine(z)}` : ''}${z.six ? ` Also available for up to 6 product categories at ${usd(z.six.monthly)} a month.` : ''} ${z.fit}. ${z.tagline} ${z.desc} Includes: ${z.items.join('; ')}.${z.more ? ` ${z.more}` : ''}`,
   ),
   `- **${offers.audit.name}** (${url(FULL_AUDIT.path)}): ${usd(offers.audit.price)} one time. ${offers.audit.fit}. ${FULL_AUDIT.summary} ${FULL_AUDIT.timing} ${FULL_AUDIT.walkthrough}`,
-  `- **Gap report** (${url(CHECK_PATH)}): takes about a minute, no login. Shows how often ChatGPT recommends a Shopify store against a top competitor, how accurately it describes the brand, whether AI crawlers can reach the store, and what its top product pages tell AI. Brands doing $50K a month or more get a short recorded video of the full gap within 1 business day.`,
+  `- **Gap report** (${url(CHECK_PATH)}): takes about a minute, no login. Shows how often ChatGPT recommends a Shopify store against a top competitor, how accurately it describes the brand, whether AI crawlers can reach the store, and what its top product pages tell AI.`,
   '',
   `Every plan is month to month. Cancel any time with 30 days written notice. ${HOURS_ANSWER} ${PROGRAM.guaranteeAll} ${PROGRAM.upgrade}`,
   '',
@@ -89,7 +89,7 @@ const body = () => [
   `- [Shopify structured data](${url('/shopify-structured-data')}): Hand coded JSON-LD built into the theme, so ChatGPT, Gemini and Google read products, prices and reviews correctly.`,
   `- [AI Shelf Report](${url(REPORT.path)}): The weekly report on where a brand stands in ChatGPT, Gemini and Google AI Mode against its competitors, with or without a weekly fix list.`,
   `- [Full Store Audit](${url(FULL_AUDIT.path)}): A one time conversion audit of every page, cart and checkout, email flows, analytics and subscriptions.`,
-  `- [AI Visibility Check](${url(CHECK_PATH)}): Whether ChatGPT recommends your brand or your top competitor. Takes about a minute, no login.`,
+  `- [Gap report](${url(CHECK_PATH)}): Whether ChatGPT recommends your brand or your top competitor. Takes about a minute, no login.`,
   `- [Results](${url('/results')}): AI search results first, then conversion, testing, subscriptions, email and more.`,
   `- [About Carson Cobb](${url('/about')}): What Carson does, how he works, the numbers and his background.`,
   `- [For agencies](${url('/agencies')}): White label CRO and AI search implementation for agencies with Shopify clients.`,

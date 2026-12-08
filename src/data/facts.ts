@@ -59,7 +59,7 @@ export const FACTS = {
     report: {
       name: 'AI Shelf Report',
       price: 750,
-      billing: 'month to month, cancel with 30 days notice',
+      billing: 'month to month, cancel with 30 days written notice',
       fit: 'For brands that only want to see where they stand in AI',
       categories: 3,
       // The 6 category version: same plan, more categories tested.
@@ -68,7 +68,7 @@ export const FACTS = {
     reportFixes: {
       name: 'AI Shelf Report + Fixes',
       price: 1000,
-      billing: 'month to month, cancel with 30 days notice',
+      billing: 'month to month, cancel with 30 days written notice',
       fit: 'For brands with a team or developer who makes the changes',
       categories: 3,
       // The 6 category version: same plan, more categories tested.
@@ -84,7 +84,6 @@ export const FACTS = {
   // The canonical stats, exactly as /results shows them. No other version anywhere.
   stats: {
     aiProjects: { value: '50+', label: 'AI search projects' },
-    aiSites: { value: '30+', label: 'sites optimized for AI search' },
     products: { value: '4,000+', label: 'products restructured with machine readable attributes' },
     stores: { value: '50+', label: 'Shopify stores built, rebuilt or run' },
     revenue: { value: '$40M+', label: 'in client revenue supported' },
