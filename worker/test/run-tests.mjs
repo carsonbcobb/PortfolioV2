@@ -149,9 +149,9 @@ async function emailChecks() {
   const banned = /[–—]|\s-\s|\bfree\b|share of voice|intelligence|roadmap|answer first|AEO|\bcategory\b|intro call|book|20 minute|\bhours?\b/i;
   const link = "http://localhost:4321/ai-visibility-check?result=x&step=3";
   for (const [rev, label, button] of [
-    ["under_50k", "Under $50K", "See the AI Shelf Report"],
-    ["50k_150k", "$50K to $150K", "See Close the Gap"],
-    ["150k_plus", "$150K+", "See Close the Gap"],
+    ["under_50k", "Under $50K", "See the plans"],
+    ["50k_150k", "$50K to $150K", "See the plans"],
+    ["150k_plus", "$150K+", "See the plans"],
   ]) {
     const v = visitorEmail(report, lead(rev), link);
     const o = ownerEmail(report, lead(rev), { domain: report.domain, typed: "Northvale", cached: false, link });
@@ -161,7 +161,7 @@ async function emailChecks() {
       `Emails for ${label}`,
       o.subject === `Gap report: ${report.domain} vs Northvale (${label})` &&
         v.text.includes(button) && v.html.includes(button) &&
-        (button === "See Close the Gap" ? v.text.includes("Your gap video is on its way") && v.text.includes("pat@brand.com") : v.text.includes("$50K a month and up")) &&
+        (rev !== "under_50k" ? v.text.includes("Your gap video is on its way") && v.text.includes("pat@brand.com") : v.text.includes("Fix the Leaks")) &&
         ["Revenue range: " + label, "Name: Pat Lee", "Email: pat@brand.com", "Head to head: Northvale 2 of 3", "Full result: " + link].every((x) => o.text.includes(x)) &&
         !banned.test(v.text) && !banned.test(ownerText),
       `${o.subject} | ${v.subject}`,

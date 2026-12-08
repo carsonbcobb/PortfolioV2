@@ -13,7 +13,7 @@ export function parseRevenue(input: unknown): { revenue: RevenueRange } | { prob
   return { problem: "Please choose your monthly revenue." };
 }
 
-/** True when the brand is under the Close the Gap fit ($50K a month and up). */
+/** True for brands under $50K a month: they get the Fix the Leaks next step instead of a gap video. */
 export function underFit(revenue: RevenueRange): boolean {
   return revenue === "under_50k";
 }
