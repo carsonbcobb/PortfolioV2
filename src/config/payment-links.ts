@@ -31,8 +31,8 @@ export const PAYMENT_LINKS = {
   // Full Store Audit
   fullStoreAudit: 'https://buy.stripe.com/6oU9AS6iS8LX6Gr5a2awo08', // $1,997 one time
 
-  // Quick Conversion Audit: paste the Stripe Payment Link over PAYMENT_LINK_QUICK_CONVERSION_AUDIT
-  quickConversionAudit: 'PAYMENT_LINK_QUICK_CONVERSION_AUDIT', // $300 one time
+  // Quick Conversion Audit
+  quickConversionAudit: 'https://buy.stripe.com/3cIaEWePoaU52qb0TMawo0l', // $300 one time
 
   // AI Shelf Report: paste the Stripe Payment Link over PAYMENT_LINK_AI_SHELF_REPORT
   aiShelfReport: 'https://buy.stripe.com/00w5kCcHg8LX3uf9qiawo0g', // $750/month, month to month
