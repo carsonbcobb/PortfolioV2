@@ -1,0 +1,123 @@
+---
+// /quick-conversion-audit: a limited one time offer Carson links to directly. Not in the nav, on the homepage,
+// /pricing, /full-store-audit or the sitemap. Scope and steps come from QUICK_AUDIT in site.ts, the same data /start
+// uses. When QUICK_AUDIT_OPEN (src/config/payment-links.ts) is false, both Start now buttons become the sold out line.
+import ContentPage from '../layouts/ContentPage.astro';
+import { QUICK_AUDIT, FULL_AUDIT, EMAIL } from '../data/site';
+import { QUICK_AUDIT_OPEN } from '../config/payment-links';
+import { quickAuditSchema } from '../data/schema';
+
+const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
+const START = `/start?offer=${QUICK_AUDIT.key}`;
+const EMAIL_ME = `mailto:${EMAIL}`;
+
+const title = 'Quick Conversion Audit for Shopify Brands | Carson Cobb';
+const description =
+  'A quick conversion audit of your Shopify homepage and best seller. $300, back to you in 2 business days. No store access or call needed.';
+const h1 = QUICK_AUDIT.name;
+const intro =
+  "A quick conversion audit of your homepage and your best selling product page, the two pages most of your shoppers decide on. $300 one time, back to you in 2 business days. No store access or call needed. I'm taking 10 of these before the holidays.";
+
+const faqs = [
+  { q: 'Do you need access to my store?', a: 'No. I review your homepage and best seller the way a shopper sees them.' },
+  { q: 'Is there a call?', a: 'No. Everything comes to you in writing.' },
+  {
+    q: "What if I don't know which product is my best seller?",
+    a: "Tell me the product you most want to sell and I'll review that one.",
+  },
+  { q: 'How fast is it?', a: 'Within 2 business days of ordering.' },
+];
+
+const jsonLd = [quickAuditSchema({ title, description, faqs })];
+// Step 3 links "Fix the Leaks" to its card on /pricing.
+const [step3Before, step3After] = QUICK_AUDIT.steps[2].split('Fix the Leaks');
+---
+
+<ContentPage {title} {description} {h1} {intro} trail={[{ name: 'Pricing', href: '/pricing' }, { name: QUICK_AUDIT.name }]} {faqs} {jsonLd}>
+  <div slot="hero" class="stack">
+    {
+      QUICK_AUDIT_OPEN ? (
+        <div class="btn-row">
+          <a href={START} data-track="start_now" class="btn btn--accent">Start now</a>
+          <a href={EMAIL_ME} class="btn btn--ghost-dark">Email me</a>
+        </div>
+      ) : (
+        <div class="btn-row">
+          <a href={EMAIL_ME} class="btn btn--accent">{QUICK_AUDIT.soldOut}</a>
+        </div>
+      )
+    }
+  </div>
+
+  <section class="section">
+    <div class="wrap stack">
+      <div class="head">
+        <h2 class="h2">What you get</h2>
+      </div>
+      <div class="grid plans" style="max-width: 720px">
+        <div class="card plan plan--featured" id="audit">
+          <div class="plan__head">
+            <span class="tag tag--dim">One time</span>
+            <h3 class="h3">{QUICK_AUDIT.name}</h3>
+            <div class="plan__price">{usd(QUICK_AUDIT.price)}</div>
+            <p class="plan__summary">{QUICK_AUDIT.summary}</p>
+          </div>
+          <ul class="plan__list">
+            {
+              QUICK_AUDIT.includes.map((i) => (
+                <li>
+                  <span aria-hidden="true">✓</span>
+                  {i}
+                </li>
+              ))
+            }
+          </ul>
+          <div class="plan__foot">
+            {
+              QUICK_AUDIT_OPEN ? (
+                <a href={START} data-track="start_now" class="btn btn--accent">Start now</a>
+              ) : (
+                <a href={EMAIL_ME} class="btn btn--accent">{QUICK_AUDIT.soldOut}</a>
+              )
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--flush" aria-labelledby="diff-title">
+    <div class="wrap stack">
+      <div class="head">
+        <h2 class="h2" id="diff-title">How it's different from the Full Store Audit</h2>
+      </div>
+      <p class="lede">
+        The Quick Conversion Audit looks at your two most important pages from the outside, the way a shopper sees them. The
+        Full Store Audit goes through every page, your cart and checkout, email flows, analytics and subscriptions, inside your
+        store data. If you want the whole picture, the <a href={FULL_AUDIT.path}>Full Store Audit</a> is the one.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="after-title">
+    <div class="wrap stack">
+      <div class="head">
+        <h2 class="h2" id="after-title">What happens after you order</h2>
+      </div>
+      <div class="grid grid--300">
+        <div class="step">
+          <span class="tag tag--accent">Step 1</span>
+          <p class="step__text">{QUICK_AUDIT.steps[0]}</p>
+        </div>
+        <div class="step">
+          <span class="tag tag--accent">Step 2</span>
+          <p class="step__text">{QUICK_AUDIT.steps[1]}</p>
+        </div>
+        <div class="step">
+          <span class="tag tag--accent">Step 3</span>
+          <p class="step__text">{step3Before}<a href="/pricing#fix-the-leaks">Fix the Leaks</a>{step3After}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</ContentPage>

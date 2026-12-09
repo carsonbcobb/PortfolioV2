@@ -12,6 +12,15 @@
 //   AI Shelf Report + Fixes: https://www.carsoncobb.com/welcome?offer=ai-shelf-report-fixes
 //   AI Shelf Report, 6 categories:         https://www.carsoncobb.com/welcome?offer=ai-shelf-report-6
 //   AI Shelf Report + Fixes, 6 categories: https://www.carsoncobb.com/welcome?offer=ai-shelf-report-fixes-6
+//   Quick Conversion Audit:  https://www.carsoncobb.com/welcome?offer=quick-conversion-audit
+//
+// The Quick Conversion Audit link is a one time $300 payment with two custom fields, the same way the other links
+// collect the store at checkout: "Store URL" (text, required) and "Best seller product URL" (text, optional).
+// Stripe keeps both on the payment, so they show in the payment's details in the dashboard.
+
+// The Quick Conversion Audit takes 10 orders a round. Set this to false when they're taken: /quick-conversion-audit
+// and /start?offer=quick-conversion-audit then show the sold out line and an email link instead of Start now.
+export const QUICK_AUDIT_OPEN = true;
 
 export const PAYMENT_LINKS = {
   // Close the Gap, three plans, month to month
@@ -21,6 +30,9 @@ export const PAYMENT_LINKS = {
 
   // Full Store Audit
   fullStoreAudit: 'https://buy.stripe.com/6oU9AS6iS8LX6Gr5a2awo08', // $1,997 one time
+
+  // Quick Conversion Audit: paste the Stripe Payment Link over PAYMENT_LINK_QUICK_CONVERSION_AUDIT
+  quickConversionAudit: 'PAYMENT_LINK_QUICK_CONVERSION_AUDIT', // $300 one time
 
   // AI Shelf Report: paste the Stripe Payment Link over PAYMENT_LINK_AI_SHELF_REPORT
   aiShelfReport: 'https://buy.stripe.com/00w5kCcHg8LX3uf9qiawo0g', // $750/month, month to month
@@ -39,6 +51,12 @@ const FALLBACK_SUBJECTS: Partial<Record<keyof typeof PAYMENT_LINKS, string>> = {
   aiShelfReportFixes: 'Starting the AI Shelf Report + Fixes',
   aiShelfReport6: 'Starting the AI Shelf Report, 6 categories',
   aiShelfReportFixes6: 'Starting the AI Shelf Report + Fixes, 6 categories',
+  quickConversionAudit: 'Quick Conversion Audit',
+};
+
+// The email body while a link is still a placeholder, for offers that need details to start.
+const FALLBACK_BODIES: Partial<Record<keyof typeof PAYMENT_LINKS, string>> = {
+  quickConversionAudit: "I'd like the Quick Conversion Audit.\n\nStore URL:\nBest seller product URL (optional):\n",
 };
 
 // Retired offer keys that are still in emails and messages already sent, and the plan each one opens now.
@@ -54,5 +72,6 @@ export type PaymentKey = keyof typeof PAYMENT_LINKS;
 export function paymentHref(key: PaymentKey, offerName: string): string {
   const link = PAYMENT_LINKS[key].trim();
   if (/^https:\/\//.test(link)) return link;
-  return `mailto:carson@carsoncobb.com?subject=${encodeURIComponent(FALLBACK_SUBJECTS[key] ?? `Start ${offerName}`)}`;
+  const body = FALLBACK_BODIES[key];
+  return `mailto:carson@carsoncobb.com?subject=${encodeURIComponent(FALLBACK_SUBJECTS[key] ?? `Start ${offerName}`)}${body ? `&body=${encodeURIComponent(body)}` : ''}`;
 }

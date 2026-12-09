@@ -636,6 +636,33 @@ export const FULL_AUDIT = {
   },
 };
 
+// The Quick Conversion Audit: a limited one time offer, on its own page and /start only. Not in the nav, on the
+// homepage, /pricing, /full-store-audit or the sitemap: Carson links to it directly. On sale while QUICK_AUDIT_OPEN
+// (src/config/payment-links.ts) is true.
+export const QUICK_AUDIT = {
+  key: 'quick-conversion-audit',
+  name: 'Quick Conversion Audit',
+  price: 300,
+  path: '/quick-conversion-audit',
+  short: 'Your homepage and best seller, reviewed on mobile and desktop.',
+  summary: "Your homepage and best seller, reviewed on mobile and desktop, with every fix ranked by what it's worth.",
+  includes: [
+    'Your homepage, reviewed on mobile and desktop the way a shopper sees it.',
+    'Your best selling product page, reviewed the same way.',
+    "Every fix ranked by what it's worth, with the exact copy to use.",
+    "What ChatGPT, Gemini and Google's AI Mode say when shoppers ask about your product.",
+    'Delivered as a written report within 2 business days of ordering.',
+    'No store access or call needed.',
+  ],
+  // Step 3 links "Fix the Leaks" on the page, so it is split around the link.
+  steps: [
+    'You pay securely online and tell me your store and your best seller.',
+    "Within 2 business days you get your report, with every fix ranked by what it's worth.",
+    "Your team can make the fixes straight away. If you'd rather I make them, start Fix the Leaks within 14 days and the $300 comes off your first month.",
+  ],
+  soldOut: 'All 10 spots are taken. Email me to get on the list for the next round.',
+};
+
 // What happens after paying: on /start before the payment button, and on /welcome after checkout.
 const CTG_STEPS = (last: string) => [
   'Within 1 business day, I send a Shopify collaborator request and your kickoff email, with a few short questions about your goals, best sellers and main competitors.',
@@ -871,6 +898,29 @@ export const WELCOME = {
     ] as WelcomeLine[],
     termsTitle: 'Terms',
     terms: ['Your receipt comes from Stripe.', "Refunds aren't offered once the audit has started."],
+    closing: WELCOME_CLOSING,
+  },
+  quick: {
+    sub: "Thanks for ordering your Quick Conversion Audit. Here's exactly what happens next. Your receipt is on its way from Stripe.",
+    timelineTitle: 'From your order to your report',
+    timeline: [
+      {
+        when: 'At checkout',
+        title: 'Your store and best seller',
+        text: "You told me your store and your best seller at checkout. If you didn't name a product, reply to my email with the product you most want to sell and I'll review that one.",
+      },
+      { when: 'Within 2 business days', title: 'Your report', text: QUICK_AUDIT.steps[1] },
+      { when: 'After your report', title: 'The fixes', text: QUICK_AUDIT.steps[2] },
+    ] as WelcomeLine[],
+    work: [
+      {
+        title: 'Questions by email',
+        text: "If anything comes up while I'm working, I'll email you. Reply whenever it suits you.",
+      },
+      { title: 'No store access or call needed', text: 'Everything comes to you in writing.' },
+    ] as WelcomeLine[],
+    termsTitle: 'Terms',
+    terms: ['Your receipt comes from Stripe.', 'One payment, nothing ongoing.'],
     closing: WELCOME_CLOSING,
   },
 };

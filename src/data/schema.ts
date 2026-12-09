@@ -18,6 +18,7 @@ import {
   hoursLine,
   type Plan,
   FULL_AUDIT,
+  QUICK_AUDIT,
   TERMS,
   AI_CASES,
   CHECK_PATH,
@@ -447,6 +448,59 @@ export const aiShelfReportSchema = (meta: { title: string; description: string; 
   offerPageSchema(REPORT_URL, 'report', REPORT.name, meta);
 export const fullStoreAuditSchema = (meta: { title: string; description: string; faqs: { q: string; a: string }[] }) =>
   offerPageSchema(FULL_AUDIT_URL, 'fullAudit', FULL_AUDIT.name, meta);
+
+// /quick-conversion-audit: a limited offer Carson links to directly, so its Service and Offer live on its own page
+// only, not in the business's makesOffer on every page.
+export function quickAuditSchema(meta: { title: string; description: string; faqs: { q: string; a: string }[] }) {
+  const url = `${SITE_URL}${QUICK_AUDIT.path}`;
+  const pageId = `${url}#webpage`;
+  const crumbId = `${url}#breadcrumb`;
+  const serviceId = `${url}#service`;
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      ...shared(),
+      {
+        '@type': 'WebPage',
+        '@id': pageId,
+        url,
+        name: meta.title,
+        description: meta.description,
+        isPartOf: ref(ID.website),
+        breadcrumb: ref(crumbId),
+        about: ref(serviceId),
+        mainEntity: ref(serviceId),
+        inLanguage: 'en-US',
+      },
+      breadcrumb(crumbId, [
+        { name: 'Pricing', url: PRICING_URL },
+        { name: QUICK_AUDIT.name, url },
+      ]),
+      {
+        '@type': 'Service',
+        '@id': serviceId,
+        name: QUICK_AUDIT.name,
+        serviceType: 'Shopify conversion audit',
+        description: QUICK_AUDIT.summary,
+        url,
+        provider: ref(ID.business),
+        areaServed: AREAS,
+        audience: { '@type': 'BusinessAudience', audienceType: 'Shopify brands' },
+        serviceOutput: output('Written report with ranked fixes', sentenceList(QUICK_AUDIT.includes)),
+        offers: offer({
+          id: `${url}#offer`,
+          name: QUICK_AUDIT.name,
+          description: 'A one time conversion audit of your homepage and best selling product page. Back to you within 2 business days of ordering.',
+          url,
+          service: serviceId,
+          price: QUICK_AUDIT.price,
+          unit: 'once',
+        }),
+      },
+      faqPage(`${url}#faq`, pageId, meta.faqs),
+    ],
+  };
+}
 
 // /ai-visibility-check: the check as a WebApplication, plus its FAQ.
 export function checkSchema(meta: { title: string; description: string; faqs: { q: string; a: string }[] }) {

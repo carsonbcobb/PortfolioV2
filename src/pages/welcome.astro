@@ -4,7 +4,7 @@
 // ?offer=fix-the-leaks, boost-sales and maximize-sales show that Close the Gap plan's lines, and no offer shows the
 // general Close the Gap version. ?offer=ai-shelf-report and ai-shelf-report-fixes show the AI Shelf Report version
 // (with -6 on the end, the 6 category price), and ?offer=full-store-audit the audit. Retired keys (OFFER_ALIASES) show
-// the plan that replaced them. Every line is in WELCOME (site.ts).
+// the plan that replaced them. ?offer=quick-conversion-audit shows the Quick Conversion Audit, which needs no access. Every line is in WELCOME (site.ts).
 // The page renders the no offer version, and the inline script switches it for the offer in the URL.
 import ContentPage from '../layouts/ContentPage.astro';
 import { WELCOME, ALL_PLANS, SIZE_TERMS, PROGRAM_SIZES } from '../data/site';
@@ -12,7 +12,7 @@ import { OFFER_ALIASES } from '../config/payment-links';
 
 const title = "You're in | Carson Cobb";
 const description = 'What happens next after you start Close the Gap, the AI Shelf Report or the Full Store Audit.';
-const { program, report, audit } = WELCOME;
+const { program, report, audit, quick } = WELCOME;
 
 // Each block lists the offers it shows for. `all` is the version with no offer in the URL.
 const SIZES = [...PROGRAM_SIZES.map((z) => z.key as string), 'all'];
@@ -31,6 +31,7 @@ const sets = [
   { key: 'program', v: PROGRAM_V, d: program, keys: SIZES as readonly string[], base: 'all' },
   { key: 'report', v: 'report fixes', d: report, keys: REPORT_V as readonly string[], base: 'report' },
   { key: 'audit', v: 'audit', d: audit, keys: [] as readonly string[], base: '' },
+  { key: 'quick', v: 'quick', d: quick, keys: [] as readonly string[], base: '' },
 ] as const;
 const shown = (v: string) => v.split(' ').includes('all');
 ---
@@ -57,6 +58,7 @@ const shown = (v: string) => v.split(' ').includes('all');
       )
     }
     <p class="hero__sub" data-v="audit" hidden>{audit.sub}</p>
+    <p class="hero__sub" data-v="quick" hidden>{quick.sub}</p>
   </Fragment>
 
   {
@@ -107,6 +109,7 @@ const shown = (v: string) => v.split(' ').includes('all');
           </div>
         </section>
 
+        {'checklist' in s.d && (
         <section class="section section--sand">
           <div class="wrap stack">
             <div class="head">
@@ -130,6 +133,7 @@ const shown = (v: string) => v.split(' ').includes('all');
             </div>
           </div>
         </section>
+        )}
 
         <section class="section">
           <div class="wrap stack">
@@ -193,6 +197,7 @@ const shown = (v: string) => v.split(' ').includes('all');
     if (Object.prototype.hasOwnProperty.call(ALIASES, o)) o = ALIASES[o];
     var v =
       o === 'full-store-audit' ? 'audit'
+      : o === 'quick-conversion-audit' ? 'quick'
       : o === 'ai-shelf-report' ? 'report'
       : o === 'ai-shelf-report-fixes' ? 'fixes'
       : PLANS.indexOf(o) >= 0 ? o
