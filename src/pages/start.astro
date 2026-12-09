@@ -4,12 +4,15 @@
 // from src/config/payment-links.ts, or an email while that link is still a placeholder. Not in the nav, noindex.
 // Retired keys (OFFER_ALIASES) open the plan that replaced them. Only the AI Shelf Report plans have a 3 or 6 category
 // choice: /start?offer=ai-shelf-report-6 (or &categories=6) opens the plan with 6 selected.
+// /start?offer=quick-conversion-audit is the Quick Conversion Audit: one time, linked to directly, so it isn't in the
+// "What are you starting?" grid. While QUICK_AUDIT_OPEN is false it shows the sold out line instead of the checkout.
 // Layout: the plan on the left and a sticky dark price card on the right; on phones the price card comes right
 // after the plan name, and a pay bar sticks to the bottom once the card has scrolled away.
 import ContentPage from '../layouts/ContentPage.astro';
 import {
   ALL_PLANS,
   FULL_AUDIT,
+  QUICK_AUDIT,
   TERMS,
   AFTER_PAY,
   EMAIL,
@@ -21,11 +24,11 @@ import {
   UPGRADE_CREDIT,
   type Plan,
 } from '../data/site';
-import { OFFER_ALIASES, paymentHref, type PaymentKey } from '../config/payment-links';
+import { OFFER_ALIASES, QUICK_AUDIT_OPEN, paymentHref, type PaymentKey } from '../config/payment-links';
 
 const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
 
-type Kind = 'report' | 'ctg' | 'audit';
+type Kind = 'report' | 'ctg' | 'audit' | 'quick';
 type Option = { id: string; label: string; amount: string; per: string; cover?: string; key: PaymentKey; terms?: string };
 type Offer = {
   key: string;
@@ -48,6 +51,10 @@ type Offer = {
   /** The three short lines under the button */
   assure: string[];
   sample?: { href: string; img: string; alt: string; page: number; key: string };
+  /** Linked to directly, so left out of the "What are you starting?" grid */
+  unlisted?: boolean;
+  /** The line that replaces the checkout while the offer is sold out */
+  soldOut?: string;
 };
 
 // Each plan's Stripe link in src/config/payment-links.ts.
@@ -90,11 +97,13 @@ const ASSURE: Record<Kind, string[]> = {
   report: [SECURE, 'Month to month, cancel any time', 'First report within your first week'],
   ctg: [SECURE, 'Month to month, cancel any time', 'Work starts the day after payment'],
   audit: [SECURE, 'One payment, nothing ongoing', 'Delivered within 2 business days of access'],
+  quick: ['One time payment', 'No store access needed', 'Back to you within 2 business days'],
 };
 const HERO: Record<Kind | 'choose', string> = {
   report: 'Pay securely online. Your first report starts right after.',
   ctg: 'Pay securely online. Work starts the day after payment.',
   audit: 'Pay securely online. Your audit starts as soon as I have store access.',
+  quick: 'Pay securely online. Back to you within 2 business days.',
   choose: 'Pay securely online.',
 };
 
@@ -152,6 +161,21 @@ const OFFERS: Offer[] = [
     termsLine: 'One payment, nothing ongoing.',
     assure: ASSURE.audit,
   },
+  {
+    key: QUICK_AUDIT.key,
+    kind: 'quick',
+    name: QUICK_AUDIT.name,
+    fit: 'One time · Conversion',
+    tagline: QUICK_AUDIT.short,
+    items: QUICK_AUDIT.includes,
+    steps: QUICK_AUDIT.steps,
+    terms: ['Terms: one payment, nothing ongoing.', `Ownership: ${TERMS.ownership}`],
+    options: [{ id: 'once', label: 'One time', amount: usd(QUICK_AUDIT.price), per: ' one time', key: 'quickConversionAudit' }],
+    termsLine: 'One time payment. Back to you within 2 business days.',
+    assure: ASSURE.quick,
+    unlisted: true,
+    soldOut: QUICK_AUDIT_OPEN ? undefined : QUICK_AUDIT.soldOut,
+  },
 ];
 
 // The fallback email subject names the option too, so you can tell which way they chose to pay.
@@ -189,7 +213,7 @@ const ICONS = [
       </div>
       <div class="grid grid--300">
         {
-          OFFERS.map((o) => (
+          OFFERS.filter((o) => !o.unlisted).map((o) => (
             <a href={`/start?offer=${o.key}`} class="card start-pick">
               <span class="tag">{o.kind === 'audit' ? 'One time' : 'Monthly'}{o.label && ` · ${o.label}`}</span>
               <span class="start-pick__name">{o.name}</span>
@@ -206,7 +230,19 @@ const ICONS = [
   </section>
 
   {
-    OFFERS.map((o, n) => (
+    OFFERS.map((o, n) => o.soldOut ? (
+      <section class="section start-sec start-offer" data-offer={o.key} data-kind="soldout" hidden={n !== 0}>
+        <div class="wrap stack">
+          <div class="head">
+            <p class="eyebrow">Sold out</p>
+            <h2 class="h2">{o.name}</h2>
+            <p class="lede">
+              <a href={`mailto:${EMAIL}`}>{o.soldOut}</a>
+            </p>
+          </div>
+        </div>
+      </section>
+    ) : (
       <section class="section start-sec start-offer" data-offer={o.key} data-kind={o.kind} hidden={n !== 0}>
         <div class="wrap start">
           <div class="head start__intro">
