@@ -290,7 +290,7 @@ export const AI_CASES = [
     statLabel: 'mention rate on product level buyer questions',
     title: 'A household name, finally recommended for the right products.',
     before: 'AI knew the brand but recommended competitors for specific products, and described several products incorrectly because of conflicting data across the site.',
-    after: 'Clean, consistent product data across thousands of products, accurate AI descriptions, and AI referral traffic up 3.4x.',
+    after: 'Clean, consistent product data across hundreds of products, accurate AI descriptions, and AI referral traffic up 3.4x.',
   },
   {
     tag: 'Growing brand · Skincare',
@@ -342,7 +342,7 @@ export const HOME_RESULTS = [
 
 export const ABOUT = {
   heading: 'Why me.',
-  text: `I'm Carson Cobb, an independent Shopify CRO and AI search specialist, with ${FACTS.experience}. My job is the number that matters to you: more of your visitors buying, and more of the right shoppers arriving. I've run A/B tests for DTC brands for six years, and I come from the technical side, so I don't hand you a list and leave. I edit the theme, rebuild the page, fix the product data and write the structured data myself. I work with Shopify brands in every product category, from seed stage startups to billion dollar companies: ${FACTS.categories}.`,
+  text: `I'm Carson Cobb, an independent Shopify CRO and AI search specialist, with ${FACTS.experience}. My job is the number that matters to you: more of your visitors buying, and more of the right shoppers arriving. I've run A/B tests for DTC brands for seven years, and I come from the technical side, so I don't hand you a list and leave. I edit the theme, rebuild the page, fix the product data and write the structured data myself. I work with Shopify brands in every product category, from seed stage startups to billion dollar companies: ${FACTS.categories}.`,
   where: `${FACTS.location.serves} In English.`,
 };
 

@@ -25,7 +25,7 @@ Not because subscriptions don't work for their products. Because the setup has g
 
 [See what 314 brands with subscriptions actually offer.](/reports/shopify-subscription-benchmarks-2026)
 
-I'm Carson Cobb, an independent Shopify CRO and AI search specialist. I help Shopify brands turn more visitors into buyers and get recommended in ChatGPT, Gemini and Google AI Mode, and subscription revenue is one of the first places I look. Benchmarks for what other brands offer are in my [Shopify subscription benchmarks](/reports/shopify-subscription-benchmarks-2026). Over 6+ years and 50+ Shopify stores, I've learned that the biggest wins usually aren't new tools. They're fixing what's already there.
+I'm Carson Cobb, an independent Shopify CRO and AI search specialist. I help Shopify brands turn more visitors into buyers and get recommended in ChatGPT, Gemini and Google AI Mode, and subscription revenue is one of the first places I look. Benchmarks for what other brands offer are in my [Shopify subscription benchmarks](/reports/shopify-subscription-benchmarks-2026). Over 7+ years and 50+ Shopify stores, I've learned that the biggest wins usually aren't new tools. They're fixing what's already there.
 
 ## Who this is for
 

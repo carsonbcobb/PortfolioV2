@@ -34,7 +34,7 @@ If you're a founder running a growing Shopify brand, you've probably hit the poi
 
 Most founders end up choosing between three options: hire someone full time, hire an agency, or bring in an independent specialist. I'm one of those options, so I'm not neutral. But I'll be honest about where each one fits, including when I think an agency is the better pick.
 
-I'm Carson Cobb, an independent Shopify CRO and AI search specialist. I [turn more of a store's visitors into buyers](/shopify-conversion-optimization), and get its products [recommended in ChatGPT, Gemini and Google AI Mode](/ai-search). Over 6+ years I've worked on 50+ Shopify stores and supported more than $40M in client revenue. I've worked alongside plenty of agencies, and I've cleaned up after a few.
+I'm Carson Cobb, an independent Shopify CRO and AI search specialist. I [turn more of a store's visitors into buyers](/shopify-conversion-optimization), and get its products [recommended in ChatGPT, Gemini and Google AI Mode](/ai-search). Over 7+ years I've worked on 50+ Shopify stores and supported more than $40M in client revenue. I've worked alongside plenty of agencies, and I've cleaned up after a few.
 
 ## What ChatGPT and Google AI Mode say
 

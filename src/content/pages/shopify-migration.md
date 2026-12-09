@@ -23,7 +23,7 @@ A migration is the riskiest project most growing brands ever take on. You're mov
 
 When it goes well, nobody notices. Customers keep ordering, subscribers keep getting their boxes, and search traffic holds. When it goes badly, you find out a week later from a dip in revenue, a pile of support tickets and pages that used to rank now showing errors.
 
-I'm Carson Cobb. I help Shopify brands get recommended in ChatGPT and Google's AI answers, then make the store convert that traffic. Over 6+ years and 50+ Shopify stores, I've rebuilt themes and moved stores onto Shopify, and the projects that go smoothly all have one thing in common: the boring details were planned before launch day.
+I'm Carson Cobb. I help Shopify brands get recommended in ChatGPT and Google's AI answers, then make the store convert that traffic. Over 7+ years and 50+ Shopify stores, I've rebuilt themes and moved stores onto Shopify, and the projects that go smoothly all have one thing in common: the boring details were planned before launch day.
 
 ## Moving to Shopify from another platform
 
