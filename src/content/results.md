@@ -5,7 +5,7 @@ slug: "/results"
 h1: "Results"
 ---
 
-I'm Carson Cobb, an independent Shopify CRO and AI search specialist. I turn more of a store's visitors into buyers, and get its products recommended by AI. I've done the work behind both for seed stage startups and for billion dollar companies, across supplements, skincare, food, apparel, travel and more, for 6+ years.
+I'm Carson Cobb, an independent Shopify CRO and AI search specialist. I turn more of a store's visitors into buyers, and get its products recommended by AI. I've done the work behind both for seed stage startups and for billion dollar companies, across supplements, skincare, food, apparel, travel and more, for 7+ years.
 
 Clients are anonymous under NDA. Results are from real engagements.
 

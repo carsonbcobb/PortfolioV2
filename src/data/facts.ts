@@ -12,10 +12,10 @@ export const FACTS = {
     country: 'US',
     serves: 'Based in California. Working remotely with Shopify brands anywhere.',
   },
-  experience: '6+ years of Shopify development and conversion work',
+  experience: '7+ years of Shopify development and conversion work',
   /** Product areas, always as examples, never as a specialty. */
   categories: 'supplements, skincare, food, apparel, travel and more',
-  abTesting: "I've run A/B tests for DTC brands for six years.",
+  abTesting: "I've run A/B tests for DTC brands for seven years.",
   // Who does the work. Match the plan cards: on every Close the Gap plan Carson does the work himself.
   implementation: {
     headline: 'I do the work myself.',
