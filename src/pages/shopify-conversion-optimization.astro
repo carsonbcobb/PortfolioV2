@@ -7,7 +7,7 @@ import { contentSchema } from '../data/schema';
 import { pageBySlug } from '../data/pages';
 import { designedPage } from '../data/reports';
 import { serviceData } from '../data/v2/index';
-import { CHECK_PATH, NAV_CTA, CHECK_ALT_LABEL } from '../data/site';
+import { NAV_CTA } from '../data/site';
 
 const slug = 'shopify-conversion-optimization';
 const { fm } = await designedPage(slug);
@@ -22,7 +22,7 @@ const jsonLd = [
 <ContentPage title={fm.title} description={fm.description} h1={fm.h1} intro={data.heroSub} trail={[{ name: info.label }]} {faqs} faqCollapsed {jsonLd}>
   <div slot="hero" class="btn-row">
     <a href={NAV_CTA.href} data-track="see_plans" class="btn btn--accent">{NAV_CTA.label}</a>
-    <a href={CHECK_PATH} data-track="visibility_check" class="btn btn--ghost-dark">{CHECK_ALT_LABEL}</a>
+    <a href="/tools/conversion-revenue-calculator" data-track="hero_calculator" class="textlink">What should your store be making? →</a>
   </div>
   <div slot="visual" class="vcard">
     <p class="vcard__label">Result</p>

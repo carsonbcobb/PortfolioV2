@@ -1,68 +1,153 @@
 ---
-// The body of a service page: What I fix as cards, How I work as three steps, a stat band, one case note, and a
-// row of related reading. The page's FAQ and the closing call to action come from ContentPage.
-import IconCards from './IconCards.astro';
-import CaseNotes from './CaseNotes.astro';
+// The body of a service page: a proof strip of results, What I fix as icon cards (each with its own icon), How it
+// works as a mini timeline, the Ghost Revenue line, one case note and a row of related reading. The page's FAQ and
+// the closing call to action come from ContentPage.
+import Icon from './Icon.astro';
 import type { ServiceData } from '../../data/v2/index';
-import type { IconName } from '../../data/v2copy';
+import { iconsFor, type LucideName } from '../../data/icons';
+import { GHOST_REVENUE } from '../../data/site';
 
 const { data } = Astro.props as { data: ServiceData };
-const stepIcons: IconName[] = ['search', 'wrench', 'growth'];
+const fixIcons = iconsFor(data.fixes.map((f) => `${f.title} ${f.text}`));
+const proofIcons: LucideName[] = ['trendingUp', 'barChart', 'award'];
+const proof = data.stats.slice(0, 3);
 ---
 
-<section class="section" aria-labelledby="what-i-fix">
+<section class="section section--edge" aria-labelledby="proof">
+  <div class="wrap stack">
+    <div class="head head--row">
+      <div>
+        <p class="eyebrow">Results</p>
+        <h2 class="h2" id="proof">What the work has produced.</h2>
+      </div>
+      <a href="/results" class="textlink">See all results →</a>
+    </div>
+    <div class="proofstrip">
+      {
+        proof.map((s, i) => (
+          <div class="card rtile">
+            <span class="itile itile--green">
+              <Icon name={proofIcons[i]} />
+            </span>
+            <p class="rtile__num big">
+              <span class="to">{s.big}</span>
+            </p>
+            <p class="rtile__text">{s.small}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section section--sand" aria-labelledby="what-i-fix">
   <div class="wrap stack">
     <div class="head">
       <p class="eyebrow">What I fix</p>
       <h2 class="h2" id="what-i-fix">Where the sales slip, and what I change.</h2>
       {data.fixIntro && <p class="lede measure">{data.fixIntro}</p>}
     </div>
-    <IconCards cards={data.fixes.map((f) => ({ icon: 'check' as IconName, ...f }))} />
-  </div>
-</section>
-
-<section class="section section--sand" aria-labelledby="how-i-work">
-  <div class="wrap stack">
-    <div class="head">
-      <p class="eyebrow">How I work</p>
-      <h2 class="h2" id="how-i-work">Find it. Fix it. Measure it.</h2>
-    </div>
-    <IconCards cards={data.steps.map((s, i) => ({ ...s, icon: stepIcons[i], num: `Step ${i + 1}` }))} />
-  </div>
-</section>
-
-<section class="section" aria-labelledby="by-the-numbers">
-  <div class="wrap stack">
-    <div class="head">
-      <p class="eyebrow">By the numbers</p>
-      <h2 class="h2" id="by-the-numbers">What the work has produced.</h2>
-    </div>
-    <ul class="statband statband--light">
+    <div class="grid3">
       {
-        data.stats.map((s) => (
-          <li>
-            <strong>{s.big}</strong>
-            <span>{s.small}</span>
+        data.fixes.map((f, i) => (
+          <div class="card fcard">
+            <span class="itile">
+              <Icon name={fixIcons[i]} />
+            </span>
+            <h3 class="fcard__title">{f.title}</h3>
+            <p class="fcard__text" set:html={f.text} />
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="how-it-works">
+  <div class="wrap stack">
+    <div class="head">
+      <p class="eyebrow">How it works</p>
+      <h2 class="h2" id="how-it-works">Find it. Fix it. Measure it.</h2>
+    </div>
+    <ol class="timeline">
+      {
+        data.steps.map((s, i) => (
+          <li class="tstep">
+            <span class="tstep__node">{i + 1}</span>
+            <h3 class="tstep__title">{s.title}</h3>
+            <p class="tstep__text" set:html={s.text} />
           </li>
         ))
       }
-    </ul>
-    <div class="split split--case">
-      <div class="split__text">
-        <p class="eyebrow">Case note</p>
-        <h3 class="h2 h2--36">One leak, found and fixed.</h3>
-        <p class="fineprint">Past client outcome, shown as an example. Not a guarantee of results for any other store.</p>
-        <p class="links-row"><a href="/results">See all results →</a></p>
+    </ol>
+    <div class="gcard">
+      <span class="itile itile--green">
+        <Icon name="ghost" />
+      </span>
+      <div>
+        <p class="gcard__title">Ghost Revenue included in every plan</p>
+        <p class="gcard__text">
+          My conversion app reviews your store and checks sales and conversion every 6 hours between my work. A $149 a
+          month value, at no extra cost. <a href={GHOST_REVENUE.appUrl} target="_blank" rel="noopener">See Ghost Revenue →</a>
+        </p>
       </div>
-      <div class="case-one"><CaseNotes notes={[data.caseNote]} /></div>
     </div>
-    <slot />
   </div>
+</section>
+
+<section class="section section--sand" aria-labelledby="case-note">
+  <div class="wrap split split--case">
+    <div class="split__text">
+      <p class="eyebrow">Case note</p>
+      <h2 class="h2 h2--36" id="case-note">One leak, found and fixed.</h2>
+      <p class="fineprint">Past client outcome, shown as an example. Not a guarantee of results for any other store.</p>
+      <p class="links-row"><a href="/results">See all results →</a></p>
+    </div>
+    <article class="card case3">
+      {
+        data.caseNote.tag && (
+          <span class="case3__chip">
+            <span class="itile">
+              <Icon name="briefcase" />
+            </span>
+            {data.caseNote.tag}
+          </span>
+        )
+      }
+      <dl class="case3__rows">
+        <div>
+          <dt>
+            <Icon name="search" />
+          </dt>
+          <dd>
+            <strong>Found</strong>
+            {data.caseNote.found}
+          </dd>
+        </div>
+        <div>
+          <dt>
+            <Icon name="wrench" />
+          </dt>
+          <dd>
+            <strong>Fixed</strong>
+            {data.caseNote.fixed}
+          </dd>
+        </div>
+      </dl>
+      <p class="case3__result">
+        <span class="up">
+          <Icon name="arrowUp" />
+        </span>{' '}
+        {data.caseNote.result}
+      </p>
+    </article>
+  </div>
+  <slot />
 </section>
 
 {
   data.links && data.links.length > 0 && (
-    <section class="section section--sand section--compact" aria-labelledby="related">
+    <section class="section section--compact" aria-labelledby="related">
       <div class="wrap">
         <p class="other-ways">
           <strong id="related">Related reading</strong>
@@ -79,11 +164,11 @@ const stepIcons: IconName[] = ['search', 'wrench', 'growth'];
   .section--compact {
     padding: 48px 0;
   }
-  .section--compact .other-ways {
-    background: #fff;
-  }
   .split--case {
     align-items: center;
-    padding-top: 24px;
+  }
+  .gcard__text a {
+    color: var(--emerald-text);
+    font-weight: 700;
   }
 </style>

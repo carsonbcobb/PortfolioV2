@@ -1,6 +1,6 @@
 ---
 title: "Shopify Conversion Rate Optimization | Carson Cobb"
-description: "I find and fix what stops your Shopify visitors from buying, every month, and get your products recommended by AI. Rebuilt pages average a 2.1x conversion lift."
+description: "More sales from the traffic your Shopify store already has. I find and fix what stops visitors from buying, every month. Rebuilt pages average a 2.1x conversion lift."
 slug: "/shopify-conversion-optimization"
 h1: "Conversion rate optimization for Shopify brands"
 faq:

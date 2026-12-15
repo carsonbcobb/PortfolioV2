@@ -1,0 +1,127 @@
+---
+// The conversion revenue calculator. Pure client side: nothing is sent or stored. Empty fields fall back to the
+// example numbers shown as placeholders, and the panel says so. The three scenarios are results from /results:
+// +10% a small fix, +14% the average winning test, +24% the mobile speed rebuild.
+import { NAV_CTA } from '../../data/site';
+import { QUICK_START } from '../../data/v2copy';
+
+interface Props {
+  id?: string;
+}
+const { id = 'calc' } = Astro.props;
+const LEAKS_PRICE = 1500;
+const scenarios = [
+  { lift: 0.1, name: '+10% conversion', label: 'a small fix' },
+  { lift: 0.14, name: '+14% conversion', label: 'my average winning test' },
+  { lift: 0.24, name: '+24% conversion', label: 'what one mobile speed rebuild did' },
+];
+---
+
+<div class="calc" data-calc id={id} data-price={LEAKS_PRICE}>
+  <form class="card calc__inputs" onsubmit="return false" aria-label="Your numbers">
+    <div class="calc__field">
+      <label for={`${id}-sessions`}>Monthly sessions</label>
+      <div class="calc__affix">
+        <input id={`${id}-sessions`} name="sessions" type="text" inputmode="numeric" autocomplete="off" placeholder="20,000" />
+      </div>
+    </div>
+    <div class="calc__field">
+      <label for={`${id}-cr`}>Conversion rate</label>
+      <div class="calc__affix calc__affix--post">
+        <input id={`${id}-cr`} name="cr" type="text" inputmode="decimal" autocomplete="off" placeholder="1.8" />
+        <span>%</span>
+      </div>
+    </div>
+    <div class="calc__field">
+      <label for={`${id}-aov`}>Average order value</label>
+      <div class="calc__affix calc__affix--pre">
+        <span>$</span>
+        <input id={`${id}-aov`} name="aov" type="text" inputmode="decimal" autocomplete="off" placeholder="75" />
+      </div>
+      <p class="calc__hint">All three are in Shopify under Analytics.</p>
+    </div>
+  </form>
+
+  <div class="card calc__out" aria-live="polite">
+    <div class="calc__today">
+      <p class="calc__label">Your store today</p>
+      <p><span class="big calc__today-val" data-out="today">$0</span> <span class="calc__label">a month</span></p>
+      <p class="calc__example" data-out="example">Example with the placeholder numbers. Put in yours.</p>
+    </div>
+    <ul class="calc__rows">
+      <li class="calc__row calc__row--today">
+        <span class="calc__row-name">Today</span>
+        <span class="calc__row-val big" data-out="today-short" style="color:var(--ink)">$0</span>
+        <span class="calc__bar"><span data-bar="0"></span></span>
+      </li>
+      {
+        scenarios.map((s, i) => (
+          <li class="calc__row" data-lift={s.lift}>
+            <span class="calc__row-name">
+              {s.name}
+              <small>{s.label}</small>
+            </span>
+            <span class="calc__row-val big">
+              <span data-out={`m${i}`}>+$0</span>
+              <small>
+                a month, <span data-out={`y${i}`}>$0</span> a year
+              </small>
+            </span>
+            <span class="calc__bar">
+              <span data-bar={i + 1} />
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="calc__roi" data-out="roi"></p>
+    <div class="btn-row">
+      <a href={NAV_CTA.href} data-track="calc_see_plans" class="btn btn--accent">{NAV_CTA.label}</a>
+      <a href={QUICK_START.href} data-track="calc_quick_audit" class="btn btn--outline">{QUICK_START.label}</a>
+    </div>
+    <p class="calc__note">Scenarios use results from stores I've worked on. Your numbers will vary.</p>
+  </div>
+</div>
+
+<script>
+  const money = (n: number) => '$' + Math.round(n).toLocaleString('en-US');
+  const num = (s: string) => {
+    const n = parseFloat(s.replace(/[^0-9.]/g, ''));
+    return Number.isFinite(n) && n > 0 ? n : NaN;
+  };
+  document.querySelectorAll<HTMLElement>('[data-calc]').forEach((root) => {
+    const price = Number(root.dataset.price);
+    const inputs = Array.from(root.querySelectorAll<HTMLInputElement>('input'));
+    const out = (k: string) => root.querySelector<HTMLElement>(`[data-out="${k}"]`)!;
+    const rows = Array.from(root.querySelectorAll<HTMLElement>('[data-lift]'));
+    const update = () => {
+      const vals = inputs.map((i) => num(i.value));
+      const example = vals.some((v) => Number.isNaN(v));
+      const [s, cr, aov] = vals.map((v, i) => (Number.isNaN(v) ? num(inputs[i].placeholder) : v));
+      const today = s * (Math.min(cr, 100) / 100) * aov;
+      out('today').textContent = money(today);
+      out('today-short').textContent = money(today);
+      out('example').hidden = !example;
+      const lifts = rows.map((r) => Number(r.dataset.lift));
+      const max = today * (1 + Math.max(...lifts));
+      root.querySelector<HTMLElement>('[data-bar="0"]')!.style.width = `${max ? (today / max) * 100 : 0}%`;
+      lifts.forEach((l, i) => {
+        out(`m${i}`).textContent = '+' + money(today * l);
+        out(`y${i}`).textContent = money(today * l * 12);
+        root.querySelector<HTMLElement>(`[data-bar="${i + 1}"]`)!.style.width = `${max ? ((today * (1 + l)) / max) * 100 : 0}%`;
+      });
+      const extra = today * 0.14;
+      const multiple = Math.round((extra / price) * 10) / 10;
+      const roi = out('roi');
+      if (multiple >= 1) {
+        roi.textContent = `At a 14% lift you'd make ${money(extra)} more a month, ${multiple}x the cost of Fix the Leaks.`;
+        roi.classList.remove('calc__roi--small');
+      } else {
+        roi.textContent = 'At your size, start with a $300 Quick Audit.';
+        roi.classList.add('calc__roi--small');
+      }
+    };
+    inputs.forEach((i) => i.addEventListener('input', update));
+    update();
+  });
+</script>

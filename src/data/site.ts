@@ -382,6 +382,7 @@ export const ABOUT = {
   where: `${FACTS.location.serves} In English.`,
 };
 
+export const REFERRAL_LINE = 'Know a brand that needs this? Refer them and get 10% of their first three payments.';
 export const REFERRAL = {
   title: 'Know a Shopify brand that should be selling more?',
   text: 'Make the introduction. When they sign, you get 10% of their first three payments, paid once the third one clears.',
@@ -498,7 +499,7 @@ export const hoursLine = (p: Plan) => (p.hours ? `Includes up to ${p.hours} hour
 // on /start, and in the structured data.
 const CTG_TERMS = 'Month to month. Covers your whole store.';
 // Carson's Shopify app, included on every Close the Gap plan. The plan cards link its name to the app's site.
-export const GHOST_REVENUE = { name: 'Ghost Revenue', url: 'https://ghostrevenue.co' };
+export const GHOST_REVENUE = { name: 'Ghost Revenue', url: 'https://ghostrevenue.co/app/', appUrl: 'https://ghostrevenue.co/app/' };
 const GHOST_ITEM = `${GHOST_REVENUE.name} app included ($149/month value)`;
 export const PROGRAM_SIZES: Plan[] = [
   {
@@ -1058,6 +1059,7 @@ const WHICH_PLAN_FAQ = {
 const GHOST_FAQ = {
   q: 'What is the Ghost Revenue app?',
   a: "Ghost Revenue is my Shopify app. It reviews your store the way I do, explains your numbers and tells you what to fix next, so you always know where sales are leaking between my updates. Every monthly plan includes it at no extra cost. On its own it's $149 a month.",
+  link: { text: ' See Ghost Revenue →', href: 'https://ghostrevenue.co/app/' },
 };
 const SIZE_FAQS = [
   WHICH_PLAN_FAQ,
@@ -1217,7 +1219,7 @@ export const AGENCY_TICKETS = [
 
 export const AGENCY_STATS = [
   FACTS.stats.aiProjects,
-  FACTS.stats.products,
+  FACTS.stats.revenue,
   FACTS.stats.stores,
   { value: '100%', label: 'white label, NDA signed upfront' },
 ];

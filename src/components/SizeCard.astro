@@ -4,6 +4,7 @@
 // "Start with [plan]" (/start?offer=<id>). AI Shelf Report cards add a text link to their sample report.
 // teaser: the homepage version, with the name, badge, price, tagline, the first three bullets and "See what's included".
 import { GHOST_REVENUE, REPORT, hoursLine, isReportPlan, type Plan } from '../data/site';
+import Icon from './v2/Icon.astro';
 
 interface Props {
   size: Plan;
@@ -21,18 +22,31 @@ const featured = z.featured && !plain;
 const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
 const report = isReportPlan(z);
 const name = z.name.replace(/^Close the Gap: /, '');
-const items = teaser ? z.items.slice(0, 3) : z.items;
+// Ghost Revenue gets its own line under the price, so it leaves the list.
+const ghost = z.items.some((i) => i.startsWith(GHOST_REVENUE.name));
+const listItems = z.items.filter((i) => !i.startsWith(GHOST_REVENUE.name));
+const items = teaser ? listItems.slice(0, 3) : listItems;
 ---
 
 <div class:list={['card', 'plan', { 'plan--featured': featured, 'plan--teaser': teaser }]} id={id}>
   <div class="plan__head">
+    {z.label && featured ? <span class="plan__badge">{z.label}</span> : !report && <span class="plan__badge-space" aria-hidden="true" />}
     <div class="plan__name">
       <h3 class="h3">{name}</h3>
-      {z.label && featured && <span class="plan__badge">{z.label}</span>}
     </div>
     <div class="plan__price">
       {usd(z.monthly)}<span>/month</span>
     </div>
+    {
+      ghost && (
+        <p class="plan__ghost">
+          <span class="itile itile--green"><Icon name="ghost" /></span>
+          <span>Includes <a href={GHOST_REVENUE.appUrl} target="_blank" rel="noopener">{GHOST_REVENUE.name}</a> ($149/mo value)</span>
+        </p>
+      )
+    }
+    {teaser && <p class="tag">{z.fit}</p>}
+    {teaser && z.hours && <p class="plan__commit">{hoursLine(z)}</p>}
     {
       !teaser && (
         <>
@@ -55,14 +69,7 @@ const items = teaser ? z.items.slice(0, 3) : z.items;
       items.map((i) => (
         <li>
           <span aria-hidden="true">✓</span>
-          {i.startsWith(GHOST_REVENUE.name) ? (
-            <div>
-              <a href={GHOST_REVENUE.url} target="_blank" rel="noopener">{GHOST_REVENUE.name}</a>
-              {i.slice(GHOST_REVENUE.name.length)}
-            </div>
-          ) : (
-            i
-          )}
+          {i}
         </li>
       ))
     }

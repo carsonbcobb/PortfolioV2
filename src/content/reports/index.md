@@ -2,7 +2,7 @@
 title: "AI Search and Ecommerce Research | Carson Cobb"
 description: "How AI assistants read, describe and recommend Shopify brands, and how Shopify stores convert. Built from data I collect from live stores and AI answers."
 slug: "/reports"
-h1: "AI search and ecommerce research"
+h1: "Original Shopify research."
 dateModified: 2026-12-01
 faq:
   - question: "Where does this data come from?"

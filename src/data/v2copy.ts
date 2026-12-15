@@ -1,3 +1,4 @@
+import { LUCIDE } from './icons';
 // Copy for the v2 layout (December 2026): the homepage sections, the case notes, the closing call to action and
 // the pricing teaser. Every number here is on /results (src/content/results.md and AI_CASES in site.ts).
 import { FACTS } from './facts';
@@ -30,16 +31,13 @@ export const RESULTS_DISCLAIMER = 'Past client outcomes, shown as examples. Not 
 
 // Icons: simple line icons, drawn at 22px in the icon cards.
 export const ICONS = {
-  person: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/>',
-  bolt: '<path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>',
-  growth: '<path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/>',
-  search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
-  wrench: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4 2.5-2.5z"/>',
-  repeat: '<path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/>',
-  check: '<path d="M20 6L9 17l-5-5"/>',
-  shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/>',
-  chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
-  doc: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',
+  ...LUCIDE,
+  person: LUCIDE.user,
+  bolt: LUCIDE.zap,
+  growth: LUCIDE.trendingUp,
+  shield: LUCIDE.shieldCheck,
+  chart: LUCIDE.barChart,
+  doc: LUCIDE.fileText,
 };
 export type IconName = keyof typeof ICONS;
 
@@ -197,9 +195,17 @@ export const HOME_FAQS = [
 
 // The closing call to action on the homepage and every inner page.
 export const CLOSING = {
-  heading: 'Find out what your traffic should be making.',
-  sub: 'Pick a plan and I start the day after payment.',
+  heading: 'Every month you wait, the same leaks cost you the same sales.',
+  sub: "Pick a plan and I start the day after payment. If month one isn't delivered, month two is free.",
 };
+// AI search pages only.
+export const CLOSING_AI = {
+  heading: 'See who ChatGPT recommends instead of you.',
+  sub: "Free, and it takes a minute. Then I'll fix what's keeping you out of the answer.",
+};
+// The second button wherever the CRO call to action shows.
+export const QUICK_START = { label: 'Start with a $300 Quick Audit', href: '/start?offer=quick-conversion-audit' };
+
 
 // The footer line about Carson.
 export const FOOTER_BIO =

@@ -227,6 +227,14 @@ export interface ToolInfo {
 
 export const TOOLS: ToolInfo[] = [
   {
+    slug: 'conversion-revenue-calculator',
+    name: 'Conversion revenue calculator',
+    title: 'Shopify Conversion Revenue Calculator | Carson Cobb',
+    description:
+      'See what a higher conversion rate is worth to your Shopify store. Put in sessions, conversion rate and order value to see the extra revenue a month and a year.',
+    summary: 'See what a 10%, 14% or 24% conversion lift is worth at your traffic, per month and per year.',
+  },
+  {
     slug: 'shopify-revenue-checker',
     name: 'Shopify revenue checker',
     title: "Shopify Revenue Checker: Estimate Any Store's Monthly Sales",

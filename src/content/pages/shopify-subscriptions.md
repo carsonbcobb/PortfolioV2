@@ -1,6 +1,6 @@
 ---
 title: "Shopify Subscriptions: How I Took Opt In From 7% to 32%"
-description: "Most Shopify subscription leaks are missing plans, hidden widgets, weak offers and easy cancels. I fix them in Recharge or Skio. One brand went 7% to 32%."
+description: "More subscription sales from the customers you already have. I fix missing plans, hidden widgets, weak offers and easy cancels in Recharge or Skio. One brand went 7% to 32%."
 slug: "/shopify-subscriptions"
 h1: "Shopify subscriptions that actually get chosen"
 answer: "I fix subscription programs in Recharge, Skio and Shopify selling plans. Most leaks have nothing to do with the app: missing plans on hero products, widgets that never render, weak offers and cancellation in a single click. On one subscription brand, fixing those took subscribe and save opt in from 7% to 32%."

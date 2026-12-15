@@ -3,6 +3,7 @@
 // Research and About, and the See plans button. Below 960px: the wordmark and a menu button, which opens a full width
 // dark panel with every link, grouped, and the button.
 import { NAV, NAV_CTA } from '../data/site';
+import Logo from './v3/Logo.astro';
 
 const { hideCta = false } = Astro.props as { hideCta?: boolean };
 const here = Astro.url.pathname.replace(/(\.html|\/)$/, '') || '/';
@@ -11,7 +12,7 @@ const inGroup = (items?: { href: string }[]) => !!items?.some((i) => i.href === 
 
 <header class="dark">
   <nav class="wrap nav" aria-label="Main">
-    <a href="/" class="nav__brand"><span class="nav__dot" aria-hidden="true"></span>Carson Cobb</a>
+    <a href="/" class="nav__brand" aria-label="Carson Cobb, home"><Logo wordmark /></a>
     <ul class="nav__links">
       {
         NAV.map((l, n) =>
@@ -47,7 +48,7 @@ const inGroup = (items?: { href: string }[]) => !!items?.some((i) => i.href === 
     <div class="navmenu__backdrop" data-navmenu-close></div>
     <div class="navmenu__panel dark" role="dialog" aria-modal="true" aria-label="Menu">
       <div class="wrap navmenu__top">
-        <a href="/" class="nav__brand"><span class="nav__dot" aria-hidden="true"></span>Carson Cobb</a>
+        <a href="/" class="nav__brand" aria-label="Carson Cobb, home"><Logo wordmark /></a>
         <button type="button" class="nav__toggle navmenu__close" data-navmenu-close aria-label="Close menu">
           <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>
         </button>

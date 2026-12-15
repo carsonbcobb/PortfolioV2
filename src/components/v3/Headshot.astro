@@ -1,0 +1,28 @@
+---
+// The headshot, from src/assets/carson-headshot.png (cropped head and shoulders), as AVIF and WebP at 1x and 2x.
+// width/height are set so the image never shifts the layout.
+import { Picture } from 'astro:assets';
+import photo from '../../assets/carson-headshot.png';
+
+interface Props {
+  width?: number;
+  eager?: boolean;
+  class?: string;
+  sizes?: string;
+}
+const { width = 440, eager = false, class: cls, sizes } = Astro.props;
+const height = Math.round((width * photo.height) / photo.width);
+---
+
+<Picture
+  src={photo}
+  alt="Carson Cobb"
+  formats={['avif', 'webp']}
+  width={width}
+  height={height}
+  densities={[1, 2]}
+  sizes={sizes}
+  loading={eager ? 'eager' : 'lazy'}
+  fetchpriority={eager ? 'high' : 'auto'}
+  class={cls}
+/>

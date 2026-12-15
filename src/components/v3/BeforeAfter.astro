@@ -1,0 +1,35 @@
+---
+// Before and after bars: the before value muted gray, the after value emerald. Bars are scaled to the larger value,
+// so a time that went down (7.9s to 2.1s) shows a shorter emerald bar.
+interface V {
+  v: number;
+  t: string;
+}
+const { before, after, caption } = Astro.props as { before: V; after: V; caption?: string };
+const max = Math.max(before.v, after.v);
+const pct = (n: number) => `${Math.max(4, Math.round((n / max) * 100))}%`;
+---
+
+<figure class="ba-fig">
+  {caption && <figcaption class="ba-cap">{caption}</figcaption>}
+  <ul class="ba" aria-label={`${caption ? caption + ': ' : ''}before ${before.t}, after ${after.t}`}>
+    <li>
+      <span>Before</span><span class="ba__bar"><span style={`width:${pct(before.v)}`}></span></span><span class="ba__val">{before.t}</span>
+    </li>
+    <li>
+      <span>After</span><span class="ba__bar"><span style={`width:${pct(after.v)}`}></span></span><span class="ba__val">{after.t}</span>
+    </li>
+  </ul>
+</figure>
+
+<style>
+  .ba-fig {
+    margin: 0;
+  }
+  .ba-cap {
+    margin: 0 0 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+</style>

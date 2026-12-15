@@ -6,45 +6,17 @@ import ContentPage from '../layouts/ContentPage.astro';
 import PlanLadder from '../components/PlanLadder.astro';
 import SizeCompare from '../components/SizeCompare.astro';
 import Icon from '../components/v2/Icon.astro';
-import { PROGRAM, FULL_AUDIT, PRICING_FAQS_SHORT, TERMS_LIST, REPORT_PLANS, UPGRADE_CREDIT } from '../data/site';
+import OtherWays from '../components/v3/OtherWays.astro';
+import { PROGRAM, PRICING_FAQS_SHORT, TERMS_LIST, UPGRADE_CREDIT } from '../data/site';
+import { PRICING_HEAD } from '../data/home3';
 import { pricingSchema } from '../data/schema';
-
-const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
 
 const title = 'Pricing: Monthly Shopify CRO and AI Search Plans | Carson Cobb';
 const description =
-  'Close the Gap: Fix the Leaks $1,500, Boost Sales $2,500 or Maximize Sales $5,000 a month. I fix conversion and AI search on your Shopify store myself. Month to month.';
+  'More sales from the traffic you already have, from $1,500 a month. Fix the Leaks, Boost Sales or Maximize Sales: I fix your Shopify store myself, month to month, with Ghost Revenue included.';
 const h1 = 'Pricing';
 const intro =
   'One person doing the work, at a price built for growing brands. Month to month, with a month 1 delivery guarantee.';
-
-const [report, reportFixes] = REPORT_PLANS;
-const other = [
-  {
-    name: report.name,
-    price: `From ${usd(report.monthly)}`,
-    per: ' a month',
-    text: 'Where you rank against competitors in ChatGPT, Gemini and Google AI Mode every week, and why the brands ahead get picked.',
-    href: '/ai-shelf-report',
-    button: 'See the AI Shelf Report',
-  },
-  {
-    name: reportFixes.name,
-    price: `From ${usd(reportFixes.monthly)}`,
-    per: ' a month',
-    text: 'The weekly report plus the exact changes that move you up, written for your own team to apply.',
-    href: `/ai-shelf-report#${reportFixes.key}`,
-    button: 'See the + Fixes plan',
-  },
-  {
-    name: FULL_AUDIT.name,
-    price: usd(FULL_AUDIT.price),
-    per: ' one time',
-    text: 'Every page on mobile and desktop, cart, checkout and email flows, with every fix ranked and walked through on video.',
-    href: '/full-store-audit',
-    button: 'See the Full Store Audit',
-  },
-];
 
 // The Fit and terms items are visible Q&A too, so they join the page's FAQPage.
 const jsonLd = [pricingSchema({ title, description, faqs: [...PRICING_FAQS_SHORT, ...TERMS_LIST] })];
@@ -52,7 +24,7 @@ const jsonLd = [pricingSchema({ title, description, faqs: [...PRICING_FAQS_SHORT
 
 <ContentPage {title} {description} {h1} {intro} trail={[{ name: 'Pricing' }]} faqs={PRICING_FAQS_SHORT} {jsonLd}>
   <div slot="visual" class="vcard">
-    <span class="lock__icon"><Icon name="shield" size={18} /></span>
+    <span class="itile itile--green"><Icon name="shieldCheck" /></span>
     <p class="vcard__title">Month 1 delivery guarantee.</p>
     <p class="vcard__text">{PROGRAM.guaranteeAll}</p>
     <ul class="vcard__chips">
@@ -66,15 +38,25 @@ const jsonLd = [pricingSchema({ title, description, faqs: [...PRICING_FAQS_SHORT
   <section class="section" id="plans" aria-labelledby="plans-title">
     <div class="wrap stack">
       <div class="head">
-        <p class="eyebrow">The plans</p>
-        <h2 class="h2" id="plans-title">{PROGRAM.name}</h2>
-        <p class="lede">{PROGRAM.plansIntro}</p>
+        <p class="eyebrow">{PROGRAM.name}</p>
+        <h2 class="h2" id="plans-title">{PRICING_HEAD.heading}</h2>
+        <p class="lede">{PRICING_HEAD.sub}</p>
       </div>
       <PlanLadder />
       <div class="stack-tight">
         <p class="lock__terms">{PROGRAM.continues}</p>
         <p class="lock__terms">{PROGRAM.fit} {PROGRAM.under}</p>
       </div>
+      <a class="calcteaser" href="/tools/conversion-revenue-calculator" data-track="pricing_calculator">
+        <span class="calcteaser__text">
+          <span class="itile itile--dark"><Icon name="calculator" /></span>
+          <span>
+            <p>What a lift is worth at your traffic.</p>
+            <small>Put in your Shopify numbers and see the extra revenue a month and a year.</small>
+          </span>
+        </span>
+        <span class="textlink">Open the calculator →</span>
+      </a>
     </div>
   </section>
 
@@ -84,22 +66,9 @@ const jsonLd = [pricingSchema({ title, description, faqs: [...PRICING_FAQS_SHORT
       <div class="head">
         <p class="eyebrow">Other ways to start</p>
         <h2 class="h2" id="other-title">Not ready for a monthly plan?</h2>
+        <p class="lede">Start smaller, or use one of the free tools first.</p>
       </div>
-      <div class="grid grid--three">
-        {
-          other.map((o) => (
-            <div class="card pcard">
-              <h3 class="icard__title">{o.name}</h3>
-              <p class="pcard__price">
-                {o.price}
-                <span>{o.per}</span>
-              </p>
-              <p class="pcard__text">{o.text}</p>
-              <a href={o.href} class="btn btn--outline">{o.button}</a>
-            </div>
-          ))
-        }
-      </div>
+      <OtherWays />
       <p class="lock__terms">{UPGRADE_CREDIT}</p>
     </div>
   </section>
@@ -137,7 +106,11 @@ const jsonLd = [pricingSchema({ title, description, faqs: [...PRICING_FAQS_SHORT
     flex-direction: column;
     gap: 6px;
   }
-  .vcard .lock__icon {
+  .calcteaser {
+    text-decoration: none;
+    color: #fff;
+  }
+  .calcteaser:hover {
     color: #fff;
   }
 </style>

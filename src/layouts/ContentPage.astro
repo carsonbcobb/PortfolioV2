@@ -31,6 +31,9 @@ interface Props {
   faqs?: { q: string; a: string; link?: { text: string; href: string } }[];
   /** Closing call to action heading, if not the default */
   ctaTitle?: string;
+  ctaSub?: string;
+  /** 'ai' on AI search pages: the gap report first. Everything else: See plans and the Quick Audit. */
+  ctaVariant?: 'cro' | 'ai';
   /** Hide the closing call to action (the gap report page has its own). A "closing" slot replaces it. */
   hideCta?: boolean;
   /** Start every FAQ answer collapsed (default: the first one is open) */
@@ -50,6 +53,8 @@ const {
   dates,
   faqs = [],
   ctaTitle,
+  ctaSub,
+  ctaVariant = 'cro',
   hideCta = false,
   faqCollapsed = false,
   jsonLd,
@@ -140,7 +145,7 @@ const published =
                   <summary>{f.q}</summary>
                   <p>
                     {f.a}
-                    {f.link && <a href={f.link.href}>{f.link.text}</a>}
+                    {f.link && (/^https?:/.test(f.link.href) ? <a href={f.link.href} target="_blank" rel="noopener">{f.link.text}</a> : <a href={f.link.href}>{f.link.text}</a>)}
                   </p>
                 </details>
               ))}
@@ -153,7 +158,7 @@ const published =
     {/* Reports and guides end on their own landing section (ServiceBlock) instead of the generic call to action. */}
     {Astro.slots.has('closing') && <slot name="closing" />}
 
-    {!hideCta && !Astro.slots.has('closing') && <Cta2 heading={ctaTitle} plansHref={plansHref} />}
+    {!hideCta && !Astro.slots.has('closing') && <Cta2 heading={ctaTitle} sub={ctaSub} variant={ctaVariant} plansHref={plansHref} />}
   </main>
 
   <SiteFooter />

@@ -20,7 +20,7 @@ const jsonLd = [
 ];
 ---
 
-<ContentPage title={fm.title} description={fm.description} h1={fm.h1} intro={data.heroSub} trail={[{ name: info.label }]} {faqs} faqCollapsed {jsonLd}>
+<ContentPage title={fm.title} description={fm.description} h1={fm.h1} intro={data.heroSub} trail={[{ name: info.label }]} {faqs} faqCollapsed {jsonLd} ctaVariant="ai">
   <div slot="hero" class="btn-row">
     <a href={NAV_CTA.href} data-track="see_plans" class="btn btn--accent">{NAV_CTA.label}</a>
     <a href={CHECK_PATH} data-track="visibility_check" class="btn btn--ghost-dark">{CHECK_ALT_LABEL}</a>
