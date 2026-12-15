@@ -8,7 +8,7 @@ const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
 
 // The trust row under the home hero.
 export const TRUST = [
-  '7 years in Shopify',
+  '7+ years in Shopify',
   `${FACTS.stats.stores.value} stores built, rebuilt or run`,
   `${FACTS.stats.revenue.value} client revenue supported`,
 ];
@@ -130,10 +130,12 @@ export const HOW_I_WORK = {
 export const PRICING_TEASER = {
   eyebrow: 'Pricing',
   heading: 'Plans from $1,500 a month.',
-  sub: 'Month to month. A set number of hours. Month 1 delivery guarantee.',
+  sub: 'Month to month. A set number of hours. Month one delivered, or month two is free.',
   other: [
-    { href: '/ai-shelf-report', text: `AI Shelf Report from ${usd(REPORT_PLANS[0].monthly)} a month` },
+    { href: '/start?offer=quick-conversion-audit', text: 'Quick Conversion Audit, $300 one time' },
     { href: '/full-store-audit', text: `Full Store Audit, ${usd(FULL_AUDIT.price)} one time` },
+    { href: '/ai-shelf-report#ai-shelf-report-fixes', text: `AI Shelf Report + Fixes from ${usd(REPORT_PLANS[1].monthly)} a month` },
+    { href: '/ai-shelf-report', text: `AI Shelf Report from ${usd(REPORT_PLANS[0].monthly)} a month` },
     { href: '/ai-visibility-check', text: 'Gap report, takes a minute' },
   ],
 };
@@ -141,7 +143,7 @@ export const PRICING_TEASER = {
 export const ABOUT_HOME = {
   eyebrow: "Who you'll work with",
   heading: 'Carson Cobb',
-  text: "I've spent seven years in Shopify conversion and development, from seed stage startups to billion dollar brands, and the last two getting brands recommended by AI. I edit the theme, rebuild the pages and write the product data myself, so nothing gets lost in a handoff.",
+  text: "I've spent 7+ years in Shopify conversion and development, from seed stage startups to billion dollar brands, and the last two getting brands recommended by AI. I edit the theme, rebuild the pages and write the product data myself, so nothing gets lost in a handoff.",
   where: 'Based in California. Working with Shopify brands anywhere.',
 };
 
@@ -181,7 +183,7 @@ export const HOME_FAQS = [
   },
   {
     q: 'How fast will I see results?',
-    a: 'The first fixes ship in month one. Clear conversion fixes usually show in your numbers within weeks, while A/B tests and AI recommendations take longer to read.',
+    a: 'The first fixes ship in month one. Clear conversion fixes usually show in your numbers within weeks, while tests and AI recommendations take longer to read.',
   },
   {
     q: 'Can you get my products recommended by ChatGPT?',
@@ -189,14 +191,14 @@ export const HOME_FAQS = [
   },
   {
     q: 'Is there a contract?',
-    a: 'No. Month to month with 30 days written notice, and month 1 has a delivery guarantee.',
+    a: 'No. Month to month with 30 days written notice. Month one delivered, or month two is free.',
   },
 ];
 
 // The closing call to action on the homepage and every inner page.
 export const CLOSING = {
   heading: 'Every month you wait, the same leaks cost you the same sales.',
-  sub: "Pick a plan and I start the day after payment. If month one isn't delivered, month two is free.",
+  sub: 'Pick a plan and I start the day after payment. Month one delivered, or month two is free.',
 };
 // AI search pages only.
 export const CLOSING_AI = {

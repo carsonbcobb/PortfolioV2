@@ -7,11 +7,11 @@ import SizeCard from '../../components/SizeCard.astro';
 import Icon from '../../components/v2/Icon.astro';
 import { toolSchema } from '../../data/schema';
 import { toolBySlug } from '../../data/pages';
-import { PROGRAM_SIZES, PLANS_LINE } from '../../data/site';
+import { PROGRAM, PROGRAM_SIZES, PLANS_LINE } from '../../data/site';
+import { CALC } from '../../data/home3';
 
 const tool = toolBySlug('conversion-revenue-calculator');
-const intro =
-  'Put in last month\'s sessions, conversion rate and average order value from Shopify. See what your store makes today, and what a 10%, 14% or 24% lift in conversion would add.';
+const intro = CALC.sub;
 const faqs = [
   {
     q: 'How do I find my conversion rate in Shopify?',
@@ -41,7 +41,8 @@ const read = [
 <ContentPage
   title={tool.title}
   description={tool.description}
-  h1="Shopify conversion revenue calculator"
+  eyebrow={CALC.eyebrow}
+  h1={CALC.heading}
   {intro}
   trail={[{ name: 'Tools', href: '/tools' }, { name: tool.name }]}
   {faqs}
@@ -80,12 +81,13 @@ const read = [
       <div class="head">
         <p class="eyebrow">Pricing</p>
         <h2 class="h2" id="plans">Plans from $1,500 a month.</h2>
-        <p class="lede">Month to month. A set number of hours. Month 1 delivery guarantee. Ghost Revenue included.</p>
+        <p class="lede">Month to month. A set number of hours. Month one delivered, or month two is free. Ghost Revenue included.</p>
       </div>
       <div class="grid grid--three plans ladder__plans">
         {PROGRAM_SIZES.map((z) => <SizeCard size={z} teaser />)}
       </div>
       <p class="lock__terms">{PLANS_LINE}</p>
+      <p class="lock__terms">{PROGRAM.continues}</p>
     </div>
   </section>
 </ContentPage>

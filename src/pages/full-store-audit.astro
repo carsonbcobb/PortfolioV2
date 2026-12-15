@@ -3,7 +3,7 @@ import { FACTS } from '../data/facts';
 // /full-store-audit: the CRO offer. Scope, price, timing and walkthrough come from FULL_AUDIT in site.ts, the
 // same data the pricing card and the structured data use.
 import ContentPage from '../layouts/ContentPage.astro';
-import { FULL_AUDIT, PROGRAM, TERMS, EMAIL, CHECK_PATH, GAP_FIRST_LABEL, AFTER_PAY } from '../data/site';
+import { FULL_AUDIT, PROGRAM, EMAIL, CHECK_PATH, GAP_FIRST_LABEL, AFTER_PAY } from '../data/site';
 import { fullStoreAuditSchema } from '../data/schema';
 
 const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
@@ -44,7 +44,7 @@ const faqs = [
     q: 'What happens after the audit?',
     a: 'You can hand the ranked fixes to your own team, or have me make them on a Close the Gap plan.',
   },
-  { q: 'Who owns the audit?', a: `The audit is yours to keep and use with any team. ${TERMS.ownership}` },
+  { q: 'Who owns the audit?', a: "You do. Once you've paid, the audit is yours to keep and use with any team." },
 ];
 
 const jsonLd = [fullStoreAuditSchema({ title, description, faqs })];

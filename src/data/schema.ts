@@ -553,7 +553,7 @@ export function checkSchema(meta: { title: string; description: string; faqs: { 
 }
 
 export const AGENCY_DESCRIPTION =
-  'Agencies sell conversion and AI search work to their Shopify clients, and I implement it under their name: product pages, cart and offer fixes, A/B tests, product data and competitor head to heads in AI. White label, NDA signed upfront.';
+  'Agencies sell conversion and AI search work to their Shopify clients, and I implement it under their name: product pages, cart and offer fixes, tests, product data and competitor head to heads in AI. White label, NDA signed upfront.';
 
 export function agenciesSchema(meta: { title: string; description: string }) {
   const url = `${AGENCIES}#pricing`;

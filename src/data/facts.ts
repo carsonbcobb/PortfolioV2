@@ -15,7 +15,7 @@ export const FACTS = {
   experience: '7+ years of Shopify development and conversion work',
   /** Product areas, always as examples, never as a specialty. */
   categories: 'supplements, skincare, food, apparel, travel and more',
-  abTesting: "I've run A/B tests for DTC brands for seven years.",
+  abTesting: "I've run tests for DTC brands for 7+ years.",
   // Who does the work. Match the plan cards: on every Close the Gap plan Carson does the work himself.
   implementation: {
     headline: 'I do the work myself.',

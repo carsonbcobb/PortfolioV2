@@ -7,6 +7,8 @@ import { aboutSchema } from '../data/schema';
 import { GHOST_REVENUE_URL, LINKEDIN_URL } from '../data/site';
 import Headshot from '../components/v3/Headshot.astro';
 import { FACTS } from '../data/facts';
+import Icon from '../components/v2/Icon.astro';
+import { WHO } from '../data/home3';
 
 const title = 'About Carson Cobb | Shopify CRO and AI Search';
 const description =
@@ -42,7 +44,7 @@ const principles = [
   {description}
   eyebrow="About"
   h1="I run Shopify stores for brands that want an expert, not an agency."
-  intro="Seven years in Shopify conversion and development, and the last two getting brands recommended by AI."
+  intro="7+ years in Shopify conversion and development, and the last two getting brands recommended by AI."
   trail={[{ name: 'About' }]}
   {jsonLd}
 >
@@ -61,6 +63,29 @@ const principles = [
           ))
         }
       </ul>
+    </div>
+  </section>
+
+  <!-- Who you'll work with: the same words and chips as the homepage -->
+  <section class="section section--sand" aria-labelledby="who">
+    <div class="wrap who who--text">
+      <div class="who__text">
+        <p class="eyebrow">Who you'll work with</p>
+        <h2 class="h2" id="who">{WHO.heading}</h2>
+        {WHO.paras.map((p) => <p>{p}</p>)}
+        <ul class="creds">
+          {
+            WHO.creds.map((c) => (
+              <li>
+                <span class="itile">
+                  <Icon name={c.icon} />
+                </span>
+                {c.text}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -108,13 +133,12 @@ const principles = [
       </div>
       <div class="split__text">
         <p class="lede">
-          Brands in every product category, from seed stage startups to billion dollar companies. Most are doing about $25K to
-          $200K a month.
+          Brands in every product category, from seed stage startups to billion dollar companies. Most brands I work with are
+          doing anywhere from about $8K to $100K a month.
         </p>
         <p class="links-row"><a href="/pricing">See the plans and pricing →</a></p>
         <p class="meta-line">
-          Before this I worked in house at BiOptimizers, Organifi and Gem, and on conversion optimization at Single Grain. I
-          also founded <a href={GHOST_REVENUE_URL} rel="noopener">Ghost Revenue</a>, and you can find me on
+          I'm also the creator of <a href={GHOST_REVENUE_URL} rel="noopener">Ghost Revenue</a>, and you can find me on
           <a href={LINKEDIN_URL} rel="noopener">LinkedIn</a>.
         </p>
       </div>
@@ -123,6 +147,10 @@ const principles = [
 </ContentPage>
 
 <style>
+  .who--text {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 860px;
+  }
   .numbers {
     padding-bottom: 72px;
   }

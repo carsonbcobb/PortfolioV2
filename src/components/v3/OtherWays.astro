@@ -1,41 +1,62 @@
 ---
-// "Other ways to start": the Quick Audit, the Full Store Audit, the AI Shelf Report and the two free tools, as labeled tiles.
+// "Other ways to start": six labeled tiles in a 3 by 2 grid (one column on phones). Top row: the Quick Conversion
+// Audit, the Full Store Audit and the AI Shelf Report + Fixes (badged). Bottom row: the AI Shelf Report and the two
+// free tools. Used on the homepage, /pricing and anywhere the site lists alternatives to the monthly plans.
 import Icon from '../v2/Icon.astro';
 import { FULL_AUDIT, QUICK_AUDIT, REPORT_PLANS, CHECK_PATH } from '../../data/site';
 import type { LucideName } from '../../data/icons';
 
 const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
-const ways: { icon: LucideName; name: string; price: string; free?: boolean; text: string; href: string; go: string }[] = [
+const [report, reportFixes] = REPORT_PLANS;
+const ways: {
+  icon: LucideName;
+  name: string;
+  price: string;
+  free?: boolean;
+  badge?: string;
+  text: string;
+  href: string;
+  go: string;
+}[] = [
   {
     icon: 'fileText',
     name: QUICK_AUDIT.name,
     price: `${usd(QUICK_AUDIT.price)} one time`,
-    text: 'Your homepage and best seller reviewed, with a written report of what to fix. No store access needed. Credited toward Fix the Leaks if you start within 14 days.',
-    href: '/start?offer=quick-conversion-audit',
+    text: 'Your homepage and best seller reviewed, with a written report of what to fix. No store access needed. Credited toward Fix the Leaks if you start a plan.',
+    href: `/start?offer=${QUICK_AUDIT.key}`,
     go: 'Start the Quick Audit',
   },
   {
     icon: 'search',
-    name: 'Full Store Audit',
+    name: FULL_AUDIT.name,
     price: `${usd(FULL_AUDIT.price)} one time`,
     text: 'Every page on mobile and desktop, plus cart, checkout and email flows, with fixes ranked and walked through on video.',
     href: '/full-store-audit',
     go: 'See the Full Store Audit',
   },
   {
+    icon: 'listOrdered',
+    name: reportFixes.name,
+    price: `from ${usd(reportFixes.monthly)} a month`,
+    badge: 'Most popular for brands with a team',
+    text: 'Every week, where you rank against competitors in ChatGPT, Gemini and Google AI Mode, plus a paste ready fix list your team or Claude can apply.',
+    href: `/ai-shelf-report#${reportFixes.key}`,
+    go: 'See the + Fixes plan',
+  },
+  {
     icon: 'barChart',
-    name: 'AI Shelf Report',
-    price: `from ${usd(REPORT_PLANS[0].monthly)} a month`,
-    text: 'Weekly: where you rank against competitors in ChatGPT, Gemini and Google AI Mode, and why.',
+    name: report.name,
+    price: `from ${usd(report.monthly)} a month`,
+    text: 'Every week, where you rank against competitors in ChatGPT, Gemini and Google AI Mode, and why the brands ahead get picked.',
     href: '/ai-shelf-report',
     go: 'See the AI Shelf Report',
   },
   {
     icon: 'calculator',
-    name: 'Conversion revenue calculator',
+    name: 'Lost revenue calculator',
     price: 'Free',
     free: true,
-    text: 'See what your traffic should be making.',
+    text: 'See what a conversion lift is worth at your traffic.',
     href: '/tools/conversion-revenue-calculator',
     go: 'Open the calculator',
   },
@@ -51,10 +72,11 @@ const ways: { icon: LucideName; name: string; price: string; free?: boolean; tex
 ];
 ---
 
-<div class="ways5">
+<div class="ways5 ways6">
   {
     ways.map((w) => (
-      <a class="card way" href={w.href}>
+      <a class:list={['card way', { 'way--featured': w.badge }]} href={w.href}>
+        {w.badge && <span class="plan__badge way__badge">{w.badge}</span>}
         <span class="way__top">
           <span class:list={['itile', { 'itile--green': w.free }]}>
             <Icon name={w.icon} />

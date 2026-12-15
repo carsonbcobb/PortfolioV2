@@ -148,6 +148,16 @@ a.card:hover,
 .section--tint {
   background: var(--red-tint);
 }
+.head.head--row {
+  max-width: none;
+  flex-direction: row;
+}
+.head--row > div {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 760px;
+}
 .head--row {
   display: flex;
   flex-wrap: wrap;
@@ -201,16 +211,16 @@ a.card:hover,
   content: '';
   position: absolute;
   z-index: -1;
-  width: 720px;
-  height: 720px;
+  width: 1100px;
+  height: 1100px;
   top: 50%;
-  right: -200px;
+  right: -300px;
   transform: translateY(-50%);
-  background: radial-gradient(circle, rgba(255, 90, 95, 0.22), transparent 65%);
+  background: radial-gradient(closest-side, rgba(255, 90, 95, 0.5), rgba(255, 90, 95, 0.16) 50%, transparent 78%);
 }
 .band--left::after {
   right: auto;
-  left: -220px;
+  left: -320px;
 }
 
 /* Headings never break mid phrase */
@@ -253,9 +263,9 @@ a.card:hover,
 .hero3__photo::before {
   content: '';
   position: absolute;
-  inset: -12%;
+  inset: -22% -30%;
   z-index: -1;
-  background: radial-gradient(circle at 50% 45%, rgba(255, 90, 95, 0.38), transparent 62%);
+  background: radial-gradient(closest-side, rgba(255, 90, 95, 0.62), rgba(255, 90, 95, 0.2) 50%, transparent 76%);
   filter: blur(8px);
 }
 .hero3__photo picture,
@@ -1012,10 +1022,13 @@ a.card:hover,
   align-self: flex-start;
   display: inline-flex;
   align-items: center;
-  margin: 0 0 -4px;
+  margin: 0 0 10px;
   padding: 5px 12px;
   border-radius: 99px;
   background: var(--accent);
+  top: auto;
+  right: auto;
+  left: auto;
   color: #fff;
   font-size: 12px;
   font-weight: 800;
@@ -1024,14 +1037,14 @@ a.card:hover,
 .plan__badge-space {
   display: block;
   height: 27px;
-  margin-bottom: -4px;
+  margin-bottom: 10px;
 }
 .plan__ghost {
   display: flex;
   align-items: center;
   gap: 10px;
   margin: 0;
-  padding: 10px 12px;
+  padding: 10px 14px;
   border-radius: 12px;
   background: var(--emerald-tint);
   color: #0a5b3f;
@@ -1120,9 +1133,9 @@ a.card:hover,
 .who__photo::before {
   content: '';
   position: absolute;
-  inset: -10%;
+  inset: -22% -30%;
   z-index: 0;
-  background: radial-gradient(circle at 50% 50%, rgba(255, 90, 95, 0.22), transparent 65%);
+  background: radial-gradient(closest-side, rgba(255, 90, 95, 0.5), rgba(255, 90, 95, 0.14) 50%, transparent 76%);
 }
 .who__photo picture,
 .who__photo img {
@@ -1260,4 +1273,127 @@ a.card:hover,
   font-size: 14px;
   font-weight: 500;
   color: var(--soft);
+}
+
+/* Every dark hero: a strong glow right behind the main visual, as on ghostrevenue.co */
+.hero2__visual {
+  position: relative;
+  isolation: isolate;
+}
+.hero2__visual::before {
+  content: '';
+  position: absolute;
+  inset: -20% -26%;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgba(255, 90, 95, 0.55), rgba(255, 90, 95, 0.18) 50%, transparent 76%);
+  pointer-events: none;
+}
+.hero2__visual:has(.hero3__photo)::before {
+  display: none;
+}
+
+/* Dark sections: white headings and light gray body, whatever the section is built from. Light cards inside
+   (.vcard, .card--light) keep their own colors. */
+.dark {
+  --on-dark-body: #c9cbd1;
+}
+.dark :is(.h1, .h2, .h3, h1, h2, h3):not(:where(.vcard, .card--light) *) {
+  color: #fff;
+}
+.dark :is(.lede, .measure, .body, .cta__sub, .cta2__sub):not(:where(.vcard, .card--light) *) {
+  color: var(--on-dark-body);
+}
+
+/* FAQ chevron: turns as the answer opens (the height animation is in SiteHead) */
+.faq summary {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.faq summary::after {
+  content: '';
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin: 6px 4px 0 0;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.25s ease;
+  opacity: 0.6;
+}
+.faq details[open]:not([data-state='closing']) > summary::after,
+.faq details[data-state='opening'] > summary::after {
+  transform: translateY(4px) rotate(225deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .faq summary::after {
+    transition: none;
+  }
+}
+
+/* Plan card spacing: one vertical scale. Price to Ghost Revenue 16, to the fit line 12, fit to hours 4,
+   before the description 16, and the list 20 below (the card's own gap). */
+.plan__head {
+  gap: 0;
+}
+.plan__head > * {
+  margin-top: 4px;
+  margin-bottom: 0;
+}
+.plan__head > :first-child,
+.plan__head > .plan__name {
+  margin-top: 0;
+}
+.plan__head > .plan__badge,
+.plan__head > .plan__badge-space {
+  margin-bottom: 10px;
+}
+.plan__head > .plan__price {
+  margin-top: 4px;
+}
+.plan__head > .plan__ghost {
+  margin-top: 16px;
+}
+.plan__head > .plan__ghost + .tag,
+.plan__head > .plan__price + .tag {
+  margin-top: 12px;
+}
+.plan__head > .plan__summary {
+  margin-top: 16px;
+}
+.plan__head > .plan__summary + .plan__summary {
+  margin-top: 8px;
+}
+.plan {
+  gap: 20px;
+}
+
+/* Other ways to start: 3 by 2, one column on phones. The + Fixes tile carries an in flow badge. */
+.ways6 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.way--featured {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.way__badge {
+  margin: 0 0 4px;
+}
+@media (max-width: 960px) {
+  .ways6 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .ways6 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* The glow behind the Who photo can reach past the screen edge on phones; keep it inside its section. */
+.section:has(> .who) {
+  overflow-x: clip;
 }

@@ -1,18 +1,18 @@
 // The homepage copy (sales page rebuild, December 2026). Every number is on /results or in a published report.
 import type { LucideName } from './icons';
+import { GUARANTEE } from './site';
 
 export const HERO = {
   eyebrow: 'Shopify conversion expert',
   h1: 'More sales from the traffic you already have.',
   sub: 'I find where your Shopify store is losing buyers and fix it myself. Then I make sure ChatGPT, Gemini and Google recommend you, so the traffic keeps growing too.',
   calcLink: 'What should your store be making? →',
-  trust: ['7 years', '50+ Shopify stores', '$40M+ in client revenue supported'],
+  trust: ['7+ years', '50+ Shopify stores', '$40M+ in client revenue supported'],
   chips: [
     { icon: 'cart' as LucideName, label: 'Conversion', before: '2.4%', after: '6.7%' },
     { icon: 'repeat' as LucideName, label: 'Subscribe opt in', before: '7%', after: '32%' },
     { icon: 'bot' as LucideName, label: 'ChatGPT mentions', before: '0%', after: '58%' },
   ],
-  caption: 'Carson Cobb. I do the work myself.',
 };
 
 // before and after are the bar lengths; text is how each value is written.
@@ -43,25 +43,31 @@ export const RESULT_TILES = [
   },
 ];
 
+// The calculator's heading, on the homepage and /tools/conversion-revenue-calculator.
+export const CALC = {
+  eyebrow: 'Lost revenue calculator',
+  heading: 'How much is your store leaving on the table?',
+  sub: "Put in last month's numbers from Shopify and see what a lift is worth. It takes 20 seconds.",
+};
+
 export const LEAKS = {
   heading: 'Your store is leaking sales in two places.',
   cards: [
     {
       icon: 'store' as LucideName,
       label: 'On your site.',
-      text: 'Shoppers land, hesitate and leave. The answer they needed was below the fold, the shipping cost showed up at checkout, or the page took too long on a phone. You paid for every one of those visits.',
+      text: "Shoppers land, hesitate and leave, and it's rarely one big thing. It's a variant picker that hides your best selling size, a subscribe option that shows two prices, reviews four swipes down on a phone, a shipping cost that only appears at the last step. Nobody on the team sees them, but you paid for every one of those visits.",
       proof: 'Only 11% of 599 Shopify brand stores show a delivery estimate on the product page.',
       href: '/reports/shopify-cro-checklist-2026',
     },
     {
       icon: 'bot' as LucideName,
       label: 'Before they ever arrive.',
-      text: "More shoppers now ask ChatGPT, Gemini or Google's AI what to buy. If AI recommends a competitor, that customer never reaches your store, and nothing in Shopify shows it happened.",
+      text: "More than 3 in 4 US shoppers have used AI to help them shop. If ChatGPT, Gemini or Google's AI recommends a competitor, that customer never reaches your store, and nothing in Shopify shows it happened.",
       proof: '77.6% of US shoppers have used AI to shop.',
       href: '/reports/ai-search-statistics-2026',
     },
   ],
-  closer: "I fix both. The first one is usually worth more, so that's where I start.",
 };
 
 export const WHY = {
@@ -70,7 +76,7 @@ export const WHY = {
     {
       icon: 'award' as LucideName,
       title: 'Senior from day one.',
-      text: '7 years and 50+ Shopify stores, from seed stage startups to billion dollar brands. No junior learning on your store.',
+      text: '7+ years and 50+ Shopify stores, from seed stage startups to billion dollar brands. No junior learning on your store.',
     },
     {
       icon: 'wrench' as LucideName,
@@ -80,7 +86,7 @@ export const WHY = {
     {
       icon: 'dollar' as LucideName,
       title: 'Every change is tied to revenue.',
-      text: "I rank fixes by what they're costing you, so the biggest money gets fixed first.",
+      text: "I rank fixes by what they're costing you, so the biggest revenue leaks get fixed first.",
     },
     {
       icon: 'sparkles' as LucideName,
@@ -90,12 +96,12 @@ export const WHY = {
     {
       icon: 'ghost' as LucideName,
       title: 'Ghost Revenue included.',
-      text: 'My app reviews your store and checks sales and conversion every 6 hours between my work. A $149 a month value, included in every plan.',
+      text: 'My app audits your store, breaks down your performance data the way I would, answers any question about your store and checks sales and conversion every 6 hours between my work. A $149 a month value, included in every plan.',
     },
     {
       icon: 'unlock' as LucideName,
       title: 'No lock in.',
-      text: "Month to month, with a set number of hours. If month one isn't delivered, month two is free.",
+      text: 'Month to month, with a set number of hours. Month one delivered, or month two is free.',
     },
   ],
 };
@@ -103,12 +109,12 @@ export const WHY = {
 export const GHOST = {
   eyebrow: 'Included in every plan',
   heading: "Your store gets watched even when I'm not in it.",
-  body: "Every plan includes Ghost Revenue, the conversion app I built from 7 years of audits. It reviews every page on mobile and desktop, ranks what to fix by what it's costing you, and checks your sales and conversion every 6 hours. If something breaks on a Saturday, it catches it before Monday.",
+  body: "Every plan includes Ghost Revenue, the conversion app I built from 7+ years of audits. It audits every page on mobile and desktop, breaks down your performance data and explains what it means, ranks what to fix by what it's costing you, and checks your sales and conversion every 6 hours. You can ask it anything about your store, any time. If something breaks on a Saturday, it catches it before Monday.",
   tiles: [
-    { icon: 'devices' as LucideName, text: 'Every page reviewed on mobile and desktop' },
-    { icon: 'listOrdered' as LucideName, text: 'Fixes ranked by revenue impact, with steps and copy' },
+    { icon: 'devices' as LucideName, text: 'Full store audit on mobile and desktop' },
+    { icon: 'barChart' as LucideName, text: 'Your performance data broken down and explained' },
     { icon: 'activity' as LucideName, text: 'Sales and conversion checked every 6 hours' },
-    { icon: 'message' as LucideName, text: 'Ask it anything about your store' },
+    { icon: 'message' as LucideName, text: 'A conversion consultant you can ask anything' },
   ],
   badge: '$149 a month value, $0 on any plan',
   link: { text: 'See Ghost Revenue →', href: 'https://ghostrevenue.co/app/' },
@@ -123,31 +129,32 @@ export const CASES = [
 ].map((c, i) => ({ ...c, found: CASE_NOTES[i].found, fixed: CASE_NOTES[i].fixed, result: CASE_NOTES[i].result }));
 
 export const TIMELINE = {
-  heading: 'How the first 30 days go.',
+  eyebrow: 'How I work',
+  heading: 'How working with me goes.',
   steps: [
     {
-      title: 'Find the leaks',
-      time: 'Week 1',
-      text: "I go through your store on mobile and desktop, your analytics and what AI says about you. You get a ranked list of leaks with what each one is costing you.",
+      title: 'Find every leak',
+      time: 'First',
+      text: 'I go through your store on mobile and desktop, your GA4 and Shopify data, session recordings and heatmaps, your email flows, your reviews and what AI says about you. You get every leak ranked by what it\'s costing you.',
     },
     {
-      title: 'Fix the biggest first',
-      time: 'Weeks 2 to 4',
-      text: 'I build fixes on a draft copy of your theme. You approve, I publish. Everything is version controlled, so nothing is ever lost.',
+      title: 'Fix them in order',
+      time: 'Then',
+      text: "I work down the list, biggest revenue first, within your plan's hours. Every change is built on a draft copy of your theme, approved by you, then published and version controlled.",
     },
     {
-      title: 'Compound every month',
-      time: 'Ongoing',
-      text: 'New fixes, A/B tests and AI checks every month, plus a short recap of what shipped, what it changed and the hours used.',
+      title: 'Keep growing',
+      time: 'Every month',
+      text: 'Once the leaks are closed, I keep pushing your numbers up: conversion, add to cart rate, order value, subscriptions and repeat purchases, plus tests and AI recommendations. A short monthly recap shows what shipped and what it changed.',
     },
   ],
-  guarantee: { title: 'Month 1 delivery guarantee', text: "If I don't deliver month one, month two is free." },
+  guarantee: { title: GUARANTEE.title, text: GUARANTEE.body },
 };
 
 export const RESEARCH = {
   eyebrow: 'Original research',
-  heading: "I don't guess. I test it, then publish the numbers.",
-  body: "Every month I run my own studies on real Shopify stores and live AI answers. It's how I know what actually moves sales and recommendations, and it's why my fixes aren't based on opinions.",
+  heading: 'Every recommendation is backed by my own research.',
+  body: 'Every month I study real Shopify stores and live AI answers, then publish the numbers. When I tell you what to fix, it comes from data on hundreds of stores, not a checklist.',
   counters: [
     { big: '617', small: 'Shopify stores checked' },
     { big: '599', small: 'stores scored on conversion basics' },
@@ -178,21 +185,22 @@ export const RESEARCH = {
 
 export const PRICING_HEAD = {
   heading: 'Plans from $1,500 a month.',
-  sub: 'Month to month. A set number of hours. Month 1 delivery guarantee. Ghost Revenue included.',
+  sub: `Month to month. A set number of hours. ${GUARANTEE.short} Ghost Revenue included.`,
 };
 
 export const WHO = {
   heading: 'You work with me. Directly.',
   paras: [
-    "I'm Carson Cobb. For 7 years I've been the person brands bring in when the store should be selling more than it is.",
-    "I've led a team of designers and developers, run conversion in house, managed accounts at a growth agency and rebuilt stores from scratch. At one supplement brand, affiliates drove 85% of revenue, and the company tripled in size while I ran its site, landing pages and affiliate tech.",
+    "I'm Carson Cobb. For 7+ years I've been the person brands bring in when they want to grow their sales.",
+    "I've led teams of designers and developers, run conversion in house, managed accounts at growth agencies and worked across marketing and branding. At one supplement brand, affiliates drove 85% of revenue, and the company tripled in size while I ran its site, landing pages and affiliate tech.",
     'Today I run stores end to end for growing brands. I find the leaks, fix them myself and keep AI recommending you, with nobody in between.',
   ],
   creds: [
-    { icon: 'clock' as LucideName, text: '7 years in Shopify' },
+    { icon: 'clock' as LucideName, text: '7+ years in Shopify' },
     { icon: 'store' as LucideName, text: '50+ stores' },
     { icon: 'trendingUp' as LucideName, text: '$40M+ revenue supported' },
     { icon: 'layers' as LucideName, text: '15+ industries' },
+    { icon: 'ghost' as LucideName, text: 'Creator of Ghost Revenue' },
     { icon: 'book' as LucideName, text: 'Original research published monthly' },
   ],
   where: 'Based in California. Working with brands worldwide.',
@@ -214,7 +222,7 @@ export const FAQS = [
   },
   {
     q: "What if it doesn't work?",
-    a: "If I don't deliver month one, month two is free. Plans are month to month with 30 days written notice, so you're never locked in.",
+    a: `${GUARANTEE.body} Plans are month to month with 30 days written notice, so you're never locked in.`,
   },
   {
     q: 'Do you need access to my store?',
@@ -230,7 +238,7 @@ export const FAQS = [
   },
   {
     q: "What if you're out sick or on vacation?",
-    a: 'Your work lives in version control and a shared task list, not in my head. Unused hours roll over to the next month, and Ghost Revenue keeps watching your store either way.',
+    a: 'Your work lives in version control and a shared task list, not in my head. Unused hours roll over one month, and Ghost Revenue keeps watching your store either way.',
   },
   {
     q: 'How much does Shopify conversion optimization cost?',

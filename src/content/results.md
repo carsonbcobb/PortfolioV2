@@ -31,7 +31,7 @@ Shoppers now ask ChatGPT, Perplexity, Gemini and Google's AI results what to buy
 - **3** AIs tracked for every client: ChatGPT, Gemini and Google AI Mode
 - **48%** Average organic traffic growth
 
-### Conversion and A/B testing
+### Conversion and testing
 Every change I make is measured. I find where buyers drop off, decide what to test, build the test, read the result and ship the winner. I've run testing programs for global travel brands, clinical skincare, bestselling books, food brands and supplement brands doing nine figures, and I run the same process on every store I manage today.
 
 - **2.4% → 6.7%** Conversion rate for a health and wellness brand, nearly 3x the revenue from the same traffic

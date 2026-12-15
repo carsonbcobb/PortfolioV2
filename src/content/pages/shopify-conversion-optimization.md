@@ -7,7 +7,7 @@ faq:
   - question: "How much can conversion rate optimization raise my sales?"
     answer: "It depends on where your store starts. Across my work, rebuilt pages average a 2.1x conversion lift, and one skincare brand saw conversion rise 71% at the same ad spend. A store that's already tight will see smaller gains, and I'll tell you that upfront."
   - question: "Do I need a lot of traffic to run tests?"
-    answer: "To run clean A/B tests, yes, you need enough orders to read a result. If you don't have that yet, I fix the obvious problems first, because broken pages don't need a test to prove they're broken. Testing comes once the basics are solid."
+    answer: "To run clean tests, yes, you need enough orders to read a result. If you don't have that yet, I fix the obvious problems first, because broken pages don't need a test to prove they're broken. Testing comes once the basics are solid."
   - question: "Do you redesign the whole theme?"
     answer: "Usually not. Most of the lift comes from the product page, the cart and mobile speed. I rebuild what's holding you back and leave what's working alone. If a full rebuild is truly needed, my Shopify migration page covers how I do it safely."
   - question: "Which pages do you start with?"

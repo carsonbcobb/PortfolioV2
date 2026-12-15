@@ -133,6 +133,31 @@ const ogImage = new URL(og.path, SITE_URL).href;
   } catch (err) {}
 </script>
 <script is:inline>
+  // Every accordion on the site opens and closes smoothly (250ms ease) instead of jumping. The chevron turns with it.
+  // Skipped when the visitor prefers reduced motion.
+  document.addEventListener('click', function (e) {
+    var s = e.target.closest && e.target.closest('details > summary');
+    if (!s) return;
+    var d = s.parentElement;
+    if (!d.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    e.preventDefault();
+    if (d.dataset.state) return;
+    var start = d.offsetHeight;
+    var closing = d.open;
+    d.open = !closing;
+    var end = d.offsetHeight;
+    d.open = true;
+    d.dataset.state = closing ? 'closing' : 'opening';
+    d.style.overflow = 'hidden';
+    var a = d.animate({ height: [start + 'px', end + 'px'] }, { duration: 250, easing: 'ease' });
+    a.onfinish = a.oncancel = function () {
+      d.open = !closing;
+      d.style.overflow = '';
+      delete d.dataset.state;
+    };
+  });
+</script>
+<script is:inline>
   // First visit source for the gap report: referrer, landing page and UTMs, saved once.
   try {
     if (!localStorage.getItem('cc_src')) {
