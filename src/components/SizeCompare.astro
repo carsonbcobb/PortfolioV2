@@ -1,7 +1,7 @@
 ---
 // "Which plan fits": all five monthly plans side by side (the three Close the Gap plans, then the AI Shelf Report plans), on
 // /close-the-gap and /pricing. On phones the row labels stay put and the table scrolls inside its box.
-import { SIZE_COMPARE, ALL_PLANS } from '../data/site';
+import { SIZE_COMPARE, ALL_PLANS, GHOST_REVENUE } from '../data/site';
 ---
 
 <div class="compare">
@@ -18,7 +18,16 @@ import { SIZE_COMPARE, ALL_PLANS } from '../data/site';
         {
           SIZE_COMPARE.rows.map(([label, ...cells]) => (
             <tr>
-              <th scope="row">{label}</th>
+              <th scope="row">
+                {label.startsWith(GHOST_REVENUE.name) ? (
+                  <>
+                    <a href={GHOST_REVENUE.url} target="_blank" rel="noopener">{GHOST_REVENUE.name}</a>
+                    {label.slice(GHOST_REVENUE.name.length)}
+                  </>
+                ) : (
+                  label
+                )}
+              </th>
               {cells.map((c) => (
                 <td>{c}</td>
               ))}
@@ -72,6 +81,11 @@ import { SIZE_COMPARE, ALL_PLANS } from '../data/site';
   tbody th {
     font-weight: 600;
     color: var(--ink);
+  }
+  tbody th a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
   /* The row labels stay in place while the plan columns scroll. */
   th:first-child {

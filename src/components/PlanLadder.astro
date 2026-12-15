@@ -15,7 +15,7 @@ const from = `$${REPORT_PLANS[0].monthly.toLocaleString('en-US')}`;
 <div class="grid grid--three plans ladder__plans">
   {PROGRAM_SIZES.map((z) => <SizeCard size={z} id={compact ? undefined : z.key} />)}
 </div>
-<p class="lock__terms plans__note">{HOURS_ANSWER}</p>
+<p class="lock__terms">{HOURS_ANSWER}</p>
 {
   compact ? (
     <p class="ladder__teaser">
@@ -36,7 +36,7 @@ const from = `$${REPORT_PLANS[0].monthly.toLocaleString('en-US')}`;
         </a>
         <a href={REPORT.path} class="btn btn--outline btn--small">{REPORT.moreLabel}</a>
       </div>
-      <p class="lock__terms plans__note">{UPGRADE_CREDIT}</p>
+      <p class="lock__terms">{UPGRADE_CREDIT}</p>
     </div>
   )
 }
