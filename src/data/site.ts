@@ -634,6 +634,7 @@ export const SIZE_COMPARE = {
     ['Comparison, alternatives, gift and "is it legit" pages', 'No', 'No', 'New pages every month', 'No', 'No'],
     ['Development, subscriptions, email flows and landing pages', 'No', 'No', 'Yes', 'No', 'No'],
     ['Reporting', 'Monthly recap', 'Monthly recap and the weekly AI Shelf Report', 'Monthly recap, the weekly AI Shelf Report, and a revenue report with video', 'The weekly AI Shelf Report', 'The weekly AI Shelf Report'],
+    [`${GHOST_REVENUE.name} app`, 'Included', 'Included', 'Included', 'No', 'No'],
     ['Hours of my work', ...PROGRAM_SIZES.map((p) => `Up to ${p.hours} a month`), 'Not applicable', 'Not applicable'],
     ['Replies', 'Within 2 business days', 'Within 1 business day', 'Same business day', 'Within 2 business days', 'Within 2 business days'],
   ],

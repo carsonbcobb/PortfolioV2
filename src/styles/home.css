@@ -1117,9 +1117,9 @@ html.navmenu-open body {
   text-decoration: none;
 }
 
-/* One line about Carson above the copyright line. */
+/* One line about Carson above the copyright line. Auto side margins keep it in the .wrap container. */
 .footer__bio {
-  margin: 0;
+  margin: 0 auto;
   padding-top: 28px;
   font-size: 14px;
   line-height: 1.6;
