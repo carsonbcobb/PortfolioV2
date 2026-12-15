@@ -1,0 +1,71 @@
+---
+// "Other ways to start": the Quick Audit, the Full Store Audit, the AI Shelf Report and the two free tools, as labeled tiles.
+import Icon from '../v2/Icon.astro';
+import { FULL_AUDIT, QUICK_AUDIT, REPORT_PLANS, CHECK_PATH } from '../../data/site';
+import type { LucideName } from '../../data/icons';
+
+const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
+const ways: { icon: LucideName; name: string; price: string; free?: boolean; text: string; href: string; go: string }[] = [
+  {
+    icon: 'fileText',
+    name: QUICK_AUDIT.name,
+    price: `${usd(QUICK_AUDIT.price)} one time`,
+    text: 'Your homepage and best seller reviewed, with a written report of what to fix. No store access needed. Credited toward Fix the Leaks if you start within 14 days.',
+    href: '/start?offer=quick-conversion-audit',
+    go: 'Start the Quick Audit',
+  },
+  {
+    icon: 'search',
+    name: 'Full Store Audit',
+    price: `${usd(FULL_AUDIT.price)} one time`,
+    text: 'Every page on mobile and desktop, plus cart, checkout and email flows, with fixes ranked and walked through on video.',
+    href: '/full-store-audit',
+    go: 'See the Full Store Audit',
+  },
+  {
+    icon: 'barChart',
+    name: 'AI Shelf Report',
+    price: `from ${usd(REPORT_PLANS[0].monthly)} a month`,
+    text: 'Weekly: where you rank against competitors in ChatGPT, Gemini and Google AI Mode, and why.',
+    href: '/ai-shelf-report',
+    go: 'See the AI Shelf Report',
+  },
+  {
+    icon: 'calculator',
+    name: 'Conversion revenue calculator',
+    price: 'Free',
+    free: true,
+    text: 'See what your traffic should be making.',
+    href: '/tools/conversion-revenue-calculator',
+    go: 'Open the calculator',
+  },
+  {
+    icon: 'bot',
+    name: 'AI gap report',
+    price: 'Free',
+    free: true,
+    text: 'See who ChatGPT recommends instead of you. Takes a minute.',
+    href: CHECK_PATH,
+    go: 'Get the gap report',
+  },
+];
+---
+
+<div class="ways5">
+  {
+    ways.map((w) => (
+      <a class="card way" href={w.href}>
+        <span class="way__top">
+          <span class:list={['itile', { 'itile--green': w.free }]}>
+            <Icon name={w.icon} />
+          </span>
+          {w.free && <span class="way__free">Free</span>}
+        </span>
+        <h3 class="way__name">{w.name}</h3>
+        {!w.free && <p class="way__price">{w.price}</p>}
+        <p class="way__text">{w.text}</p>
+        <span class="way__go">{w.go} →</span>
+      </a>
+    ))
+  }
+</div>

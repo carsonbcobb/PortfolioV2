@@ -1,26 +1,38 @@
 ---
-// The /reports hub, from src/content/reports/index.md. Every "### [Title](/reports/...)" item becomes a card with its
-// topic (the H2 it sits under), title, one line finding and checked month. Topic chips filter the cards in place.
-// The first "Start here" report is the featured card, two columns wide. Sections with no report links (how the data
-// is collected) render as written, after the cards.
+// The /reports hub, from src/content/reports/index.md. Every "### [Title](/reports/...)" item becomes a card with a
+// category chip, a headline stat from the report's own findings (src/data/v2/reports) and its checked month.
+// Reports sit in five groups, and the chips jump to them. The first "Start here" report is the featured split card,
+// with a bar chart from its own data. Sections with no report links (how the data is collected) render as written,
+// after a band that sends readers to the plans.
 import ContentPage from '../../layouts/ContentPage.astro';
+import Icon from '../../components/v2/Icon.astro';
 import { reportsIndexSchema } from '../../data/schema';
 import { REPORT_HUB, REPORTS, slugOf, isoDate, monthYear, checkedDate, shortVersion, hasShortVersion, firstSentence } from '../../data/reports';
 import { reportData } from '../../data/v2/index';
 import { textOf } from '../../data/v2/reportHtml';
+import { NAV_CTA, CHECK_PATH } from '../../data/site';
+import type { LucideName } from '../../data/icons';
 
 const fm = REPORT_HUB.frontmatter;
 const faqs = (fm.faq ?? []).map((f) => ({ q: f.question, a: f.answer }));
 const modified = fm.dateModified ? isoDate(fm.dateModified) : undefined;
 
+// The five groups, and which hub sections feed each one.
+const GROUPS: { id: string; name: string; intro: string; icon: LucideName; from: string[] }[] = [
+  { id: 'start-here', name: 'Start here', intro: 'The benchmarks, and what the brands AI recommends have in common.', icon: 'compass', from: ['start-here'] },
+  { id: 'conversion', name: 'Conversion benchmarks', intro: 'How real Shopify stores score on the basics that decide a sale.', icon: 'cart', from: ['conversion-benchmarks', 'conversion-and-ecommerce-benchmarks'] },
+  { id: 'how-ai-picks', name: 'How AI picks products', intro: 'What ChatGPT, Gemini and Google AI Mode look at before they recommend a brand.', icon: 'bot', from: ['how-ai-picks-products', 'ai-search-research'] },
+  { id: 'by-product-area', name: 'AI search by product area', intro: 'Who AI recommends in each category, tested with real buyer questions.', icon: 'layers', from: ['ai-search-by-product-area'] },
+  { id: 'stats', name: 'Statistics', intro: 'The numbers on AI shopping, sourced and dated.', icon: 'barChart', from: ['statistics'] },
+];
+
 const CARD = /<h3[^>]*><a href="([^"]+)">([\s\S]*?)<\/a><\/h3>(?:\s*<p>([\s\S]*?)<\/p>)?/g;
 const html = await REPORT_HUB.compiledContent();
 const parts = html.split(/(?=<h2[ >])/);
-const intro = parts[0];
 
-type Card = { href: string; title: string; line: string; checked: string; topics: string[] };
-const cards: Card[] = [];
-const topics: { id: string; name: string }[] = [];
+type Card = { href: string; title: string; slug: string; big?: string; line: string; checked: string };
+const grouped = new Map<string, Card[]>(GROUPS.map((g) => [g.id, []]));
+const seen = new Set<string>();
 const extra: string[] = [];
 for (const part of parts.slice(1)) {
   const head = part.match(/^<h2 id="([^"]+)">([\s\S]*?)<\/h2>/);
@@ -29,31 +41,29 @@ for (const part of parts.slice(1)) {
     extra.push(part);
     continue;
   }
-  const topic = { id: head[1], name: textOf(head[2]) };
-  if (topic.id !== 'start-here') topics.push(topic);
+  const group = GROUPS.find((g) => g.from.includes(head[1]));
+  if (!group) throw new Error(`The reports hub section "${head[1]}" has no group on /reports`);
   for (const [, href, title] of items) {
     const report = REPORTS.find((r) => `/${slugOf(r)}` === href);
     if (!report) throw new Error(`The reports hub links to ${href}, which is not a report`);
-    const seen = cards.find((c) => c.href === href);
-    if (seen) {
-      seen.topics.push(topic.id);
-      continue;
-    }
+    if (seen.has(href)) continue;
+    seen.add(href);
     const f = reportData(slugOf(report))?.findings?.[0];
-    cards.push({
+    grouped.get(group.id)!.push({
       href,
       title,
-      line: f
-        ? `${f.big} ${f.small}`
-        : textOf(hasShortVersion(report) ? firstSentence(shortVersion(report)) : report.frontmatter.description),
+      slug: slugOf(report),
+      big: f?.big,
+      line: f ? f.small : textOf(hasShortVersion(report) ? firstSentence(shortVersion(report)) : report.frontmatter.description),
       checked: checkedDate(report),
-      topics: [topic.id],
     });
   }
 }
-const topicName = (id: string) => topics.find((t) => t.id === id)?.name ?? 'Start here';
-const [featured, ...rest] = cards;
-const stackCards = cards.slice(0, 3);
+const sections = GROUPS.map((g) => ({ ...g, cards: grouped.get(g.id)! })).filter((g) => g.cards.length);
+const featured = sections[0].cards[0];
+sections[0] = { ...sections[0], cards: sections[0].cards.slice(1) };
+const chart = reportData(featured.slug)?.charts?.[0];
+const chartMax = chart ? Math.max(...chart.items.map((i) => i.value)) : 0;
 
 const jsonLd = [
   reportsIndexSchema(
@@ -62,158 +72,410 @@ const jsonLd = [
     faqs,
   ),
 ];
-const introText = textOf(intro);
+const heroStats = [
+  { big: '617', small: 'Shopify stores checked for AI readiness' },
+  { big: '599', small: 'stores scored on conversion basics' },
+  { big: '48', small: 'buyer questions tested in live AI answers' },
+  { big: '3', small: 'AI engines: ChatGPT, Gemini and Google AI Mode' },
+];
 ---
 
-<ContentPage title={fm.title} description={fm.description} h1={fm.h1} intro={introText} trail={[{ name: 'Research' }]} {faqs} {jsonLd}>
-  <div slot="visual" class="stacked" aria-hidden="true">
-    {
-      stackCards.map((c) => (
-        <div class="vcard">
-          <p class="vcard__label">{topicName(c.topics.find((t) => t !== 'start-here') ?? c.topics[0])}</p>
-          <p class="vcard__title" set:html={c.title} />
-          <p class="vcard__text">{c.line}</p>
-        </div>
-      ))
-    }
+<ContentPage
+  title={fm.title}
+  description={fm.description}
+  h1={fm.h1}
+  intro="Studies I run on real Shopify stores and live AI answers. The same data is behind every fix I make on the stores I work on."
+  trail={[{ name: 'Research' }]}
+  ctaTitle="I turn this research into fixes on your store."
+  ctaSub="Pick a plan and I start the day after payment."
+  {faqs}
+  {jsonLd}
+>
+  <div slot="visual" class="vcard">
+    <p class="vcard__label">The research so far</p>
+    <ul class="hstats">
+      {
+        heroStats.map((s) => (
+          <li>
+            <strong class="big">{s.big}</strong>
+            <span>{s.small}</span>
+          </li>
+        ))
+      }
+    </ul>
   </div>
 
-  <section class="section" aria-label="Reports">
+  <section class="section section--edge" aria-label="Reports">
     <div class="wrap stack">
-      <div class="chips" role="group" aria-label="Filter by topic">
-        <button type="button" class="chipf" aria-pressed="true" data-topic="all">All reports</button>
-        {topics.map((t) => <button type="button" class="chipf" aria-pressed="false" data-topic={t.id}>{t.name}</button>)}
-      </div>
-      <div class="rgrid" id="report-grid">
+      <nav class="chips" aria-label="Jump to a topic">
         {
-          [featured, ...rest].map((c, i) => (
-            <a class:list={['card rcard', { 'rcard--featured': i === 0 }]} href={c.href} data-topics={c.topics.join(' ')}>
-              <p class="rcard__topic">{topicName(c.topics.find((t) => t !== 'start-here') ?? c.topics[0])}</p>
-              <h3 class="rcard__title" set:html={c.title} />
-              <p class="rcard__text">{c.line}</p>
-              <p class="rcard__checked">
-                Checked <time datetime={c.checked}>{monthYear(c.checked)}</time>
-              </p>
+          sections.map((s) => (
+            <a class="chipf" href={`#${s.id}`}>
+              <Icon name={s.icon} size={16} />
+              {s.name}
             </a>
           ))
         }
+      </nav>
+
+      <a class="card featured" href={featured.href}>
+        <div class="featured__text">
+          <span class="rchip">
+            <Icon name="star" size={14} />
+            Featured
+          </span>
+          {featured.big && <p class="featured__big big">{featured.big}</p>}
+          <p class="featured__line">{featured.line}</p>
+          <h2 class="featured__title" set:html={featured.title} />
+          <p class="rcard3__checked">
+            Checked <time datetime={featured.checked}>{monthYear(featured.checked)}</time>
+          </p>
+        </div>
+        {
+          chart && (
+            <figure class="featured__viz">
+              <figcaption>{chart.title}</figcaption>
+              <ul>
+                {chart.items.map((i) => (
+                  <li>
+                    <span>{i.label}</span>
+                    <span class="featured__bar">
+                      <span style={`width:${Math.max(4, (i.value / chartMax) * 100)}%`} class:list={{ top: i.value === chartMax }} />
+                    </span>
+                    <strong>{i.text}</strong>
+                  </li>
+                ))}
+              </ul>
+            </figure>
+          )
+        }
+      </a>
+
+      {
+        sections.map((s) => (
+          <section class="rgroup" id={s.id} aria-labelledby={`${s.id}-title`}>
+            <div class="rgroup__head">
+              <span class="itile">
+                <Icon name={s.icon} />
+              </span>
+              <div>
+                <h2 class="h3" id={`${s.id}-title`}>
+                  {s.name}
+                </h2>
+                <p>{s.intro}</p>
+              </div>
+            </div>
+            <div class="rgrid3">
+              {s.cards.map((c) => (
+                <a class="card rcard3" href={c.href}>
+                  <span class="rchip">
+                    <Icon name={s.icon} size={14} />
+                    {s.name}
+                  </span>
+                  {c.big && <p class="rcard3__big big">{c.big}</p>}
+                  <p class="rcard3__line">{c.line}</p>
+                  <h3 class="rcard3__title" set:html={c.title} />
+                  <p class="rcard3__checked">
+                    Checked <time datetime={c.checked}>{monthYear(c.checked)}</time>
+                  </p>
+                </a>
+              ))}
+            </div>
+          </section>
+        ))
+      }
+      <p class="report-guides"><a href="/guides" class="textlink">New to this? Start with the guides →</a></p>
+    </div>
+  </section>
+
+  <section class="section section--tint" aria-labelledby="own-store">
+    <div class="wrap ownstore">
+      <div>
+        <h2 class="h2 h2--36" id="own-store">Want this kind of data on your own store?</h2>
+        <p class="lede">I run the same checks on your store, then fix what they find.</p>
       </div>
-      <p class="report-guides"><a href="/guides">New to this? Start with the guides →</a></p>
+      <div class="btn-row">
+        <a href={NAV_CTA.href} data-track="see_plans" class="btn btn--accent">{NAV_CTA.label}</a>
+        <a href={CHECK_PATH} data-track="visibility_check" class="btn btn--outline">Get the AI gap report</a>
+      </div>
     </div>
   </section>
 
   {
     extra.length > 0 && (
-      <section class="section section--sand">
+      <section class="section" aria-label="How the data is collected">
         <div class="wrap">
-          <article class="prose measure" set:html={extra.join('')} />
+          <div class="card datacard">
+            <span class="itile">
+              <Icon name="database" />
+            </span>
+            <article class="prose measure" set:html={extra.join('')} />
+          </div>
         </div>
       </section>
     )
   }
 </ContentPage>
 
-<script>
-  const grid = document.getElementById('report-grid');
-  const chips = Array.from(document.querySelectorAll<HTMLButtonElement>('.chipf'));
-  chips.forEach((chip) =>
-    chip.addEventListener('click', () => {
-      const topic = chip.dataset.topic!;
-      chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
-      grid?.classList.toggle('rgrid--filtered', topic !== 'all');
-      grid?.querySelectorAll<HTMLElement>('[data-topics]').forEach((card) => {
-        card.hidden = topic !== 'all' && !card.dataset.topics!.split(' ').includes(topic);
-      });
-    }),
-  );
-</script>
-
 <style>
+  .hstats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .hstats li {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .hstats strong {
+    font-size: 40px;
+    line-height: 1;
+    color: var(--ink);
+  }
+  .hstats span {
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--body);
+  }
   .chips {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
   }
   .chipf {
-    padding: 8px 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 16px;
     border: 1px solid var(--line);
     border-radius: 999px;
     background: #fff;
-    font: inherit;
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--ink-2);
-    cursor: pointer;
+    text-decoration: none;
   }
   .chipf:hover {
     border-color: var(--ink);
+    color: var(--ink);
   }
-  .chipf[aria-pressed='true'] {
-    background: var(--ink);
-    border-color: var(--ink);
+  .chipf svg {
+    color: var(--accent-text);
+  }
+  .rchip {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 99px;
+    background: var(--red-tint);
+    color: var(--accent-text);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .featured {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 40px;
+    align-items: center;
+    padding: 36px;
+    background: #111214;
+    border-color: #111214;
+    color: #fff;
+    text-decoration: none;
+  }
+  .featured:hover {
     color: #fff;
   }
-  .rgrid {
+  .featured .rchip {
+    background: rgba(255, 90, 95, 0.16);
+    color: #ff8a8e;
+  }
+  .featured__text {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .featured__big {
+    margin: 6px 0 0;
+    font-size: 72px;
+    line-height: 1;
+    color: #ff8a8e;
+  }
+  .featured__line {
+    margin: 0;
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.85);
+  }
+  .featured__title {
+    margin: 8px 0 0;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: #fff;
+  }
+  .featured__viz {
+    margin: 0;
+    padding: 24px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .featured__viz figcaption {
+    margin-bottom: 14px;
+    font-size: 14px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.85);
+  }
+  .featured__viz ul {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .featured__viz li {
+    display: grid;
+    grid-template-columns: 110px minmax(0, 1fr) 44px;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.7);
+  }
+  .featured__viz strong {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    color: #fff;
+  }
+  .featured__bar {
+    height: 10px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+  }
+  .featured__bar span {
+    display: block;
+    height: 100%;
+    border-radius: 99px;
+    background: #6b6e76;
+  }
+  .featured__bar span.top {
+    background: var(--accent);
+  }
+  .rcard3__checked {
+    margin: auto 0 0;
+    padding-top: 6px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .featured .rcard3__checked {
+    color: rgba(255, 255, 255, 0.6);
+  }
+  .rgroup {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding-top: 32px;
+    scroll-margin-top: 24px;
+  }
+  .rgroup__head {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .rgroup__head .h3 {
+    margin: 0;
+  }
+  .rgroup__head p {
+    margin: 4px 0 0;
+    font-size: 16px;
+    color: var(--body);
+  }
+  .rgrid3 {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 20px;
   }
-  .rgrid [hidden] {
-    display: none;
+  .rcard3 {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--ink);
   }
-  .rcard--featured {
-    grid-column: span 2;
-    grid-row: span 2;
-    justify-content: flex-end;
-    background: var(--dark);
-    border-color: var(--dark);
-    color: #fff;
+  .rcard3:hover {
+    color: var(--ink);
   }
-  .rgrid--filtered .rcard--featured {
-    grid-column: auto;
-    grid-row: auto;
+  .rcard3__big {
+    margin: 4px 0 0;
+    font-size: 40px;
+    line-height: 1;
+    color: var(--ink);
   }
-  .rcard--featured .rcard__title {
-    font-size: 34px;
-    color: #fff;
-  }
-  .rcard--featured .rcard__text {
-    font-size: 17px;
-    color: var(--soft);
-  }
-  .rcard--featured:hover {
-    color: #fff;
-  }
-  .rcard__topic,
-  .rcard__checked {
+  .rcard3__line {
     margin: 0;
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--body);
   }
-  .rcard__checked {
-    margin-top: auto;
-    padding-top: 6px;
+  .rcard3__title {
+    margin: 4px 0 0;
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
   }
-  .rcard--featured .rcard__topic,
-  .rcard--featured .rcard__checked {
-    color: var(--dim);
+  .ownstore {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px 48px;
+  }
+  .ownstore .h2 {
+    margin: 0;
+  }
+  .ownstore .lede {
+    margin: 8px 0 0;
+  }
+  .datacard {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    background: var(--sand);
+    border-color: transparent;
   }
   @media (max-width: 1023px) {
-    .rgrid {
+    .rgrid3 {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-  }
-  @media (max-width: 720px) {
-    .rgrid {
+    .featured {
       grid-template-columns: minmax(0, 1fr);
     }
-    .rcard--featured {
-      grid-column: auto;
-      grid-row: auto;
+  }
+  @media (max-width: 640px) {
+    .rgrid3 {
+      grid-template-columns: minmax(0, 1fr);
     }
-    .rcard--featured .rcard__title {
-      font-size: 26px;
+    .featured {
+      padding: 24px;
+    }
+    .featured__big {
+      font-size: 56px;
+    }
+    .featured__viz li {
+      grid-template-columns: 86px minmax(0, 1fr) 40px;
+    }
+    .datacard {
+      flex-direction: column;
     }
   }
 </style>

@@ -4,12 +4,13 @@
 import ContentPage from '../layouts/ContentPage.astro';
 import IconCards from '../components/v2/IconCards.astro';
 import { aboutSchema } from '../data/schema';
-import { HEADSHOT, GHOST_REVENUE_URL, LINKEDIN_URL } from '../data/site';
+import { GHOST_REVENUE_URL, LINKEDIN_URL } from '../data/site';
+import Headshot from '../components/v3/Headshot.astro';
 import { FACTS } from '../data/facts';
 
 const title = 'About Carson Cobb | Shopify CRO and AI Search';
 const description =
-  'Carson Cobb runs Shopify stores for brands that want an expert, not an agency: conversion, retention and AI search, with 7+ years of Shopify development and conversion work.';
+  "More sales from the traffic your Shopify store already has. I'm Carson Cobb, and I fix conversion, retention and AI search on Shopify stores myself, with 7+ years of Shopify work.";
 const jsonLd = [aboutSchema({ title, description, dateModified: '2026-12-14' })];
 
 const numbers = [
@@ -45,7 +46,7 @@ const principles = [
   trail={[{ name: 'About' }]}
   {jsonLd}
 >
-  {HEADSHOT && <img slot="visual" class="portrait" src={HEADSHOT} alt="Carson Cobb" width="440" height="520" loading="eager" />}
+  <div slot="visual" class="hero3__photo"><Headshot eager class="portrait" /></div>
 
   <!-- Numbers -->
   <section class="section numbers" aria-label="The numbers">

@@ -1,18 +1,16 @@
 ---
 title: "Shopify CRO and AI Search Results | Carson Cobb"
-description: "CRO and AI search results for Shopify brands: 2.1x average conversion lift on rebuilt pages, 50+ stores, 50+ AI search projects, and testing and subscription wins."
+description: "More sales from the same traffic: Shopify results before and after the work. 2.1x average conversion lift on rebuilt pages, 50+ stores, 50+ AI search projects."
 slug: "/results"
 h1: "Results"
 ---
 
-I turn more of a store's visitors into buyers, and get its products recommended by AI. I'm Carson Cobb. I run Shopify stores for growing brands and do the work myself. I've done the work behind both for seed stage startups and for billion dollar companies, across supplements, skincare, food, apparel, travel and more, for 7+ years.
-
-Clients are anonymous under NDA. Results are from real engagements.
+These are the numbers from stores I've worked on. Same stores, same traffic, before and after the work. Clients are under NDA, so brands are described, not named.
 
 ## AI search
 
 - **50+** AI search projects
-- **4,000+** products restructured with machine readable attributes
+- **2.6x** how AI referred visitors convert compared with the site average, across brands I work with
 - **48%** average organic traffic growth
 
 ## At a glance
@@ -29,7 +27,7 @@ Clients are anonymous under NDA. Results are from real engagements.
 Shoppers now ask ChatGPT, Perplexity, Gemini and Google's AI results what to buy, and those tools recommend the brands whose data they can read and trust. I audit stores for AI search, write the plan, and then do the work, for national brands in fitness, apparel, vitamins, skincare, cosmetics, food, pet, wellness and more. That means product data built from each store's real products, one consistent story for every product where apps had told conflicting ones, product pages that answer the questions buyers ask, pages AI can reach, and the SEO fundamentals underneath it all.
 
 - **50+** AI search projects
-- **4,000+** Products restructured with machine readable attributes
+- **2.6x** How AI referred visitors convert compared with the site average, across brands I work with
 - **3** AIs tracked for every client: ChatGPT, Gemini and Google AI Mode
 - **48%** Average organic traffic growth
 
@@ -52,7 +50,8 @@ Affiliates can be the cheapest customers a brand ever gets, if the program is ru
 
 - **20 to 40** Affiliate campaigns shipped every month
 - **70+** Major influencers partnered with
-- **85%** Affiliate revenue growth in 12 months
+- **85%** Of a supplement brand's revenue came through affiliates, on landing pages and tech I ran
+- **3x** That company's growth while I was there
 
 ### Subscriptions and retention
 Reorders are where the margin is. I set up and fix subscription programs on Recharge, Skio, Loop and any other subscription app, design the offer, put it on the right products, and build the flows that keep subscribers from canceling.
@@ -60,7 +59,7 @@ Reorders are where the margin is. I set up and fix subscription programs on Rech
 - **7% → 32%** Subscription opt in, more than 4x the customers choosing subscribe and save
 - **18%** Average AOV lift
 - **22%** Average drop in subscriber churn
-- **30%** Average upsell take rate
+- **18 to 20%** Average upsell take rate
 
 ### Email and lifecycle
 Klaviyo flows and campaigns that bring people back: welcome, browse and cart abandonment, post purchase, replenishment, win back and every launch and holiday campaign in between.
@@ -82,6 +81,13 @@ Full builds, full rebuilds, theme migrations and speed work. A faster store conv
 - **3 to 6 weeks** Average time for a complete rebuild
 - **31 → 85** Mobile performance score for a women's intimates brand
 
+### Migrations
+Moving a store without losing what it has built: products, customers, orders, subscribers and search rankings.
+
+- **Moving to Shopify** Stores moved from other platforms to Shopify with products, customers, orders and SEO carried over.
+- **Subscription platform moves** Subscribers moved between subscription platforms, such as Recharge to Stay.ai, without asking customers to sign up again.
+- **Theme rebuilds and migrations** Old themes moved to modern Online Store 2.0 builds, faster and easier to edit.
+
 ### Operations behind the store
 The part customers never see: shipping rules, inventory and backorders, order routing, logistics, app stacks and integrations. I tie it all together inside Shopify so a small team can ship without workarounds.
 
@@ -91,7 +97,7 @@ The part customers never see: shipping rules, inventory and backorders, order ro
 ### Holidays and launches
 Black Friday, the holiday season and product launches are planned months out: offers, gift sets, landing pages, emails and the site ready for the traffic.
 
-- **6+** Black Friday and holiday seasons run
+- **7+** Black Friday and holiday seasons run
 - **35%** Average year over year holiday revenue growth
 
 ### Leading teams and advising
@@ -128,5 +134,3 @@ Direct clients and agency work combined. Brand types are described, not named, b
 AI visibility is measured on the same buyer questions before and after the work, in repeated runs. Conversion results compare the same store before and after launch.
 
 Results come from each client's own analytics, comparing the same period or the same traffic before and after the work. Numbers are shared without names and are examples, not guarantees.
-
-See who AI recommends instead of you. [Get your gap report](/ai-visibility-check).

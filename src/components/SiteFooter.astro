@@ -1,7 +1,8 @@
 ---
 // Footer for every page: link columns, then the contact and trademark line.
-import { EMAIL, LINKEDIN_URL, REFERRAL, CHECK_PATH, NAV_CTA, CHECK_ALT_LABEL, BIO_SENTENCE } from '../data/site';
+import { EMAIL, LINKEDIN_URL, CHECK_PATH, NAV_CTA, BIO_SENTENCE } from '../data/site';
 import { CONTENT_PAGES } from '../data/pages';
+import Logo from './v3/Logo.astro';
 
 const year = new Date().getFullYear();
 const link = (slug: string) => {
@@ -34,7 +35,8 @@ const columns = [
     title: 'Resources',
     links: [
       { href: NAV_CTA.href, label: NAV_CTA.label },
-      { href: CHECK_PATH, label: CHECK_ALT_LABEL },
+      { href: '/tools/conversion-revenue-calculator', label: 'Conversion revenue calculator' },
+      { href: CHECK_PATH, label: 'AI gap report' },
       { href: '/reports', label: 'Reports' },
       { href: '/guides', label: 'Guides' },
       { href: '/reports/chatgpt-gemini-ai-mode-brand-overlap-2026', label: 'ChatGPT vs Gemini vs AI Mode' },
@@ -56,12 +58,9 @@ const columns = [
 ---
 
 <footer class="dark footer">
-  <div class="wrap footer__referral">
-    <div>
-      <p class="footer__referral-title">{REFERRAL.title}</p>
-      <p>{REFERRAL.text}</p>
-    </div>
-    <a href={`mailto:${EMAIL}?subject=Referral`} class="btn btn--ghost-dark">Make an intro</a>
+  <div class="wrap footer__brandrow">
+    <a href="/" class="footer__logo" aria-label="Carson Cobb, home"><Logo size={40} wordmark /></a>
+    <p class="footer__bio">{BIO_SENTENCE}</p>
   </div>
   <nav class="wrap footer__cols" aria-label="Footer">
     {
@@ -79,7 +78,6 @@ const columns = [
       ))
     }
   </nav>
-  <p class="wrap footer__bio">{BIO_SENTENCE}</p>
   <div class="wrap footer__inner">
     <span>
       © {year} Carson Cobb · <a href={`mailto:${EMAIL}`}>{EMAIL}</a> · <a href={LINKEDIN_URL}>LinkedIn</a>

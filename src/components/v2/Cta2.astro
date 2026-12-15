@@ -1,24 +1,42 @@
 ---
-// The closing call to action on the homepage and every inner page: dark, with the glow and the grid.
-import { NAV_CTA, CHECK_PATH, CHECK_ALT_LABEL } from '../../data/site';
-import { CLOSING } from '../../data/v2copy';
+// The closing call to action on every page: dark, with the glow and the grid.
+// variant 'cro' (the default): See plans and the $300 Quick Audit, with the referral line under the buttons.
+// variant 'ai' (AI search pages only): the AI gap report first, then See plans.
+import { NAV_CTA, CHECK_PATH, REFERRAL_LINE, EMAIL } from '../../data/site';
+import { CLOSING, CLOSING_AI, QUICK_START } from '../../data/v2copy';
 
 interface Props {
   heading?: string;
   sub?: string;
+  variant?: 'cro' | 'ai';
   /** On /pricing, See plans goes up to the cards */
   plansHref?: string;
 }
-const { heading = CLOSING.heading, sub = CLOSING.sub, plansHref = NAV_CTA.href } = Astro.props;
+const { variant = 'cro', plansHref = NAV_CTA.href } = Astro.props;
+const copy = variant === 'ai' ? CLOSING_AI : CLOSING;
+const heading = Astro.props.heading ?? copy.heading;
+const sub = Astro.props.sub ?? copy.sub;
 ---
 
-<section class="dark cta2" id="start" aria-labelledby="closing-title">
+<section class="dark cta2 cta3" id="start" aria-labelledby="closing-title">
   <div class="wrap cta2__inner">
     <h2 class="cta2__title" id="closing-title">{heading}</h2>
     <p class="cta2__sub">{sub}</p>
-    <div class="btn-row btn-row--center">
-      <a href={plansHref} data-track="see_plans" class="btn btn--accent">{NAV_CTA.label}</a>
-      <a href={CHECK_PATH} data-track="visibility_check" class="cta2__link">{CHECK_ALT_LABEL} →</a>
-    </div>
+    {
+      variant === 'ai' ? (
+        <div class="btn-row btn-row--center">
+          <a href={CHECK_PATH} data-track="visibility_check" class="btn btn--accent">Get the AI gap report</a>
+          <a href={plansHref} data-track="see_plans" class="btn btn--ghost-dark">{NAV_CTA.label}</a>
+        </div>
+      ) : (
+        <div class="btn-row btn-row--center">
+          <a href={plansHref} data-track="see_plans" class="btn btn--accent">{NAV_CTA.label}</a>
+          <a href={QUICK_START.href} data-track="quick_audit" class="btn btn--ghost-dark">{QUICK_START.label}</a>
+        </div>
+      )
+    }
+    <p class="cta3__refer">
+      {REFERRAL_LINE} <a href={`mailto:${EMAIL}?subject=Referral`}>Make an intro</a>
+    </p>
   </div>
 </section>

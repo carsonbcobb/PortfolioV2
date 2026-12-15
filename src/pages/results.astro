@@ -1,74 +1,104 @@
 ---
-// /results, from src/content/results.md: the at a glance strip, one block per discipline with a sticky
-// jump menu, the industries table, and how the numbers are measured.
+// /results, from src/content/results.md: the split hero with the at a glance card, the AI search stats, one block of
+// result cards per discipline with a sticky jump menu, the industries as cards, and how the numbers are measured.
+// Gains are emerald, and a stat with a before and after gets a mini bar chart.
 import ContentPage from '../layouts/ContentPage.astro';
-import { resultsSchema } from '../data/schema';
-import { RESULTS_META as fm, INTRO, AI_SEARCH, GLANCE, WORK, BRANDS, MEASURED, CLOSING } from '../data/results';
-import { AI_CASES, AI_CASES_NOTE } from '../data/site';
+import Icon from '../components/v2/Icon.astro';
+import BeforeAfter from '../components/v3/BeforeAfter.astro';
 import Testimonials from '../components/Testimonials.astro';
+import { resultsSchema } from '../data/schema';
+import { RESULTS_META as fm, INTRO, AI_SEARCH, GLANCE, WORK, BRANDS } from '../data/results';
+import { AI_CASES, AI_CASES_NOTE } from '../data/site';
+import type { LucideName } from '../data/icons';
 import '../styles/results.css';
 
 const jsonLd = [resultsSchema({ title: fm.title, description: fm.description })];
+
+// "2.4% → 6.7%" becomes a before and after pair for the mini chart.
+const beforeAfter = (big?: string) => {
+  const m = big?.match(/^([\d.,]+)([^\d\s→]*)\s*→\s*([\d.,]+)([^\d\s]*)$/);
+  if (!m) return undefined;
+  const n = (s: string) => parseFloat(s.replace(/,/g, ''));
+  return { before: { v: n(m[1]), t: `${m[1]}${m[2]}` }, after: { v: n(m[3]), t: `${m[3]}${m[4]}` } };
+};
+
+const GLANCE_ICONS: LucideName[] = ['store', 'trendingUp', 'zap', 'fileText', 'layers'];
+const AI_ICONS: LucideName[] = ['bot', 'trendingUp', 'search'];
+const DISCIPLINE_ICONS: Record<string, LucideName> = {
+  'seo-aeo-and-ai-search': 'bot',
+  'conversion-and-a-b-testing': 'flask',
+  'landing-pages-for-every-traffic-source': 'fileText',
+  'affiliate-and-partner-programs': 'users',
+  'subscriptions-and-retention': 'repeat',
+  'email-and-lifecycle': 'mail',
+  'product-pages-copy-and-design': 'image',
+  'site-builds-rebuilds-and-speed': 'gauge',
+  migrations: 'move',
+  'operations-behind-the-store': 'truck',
+  'holidays-and-launches': 'gift',
+  'leading-teams-and-advising': 'users',
+};
+const MIGRATION_ICONS: LucideName[] = ['store', 'repeat', 'code'];
+const INDUSTRY_ICONS: LucideName[] = ['pill', 'zap', 'droplet', 'heart', 'utensils', 'paw', 'shirt', 'home', 'gem', 'globe', 'book', 'image', 'sparkles', 'dumbbell', 'bot'];
+const plain = (html: string) => html.replace(/<[^>]+>/g, '');
 ---
 
 <ContentPage
   title={fm.title}
   description={fm.description}
   h1={fm.h1}
-  intro={INTRO[0]}
+  intro={plain(INTRO[0])}
   trail={[{ name: 'Results' }]}
-  ctaTitle={CLOSING}
+  ctaTitle="Your store could be the next before and after."
+  ctaSub="Pick a plan and I start the day after payment. Month one delivered, or month two is free."
   {jsonLd}
 >
   <div slot="visual" class="vcard">
-    <p class="vcard__label">At a glance</p>
-    <ul class="vcard__stats">
-      {GLANCE.stats.slice(0, 4).map((s) => (
-        <li>
-          <strong>{s.value}</strong>
-          <span>{s.label}</span>
-        </li>
-      ))}
+    <p class="vcard__label">{GLANCE.title}</p>
+    <ul class="glance">
+      {
+        GLANCE.stats.map((s, i) => (
+          <li>
+            <span class="itile itile--green">
+              <Icon name={GLANCE_ICONS[i] ?? 'award'} />
+            </span>
+            <strong class="big">{s.value}</strong>
+            <span>{s.label}</span>
+          </li>
+        ))
+      }
     </ul>
     <a class="vcard__link" href="#the-work">See the work →</a>
   </div>
-  <section class="section results-ai" aria-labelledby="ai-search-results">
+
+  <section class="section section--edge" aria-labelledby="ai-search-results">
     <div class="wrap stack">
-      <div class="head">
-        <h2 class="h2" id="ai-search-results">{AI_SEARCH.title}</h2>
+      <div class="head head--row">
+        <div>
+          <p class="eyebrow">AI search</p>
+          <h2 class="h2" id="ai-search-results">Recommended by AI, and the visits convert.</h2>
+        </div>
+        <a href="/ai-search" class="textlink">How AI search works →</a>
       </div>
-      <div class="grid grid--four results-ai__stats">
+      <div class="proofstrip">
         {
-          AI_SEARCH.stats.map((s) => (
-            <div class="card results-ai__stat">
-              <div class="results-ai__value">{s.value}</div>
-              <div class="results-ai__label">{s.label}</div>
+          AI_SEARCH.stats.map((s, i) => (
+            <div class="card rtile">
+              <span class="itile itile--green">
+                <Icon name={AI_ICONS[i] ?? 'award'} />
+              </span>
+              <p class="rtile__num big">
+                <span class="to">{s.value}</span>
+              </p>
+              <p class="rtile__text">{s.label}</p>
             </div>
           ))
         }
       </div>
-      <p class="ways__more"><a href="/ai-search">How AI search works →</a></p>
     </div>
   </section>
 
-  <section class="proof" aria-labelledby="at-a-glance">
-    <div class="wrap proof__inner">
-      <h2 class="eyebrow" id="at-a-glance">{GLANCE.title}</h2>
-      <div class="proof__stats">
-        {
-          GLANCE.stats.map((s) => (
-            <div>
-              <div class="proof__value">{s.value}</div>
-              <div class="proof__label">{s.label}</div>
-            </div>
-          ))
-        }
-      </div>
-      {INTRO.slice(1).map((p) => <p class="lede" set:html={p} />)}
-    </div>
-  </section>
-
-  <Testimonials />
+  <Testimonials sand />
 
   <section class="section section--sand" aria-labelledby="the-work">
     <div class="wrap stack">
@@ -93,42 +123,92 @@ const jsonLd = [resultsSchema({ title: fm.title, description: fm.description })]
         {
           WORK.disciplines.map((d) => (
             <article class="card discipline" id={d.id}>
-              <h3 class="h3">{d.name}</h3>
+              <div class="discipline__head">
+                <span class="itile">
+                  <Icon name={DISCIPLINE_ICONS[d.id] ?? 'target'} />
+                </span>
+                <h3 class="h3">{d.name}</h3>
+              </div>
+              {d.text.map((p) => (
+                <p class="discipline__text" set:html={p} />
+              ))}
+              {d.id === 'migrations' ? (
+                <div class="wcards">
+                  {d.results.map((r, i) => (
+                    <div class="wcard">
+                      <span class="itile">
+                        <Icon name={MIGRATION_ICONS[i] ?? 'move'} />
+                      </span>
+                      <p class="wcard__title">{r.big}</p>
+                      <p class="wcard__text" set:html={r.text} />
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div class="wcards">
+                  {d.results.map((r) => {
+                    const ba = beforeAfter(r.big);
+                    return (
+                      <div class="wcard">
+                        {r.big && (
+                          <p class="wcard__big big">
+                            {r.big}
+                            {ba && (
+                              <span class="up">
+                                <Icon name="arrowUp" />
+                              </span>
+                            )}
+                          </p>
+                        )}
+                        {ba && <BeforeAfter before={ba.before} after={ba.after} />}
+                        <p class="wcard__text" set:html={r.text} />
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
               {d.id === 'seo-aeo-and-ai-search' && (
                 <div class="cases">
-                  <div class="grid grid--300">
-                    {AI_CASES.map((r) => (
-                      <article class="card casenote">
-                        <p class="casenote__tag">{r.tag.replace(' · ', ', ')}</p>
-                        <p class="casenote__stat">{r.stat}</p>
-                        <p class="casenote__statlabel">{r.statLabel}</p>
-                        <dl class="casenote__rows">
-                          <div>
-                            <dt>FOUND</dt>
-                            <dd>{r.before}</dd>
-                          </div>
-                          <div class="casenote__result">
-                            <dt>RESULT</dt>
-                            <dd>{r.after}</dd>
-                          </div>
-                        </dl>
-                      </article>
-                    ))}
+                  <div class="cases3">
+                    {AI_CASES.map((r) => {
+                      const ba = beforeAfter(r.stat);
+                      return (
+                        <article class="case3 case3--flat">
+                          <span class="case3__chip">
+                            <span class="itile">
+                              <Icon name="bot" />
+                            </span>
+                            {r.tag.replace(' · ', ', ')}
+                          </span>
+                          {ba && (
+                            <div class="case3__viz">
+                              <BeforeAfter before={ba.before} after={ba.after} caption={r.statLabel} />
+                            </div>
+                          )}
+                          <dl class="case3__rows">
+                            <div>
+                              <dt>
+                                <Icon name="search" />
+                              </dt>
+                              <dd>
+                                <strong>Found</strong>
+                                {r.before}
+                              </dd>
+                            </div>
+                          </dl>
+                          <p class="case3__result">
+                            <span class="up">
+                              <Icon name="arrowUp" />
+                            </span>{' '}
+                            {r.after}
+                          </p>
+                        </article>
+                      );
+                    })}
                   </div>
                   <p class="fineprint">{AI_CASES_NOTE}</p>
                 </div>
               )}
-              {d.text.map((p) => (
-                <p class="discipline__text" set:html={p} />
-              ))}
-              <ul class="wins">
-                {d.results.map((r) => (
-                  <li class:list={['wins__item', { 'wins__item--plain': !r.big }]}>
-                    {r.big && <span class="wins__big">{r.big}</span>}
-                    <span class="wins__text" set:html={r.text} />
-                  </li>
-                ))}
-              </ul>
             </article>
           ))
         }
@@ -139,25 +219,42 @@ const jsonLd = [resultsSchema({ title: fm.title, description: fm.description })]
   <section class="section" aria-labelledby="brands">
     <div class="wrap stack">
       <div class="head">
-        <h2 class="h2 h2--36" id="brands">{BRANDS.title}</h2>
+        <p class="eyebrow">Industries</p>
+        <h2 class="h2" id="brands">{BRANDS.title}</h2>
       </div>
-      <div class="prose results-table">
-        <div class="table-scroll" tabindex="0" role="region" aria-label="Industries">
-          <table>
-            <thead>
-              <tr>{BRANDS.head.map((h) => <th set:html={h} />)}</tr>
-            </thead>
-            <tbody>
-              {BRANDS.rows.map((row) => <tr>{row.map((c) => <td set:html={c} />)}</tr>)}
-            </tbody>
-          </table>
-        </div>
-        {BRANDS.note.map((p) => <p class="fineprint" set:html={p} />)}
+      <div class="grid3">
+        {
+          BRANDS.rows.map((row, i) => (
+            <div class="card fcard">
+              <span class="itile">
+                <Icon name={INDUSTRY_ICONS[i] ?? 'store'} />
+              </span>
+              <h3 class="fcard__title" set:html={row[0]} />
+              <p class="fcard__text" set:html={row[1]} />
+            </div>
+          ))
+        }
       </div>
+      {BRANDS.note.map((p) => <p class="fineprint" set:html={p} />)}
 
-      <div class="head measured">
-        <h2 class="h3">{MEASURED.title}</h2>
-        {MEASURED.text.map((p) => <p class="lede" set:html={p} />)}
+      <div class="card measure-card">
+        <div class="measure-card__head">
+          <span class="itile">
+            <Icon name="target" />
+          </span>
+          <h2 class="h3">How I measure</h2>
+        </div>
+        <div class="measure-card__cols">
+          <div>
+            <p class="measure-card__label">AI visibility</p>
+            <p>Measured on the same buyer questions before and after the work, in repeated runs.</p>
+          </div>
+          <div>
+            <p class="measure-card__label">Conversion</p>
+            <p>The same store before and after launch, from the client's own analytics, comparing the same period or the same traffic.</p>
+          </div>
+        </div>
+        <p class="fineprint">Numbers are shared without names because almost every client is under NDA. They are examples, not guarantees.</p>
       </div>
     </div>
   </section>
@@ -173,3 +270,122 @@ const jsonLd = [resultsSchema({ title: fm.title, description: fm.description })]
     if ('ResizeObserver' in window) new ResizeObserver(set).observe(jump);
   })();
 </script>
+
+<style>
+  .glance {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .glance li {
+    display: grid;
+    grid-template-columns: 40px 92px minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+  }
+  .glance strong {
+    font-size: 24px;
+    color: var(--ink);
+  }
+  .glance span:last-child {
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--body);
+  }
+  .discipline__head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .discipline__head .h3 {
+    margin: 0;
+  }
+  .wcards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+  }
+  .wcard {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: #fff;
+  }
+  .wcard__big {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin: 0;
+    font-size: 30px;
+    color: var(--emerald-text);
+  }
+  .wcard__title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 800;
+  }
+  .wcard__text {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--body);
+  }
+  .case3--flat {
+    padding: 22px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: #fff;
+  }
+  .measure-card {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 24px;
+    background: var(--sand);
+    border-color: transparent;
+  }
+  .measure-card__head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .measure-card__head .h3 {
+    margin: 0;
+  }
+  .measure-card__cols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .measure-card__cols > div {
+    padding: 20px;
+    border-radius: 12px;
+    background: #fff;
+  }
+  .measure-card__cols p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--body);
+  }
+  .measure-card__cols .measure-card__label {
+    margin-bottom: 6px;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  @media (max-width: 720px) {
+    .measure-card__cols {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .glance li {
+      grid-template-columns: 40px 80px minmax(0, 1fr);
+    }
+  }
+</style>

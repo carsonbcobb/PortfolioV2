@@ -1,0 +1,100 @@
+---
+// /tools/conversion-revenue-calculator: the homepage calculator on its own page, with how to read it, the plans and
+// FAQ schema. WebApplication + FAQPage.
+import ContentPage from '../../layouts/ContentPage.astro';
+import Calculator from '../../components/v3/Calculator.astro';
+import SizeCard from '../../components/SizeCard.astro';
+import Icon from '../../components/v2/Icon.astro';
+import { toolSchema } from '../../data/schema';
+import { toolBySlug } from '../../data/pages';
+import { PROGRAM_SIZES, PLANS_LINE } from '../../data/site';
+
+const tool = toolBySlug('conversion-revenue-calculator');
+const intro =
+  'Put in last month\'s sessions, conversion rate and average order value from Shopify. See what your store makes today, and what a 10%, 14% or 24% lift in conversion would add.';
+const faqs = [
+  {
+    q: 'How do I find my conversion rate in Shopify?',
+    a: 'In your Shopify admin, go to Analytics. Sessions, conversion rate and average order value are all on the overview, and you can pick last month as the date range.',
+  },
+  {
+    q: 'Where do the 10%, 14% and 24% scenarios come from?',
+    a: "They're results from stores I've worked on. 14% is my average winning test, and 24% is what one mobile speed rebuild did. Your numbers will vary.",
+  },
+  {
+    q: 'What is a good conversion rate for a Shopify store?',
+    a: "It depends on your price, product and traffic. The number to beat is your own: a lift on the traffic you already pay for is revenue you didn't have to buy.",
+  },
+  {
+    q: 'Is my data saved?',
+    a: 'No. The calculator runs in your browser. Nothing you type is sent or stored.',
+  },
+];
+const jsonLd = [toolSchema(tool, faqs)];
+const read = [
+  { icon: 'store' as const, title: 'Your store today', text: 'Sessions × conversion rate × average order value, for one month.' },
+  { icon: 'trendingUp' as const, title: 'The three lifts', text: 'The extra revenue each lift adds on the same traffic, a month and a year.' },
+  { icon: 'dollar' as const, title: 'The cost check', text: 'What a 14% lift is worth against Fix the Leaks at $1,500 a month.' },
+];
+---
+
+<ContentPage
+  title={tool.title}
+  description={tool.description}
+  h1="Shopify conversion revenue calculator"
+  {intro}
+  trail={[{ name: 'Tools', href: '/tools' }, { name: tool.name }]}
+  {faqs}
+  {jsonLd}
+>
+  <section class="section" id="calculator" aria-label="Calculator">
+    <div class="wrap">
+      <Calculator id="tool-calc" />
+    </div>
+  </section>
+
+  <section class="section section--sand" aria-labelledby="how-to-read">
+    <div class="wrap stack">
+      <div class="head">
+        <p class="eyebrow">How to read this</p>
+        <h2 class="h2" id="how-to-read">Three numbers, same traffic.</h2>
+      </div>
+      <div class="grid3">
+        {
+          read.map((r) => (
+            <div class="card fcard">
+              <span class="itile">
+                <Icon name={r.icon} />
+              </span>
+              <h3 class="fcard__title">{r.title}</h3>
+              <p class="fcard__text">{r.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="plans">
+    <div class="wrap stack">
+      <div class="head">
+        <p class="eyebrow">Pricing</p>
+        <h2 class="h2" id="plans">Plans from $1,500 a month.</h2>
+        <p class="lede">Month to month. A set number of hours. Month 1 delivery guarantee. Ghost Revenue included.</p>
+      </div>
+      <div class="grid grid--three plans ladder__plans">
+        {PROGRAM_SIZES.map((z) => <SizeCard size={z} teaser />)}
+      </div>
+      <p class="lock__terms">{PLANS_LINE}</p>
+    </div>
+  </section>
+</ContentPage>
+
+<style>
+  @media (max-width: 1023px) {
+    .ladder__plans {
+      grid-template-columns: minmax(0, 560px);
+      row-gap: 20px;
+    }
+  }
+</style>

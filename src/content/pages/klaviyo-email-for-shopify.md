@@ -1,6 +1,6 @@
 ---
 title: "Klaviyo Flows for Shopify: What Every Store Needs"
-description: "Every Shopify store needs welcome, browse, cart, post purchase, back in stock and winback flows in Klaviyo. I build and fix them, plus subscriber flows."
+description: "More sales from the shoppers already on your list. I build and fix the Klaviyo flows every Shopify store needs: welcome, browse, cart, post purchase, back in stock and winback."
 slug: "/klaviyo-email-for-shopify"
 h1: "Klaviyo email for Shopify, built around how your store sells"
 answer: "I build and fix Klaviyo email flows for Shopify brands. Every Shopify store needs welcome, browse abandonment, cart and checkout abandonment, post purchase, back in stock and winback flows. Brands that sell subscriptions also need subscriber flows for upcoming orders, failed payments and cancellations, timed to how their customers actually reorder."
