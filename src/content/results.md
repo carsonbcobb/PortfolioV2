@@ -84,8 +84,8 @@ Full builds, full rebuilds, theme migrations and speed work. A faster store conv
 ### Migrations
 Moving a store without losing what it has built: products, customers, orders, subscribers and search rankings.
 
-- **Moving to Shopify** Stores moved from other platforms to Shopify with products, customers, orders and SEO carried over.
-- **Subscription platform moves** Subscribers moved between subscription platforms, such as Recharge to Stay.ai, without asking customers to sign up again.
+- **5+ Ecommerce platform migrations** Stores moved from other platforms to Shopify with products, customers, orders and SEO carried over.
+- **7+ Subscription platform migrations** Subscribers moved between subscription platforms, such as Recharge to Stay.ai, without asking customers to sign up again.
 - **Theme rebuilds and migrations** Old themes moved to modern Online Store 2.0 builds, faster and easier to edit.
 
 ### Operations behind the store

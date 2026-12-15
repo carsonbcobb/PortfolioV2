@@ -16,6 +16,8 @@
     { "title": "Launch and watch", "text": "I launch on a quiet day, run test orders, then watch orders, errors and the first billing cycle." }
   ],
   "stats": [
+    { "big": "5+", "small": "ecommerce platform migrations, with products, customers, orders and SEO carried over" },
+    { "big": "7+", "small": "subscription platform migrations, without asking customers to sign up again" },
     { "big": "2.1x", "small": "average conversion lift on rebuilt pages" },
     { "big": "3 to 6 weeks", "small": "average time for a complete rebuild" },
     { "big": "31 → 85", "small": "mobile performance score for a women's intimates brand" },
