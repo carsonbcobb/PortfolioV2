@@ -193,7 +193,7 @@
 }
 
 .promise .promise__eyebrow {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .promise .promise__title {

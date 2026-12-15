@@ -12,7 +12,7 @@
 }
 
 .flow .eyebrow {
-  color: var(--dim);
+  color: var(--accent-text);
 }
 
 .flow__step {
