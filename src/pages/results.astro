@@ -134,15 +134,20 @@ const plain = (html: string) => html.replace(/<[^>]+>/g, '');
               ))}
               {d.id === 'migrations' ? (
                 <div class="wcards">
-                  {d.results.map((r, i) => (
-                    <div class="wcard">
-                      <span class="itile">
-                        <Icon name={MIGRATION_ICONS[i] ?? 'move'} />
-                      </span>
-                      <p class="wcard__title">{r.big}</p>
-                      <p class="wcard__text" set:html={r.text} />
-                    </div>
-                  ))}
+                  {d.results.map((r, i) => {
+                    // "5+ Ecommerce platform migrations": the count shows large, the rest is the card title.
+                    const [, count, label] = r.big?.match(/^([\d.,]+\+?)\s+(.*)$/) ?? [, undefined, r.big];
+                    return (
+                      <div class="wcard">
+                        <span class="itile">
+                          <Icon name={MIGRATION_ICONS[i] ?? 'move'} />
+                        </span>
+                        {count && <p class="wcard__big big">{count}</p>}
+                        <p class="wcard__title">{label}</p>
+                        <p class="wcard__text" set:html={r.text} />
+                      </div>
+                    );
+                  })}
                 </div>
               ) : (
                 <div class="wcards">
