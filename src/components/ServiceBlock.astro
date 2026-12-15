@@ -2,19 +2,26 @@
 // The two service blocks on every report and guide, filled from the article's group in src/data/audiences.ts.
 // top: a quiet one line callout after the key findings (or the intro paragraph).
 // end: the closing landing section, in place of the generic closing call to action, before the footer's referral.
+// A report can give its own words for either block (copy, from its service frontmatter).
 import { blockA, blockB, type GroupKey } from '../data/audiences';
 import { CHECK_PATH, CHECK_ALT_LABEL } from '../data/site';
+import type { ServiceCopy } from '../data/reports';
 
 interface Props {
   group: GroupKey;
   position: 'top' | 'end';
   /** The article slug, for click tracking */
   slug: string;
+  /** The report's own words, in place of the group's */
+  copy?: ServiceCopy;
 }
 
-const { group, position, slug } = Astro.props;
-const a = blockA(group);
-const b = blockB(group);
+const { group, position, slug, copy } = Astro.props;
+const a = copy?.top ? { text: copy.top.text, link: { label: copy.top.label, href: copy.top.href } } : blockA(group);
+const own = copy?.end;
+const b = own
+  ? { title: own.title, body: own.body, primary: { label: own.label, href: own.href }, secondary: undefined, check: !!own.check }
+  : { ...blockB(group), check: true };
 const track = (link: string) => ({ 'data-from': `report-${slug.replace(/^reports\//, '')}`, 'data-track': 'service_block', 'data-report-slug': slug, 'data-group': group, 'data-position': position, 'data-link': link });
 ---
 
@@ -37,12 +44,16 @@ const track = (link: string) => ({ 'data-from': `report-${slug.replace(/^reports
           <a href={b.primary.href} class="btn btn--accent" {...track('primary')}>
             {b.primary.label}
           </a>
-          <a href={CHECK_PATH} class="btn btn--ghost-dark" {...track('check')}>
-            {CHECK_ALT_LABEL}
-          </a>
-          <a href={b.secondary.href} class="plan__alt" {...track('secondary')}>
-            {b.secondary.label}
-          </a>
+          {b.check && (
+            <a href={CHECK_PATH} class="btn btn--ghost-dark" {...track('check')}>
+              {CHECK_ALT_LABEL}
+            </a>
+          )}
+          {b.secondary && (
+            <a href={b.secondary.href} class="plan__alt" {...track('secondary')}>
+              {b.secondary.label}
+            </a>
+          )}
         </div>
       </div>
     </section>

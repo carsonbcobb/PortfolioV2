@@ -812,6 +812,13 @@ html.navmenu-open body {
   font-weight: 700;
 }
 
+/* A link inside a bullet (Ghost Revenue) reads in the bullet's own color, on light and dark cards. */
+.plan__list li a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .plan__foot {
   margin-top: auto;
   display: flex;

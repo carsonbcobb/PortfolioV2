@@ -1,9 +1,9 @@
 ---
-title: "AI Search and AEO for Pet Brands | Carson Cobb"
+title: "AEO for Pet Brands: Get Recommended by ChatGPT, Gemini and AI Mode | Carson Cobb"
 description: "AI search and AEO for pet brands: AI named 10 of 41 Shopify pet brands in my tests, and Google AI Mode sent 34% of pet links to brand sites. What gets you named."
 slug: "/pet-brands"
 h1: "AI for pet brands: get recommended in AI search, then sold on your site"
-answer: "AI for pet brands now starts with the shopper: owners ask ChatGPT, Gemini and Google AI Mode what to buy, and AI search work, also called AEO or GEO, is how your products get named. Carson Cobb is an independent AI search and CRO specialist for Shopify brands in every product area, pet brands among them. AI recommends pet products whose pages say which pet they are for, what is in them, how to feed or use them and how they fit. In his November 2026 check, Google AI Mode sent 34% of its pet links to brand websites and 20% to retailers."
+answer: "AI for pet brands now starts with the shopper: owners ask ChatGPT, Gemini and Google AI Mode what to buy, and AI search work, also called AEO or GEO, is how your products get named. AEO (answer engine optimization) for pet brands means getting your products recommended when owners ask those AIs what to buy. Carson Cobb is an independent AI search and CRO specialist for Shopify brands in every product area, pet brands among them. AI recommends pet products whose pages say which pet they are for, what is in them, how to feed or use them and how they fit. In his November 2026 check, Google AI Mode sent 34% of its pet links to brand websites and 20% to retailers."
 dateModified: 2026-12-06
 faq:
   - question: "What is AI search (AEO and GEO) for pet brands?"
@@ -47,7 +47,7 @@ Pet owners ask AI about their own animal: "My dog has a sensitive stomach and I'
 
 The AI answers with a few products and a reason for each. If your product isn't one of them, that owner never sees your site. If it is, they arrive with a specific dog in mind, and your product page has to confirm the product is right for that dog.
 
-I'm Carson Cobb, a Shopify expert who works on [AI search](/ai-search) and conversion for brands in every product area. I look at how AI answers the questions your buyers ask, category by category, then make the store turn those visitors into orders. You can see where you stand today with the [gap report](/ai-visibility-check).
+I'm Carson Cobb, a Shopify expert who works on [AI search](/ai-search) and conversion for brands in every product area. I look at how AI answers the questions your buyers ask, category by category, then make the store turn those visitors into orders. My [pet brands report](/reports/ai-search-pet-brands-2026) shows which brands AI names today. You can see where you stand today with the [gap report](/ai-visibility-check).
 
 ## What I found when I tested products like yours
 

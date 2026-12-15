@@ -1,5 +1,5 @@
 ---
-title: "AI Search Statistics 2026: 50+ Data Points on AI Shopping and Traffic"
+title: "AI Search Statistics 2026: 77.6% of US Consumers Used AI to Shop"
 description: "77.6% of US shoppers used AI to shop, AI traffic to retail converted 90% better and ChatGPT names a median of 4 brands. 2026 AI search stats, sourced."
 slug: "/reports/ai-search-statistics-2026"
 h1: "AI search statistics for ecommerce, 2026"

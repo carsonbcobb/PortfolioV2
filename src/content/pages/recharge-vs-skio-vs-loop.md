@@ -171,6 +171,8 @@ If you want someone to set subscriptions up, or move them without losing subscri
 
 Here's what each vendor publishes. "Custom" means the price isn't public and you have to talk to sales.
 
+For the real monthly cost at different revenue levels, see [Recharge vs Skio pricing](/reports/shopify-subscription-app-pricing-2026).
+
 | | Recharge | Skio | Smartrr | Loop |
 | --- | --- | --- | --- | --- |
 | Free plan | None. 60 day free trial on Starter | None listed | None listed | Free Forever, up to 50 active subscriptions |

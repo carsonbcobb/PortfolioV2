@@ -59,6 +59,9 @@ const ogImage = new URL(og.path, SITE_URL).href;
 
 {jsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
 
+<!-- Instantly website visitor tracking -->
+<script id="vtag-ai-js" async src="https://r2.leadsy.ai/tag.js" data-pid="NToPlMANAXcPnxZS" data-version="062024" is:inline></script>
+
 <!-- Google tag (gtag.js). Commands queue in dataLayer. The library (about 180KB) loads on the visitor's
      first scroll, tap or key press, or 5 seconds after the page loads, so it never slows the first paint
      or blocks the main thread while the page is starting up. -->

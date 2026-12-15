@@ -3,7 +3,7 @@
 // description, the included list (every bullet, however many), and Start now (/start?offer=<id>). Close the Gap
 // cards add "Get your gap report first"; AI Shelf Report cards add "See a sample report" (each plan's own sample PDF).
 // Used on /close-the-gap, /pricing, /ai-shelf-report, /ai-search and the industry pages.
-import { CHECK_PATH, GAP_FIRST_LABEL, REPORT, hoursLine, isReportPlan, type Plan } from '../data/site';
+import { CHECK_PATH, GAP_FIRST_LABEL, GHOST_REVENUE, REPORT, hoursLine, isReportPlan, type Plan } from '../data/site';
 
 interface Props {
   size: Plan;
@@ -45,7 +45,14 @@ const report = isReportPlan(z);
       z.items.map((i) => (
         <li>
           <span aria-hidden="true">✓</span>
-          {i}
+          {i.startsWith(GHOST_REVENUE.name) ? (
+            <div>
+              <a href={GHOST_REVENUE.url} target="_blank" rel="noopener">{GHOST_REVENUE.name}</a>
+              {i.slice(GHOST_REVENUE.name.length)}
+            </div>
+          ) : (
+            i
+          )}
         </li>
       ))
     }

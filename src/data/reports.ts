@@ -25,6 +25,14 @@ export interface PageFrontmatter {
   dataset?: { coverage?: string; variables?: string[]; technique?: string; us?: boolean };
   // link: an optional page link shown after the answer. It stays out of the FAQPage schema text.
   faq?: { question: string; answer: string; link?: { text: string; href: string } }[];
+  /** Reports: the report's own words for its two service blocks, in place of its group's (ServiceBlock.astro).
+   *  end.check adds the gap report button; without it the closing section has the one link. */
+  service?: ServiceCopy;
+}
+
+export interface ServiceCopy {
+  top?: { text: string; label: string; href: string };
+  end?: { title: string; body: string; label: string; href: string; check?: boolean };
 }
 
 export type MarkdownPage = MarkdownInstance<PageFrontmatter>;
@@ -91,6 +99,8 @@ export const ROUNDUPS = [
   'reports/agentic-commerce-statistics-2026',
   'reports/ai-referral-traffic-statistics-2026',
   'reports/cart-abandonment-statistics-2026',
+  // Published prices, with no dataset of its own
+  'reports/shopify-subscription-app-pricing-2026',
 ];
 
 /** Unique column headers across the page's markdown tables */

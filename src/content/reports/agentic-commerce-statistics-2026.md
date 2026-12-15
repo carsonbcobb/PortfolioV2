@@ -1,5 +1,5 @@
 ---
-title: "Agentic Commerce Statistics (2026): 21 Data Points and the 2030 Forecasts"
+title: "Agentic Commerce Statistics 2026: 17% of US AI Users Have Bought With AI"
 description: "21 data points with sources: the 2030 forecasts ($1 trillion in US retail, $3 to $5 trillion worldwide), the 17% of US AI users who have bought with AI, and more."
 slug: "/reports/agentic-commerce-statistics-2026"
 h1: "Agentic commerce statistics for 2026, with sources"
