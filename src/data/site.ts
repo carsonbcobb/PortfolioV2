@@ -1123,10 +1123,6 @@ export const PRICING_FAQS = [
     a: "No. No one controls what shoppers do or what AI answers. I guarantee the month 1 work, and every recap shows you what shipped and what it changed, good or bad.",
   },
   {
-    q: 'How do I lock in 2026 pricing?',
-    a: 'Start any monthly plan before January 1 and keep your monthly price for 12 months.',
-  },
-  {
     q: 'Can I start with the AI Shelf Report and upgrade later?',
     a: `Yes. ${UPGRADE_CREDIT}`,
   },
