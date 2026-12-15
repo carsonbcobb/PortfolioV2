@@ -7,7 +7,7 @@ import PlanLadder from '../components/PlanLadder.astro';
 import SizeCompare from '../components/SizeCompare.astro';
 import Icon from '../components/v2/Icon.astro';
 import OtherWays from '../components/v3/OtherWays.astro';
-import { PROGRAM, PRICING_FAQS_SHORT, TERMS_LIST, UPGRADE_CREDIT } from '../data/site';
+import { PROGRAM, GUARANTEE, PRICING_FAQS_SHORT, TERMS_LIST, UPGRADE_CREDIT, REPORT_PLANS } from '../data/site';
 import { PRICING_HEAD } from '../data/home3';
 import { pricingSchema } from '../data/schema';
 
@@ -16,7 +16,34 @@ const description =
   'More sales from the traffic you already have, from $1,500 a month. Fix the Leaks, Boost Sales or Maximize Sales: I fix your Shopify store myself, month to month, with Ghost Revenue included.';
 const h1 = 'Pricing';
 const intro =
-  'One person doing the work, at a price built for growing brands. Month to month, with a month 1 delivery guarantee.';
+  'One person doing the work, at a price built for growing brands. Month to month. Month one delivered, or month two is free.';
+
+const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
+const [report, reportFixes] = REPORT_PLANS;
+const shelf = [
+  {
+    key: report.key,
+    name: report.name,
+    icon: 'barChart' as const,
+    monthly: report.monthly,
+    six: report.six!.monthly,
+    featured: false,
+    bullets: ['Weekly ranking against competitors in all three engines', 'Why the brands ahead get picked', 'Month to month'],
+  },
+  {
+    key: reportFixes.key,
+    name: reportFixes.name,
+    icon: 'listOrdered' as const,
+    monthly: reportFixes.monthly,
+    six: reportFixes.six!.monthly,
+    featured: true,
+    bullets: [
+      'Everything in the AI Shelf Report',
+      'A paste ready fix list every week, with the exact copy and changes that move you up',
+      'Month to month',
+    ],
+  },
+];
 
 // The Fit and terms items are visible Q&A too, so they join the page's FAQPage.
 const jsonLd = [pricingSchema({ title, description, faqs: [...PRICING_FAQS_SHORT, ...TERMS_LIST] })];
@@ -25,8 +52,8 @@ const jsonLd = [pricingSchema({ title, description, faqs: [...PRICING_FAQS_SHORT
 <ContentPage {title} {description} {h1} {intro} trail={[{ name: 'Pricing' }]} faqs={PRICING_FAQS_SHORT} {jsonLd}>
   <div slot="visual" class="vcard">
     <span class="itile itile--green"><Icon name="shieldCheck" /></span>
-    <p class="vcard__title">Month 1 delivery guarantee.</p>
-    <p class="vcard__text">{PROGRAM.guaranteeAll}</p>
+    <p class="vcard__title">{GUARANTEE.title}</p>
+    <p class="vcard__text">{GUARANTEE.body} {GUARANTEE.covers}</p>
     <ul class="vcard__chips">
       <li>Month to month</li>
       <li>30 days written notice</li>
@@ -43,10 +70,6 @@ const jsonLd = [pricingSchema({ title, description, faqs: [...PRICING_FAQS_SHORT
         <p class="lede">{PRICING_HEAD.sub}</p>
       </div>
       <PlanLadder />
-      <div class="stack-tight">
-        <p class="lock__terms">{PROGRAM.continues}</p>
-        <p class="lock__terms">{PROGRAM.fit} {PROGRAM.under}</p>
-      </div>
       <a class="calcteaser" href="/tools/conversion-revenue-calculator" data-track="pricing_calculator">
         <span class="calcteaser__text">
           <span class="itile itile--dark"><Icon name="calculator" /></span>
@@ -60,6 +83,46 @@ const jsonLd = [pricingSchema({ title, description, faqs: [...PRICING_FAQS_SHORT
     </div>
   </section>
 
+  <!-- The AI Shelf Report plans, for brands whose own team makes the changes -->
+  <section class="section section--tint" aria-labelledby="shelf-title">
+    <div class="wrap stack">
+      <div class="head">
+        <p class="eyebrow">AI Shelf Report</p>
+        <h2 class="h2" id="shelf-title">Have a team that can make the changes?</h2>
+        <p class="lede">Get the weekly report and the exact fixes, and let your team or Claude apply them.</p>
+      </div>
+      <div class="shelf2">
+        {
+          shelf.map((p) => (
+            <div class:list={['card shelfcard', { 'shelfcard--featured': p.featured }]}>
+              <span class="itile">
+                <Icon name={p.icon} />
+              </span>
+              <h3 class="h3">{p.name}</h3>
+              <p class="shelfcard__price big">
+                {usd(p.monthly)}
+                <span>a month</span>
+              </p>
+              <p class="shelfcard__six">{usd(p.six)} for 6 categories</p>
+              <ul class="shelfcard__list">
+                {p.bullets.map((b) => (
+                  <li>
+                    <span aria-hidden="true">✓</span>
+                    {b}
+                  </li>
+                ))}
+              </ul>
+              <a href={`/start?offer=${p.key}`} data-track="start_now" class:list={['btn', p.featured ? 'btn--accent' : 'btn--outline']}>
+                Start the {p.name}
+              </a>
+            </div>
+          ))
+        }
+      </div>
+      <p class="lock__terms">{UPGRADE_CREDIT}</p>
+    </div>
+  </section>
+
   <!-- Other ways to start -->
   <section class="section section--sand" aria-labelledby="other-title">
     <div class="wrap stack">
@@ -69,7 +132,6 @@ const jsonLd = [pricingSchema({ title, description, faqs: [...PRICING_FAQS_SHORT
         <p class="lede">Start smaller, or use one of the free tools first.</p>
       </div>
       <OtherWays />
-      <p class="lock__terms">{UPGRADE_CREDIT}</p>
     </div>
   </section>
 
@@ -105,6 +167,68 @@ const jsonLd = [pricingSchema({ title, description, faqs: [...PRICING_FAQS_SHORT
     display: flex;
     flex-direction: column;
     gap: 6px;
+  }
+  .shelf2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    max-width: 920px;
+  }
+  .shelfcard {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .shelfcard .h3 {
+    margin: 6px 0 0;
+  }
+  .shelfcard--featured {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent);
+  }
+  .shelfcard__price {
+    margin: 4px 0 0;
+    font-size: 40px;
+    color: var(--ink);
+  }
+  .shelfcard__price span {
+    margin-left: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--body);
+  }
+  .shelfcard__six {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--body);
+  }
+  .shelfcard__list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 10px 0 12px;
+    padding: 0;
+    list-style: none;
+  }
+  .shelfcard__list li {
+    display: flex;
+    gap: 10px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--body);
+  }
+  .shelfcard__list li span {
+    color: var(--emerald-text);
+    font-weight: 800;
+  }
+  .shelfcard .btn {
+    margin-top: auto;
+  }
+  @media (max-width: 720px) {
+    .shelf2 {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
   .calcteaser {
     text-decoration: none;

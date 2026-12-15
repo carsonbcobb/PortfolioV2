@@ -399,6 +399,14 @@ export const PLANS_LINE = `Each plan includes everything in the plans before it.
 
 // The main offer: Close the Gap, ongoing monthly work in three plans, month to month. Shown on /close-the-gap,
 // /pricing, the homepage, the service pages and the industry pages, and in the structured data from the same lines.
+// The month one guarantee, word for word everywhere it appears: home, pricing, plan cards, FAQ, closings and terms.
+export const GUARANTEE = {
+  title: 'Month one, delivered',
+  body: "In your first month you get your full leak audit and the first fixes live on your store. If you don't, month two is free.",
+  short: 'Month one delivered, or month two is free.',
+  covers: 'The guarantee covers the month one deliverables (the audit and the first fixes live), not AI answers or revenue results.',
+};
+
 export const PROGRAM = {
   name: 'Close the Gap',
   path: '/close-the-gap',
@@ -444,11 +452,11 @@ export const PROGRAM = {
     "It runs every month because the work builds on itself. A product page fix lifts every visit after it, each test makes the next one smarter, and AI answers keep changing as competitors move.",
   // The guarantee across every monthly plan, on /pricing, /close-the-gap and in the terms.
   guaranteeAll:
-    "On Close the Gap, month 1 delivers your first round of fixes and your month 1 recap, plus the weekly AI Shelf Report on Boost Sales and Maximize Sales. If I don't deliver that, you don't pay for month 2. On the AI Shelf Report, if any weekly report in your first month doesn't arrive, you don't pay for month 2. The guarantee covers deliverables, not what AI says. No one controls AI answers.",
-  scope: `Paid ads management, photography and app fees aren't part of Close the Gap. Work past your plan's hours is ${usd(EXTRA_HOUR)} an hour, or you can move up a plan. On the AI Shelf Report, more than 6 product categories, or more markets, get a custom quote.`,
+    "In your first month you get your full leak audit and the first fixes live on your store. If you don't, month two is free. The guarantee covers the month one deliverables (the audit and the first fixes live), not AI answers or revenue results. On the AI Shelf Report, if any weekly report in your first month doesn't arrive, month two is free.",
+  scope: `Paid ads management and the cost of third party software, like app subscriptions or testing tools, aren't part of Close the Gap. Product imagery can be: I create AI product images within your plan's hours. Work past your plan's hours is ${usd(EXTRA_HOUR)} an hour, or you can move up a plan. On the AI Shelf Report, more than 6 product categories, or more markets, get a custom quote.`,
   plansIntro:
     'Three monthly plans. Each one covers your whole store, and I do the work myself. Month to month, cancel any time with 30 days written notice.',
-  continues: 'Every plan runs month to month. Cancel any time with 30 days written notice.',
+  continues: 'Every plan runs month to month. Cancel anytime with 30 days written notice.',
   fit: 'Close the Gap is for Shopify brands doing about $25K a month and up, in every product category.',
   under:
     'Not there yet? The AI Shelf Report shows you where you stand in AI, at any size.',
@@ -582,7 +590,7 @@ export const REPORT = {
   sampleFixesLabel: 'See a sample with the fix list',
   sampleCardLabel: 'See a sample report',
   moreLabel: 'More about the AI Shelf Report',
-  guarantee: "If any weekly report in your first month doesn't arrive, you don't pay for month 2.",
+  guarantee: "If any weekly report in your first month doesn't arrive, month two is free.",
 };
 
 const REPORT_ITEMS = [
@@ -716,8 +724,7 @@ const CTG_STEPS = (last: string) => [
   last,
 ];
 // The guarantee on /start, which names the plan's own month 1 deliverables.
-export const startGuarantee = (p: Plan) =>
-  `Month 1 delivery guarantee: If I don't deliver your first round of fixes${p.key === 'fix-the-leaks' ? '' : ', your weekly AI Shelf Reports'} and your month 1 recap, you don't pay for month 2. The guarantee covers these deliverables, not what AI says. No one controls AI answers.`;
+export const startGuarantee = (_plan: Plan) => `${GUARANTEE.title}: ${GUARANTEE.body} ${GUARANTEE.covers}`;
 const REPORT_STEPS = [
   'Within 1 business day, I email you to confirm your product categories and your main competitors. No store access needed.',
   'I map where you and your competitors rank in ChatGPT, Gemini and Google AI Mode today.',
@@ -842,7 +849,7 @@ export const WELCOME = {
     terms: [
       'Your plan bills on the same date each month. Your receipt and invoice come from Stripe, with the business name and tax ID you entered at checkout.',
       `Month to month. Cancel any time with 30 days written notice by email to ${EMAIL}.`,
-      "Month 1 delivery guarantee: if I don't deliver your first round of fixes, your month 1 recap, and the weekly AI Shelf Reports on plans that include them, you don't pay for month 2.",
+      `${GUARANTEE.title}: ${GUARANTEE.body} ${GUARANTEE.covers}`,
       'No refunds once a month has started.',
     ],
     closing: {
@@ -897,7 +904,7 @@ export const WELCOME = {
     terms: [
       'Your plan bills on the same date each month. Your receipt and invoice come from Stripe, with the business name and tax ID you entered at checkout.',
       `Month to month. Cancel any time with 30 days written notice by email to ${EMAIL}.`,
-      "Month 1 delivery guarantee: if any weekly report in your first month doesn't arrive, you don't pay for month 2.",
+      "Month one, delivered: if any weekly report in your first month doesn't arrive, month two is free.",
       `Upgrade: ${UPGRADE_CREDIT}`,
       'No refunds once a month has started.',
     ],
@@ -978,19 +985,28 @@ export const CHECK_OFFER = {
   note: 'Takes about a minute, no login.',
 };
 
+// 4.3 and 4.5 of the round 2 brief: the same answers wherever they're asked.
+const NOT_INCLUDED =
+  "Paid ads management and the cost of third party software, like app subscriptions or testing tools, aren't included. Product imagery can be. I create AI product images that hold up next to studio shots, within your plan's hours.";
+const GUARANTEE_ANSWER =
+  "Nobody can honestly guarantee what an AI says. What I can promise is that I know what gets brands recommended, because I test it every month, and I'll do that work on your store and show you where you stand every step of the way.";
+const NON_SHOPIFY_FAQ = {
+  q: "Do you work with stores that aren't on Shopify?",
+  a: "Yes. I've worked on plenty of stores on other platforms. The plans are hours based, so they work the same way. Some setups need a different approach, and I'll tell you up front what changes.",
+};
 // Fit and terms, shown under the pricing cards. The structured data reuses these lines.
 export const TERMS = {
-  bestFit: `${PROGRAM.fit} Fix the Leaks fits about $25K to $75K a month, Boost Sales about $75K to $200K, and Maximize Sales about $200K and up. The AI Shelf Report fits brands of any size that only want to see where they stand in AI, or whose own team makes the changes.`,
+  bestFit: `Shopify brands in every product category. Fix the Leaks fits about $25K to $75K a month, Boost Sales about $75K to $200K, and Maximize Sales about $200K and up. The AI Shelf Report fits brands of any size that only want to see where they stand in AI, or whose own team makes the changes.`,
   notFit:
-    'You need paid ads management, a one off development task, a brand new store with no traffic yet, or someone who guarantees a ChatGPT ranking. Stores not on Shopify get partial service.',
+    'You need paid ads management, a one off development task, or a brand new store with no traffic yet.',
   start:
     'For Close the Gap: store collaborator access, analytics access, your goals and your main competitors. For the AI Shelf Report: your store, your product categories and your main competitors. No store access needed.',
   startProgram: 'Store collaborator access, analytics access, your goals and your main competitors. After that, your sign off before changes go live.',
-  who: 'You work with me directly. I do the work myself, with no handoff to a junior team or an offshore team. If something needs a specialist skill like photography, I tell you up front and either quote it or recommend someone you hire directly.',
-  cancel: 'Yes. Every plan runs month to month. Cancel any time with 30 days written notice.',
+  who: 'You work with me directly. I do the work myself, with no handoff to a junior team or an offshore team. If something needs a specialist skill, I tell you up front and either quote it or recommend someone you hire directly.',
+  cancel: 'Yes. Every plan runs month to month. Cancel anytime with 30 days written notice.',
   refunds: 'No refunds once a month has started.',
   guarantee: PROGRAM.guaranteeAll,
-  ownership: 'You own all on site work once it is paid.',
+  ownership: "You do. Once you've paid, everything I make for your store is yours.",
   costs: 'App subscriptions and paid tools are paid by you directly. Nothing is added without your approval.',
   scope: PROGRAM.scope,
 };
@@ -1004,7 +1020,9 @@ export const TERMS_LIST = [
   { q: 'Do you offer refunds?', a: `${TERMS.refunds} ${TERMS.guarantee}` },
   { q: 'Who owns the work?', a: TERMS.ownership },
   { q: 'Who pays for apps and tools?', a: TERMS.costs },
-  { q: "What's not included?", a: TERMS.scope },
+  { q: "What's not included?", a: NOT_INCLUDED },
+  { q: 'Can you guarantee ChatGPT will recommend us?', a: GUARANTEE_ANSWER },
+  NON_SHOPIFY_FAQ,
 ];
 
 export const STEPS = [
@@ -1036,14 +1054,14 @@ export const CHECK_ALT_LABEL = 'Get your gap report';
 
 // The one answer about calls, wherever it's asked.
 export const CALL_ANSWER =
-  "No. You can start online, and everything runs by email and recorded video, so nothing waits on finding a time on everyone's calendar. If you'd like to talk something through before starting, email me.";
+  "No. Pick a plan and I start the day after payment. Once you're a client, if you'd rather talk something through, I'm happy to hop on a call.";
 export const CALL_FAQ = { q: 'Do we need a call to get started?', a: CALL_ANSWER };
 
 const DIFF_ANSWER =
-  "How much of the store I take on. Fix the Leaks finds and fixes the biggest conversion leaks every month, and the product data that stops AI from recommending you. Boost Sales adds an ongoing roadmap with A/B tests, content that gets you recommended for your core shopper questions, and the weekly AI Shelf Report. Maximize Sales covers the whole store: development, subscriptions, email flows, new landing pages, continuous testing and a monthly revenue report.";
+  "How much of the store I take on. Fix the Leaks finds and fixes the biggest conversion leaks every month, and the product data that stops AI from recommending you. Boost Sales adds an ongoing roadmap with tests, content that gets you recommended for your core shopper questions, and the weekly AI Shelf Report. Maximize Sales covers the whole store: development, subscriptions, email flows, new landing pages, continuous testing and a monthly revenue report.";
 const REPORT_DIFF_FAQ = {
   q: "What's the difference between Fix the Leaks and the AI Shelf Report + Fixes?",
-  a: "Who does the work, and what you see each week. The AI Shelf Report + Fixes is a weekly report: where you rank against your competitors in ChatGPT, Gemini and Google AI Mode, what they're doing that you aren't, and the exact fixes, ready to paste into Claude, ChatGPT or Cursor or hand to your team. Your team makes the changes. With Fix the Leaks, I make the changes on your store myself every month, on conversion and on what AI reads about your products, but it doesn't include the weekly report or competitor tracking. Boost Sales includes both: I do the work, and you get the weekly AI Shelf Report.",
+  a: "With Fix the Leaks, I make the changes on your store myself every month, within 12 hours. That includes fixing what AI gets wrong about your products. It doesn't include the weekly AI Shelf Report or competitor tracking. The AI Shelf Report + Fixes is a weekly report on where you rank against competitors in ChatGPT, Gemini and Google AI Mode, with a paste ready fix list your team or Claude applies. Boost Sales and Maximize Sales both include the weekly report and me making the changes.",
 };
 const MEASURE_ANSWER =
   "Tracked AI sales are a floor, not the total. Many shoppers who get a recommendation from AI type the site in directly or come back later, so their visit shows up as direct. So the monthly revenue report on Maximize Sales combines referral data from the AI tools, your post purchase survey, and signals like direct traffic rising while search falls, with those visitors converting well above the rest.";
@@ -1072,13 +1090,11 @@ const SIZE_FAQS = [
   { q: 'How do you measure sales from AI when most of it shows up as direct?', a: MEASURE_ANSWER },
   {
     q: 'Which AI tools do you work on?',
-    a: "ChatGPT, Gemini and Google AI Mode, because that's where shoppers ask for product recommendations today. If shopping moves to another tool, the work moves with it.",
+    a: "ChatGPT, Gemini and Google AI Mode, because that's where shoppers ask for product recommendations today. If shopping moves to another tool, the work moves with it. I also built my own tools to run and track those answers at scale, so you see real numbers, not guesses.",
   },
 ];
 
-const WHO_FOR = `Shopify brands doing about $25K a month and up, in every product category. It isn't a fit if you need paid ads management, a one off development task, a brand new store with no traffic yet, or someone who guarantees a ChatGPT ranking.`;
-const GUARANTEE_ANSWER =
-  "No one can. What I do guarantee is the month 1 work: your first round of fixes and your month 1 recap, or you don't pay for month 2. I report what moved and what didn't.";
+const WHO_FOR = `Shopify brands doing about $25K a month and up, in every product category. It isn't a fit if you need paid ads management, a one off development task, or a brand new store with no traffic yet.`;
 
 export const FAQS: { q: string; a: string; link?: { href: string; text: string } }[] = [
   {
@@ -1114,7 +1130,7 @@ export const PROGRAM_FAQS = [
     a: 'Fixes to speed and product pages usually show up in conversion within the first few weeks, because every visitor sees them right away. AI recommendations usually take 60 to 90 days to move. Testing builds on both.',
   },
   { q: 'What do you need from us?', a: TERMS.startProgram },
-  { q: 'What does the month 1 guarantee cover?', a: TERMS.guarantee },
+  { q: 'What does the month one guarantee cover?', a: TERMS.guarantee },
   { q: 'Can you guarantee ChatGPT will recommend us?', a: GUARANTEE_ANSWER },
   {
     q: 'Do you get us placed on outside sites?',
@@ -1131,12 +1147,12 @@ export const PRICING_FAQS = [
     a: 'Press Start now on the plan you want. You see what happens after you pay and the terms, and pay online. Questions first? Email me.',
   },
   {
-    q: 'What does the month 1 guarantee cover?',
+    q: 'What does the month one guarantee cover?',
     a: TERMS.guarantee,
   },
   {
     q: 'Can you guarantee results?',
-    a: "No. No one controls what shoppers do or what AI answers. I guarantee the month 1 work, and every recap shows you what shipped and what it changed, good or bad.",
+    a: `No one controls what shoppers do or what AI answers. What I guarantee is month one: ${GUARANTEE.body[0].toLowerCase()}${GUARANTEE.body.slice(1)} Every recap shows you what shipped and what it changed.`,
   },
   {
     q: 'Can I start with the AI Shelf Report and upgrade later?',
@@ -1152,12 +1168,9 @@ const PRICING_SHORT: Record<string, string> = {
   'How do the included hours work?': `Each plan includes a set number of hours of my work a month (${LEAKS.hours} on Fix the Leaks, ${BOOST.hours} on Boost Sales and ${MAX.hours} on Maximize Sales), with a monthly recap of what shipped and the hours used. Extra work is ${usd(EXTRA_HOUR)} an hour, or you can move up a plan, and unused hours roll over one month.`,
   'Do you implement the changes or just give recommendations?':
     'On Close the Gap I make every change on your store myself once you sign off, from product pages and the cart to the product data AI reads. On the AI Shelf Report + Fixes your own team applies a weekly fix list, and the Full Store Audit is a ranked list of fixes walked through on video.',
-  "What's the difference between Fix the Leaks and the AI Shelf Report + Fixes?":
-    "With Fix the Leaks I make the changes on your store myself every month, but it doesn't include the weekly report or competitor tracking. The AI Shelf Report + Fixes is a weekly report on where you rank in ChatGPT, Gemini and Google AI Mode with the exact fixes for your team to make, and Boost Sales includes both.",
   'How do you measure sales from AI when most of it shows up as direct?':
     'Tracked AI sales are a floor, because many shoppers who get an AI recommendation come back later or type your site in directly. So the monthly revenue report on Maximize Sales combines AI referral data, your post purchase survey and direct traffic signals.',
-  'What does the month 1 guarantee cover?':
-    "If I don't deliver month 1 (your first fixes and recap on Close the Gap, plus the weekly AI Shelf Report on Boost Sales and up, or every weekly report on the AI Shelf Report), you don't pay for month 2. It covers deliverables, not what AI says, because no one controls AI answers.",
+  'What does the month one guarantee cover?': `${GUARANTEE.body} ${GUARANTEE.covers}`,
 };
 export const PRICING_FAQS_SHORT = PRICING_FAQS.map((f) => (PRICING_SHORT[f.q] ? { ...f, a: PRICING_SHORT[f.q] } : f));
 

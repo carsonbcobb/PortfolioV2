@@ -4,8 +4,8 @@
 import HomeLayout from '../layouts/HomeLayout.astro';
 import SiteNav from '../components/SiteNav.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-import { NAV_CTA, PROGRAM_SIZES, PLANS_LINE } from '../data/site';
-import { HERO, RESULT_TILES, LEAKS, WHY, GHOST, CASES, TIMELINE, RESEARCH, PRICING_HEAD, WHO, FAQ_HEAD, FAQS } from '../data/home3';
+import { NAV_CTA, PROGRAM, PROGRAM_SIZES, PLANS_LINE } from '../data/site';
+import { HERO, CALC, RESULT_TILES, LEAKS, WHY, GHOST, CASES, TIMELINE, RESEARCH, PRICING_HEAD, WHO, FAQ_HEAD, FAQS } from '../data/home3';
 import { homeSchema } from '../data/schema';
 import Icon from '../components/v2/Icon.astro';
 import Cta2 from '../components/v2/Cta2.astro';
@@ -65,7 +65,6 @@ const jsonLd = [homeSchema({ title, description, faqs })];
               }
             </div>
           </div>
-          <p class="hero3__caption">{HERO.caption}</p>
         </div>
       </div>
     </section>
@@ -125,7 +124,6 @@ const jsonLd = [homeSchema({ title, description, faqs })];
             ))
           }
         </div>
-        <p class="closer">{LEAKS.closer}</p>
       </div>
     </section>
 
@@ -133,9 +131,9 @@ const jsonLd = [homeSchema({ title, description, faqs })];
     <section class="section" id="calculator" aria-labelledby="calc-title">
       <div class="wrap stack">
         <div class="head">
-          <p class="eyebrow">Free calculator</p>
-          <h2 class="h2" id="calc-title">What should your traffic be making?</h2>
-          <p class="lede">Put in last month's numbers from Shopify. It takes 20 seconds.</p>
+          <p class="eyebrow">{CALC.eyebrow}</p>
+          <h2 class="h2" id="calc-title">{CALC.heading}</h2>
+          <p class="lede">{CALC.sub}</p>
         </div>
         <Calculator id="home-calc" />
       </div>
@@ -247,7 +245,7 @@ const jsonLd = [homeSchema({ title, description, faqs })];
     <section class="section section--sand" aria-labelledby="timeline">
       <div class="wrap stack">
         <div class="head">
-          <p class="eyebrow">How I work</p>
+          <p class="eyebrow">{TIMELINE.eyebrow}</p>
           <h2 class="h2" id="timeline">{TIMELINE.heading}</h2>
         </div>
         <ol class="timeline">
@@ -320,6 +318,7 @@ const jsonLd = [homeSchema({ title, description, faqs })];
           {PROGRAM_SIZES.map((z) => <SizeCard size={z} teaser />)}
         </div>
         <p class="lock__terms">{PLANS_LINE}</p>
+        <p class="lock__terms">{PROGRAM.continues}</p>
         <div class="head" style="margin-top:24px">
           <h3 class="h3">Other ways to start</h3>
         </div>

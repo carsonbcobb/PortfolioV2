@@ -20,7 +20,7 @@ faq:
   - question: "How do you make sure before and after tests are comparable?"
     answer: "I run the same questions in repeated runs, in fresh sessions with no chat history, and record each run by date, so before and after compare like with like."
   - question: "Can you guarantee ChatGPT will recommend us?"
-    answer: "No one can, and anyone who promises a spot is guessing. What I do guarantee: your first round of fixes and your month 1 recap on Close the Gap, or you don't pay for month 2. I focus on the questions where you can win."
+    answer: "Nobody can honestly guarantee what an AI says. What I can promise is that I know what gets brands recommended, because I test it every month, and I'll do that work on your store and show you where you stand every step of the way."
   - question: "How much does it cost?"
     answer: "Close the Gap covers AI search and conversion together: Fix the Leaks is $1,500 a month, Boost Sales is $2,500 and Maximize Sales is $5,000. Boost Sales is where I work on getting you recommended for your core shopper questions. If you only want the weekly AI Shelf Report, it's $750 a month, or $1,000 with a fix list for your own team. Every plan runs month to month with 30 days written notice, and work starts the day after payment."
   - question: "We have our own developers. Can you work with them?"
@@ -30,7 +30,7 @@ faq:
   - question: "How do I see where I stand today?"
     answer: "Get your gap report. Enter your store and your top competitor, and in about a minute you'll see how often ChatGPT recommends each of you."
   - question: "Do we need a call to get started?"
-    answer: "No. You can start online, and everything runs by email and recorded video, so nothing waits on finding a time on everyone's calendar. If you'd like to talk something through before starting, email me."
+    answer: "No. Pick a plan and I start the day after payment. Once you're a client, if you'd rather talk something through, I'm happy to hop on a call."
 ---
 <!-- The page layout lives in src/pages/ai-search.astro. Only these sections render from here,
 as collapsed "Read more" disclosures, found by their headings. -->

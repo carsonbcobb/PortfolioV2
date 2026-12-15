@@ -2,7 +2,7 @@
 // The three Close the Gap plan cards in the order they're sold (Fix the Leaks carries the "Where most brands start"
 // badge), then one line about how the plans stack and how hours work. Used on /pricing and /close-the-gap.
 import SizeCard from './SizeCard.astro';
-import { PROGRAM_SIZES, PLANS_LINE } from '../data/site';
+import { PROGRAM, PROGRAM_SIZES, PLANS_LINE } from '../data/site';
 
 interface Props {
   /** Card ids are only set once per page (on /pricing, where the plan anchors live) */
@@ -15,6 +15,7 @@ const { compact = false } = Astro.props;
   {PROGRAM_SIZES.map((z) => <SizeCard size={z} id={compact ? undefined : z.key} />)}
 </div>
 <p class="lock__terms">{PLANS_LINE}</p>
+<p class="lock__terms">{PROGRAM.continues}</p>
 
 <style>
   .ladder__plans {
