@@ -1150,7 +1150,7 @@ a.card:hover,
   flex-direction: column;
   gap: 16px;
 }
-.who__text p {
+.who__text p:not(.eyebrow) {
   margin: 0;
   font-size: 17px;
   line-height: 1.65;

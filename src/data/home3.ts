@@ -129,8 +129,8 @@ export const CASES = [
 ].map((c, i) => ({ ...c, found: CASE_NOTES[i].found, fixed: CASE_NOTES[i].fixed, result: CASE_NOTES[i].result }));
 
 export const TIMELINE = {
-  eyebrow: 'How I work',
-  heading: 'How working with me goes.',
+  eyebrow: 'From audit to ongoing growth',
+  heading: 'Find the leaks. Fix them. Keep growing.',
   steps: [
     {
       title: 'Find every leak',
@@ -189,6 +189,7 @@ export const PRICING_HEAD = {
 };
 
 export const WHO = {
+  eyebrow: 'No account managers, no handoffs',
   heading: 'You work with me. Directly.',
   paras: [
     "I'm Carson Cobb. For 7+ years I've been the person brands bring in when they want to grow their sales.",
