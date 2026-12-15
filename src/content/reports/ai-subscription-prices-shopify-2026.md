@@ -1,9 +1,9 @@
 ---
 title: "Does AI Get Subscription Prices Right? (2026)"
-description: "We asked ChatGPT and Google AI Mode the subscribe and save price of 13 Shopify products. AI Mode got the price right in all 11 answers. ChatGPT was fully right on 6 of 11, and every miss traced back to the store."
+description: "I asked ChatGPT and Google AI Mode the subscribe and save price of 13 Shopify products. AI Mode got the price right in all 11 answers. ChatGPT was fully right on 6 of 11, and every miss traced back to the store."
 slug: "/reports/ai-subscription-prices-shopify-2026"
 h1: "Do ChatGPT and Google AI Mode Get Subscription Prices Right? (2026)"
-answer: "Mostly, but not equally. We checked 13 Shopify products with subscribe and save, then asked ChatGPT and Google AI Mode what each costs as a subscription versus a one time purchase. Google AI Mode gave the right prices in all 11 answers it returned. ChatGPT was fully right on 6 of the 11 products we could verify, partly right on 2 and wrong on 3. Every ChatGPT miss traced back to how the store set things up: a duplicate product page with a different price, a first order discount that only lived in a plan name, prices split across variant names, or a product AI couldn't find at all."
+answer: "Mostly, but not equally. I checked 13 Shopify products with subscribe and save, then asked ChatGPT and Google AI Mode what each costs as a subscription versus a one time purchase. Google AI Mode gave the right prices in all 11 answers it returned. ChatGPT was fully right on 6 of the 11 products I could verify, partly right on 2 and wrong on 3. Every ChatGPT miss traced back to how the store set things up: a duplicate product page with a different price, a first order discount that only lived in a plan name, prices split across variant names, or a product AI couldn't find at all."
 datePublished: 2026-11-24
 dateModified: 2026-12-01
 dataFiles:
@@ -20,9 +20,9 @@ dataset:
   us: true
 faq:
   - question: "Does ChatGPT know subscription prices?"
-    answer: "Often, but not reliably. In our test it was fully right on 6 of 11 products. Its mistakes came from duplicate product pages, first order discounts that only appeared in plan names, and prices split across variant names."
+    answer: "Often, but not reliably. In my test it was fully right on 6 of 11 products. Its mistakes came from duplicate product pages, first order discounts that only appeared in plan names, and prices split across variant names."
   - question: "Is Google AI Mode accurate on subscription prices?"
-    answer: "In our test, yes: all 11 of its answers had the right prices, and several included active promotions. It did say one live product didn't exist."
+    answer: "In my test, yes: all 11 of its answers had the right prices, and several included active promotions. It did say one live product didn't exist."
   - question: "Does my subscription app affect what AI says about my price?"
     answer: "Not directly. Errors appeared on stores using different apps. What mattered was how the store set up its pages, plan names, variants and structured data."
   - question: "How do I make sure AI quotes my subscription price correctly?"
@@ -41,7 +41,7 @@ faq:
 - **Prices hidden in variant names get mixed up.** On a product priced per number of kids, ChatGPT combined the first month price of one option with the renewal price of another.
 - **A live product was invisible to both.** ChatGPT and AI Mode both said a product on sale in the store did not exist.
 - **Plan names travel.** One store's plan is named "Subscribe & Save 24%" while the actual discount is 20% off the current price. ChatGPT repeated "24% savings" next to a $11.10 saving on $55.50.
-- **The subscription app didn't decide accuracy.** The 13 products used Recharge (7), Skio (4), Ordergroove (1) and one app we couldn't identify. Errors showed up on more than one app and came from store setup, not the app.
+- **The subscription app didn't decide accuracy.** The 13 products used Recharge (7), Skio (4), Ordergroove (1) and one app I couldn't identify. Errors showed up on more than one app and came from store setup, not the app.
 
 ## Results by product
 
@@ -49,7 +49,7 @@ faq:
 |---|---|---|---|---|
 | Protein cereal variety pack | Skio | $55.50 / $44.40 | Right | Right prices, wrong % |
 | Prebiotic soda 12 pack | Skio | $35.99 / $30.59 | Right | Right |
-| Non alcoholic beer 6 pack | Recharge | $14.99 / no plan discount | No answer (errored) | Right one time price, quantity discounts we couldn't verify |
+| Non alcoholic beer 6 pack | Recharge | $14.99 / no plan discount | No answer (errored) | Right one time price, quantity discounts I couldn't verify |
 | Coffee superfood bars 10 pack | Recharge | $25.00 / $17.50 first, $20.00 after | Right prices, said product doesn't exist | Wrong |
 | Protein coffee | Unidentified | $60 / 50% off first, 20% after (holiday promo running) | Right, including promo | Subscription right, missed one time promo |
 | Creatine gummies | Recharge | $19.99 / $13.99 first, $16.99 after | Right | Missed first order discount |
@@ -64,7 +64,7 @@ A 13th product, a mushroom coffee tin, was left out of scoring because the quest
 
 ## Why does ChatGPT get subscription prices wrong?
 
-In every case we saw, the answer was sitting somewhere on the store. ChatGPT just found the wrong version of it.
+In every case I saw, the answer was sitting somewhere on the store. ChatGPT just found the wrong version of it.
 
 **1. Duplicate product pages with different prices.** Many subscription brands keep extra product pages for ads, funnels and promos. One store had at least five pages for the same product, and one of them, a promo subscription with a free gift, was priced $5 lower. ChatGPT quoted that page as the product's price. Google AI Mode correctly treated it as a separate offer.
 
@@ -95,12 +95,12 @@ If you're choosing a subscription app, see [Recharge vs Skio vs Loop](/recharge-
 
 For which apps AI recommends in the first place, see [which Shopify subscription app ChatGPT, Gemini and Google AI Mode recommend](/reports/shopify-subscription-apps-ai-recommends-2026).
 
-## How we ran this test
+## How I ran this test
 
-- **Products:** 13 subscribe and save products from 13 US Shopify brands in food and drink, supplements and personal care. For each, we pulled the live product data the store publishes (one time price, subscription plans and discounts, structured data and raw HTML) on November 24, 2026.
+- **Products:** 13 subscribe and save products from 13 US Shopify brands in food and drink, supplements and personal care. For each, I pulled the live product data the store publishes (one time price, subscription plans and discounts, structured data and raw HTML) on November 24, 2026.
 - **Questions:** one natural shopper question per product, for example "How much is (brand)'s sensitive deodorant stick with subscribe and save on their website?"
-- **Engines:** Google AI Mode (US and English settings, signed in to a Google account) and ChatGPT (logged out, default model), on November 24, 2026. Google AI Mode answered 11 of the 12 questions we asked it (the non alcoholic beer question errored twice), and one question was asked a third time after two errors.
-- **Scoring:** "Right" means the one time and subscription prices matched the store, including first order and recurring terms where the store has them, and active promotions where AI described them. Where we couldn't verify a claim from the store's product data, we marked it unverified.
+- **Engines:** Google AI Mode (US and English settings, signed in to a Google account) and ChatGPT (logged out, default model), on November 24, 2026. Google AI Mode answered 11 of the 12 questions I asked it (the non alcoholic beer question errored twice), and one question was asked a third time after two errors.
+- **Scoring:** "Right" means the one time and subscription prices matched the store, including first order and recurring terms where the store has them, and active promotions where AI described them. Where I couldn't verify a claim from the store's product data, I marked it unverified.
 - **Brands:** products are described by type, not brand name. The aim is to show what store setups cause AI errors, not to single out any brand.
 - **Limits:** one point in time, one question per product per engine. Prices and promotions change often, especially in late November.
 

@@ -1,0 +1,4 @@
+{"findings":[{"big":"54%","small":"of 609 homepages have exactly one H1"},{"big":"45%","small":"have a meta description over 160 characters"},{"big":"18%","small":"have a title under 30 characters"},{"big":"84%","small":"set an Open Graph image"}],
+"charts":[
+{"section":"Homepage titles","title":"Share of homepages by title length","unit":"%","items":[{"label":"Under 30 characters","value":18,"text":"18%"},{"label":"30 to 60","value":55,"text":"55%"},{"label":"61 to 70","value":20,"text":"20%"},{"label":"Over 70","value":6,"text":"6%"}]},
+{"section":"H1 by product area","title":"Homepages with exactly one H1, by area","unit":"%","items":[{"label":"Pet","value":61,"text":"61%"},{"label":"Food and drink","value":59,"text":"59%"},{"label":"Supplements","value":55,"text":"55%"},{"label":"Beauty","value":53,"text":"53%"},{"label":"Home","value":52,"text":"52%"},{"label":"Apparel","value":47,"text":"47%"}]}]}

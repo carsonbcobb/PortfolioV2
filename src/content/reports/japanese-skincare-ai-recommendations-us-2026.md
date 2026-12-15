@@ -1,6 +1,6 @@
 ---
 title: "Japanese Skincare Brands AI Recommends in the US (2026 Data)"
-description: "We asked ChatGPT, Gemini and Google AI Mode 20 US shopper questions about Japanese skincare. Four brands showed up in 88% of answers. Brand stores sold just 18% of the products AI showed."
+description: "I asked ChatGPT, Gemini and Google AI Mode 20 US shopper questions about Japanese skincare. Four brands showed up in 88% of answers. Brand stores sold just 18% of the products AI showed."
 slug: "/reports/japanese-skincare-ai-recommendations-us-2026"
 h1: "Which Japanese Skincare Brands AI Recommends to US Shoppers (2026)"
 datePublished: 2026-12-01
@@ -30,7 +30,7 @@ faq:
   - question: "How can a Japanese brand get recommended by AI in the US?"
     answer: "Start with specific shopper questions where the list is not locked, make your US store and US formula easy for AI to confirm, and earn coverage on the sources each AI cites. Each AI needs its own work."
     link:
-      text: "Here is how we approach it for international brands."
+      text: "Here is how I approach it for international brands."
       href: "/ai-search-international-brands"
   - question: "Why does AI send shoppers to resellers instead of the brand?"
     answer: "Because the reseller is easier to confirm. Resellers list prices, stock and US shipping clearly. If a brand's own US product pages do not, AI links to the reseller instead. In this test, resellers sold 66% of the products AI showed."
@@ -91,7 +91,7 @@ For a smaller Japanese brand, that split is the opening. Getting into one AI's a
 
 ## Where does AI send US shoppers to buy Japanese skincare?
 
-Gemini and Google AI Mode showed shopping cards with a product, a price and a seller. ChatGPT showed them on many product questions too. We recorded 316 cards.
+Gemini and Google AI Mode showed shopping cards with a product, a price and a seller. ChatGPT showed them on many product questions too. I recorded 316 cards.
 
 | Seller type | Product cards | Share |
 |---|---|---|
@@ -138,7 +138,7 @@ ChatGPT showed a sponsored placement under 17 of the 20 answers. These were logg
 
 Not one ad came from a Japanese skincare brand. A Korean brand bought the space under questions about Japanese cleansing oils, face wash, rice skincare and moisturizers. On the question "is SK-II Facial Treatment Essence worth it or is there a cheaper Japanese alternative", the ad slot went to Quince.
 
-We cover this across 71 ChatGPT answers in [ChatGPT ads in shopping answers](/reports/chatgpt-ads-shopping-answers-2026).
+I cover this across 71 ChatGPT answers in [ChatGPT ads in shopping answers](/reports/chatgpt-ads-shopping-answers-2026).
 
 ## What sources does AI use for Japanese skincare?
 
@@ -161,7 +161,7 @@ ChatGPT and Google AI Mode do, and they warn shoppers about it. Both flagged tha
 
 Want to know where your brand stands? [Check which brands AI names for your products](/ai-visibility-check), see [how Close the Gap works](/close-the-gap), or read about [AI search for international brands selling in the US](/ai-search-international-brands).
 
-## How we ran this test
+## How I ran this test
 
 - **Questions:** 20 questions written the way US shoppers ask about Japanese skincare, from broad ("what are the best japanese skincare brands i can buy in the us") to specific ("which japanese sheet masks are actually good").
 - **AIs:** Google AI Mode (US English, signed in), Gemini (signed in, default model) and ChatGPT (logged out, default model). Each question was asked in a fresh conversation.

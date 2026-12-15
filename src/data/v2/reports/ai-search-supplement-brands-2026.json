@@ -1,0 +1,21 @@
+{
+  "findings": [
+    {
+      "big": "14 of 123",
+      "small": "supplement stores were named by ChatGPT, Gemini or Google AI Mode"
+    },
+    {
+      "big": "58%",
+      "small": "of supplement product pages mention testing or certification"
+    },
+    {
+      "big": "25%",
+      "small": "of supplement product pages carry a GTIN"
+    },
+    {
+      "big": "53%",
+      "small": "of supplement product pages explain how to use the product"
+    }
+  ],
+  "charts": []
+}

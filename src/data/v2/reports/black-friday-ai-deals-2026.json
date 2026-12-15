@@ -1,0 +1,17 @@
+{
+  "findings": [
+    {
+      "big": "25%",
+      "small": "of 202 brands named were named by both ChatGPT and Google AI Mode"
+    },
+    {
+      "big": "8 of 9",
+      "small": "deals checked matched the brand's own site in Google AI Mode"
+    },
+    {
+      "big": "55%",
+      "small": "of Google AI Mode product cards were sold by the brand's own store"
+    }
+  ],
+  "charts": []
+}

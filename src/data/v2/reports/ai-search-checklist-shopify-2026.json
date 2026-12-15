@@ -1,0 +1,69 @@
+{
+  "findings": [
+    {
+      "big": "99%",
+      "small": "of 617 stores do not fully block a major AI crawler"
+    },
+    {
+      "big": "23%",
+      "small": "of product pages with Product data had a GTIN"
+    },
+    {
+      "big": "11%",
+      "small": "had return or shipping terms in structured data"
+    },
+    {
+      "big": "38%",
+      "small": "of product pages say who the product is for"
+    }
+  ],
+  "charts": [
+    {
+      "section": "Product page content",
+      "title": "Share of product pages passing each content check",
+      "unit": "%",
+      "items": [
+        {
+          "label": "Mentions shipping",
+          "value": 93,
+          "text": "93%"
+        },
+        {
+          "label": "Has FAQ content",
+          "value": 83,
+          "text": "83%"
+        },
+        {
+          "label": "Says what it's made of",
+          "value": 75,
+          "text": "75%"
+        },
+        {
+          "label": "Mentions returns",
+          "value": 67,
+          "text": "67%"
+        },
+        {
+          "label": "Says who it's for",
+          "value": 38,
+          "text": "38%"
+        },
+        {
+          "label": "Explains how to use it",
+          "value": 31,
+          "text": "31%"
+        },
+        {
+          "label": "Mentions testing or certification",
+          "value": 30,
+          "text": "30%"
+        },
+        {
+          "label": "Compares options",
+          "value": 25,
+          "text": "25%"
+        }
+      ]
+    }
+  ]
+}

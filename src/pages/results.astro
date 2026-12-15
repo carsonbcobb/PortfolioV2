@@ -20,6 +20,18 @@ const jsonLd = [resultsSchema({ title: fm.title, description: fm.description })]
   ctaTitle={CLOSING}
   {jsonLd}
 >
+  <div slot="visual" class="vcard">
+    <p class="vcard__label">At a glance</p>
+    <ul class="vcard__stats">
+      {GLANCE.stats.slice(0, 4).map((s) => (
+        <li>
+          <strong>{s.value}</strong>
+          <span>{s.label}</span>
+        </li>
+      ))}
+    </ul>
+    <a class="vcard__link" href="#the-work">See the work →</a>
+  </div>
   <section class="section results-ai" aria-labelledby="ai-search-results">
     <div class="wrap stack">
       <div class="head">
@@ -84,23 +96,22 @@ const jsonLd = [resultsSchema({ title: fm.title, description: fm.description })]
               <h3 class="h3">{d.name}</h3>
               {d.id === 'seo-aeo-and-ai-search' && (
                 <div class="cases">
-                  <div class="grid grid--330">
+                  <div class="grid grid--300">
                     {AI_CASES.map((r) => (
-                      <article class="card result">
-                        <div class="result__top">
-                          <span class="tag tag--dim">{r.tag}</span>
-                          <div class="result__stat">{r.stat}</div>
-                          <div class="result__stat-label">{r.statLabel}</div>
-                        </div>
-                        <div class="result__body">
-                          <h4 class="result__title">{r.title}</h4>
-                          <div class="result__row">
-                            <strong>Before:</strong> {r.before}
+                      <article class="card casenote">
+                        <p class="casenote__tag">{r.tag.replace(' · ', ', ')}</p>
+                        <p class="casenote__stat">{r.stat}</p>
+                        <p class="casenote__statlabel">{r.statLabel}</p>
+                        <dl class="casenote__rows">
+                          <div>
+                            <dt>FOUND</dt>
+                            <dd>{r.before}</dd>
                           </div>
-                          <div class="result__row">
-                            <strong>After:</strong> {r.after}
+                          <div class="casenote__result">
+                            <dt>RESULT</dt>
+                            <dd>{r.after}</dd>
                           </div>
-                        </div>
+                        </dl>
                       </article>
                     ))}
                   </div>

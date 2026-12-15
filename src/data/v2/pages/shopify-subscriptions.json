@@ -1,0 +1,36 @@
+{
+  "heroSub": "More customers choosing subscribe and save, and more of them staying. I fix the gaps in Recharge, Skio or Shopify selling plans so the second order comes automatically.",
+  "heroStat": { "big": "7% → 32%", "small": "subscription opt in for a subscription brand, more than 4x the customers choosing subscribe and save" },
+  "fixIntro": "Each leak is small on its own. Together they can cut subscription revenue in half.",
+  "fixes": [
+    { "title": "No plan on the hero product", "text": "The item people buy most often has no way to subscribe." },
+    { "title": "Widget never renders", "text": "The plan is active, but a theme change dropped the widget, so customers cannot see the option." },
+    { "title": "Defaults work against you", "text": "One time purchase is preselected and the savings are not shown in dollars." },
+    { "title": "Trial packs lead nowhere", "text": "A customer loves the starter kit, and there is no offer to roll into a subscription." },
+    { "title": "One click cancel", "text": "No pause, skip or swap, so customers with too much product leave instead of slowing down." },
+    { "title": "Subscribers get generic emails", "text": "No upcoming order reminder, no add to next box, no failed payment recovery that sounds like a person." }
+  ],
+  "steps": [
+    { "title": "Design the offer", "text": "I set the discount your margins can carry and the frequencies that match how fast people use the product, based on your real order data." },
+    { "title": "Set up plans and the page", "text": "I attach plans to every product that should have one, make the widget render on mobile, and show the savings clearly." },
+    { "title": "Keep subscribers", "text": "I build cancel flows with real alternatives, and Klaviyo flows written for subscribers." }
+  ],
+  "stats": [
+    { "big": "7% → 32%", "small": "subscription opt in" },
+    { "big": "18%", "small": "average AOV lift" },
+    { "big": "22%", "small": "average drop in subscriber churn" },
+    { "big": "30%", "small": "average upsell take rate" }
+  ],
+  "caseNote": {
+    "tag": "Subscriptions",
+    "found": "A solid product and loyal customers, but only 7% of eligible orders chose subscribe and save. Subscription and upsell apps were working against each other.",
+    "fixed": "I checked which products had plans, how the widget rendered on mobile, the default option and how savings were shown, then fixed what was in the way.",
+    "result": "Opt in went from 7% to 32%, and AOV is up 18%."
+  },
+  "links": [
+    { "text": "Recharge vs Skio vs Loop", "href": "/recharge-vs-skio-vs-loop" },
+    { "text": "Subscription benchmarks", "href": "/reports/shopify-subscription-benchmarks-2026" },
+    { "text": "Which app AI recommends", "href": "/reports/shopify-subscription-apps-ai-recommends-2026" },
+    { "text": "Does AI quote the right price?", "href": "/reports/ai-subscription-prices-shopify-2026" }
+  ]
+}

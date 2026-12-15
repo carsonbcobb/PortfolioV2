@@ -1,0 +1,3 @@
+{"findings":[{"big":"79%","small":"of 105 brands have a FAQ page"},{"big":"95%","small":"of FAQ pages cover shipping and returns"},{"big":"35%","small":"of FAQ pages skip safety topics"},{"big":"23%","small":"of FAQ pages use FAQ structured data"}],
+"charts":[
+{"section":"What FAQ pages cover","title":"Share of FAQ pages covering each topic","unit":"%","items":[{"label":"Shipping","value":95,"text":"95%"},{"label":"Returns and refunds","value":95,"text":"95%"},{"label":"How to use, dosage, sizing","value":78,"text":"78%"},{"label":"Subscriptions","value":76,"text":"76%"},{"label":"Ingredients or materials","value":72,"text":"72%"},{"label":"Safety","value":65,"text":"65%"},{"label":"International orders","value":54,"text":"54%"}]}]}

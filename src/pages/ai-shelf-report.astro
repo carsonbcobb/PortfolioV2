@@ -12,7 +12,7 @@ const description =
   'See where you rank against competitors in ChatGPT, Gemini and Google AI Mode every week, and why the brands ahead get picked. From $750 a month.';
 const h1 = 'See where you rank in AI, and why the brands ahead get picked.';
 const intro =
-  "AI answers change week to week as competitors move and AI picks up new sources. The AI Shelf Report shows where you rank against your competitors in ChatGPT, Gemini and Google AI Mode, why the brands ahead of you get picked, and what AI gets wrong about your products. With + Fixes, you also get the exact changes that move you up, written for your own team.";
+  "Every week, where you rank against your competitors in ChatGPT, Gemini and Google AI Mode, and why the brands ahead of you get picked. With + Fixes, you also get the exact changes that move you up, written for your own team.";
 
 // "What's in every weekly report": the bold lead, then the rest of the paragraph.
 const contents = [
@@ -22,8 +22,15 @@ const contents = [
   ['Competitor watch.', "Who gained, who dropped, and why, including who's running ChatGPT ads under your shoppers' questions."],
   ['Sources AI relied on.', 'Every outside source cited in the answers that week, who it ranks and where you stand in it.'],
   ['Open issues.', "A running count of what's been fixed and what hasn't, so nothing gets lost."],
-  ['The site check and fix list.', "+ Fixes adds a full check of how readable your site is for AI: crawler access, content hidden in JavaScript, page structure, image alt text, product copy and every structured data field. Then every week, a fix list ranked by what each fix is worth, with the exact copy and ready to paste prompts so your developer, agency or an AI coding tool like ChatGPT, Claude or Cursor can apply it directly."],
 ];
+// + Fixes: the site check, as a checklist, and the weekly fix list.
+const siteCheck = {
+  title: 'The site check and fix list.',
+  lead: '+ Fixes adds a full check of how readable your site is for AI:',
+  items: ['Crawler access', 'Content hidden in JavaScript', 'Page structure', 'Image alt text', 'Product copy', 'Every structured data field'],
+  weekly:
+    'Then every week, a fix list ranked by what each fix is worth, with the exact copy and ready to paste prompts so your developer, agency or an AI coding tool like ChatGPT, Claude or Cursor can apply it directly.',
+};
 
 // The two samples, side by side (stacked on phones): the report, then the report with the fix list.
 const samples = [
@@ -87,6 +94,13 @@ const jsonLd = [aiShelfReportSchema({ title, description, faqs: faqs.map((f) => 
 ---
 
 <ContentPage {title} {description} {h1} {intro} trail={[{ name: 'Pricing', href: '/pricing' }, { name: REPORT.name }]} {faqs} {jsonLd} hideCta>
+  <div slot="visual" class="vcard">
+    <p class="vcard__label">Sample report</p>
+    <p class="vcard__title">See a real week of the AI Shelf Report.</p>
+    <p class="vcard__text">Where a brand ranks in ChatGPT, Gemini and Google AI Mode, what moved and why, and what AI gets wrong.</p>
+    <ul class="vcard__chips"><li>ChatGPT</li><li>Gemini</li><li>Google AI Mode</li></ul>
+    <a class="vcard__link" href={REPORT.sample} target="_blank" rel="noopener" data-track="sample_report">{REPORT.sampleCardLabel} →</a>
+  </div>
   <div slot="hero" class="stack">
     <div class="btn-row">
       <a href="/start?offer=ai-shelf-report-fixes" data-track="start_now" class="btn btn--accent">Start now</a>
@@ -111,6 +125,19 @@ const jsonLd = [aiShelfReportSchema({ title, description, faqs: faqs.map((f) => 
             </div>
           ))
         }
+      </div>
+      <div class="card sitecheck">
+        <div class="sitecheck__head">
+          <span class="tag tag--accent">With + Fixes</span>
+          <h3 class="h3">{siteCheck.title}</h3>
+          <p class="step__text">{siteCheck.lead}</p>
+        </div>
+        <div class="sitecheck__body">
+          <ul class="sitecheck__list">
+            {siteCheck.items.map((i) => <li>{i}</li>)}
+          </ul>
+          <p class="step__text">{siteCheck.weekly}</p>
+        </div>
       </div>
     </div>
   </section>
@@ -200,7 +227,7 @@ const jsonLd = [aiShelfReportSchema({ title, description, faqs: faqs.map((f) => 
         <p class="lede">{UPGRADE_CREDIT}</p>
       </div>
       <div class="btn-row">
-        <a href="/pricing" data-track="see_plans" class="btn btn--accent">See the plans</a>
+        <a href="/pricing" data-track="see_plans" class="btn btn--accent">See plans</a>
       </div>
     </div>
   </section>
@@ -217,6 +244,48 @@ const jsonLd = [aiShelfReportSchema({ title, description, faqs: faqs.map((f) => 
 </ContentPage>
 
 <style>
+  .sitecheck {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 40px;
+    background: var(--sand);
+  }
+  .sitecheck__head {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .sitecheck__body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .sitecheck__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .sitecheck__list li {
+    display: flex;
+    gap: 10px;
+  }
+  .sitecheck__list li::before {
+    content: '✓';
+    color: var(--accent-text);
+    font-weight: 700;
+  }
+  @media (max-width: 720px) {
+    .sitecheck,
+    .sitecheck__list {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
   .samples {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));

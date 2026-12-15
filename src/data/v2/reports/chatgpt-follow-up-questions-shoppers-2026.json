@@ -1,0 +1,21 @@
+{
+  "findings": [
+    {
+      "big": "38%",
+      "small": "of ChatGPT answers asked a follow up or offered to narrow"
+    },
+    {
+      "big": "18 of 48",
+      "small": "ChatGPT answers asked or offered to narrow the pick"
+    },
+    {
+      "big": "6 of 48",
+      "small": "Google AI Mode answers asked a follow up"
+    },
+    {
+      "big": "13%",
+      "small": "share of Google AI Mode answers with a follow up"
+    }
+  ],
+  "charts": []
+}

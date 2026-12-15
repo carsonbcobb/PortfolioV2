@@ -85,8 +85,8 @@ const BANNED = [
 // as he asked on November 14, 2026. Everywhere else it stays banned.
 const ALLOWED = new Map([
   [/\bGEM\b/i.source, ['about.html']],
-  // $3,000 appears only as market rates other providers charge, in the same report and in the international agency report.
-  [/\$3,000\b/.source, ['reports/who-ai-recommends-ai-search-agencies-shopify-2026.html', 'reports/which-agency-ai-recommends-international-brands-us-2026.html']],
+  // $3,000 appears only as market rates: other providers in two reports, and what an agency retainer costs in the home FAQ.
+  [/\$3,000\b/.source, ['reports/who-ai-recommends-ai-search-agencies-shopify-2026.html', 'reports/which-agency-ai-recommends-international-brands-us-2026.html', 'index.html']],
 ]);
 const TEXT_EXT = new Set(['.html', '.xml', '.txt', '.json', '.js', '.css', '.svg', '.webmanifest']);
 

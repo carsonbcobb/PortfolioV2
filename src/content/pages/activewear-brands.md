@@ -42,7 +42,7 @@ Activewear shoppers tell AI what went wrong with the last pair: "What are the be
 
 The AI answers with a few brands and a reason for each. If your product isn't one of them, that shopper never sees your site. If it is, they arrive expecting leggings that hold up in a squat, and your product page has to confirm it fast.
 
-I'm Carson Cobb, an independent [AI search](/ai-search) and CRO specialist for Shopify brands, working with brands in every product area. I look at how AI answers the questions your buyers ask, category by category, then make the store turn those visitors into orders. My [activewear brands report](/reports/ai-search-activewear-brands-2026) shows which brands AI names today. You can see where you stand today with the [gap report](/ai-visibility-check).
+I'm Carson Cobb. I run Shopify stores for growing brands and do the work myself, on [AI search](/ai-search) and CRO, in every product area. I look at how AI answers the questions your buyers ask, category by category, then make the store turn those visitors into orders. My [activewear brands report](/reports/ai-search-activewear-brands-2026) shows which brands AI names today. You can see where you stand today with the [gap report](/ai-visibility-check).
 
 ## What activewear shoppers ask AI
 

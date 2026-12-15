@@ -1,0 +1,21 @@
+{
+  "findings": [
+    {
+      "big": "17%",
+      "small": "of US AI users have completed a purchase with AI"
+    },
+    {
+      "big": "3.3 times",
+      "small": "year over year growth in Shopify orders from AI searches"
+    },
+    {
+      "big": "74%",
+      "small": "of US AI users trust AI chat and search tools"
+    },
+    {
+      "big": "23%",
+      "small": "of 617 Shopify brand stores put a GTIN in product data"
+    }
+  ],
+  "charts": []
+}

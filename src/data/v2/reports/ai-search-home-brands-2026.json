@@ -1,0 +1,21 @@
+{
+  "findings": [
+    {
+      "big": "12 of 76",
+      "small": "home stores were named by ChatGPT, Gemini or Google AI Mode"
+    },
+    {
+      "big": "16%",
+      "small": "of home stores named, against 11% across all areas"
+    },
+    {
+      "big": "51%",
+      "small": "of home product pages say who the product is for"
+    },
+    {
+      "big": "36%",
+      "small": "of home product pages show video"
+    }
+  ],
+  "charts": []
+}

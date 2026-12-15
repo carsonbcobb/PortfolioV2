@@ -1,0 +1,21 @@
+{
+  "findings": [
+    {
+      "big": "19 of 154",
+      "small": "food and drink stores were named by ChatGPT, Gemini or Google AI Mode"
+    },
+    {
+      "big": "96",
+      "small": "different brands named across eight questions, the most of any area"
+    },
+    {
+      "big": "25%",
+      "small": "of food and drink homepages have no structured data"
+    },
+    {
+      "big": "15%",
+      "small": "put a GTIN in product structured data"
+    }
+  ],
+  "charts": []
+}

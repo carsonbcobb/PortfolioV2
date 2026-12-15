@@ -1,0 +1,96 @@
+{
+  "findings": [
+    {
+      "big": "58%",
+      "small": "of answers named Lululemon"
+    },
+    {
+      "big": "83%",
+      "small": "of answers named at least one of eight big brands"
+    },
+    {
+      "big": "62%",
+      "small": "of the 124 brands appeared in only one AI"
+    },
+    {
+      "big": "19 of 20",
+      "small": "ChatGPT answers had an ad under them"
+    }
+  ],
+  "charts": [
+    {
+      "section": "Which activewear brands does AI recommend most?",
+      "title": "Answers naming each brand (of 60)",
+      "unit": "",
+      "items": [
+        {
+          "label": "Lululemon",
+          "value": 35,
+          "text": "35"
+        },
+        {
+          "label": "Nike",
+          "value": 24,
+          "text": "24"
+        },
+        {
+          "label": "Alo",
+          "value": 19,
+          "text": "19"
+        },
+        {
+          "label": "Vuori",
+          "value": 18,
+          "text": "18"
+        },
+        {
+          "label": "Athleta",
+          "value": 17,
+          "text": "17"
+        },
+        {
+          "label": "Gymshark",
+          "value": 14,
+          "text": "14"
+        },
+        {
+          "label": "CRZ Yoga",
+          "value": 12,
+          "text": "12"
+        },
+        {
+          "label": "Under Armour",
+          "value": 12,
+          "text": "12"
+        },
+        {
+          "label": "Quince",
+          "value": 10,
+          "text": "10"
+        }
+      ]
+    },
+    {
+      "section": "Where does AI send shoppers to buy?",
+      "title": "Product cards linking to the brand's own store",
+      "unit": "%",
+      "items": [
+        {
+          "label": "ChatGPT",
+          "value": 66,
+          "text": "66%"
+        },
+        {
+          "label": "Gemini",
+          "value": 54,
+          "text": "54%"
+        },
+        {
+          "label": "Google AI Mode",
+          "value": 65,
+          "text": "65%"
+        }
+      ]
+    }
+  ]
+}

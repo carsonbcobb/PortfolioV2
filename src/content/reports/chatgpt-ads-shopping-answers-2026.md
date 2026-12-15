@@ -1,6 +1,6 @@
 ---
 title: "ChatGPT Ads: 90% of Shopping Answers Showed One (2026 Data)"
-description: "We logged 71 ChatGPT answers to real shopping and Shopify questions. 65 carried an ad. In 95% of them the advertiser was not named in the answer, and questions naming a brand got another brand's ad 3 times out of 3."
+description: "I logged 71 ChatGPT answers to real shopping and Shopify questions. 65 carried an ad. In 95% of them the advertiser was not named in the answer, and questions naming a brand got another brand's ad 3 times out of 3."
 slug: "/reports/chatgpt-ads-shopping-answers-2026"
 h1: "ChatGPT Ads in Shopping Answers: What 71 Answers Show (December 2026)"
 datePublished: 2026-12-01
@@ -16,13 +16,13 @@ dataset:
   us: true
 faq:
   - question: "Does ChatGPT show ads in shopping answers?"
-    answer: "Yes. In our December 2026 sample, 65 of 71 logged out ChatGPT answers to shopping and Shopify questions showed an ad."
+    answer: "Yes. In my December 2026 sample, 65 of 71 logged out ChatGPT answers to shopping and Shopify questions showed an ad."
   - question: "Do ChatGPT ads affect which brands ChatGPT recommends?"
-    answer: "In our sample the ad and the answer looked separate. In 95% of answers with an ad, the advertiser was not named in the answer itself."
+    answer: "In my sample the ad and the answer looked separate. In 95% of answers with an ad, the advertiser was not named in the answer itself."
   - question: "Can competitors advertise on my brand name in ChatGPT?"
-    answer: "We saw it happen on all 3 activewear questions that named a brand. Questions about Lululemon and Alo showed ads for Quince, On and Rhoback."
+    answer: "I saw it happen on all 3 activewear questions that named a brand. Questions about Lululemon and Alo showed ads for Quince, On and Rhoback."
   - question: "Who advertises on ChatGPT?"
-    answer: "In our sample: retailers (Ulta Beauty, Lovely Skin), activewear brands (Fabletics, On, Quince, Rhoback), beauty brands (Beauty of Joseon, Medik8, SkinMedica, Lancôme), software companies (Semrush, Salsify, Conductor, seoClarity) and a few agencies."
+    answer: "In my sample: retailers (Ulta Beauty, Lovely Skin), activewear brands (Fabletics, On, Quince, Rhoback), beauty brands (Beauty of Joseon, Medik8, SkinMedica, Lancôme), software companies (Semrush, Salsify, Conductor, seoClarity) and a few agencies."
   - question: "Should my brand buy ChatGPT ads?"
     answer: "Look at what the organic answer says about you first. If ChatGPT already recommends you, an ad protects the space next to you. If it does not, an ad buys attention but leaves the answer itself recommending someone else."
 ---
@@ -61,7 +61,7 @@ The tie in line matters. It makes the ad read like part of the answer.
 
 ## Who is buying ChatGPT ads?
 
-| Advertiser | Ads in our sample | Topics |
+| Advertiser | Ads in my sample | Topics |
 |---|---|---|
 | Ulta Beauty | 8 | Japanese skincare, Australian skincare |
 | Fabletics | 5 | Activewear |
@@ -106,14 +106,14 @@ Mostly, not always. Swarovski Optik (binoculars) advertised under "best hiking p
 
 ## What this means for brands
 
-1. **Check the answer before you buy the ad.** 95% of the ads in our sample ran next to answers that did not name the advertiser. Paying for the slot does not put you in the answer.
+1. **Check the answer before you buy the ad.** 95% of the ads in my sample ran next to answers that did not name the advertiser. Paying for the slot does not put you in the answer.
 2. **Your brand name questions are exposed.** "Is [your brand] worth it" and "[your brand] alternatives" are prime ad inventory for competitors. The organic answer needs to describe you correctly and completely.
 3. **Category leaders are not safe.** Japanese skincare brands were recommended in every answer, but not one bought the ad under those answers. A Korean brand did.
 4. **Organic visibility and ads are separate jobs.** Getting named in the answer comes from your product data, your pages and the sources ChatGPT trusts. Ads sit next to that, they do not replace it.
 
 If a competitor's ad sits under the answers about your category, the lasting fix is the answer itself. Here is how I help brands [get named in the answer, not just next to it](/close-the-gap), and you can [check which brands ChatGPT names for your products](/ai-visibility-check).
 
-## How we ran this test
+## How I ran this test
 
 - **Answers:** 71 ChatGPT answers collected while running five AI recommendation tests: [Japanese skincare](/reports/japanese-skincare-ai-recommendations-us-2026) (20), [Australian skincare](/reports/australian-skincare-ai-recommendations-us-2026) (8), [activewear](/reports/ai-search-activewear-brands-2026) (20), [Shopify subscription apps](/reports/shopify-subscription-apps-ai-recommends-2026) (15) and [agencies for international brands](/reports/which-agency-ai-recommends-international-brands-us-2026) (8).
 - **Setup:** ChatGPT logged out, default model, US English settings, a fresh conversation for every question.

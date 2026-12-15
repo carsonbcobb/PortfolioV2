@@ -1,0 +1,36 @@
+{
+  "heroSub": "A move to Shopify or a theme rebuild where rankings, reviews and subscribers come through intact. I plan the boring details before launch day so nobody notices the switch.",
+  "heroStat": { "big": "7.9s → 2.1s", "small": "mobile load time after a rebuild that lifted conversion 24% and paid for itself in 6 weeks" },
+  "fixIntro": "Most migration losses come from the same few gaps.",
+  "fixes": [
+    { "title": "Missing redirects", "text": "A redirect map for every old URL that matters, and a check that old URLs no longer load a page." },
+    { "title": "Dropped content", "text": "I keep the content that ranks, carry over titles and descriptions, and fix internal links." },
+    { "title": "Lost reviews", "text": "Reviews exported, matched to the right product and variant, and confirmed before launch." },
+    { "title": "Broken subscriptions", "text": "Every contract mapped and moved around your billing calendar, then tested before go live." },
+    { "title": "A messy catalog", "text": "Products, variants and collections planned in Shopify, leaving behind apps you don't need." },
+    { "title": "A launch with surprises", "text": "Test orders on the live store, tracking checked, and close watching for the first week." }
+  ],
+  "steps": [
+    { "title": "Audit and map", "text": "I audit what you have, what's worth keeping and where each product, page and URL goes on the new store." },
+    { "title": "Build on a copy", "text": "I build the new setup on a copy, move content over, and test every template on real phones." },
+    { "title": "Launch and watch", "text": "I launch on a quiet day, run test orders, then watch orders, errors and the first billing cycle." }
+  ],
+  "stats": [
+    { "big": "2.1x", "small": "average conversion lift on rebuilt pages" },
+    { "big": "3 to 6 weeks", "small": "average time for a complete rebuild" },
+    { "big": "31 → 85", "small": "mobile performance score for a women's intimates brand" },
+    { "big": "50+", "small": "Shopify stores built, rebuilt or run" }
+  ],
+  "caseNote": {
+    "tag": "Site rebuild",
+    "found": "A slow store: mobile load time was 7.9 seconds.",
+    "fixed": "A full rebuild that took mobile load time down to 2.1 seconds.",
+    "result": "Conversion up 24%, and the rebuild paid for itself in 6 weeks."
+  },
+  "links": [
+    { "text": "Conversion optimization", "href": "/shopify-conversion-optimization" },
+    { "text": "Recharge vs Skio vs Loop", "href": "/recharge-vs-skio-vs-loop" },
+    { "text": "Shopify subscriptions", "href": "/shopify-subscriptions" },
+    { "text": "Full Store Audit", "href": "/full-store-audit" }
+  ]
+}

@@ -14,7 +14,7 @@ export interface OgImage {
 }
 export const OG_DEFAULT: OgImage = {
   path: '/og/og-home-cro.png',
-  alt: 'I turn Shopify stores into conversion machines AI recommends. Carson Cobb, Shopify CRO and AI search.',
+  alt: 'More orders from the traffic you already have. Carson Cobb, Shopify CRO and AI search.',
   width: 1200,
   height: 627,
 };
@@ -170,19 +170,32 @@ export const CHECK_PATH = '/ai-visibility-check';
 // Header nav on every page: real pages only, no same page anchors.
 // Close the Gap is the main offer, so it leads the nav.
 // The desktop nav. The menu (below the nav breakpoint) adds NAV_MORE after these; the footer links all of them too.
-export const NAV_LINKS = [
+// Services and Pricing open a small menu. Close the Gap, the AI Shelf Report and the Full Store Audit sit under Pricing.
+export const NAV_SERVICES = [
+  { href: '/shopify-conversion-optimization', label: 'Conversion optimization' },
+  { href: '/ai-search', label: 'AI search' },
+  { href: '/shopify-subscriptions', label: 'Subscriptions' },
+  { href: '/klaviyo-email-for-shopify', label: 'Klaviyo email' },
+  { href: '/shopify-structured-data', label: 'Structured data' },
+  { href: '/shopify-migration', label: 'Migrations' },
+];
+export const NAV_PRICING = [
+  { href: '/pricing', label: 'All plans and pricing' },
   { href: '/close-the-gap', label: 'Close the Gap' },
   { href: '/ai-shelf-report', label: 'AI Shelf Report' },
+  { href: '/full-store-audit', label: 'Full Store Audit' },
+];
+export type NavItem = { href: string; label: string; items?: { href: string; label: string }[] };
+export const NAV: NavItem[] = [
+  { href: '/shopify-conversion-optimization', label: 'Services', items: NAV_SERVICES },
   { href: '/results', label: 'Results' },
-  { href: '/reports', label: 'Reports' },
-  { href: '/pricing', label: 'Pricing' },
+  { href: '/reports', label: 'Research' },
+  { href: '/pricing', label: 'Pricing', items: NAV_PRICING },
+  { href: '/about', label: 'About' },
 ];
-export const NAV_MORE = [
-  { href: '/shopify-conversion-optimization', label: 'CRO' },
-  { href: '/ai-search', label: 'AI Search' },
-  { href: '/guides', label: 'Guides' },
-];
-export const MENU_LINKS = [...NAV_LINKS, ...NAV_MORE];
+// The flat list, for the older layout (/agencies uses the new one too now, the 404 the old one).
+export const NAV_LINKS = NAV.map(({ href, label }) => ({ href, label }));
+export const MENU_LINKS = [...NAV_SERVICES, ...NAV.filter((n) => !n.items), ...NAV_PRICING];
 
 // Homepage
 
@@ -190,7 +203,6 @@ export const HOME_STATS = [FACTS.stats.lift, FACTS.stats.stores, FACTS.stats.aiP
 
 // Examples of product areas, never a specialty: Carson works with Shopify brands in every category.
 export const VERTICALS = ['Supplements', 'Skincare', 'Food', 'Apparel', 'Pet', 'Home', 'Travel', 'and every other product category'];
-export const VERTICALS_NOTE = 'If people compare your product before they buy it, AI is already recommending someone in your market.';
 
 // One proof line under the hero buttons.
 // The five most read reports, linked from the homepage, /ai-search and /pricing (TopReports.astro).
@@ -366,7 +378,7 @@ export const HOME_RESULTS = [
 
 export const ABOUT = {
   heading: 'Why me.',
-  text: `I'm Carson Cobb, an independent Shopify CRO and AI search specialist, with ${FACTS.experience}. My job is the number that matters to you: more of your visitors buying, and more of the right shoppers arriving. I've run A/B tests for DTC brands for seven years, and I come from the technical side, so I don't hand you a list and leave. I edit the theme, rebuild the page, fix the product data and write the structured data myself. I work with Shopify brands in every product category, from seed stage startups to billion dollar companies: ${FACTS.categories}.`,
+  text: `I'm Carson Cobb. I run Shopify stores for growing brands and do the work myself, with ${FACTS.experience}. My job is the number that matters to you: more of your visitors buying, and more of the right shoppers arriving. I've run A/B tests for DTC brands for seven years, and I come from the technical side, so I don't hand you a list and leave. I edit the theme, rebuild the page, fix the product data and write the structured data myself. I work with Shopify brands in every product category, from seed stage startups to billion dollar companies: ${FACTS.categories}.`,
   where: `${FACTS.location.serves} In English.`,
 };
 
@@ -381,6 +393,8 @@ const { fixTheLeaks: LEAKS, boostSales: BOOST, maximizeSales: MAX, extraHour: EX
 // How the included hours work: in the plan fine print and the FAQs, word for word.
 export const HOURS_ANSWER = `Each plan includes a set number of hours of my work a month: ${LEAKS.hours} on Fix the Leaks, ${BOOST.hours} on Boost Sales and ${MAX.hours} on Maximize Sales. You get a short recap each month with what shipped and the hours used. If you need more in a month, extra work is ${usd(EXTRA_HOUR)} an hour, or you can move up a plan. Unused hours roll over one month: hours left from a month's plan carry into the next month only, and expire if they aren't used then.`;
 export const HOURS_FAQ = { q: 'How do the included hours work?', a: HOURS_ANSWER };
+// The one line under the plan cards.
+export const PLANS_LINE = `Each plan includes everything in the plans before it. Extra hours are ${usd(EXTRA_HOUR)}, and unused hours roll over one month.`;
 
 // The main offer: Close the Gap, ongoing monthly work in three plans, month to month. Shown on /close-the-gap,
 // /pricing, the homepage, the service pages and the industry pages, and in the structured data from the same lines.
@@ -505,7 +519,8 @@ export const PROGRAM_SIZES: Plan[] = [
     more: 'Want the weekly AI Shelf Report with competitor tracking too? That starts on Boost Sales.',
     monthly: LEAKS.price,
     hours: LEAKS.hours,
-    featured: false,
+    featured: true,
+    label: 'Where most brands start',
   },
   {
     key: 'boost-sales',
@@ -525,8 +540,7 @@ export const PROGRAM_SIZES: Plan[] = [
     ],
     monthly: BOOST.price,
     hours: BOOST.hours,
-    featured: true,
-    label: 'Recommended',
+    featured: false,
   },
   {
     key: 'maximize-sales',
@@ -1013,7 +1027,7 @@ export const STEPS = [
 export const CTA_LABEL = 'Get your gap report';
 export const HEADER_CTA_LABEL = 'Get your gap report';
 // The primary button in the nav and every repeated call to action. The gap report is the second one.
-export const NAV_CTA = { label: 'See the plans', href: '/pricing' };
+export const NAV_CTA = { label: 'See plans', href: '/pricing' };
 // Under every Start now button.
 export const GAP_FIRST_LABEL = 'Get your gap report first';
 // The second call to action, next to See the plans.
@@ -1128,6 +1142,22 @@ export const PRICING_FAQS = [
   },
   CALL_FAQ,
 ];
+
+// /pricing: the same questions, with every answer over 60 words cut to two short sentences.
+const PRICING_SHORT: Record<string, string> = {
+  "What's the difference between the plans?":
+    'Fix the Leaks fixes your biggest conversion leaks and the product data AI reads, every month. Boost Sales adds A/B tests, content for your core shopper questions and the weekly AI Shelf Report, and Maximize Sales covers the whole store, including development, subscriptions, email flows and landing pages.',
+  'How do the included hours work?': `Each plan includes a set number of hours of my work a month (${LEAKS.hours} on Fix the Leaks, ${BOOST.hours} on Boost Sales and ${MAX.hours} on Maximize Sales), with a monthly recap of what shipped and the hours used. Extra work is ${usd(EXTRA_HOUR)} an hour, or you can move up a plan, and unused hours roll over one month.`,
+  'Do you implement the changes or just give recommendations?':
+    'On Close the Gap I make every change on your store myself once you sign off, from product pages and the cart to the product data AI reads. On the AI Shelf Report + Fixes your own team applies a weekly fix list, and the Full Store Audit is a ranked list of fixes walked through on video.',
+  "What's the difference between Fix the Leaks and the AI Shelf Report + Fixes?":
+    "With Fix the Leaks I make the changes on your store myself every month, but it doesn't include the weekly report or competitor tracking. The AI Shelf Report + Fixes is a weekly report on where you rank in ChatGPT, Gemini and Google AI Mode with the exact fixes for your team to make, and Boost Sales includes both.",
+  'How do you measure sales from AI when most of it shows up as direct?':
+    'Tracked AI sales are a floor, because many shoppers who get an AI recommendation come back later or type your site in directly. So the monthly revenue report on Maximize Sales combines AI referral data, your post purchase survey and direct traffic signals.',
+  'What does the month 1 guarantee cover?':
+    "If I don't deliver month 1 (your first fixes and recap on Close the Gap, plus the weekly AI Shelf Report on Boost Sales and up, or every weekly report on the AI Shelf Report), you don't pay for month 2. It covers deliverables, not what AI says, because no one controls AI answers.",
+};
+export const PRICING_FAQS_SHORT = PRICING_FAQS.map((f) => (PRICING_SHORT[f.q] ? { ...f, a: PRICING_SHORT[f.q] } : f));
 
 export const CHECK_FAQS = [
   {

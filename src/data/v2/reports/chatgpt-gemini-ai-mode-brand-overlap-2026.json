@@ -1,0 +1,103 @@
+{
+  "findings": [
+    {
+      "big": "23%",
+      "small": "of brands named came from all three AIs"
+    },
+    {
+      "big": "15 of 45",
+      "small": "questions had the same top brand in all three AIs"
+    },
+    {
+      "big": "53%",
+      "small": "of brands were named by just one AI"
+    },
+    {
+      "big": "41%",
+      "small": "of growing Shopify brands named were named by all three AIs"
+    }
+  ],
+  "charts": [
+    {
+      "section": "How much the three AIs overlap",
+      "title": "Share of brands by how many AIs named them",
+      "unit": "%",
+      "items": [
+        {
+          "label": "Only one AI",
+          "value": 53,
+          "text": "53%"
+        },
+        {
+          "label": "Two AIs",
+          "value": 24,
+          "text": "24%"
+        },
+        {
+          "label": "All three AIs",
+          "value": 23,
+          "text": "23%"
+        }
+      ]
+    },
+    {
+      "section": "Pair by pair",
+      "title": "Average share of brands both AIs in a pair named",
+      "unit": "%",
+      "items": [
+        {
+          "label": "ChatGPT and Gemini",
+          "value": 45,
+          "text": "45%"
+        },
+        {
+          "label": "Gemini and AI Mode",
+          "value": 39,
+          "text": "39%"
+        },
+        {
+          "label": "ChatGPT and AI Mode",
+          "value": 39,
+          "text": "39%"
+        }
+      ]
+    },
+    {
+      "section": "Which product types agree the most",
+      "title": "Share of brands named by all three AIs",
+      "unit": "%",
+      "items": [
+        {
+          "label": "Supplements",
+          "value": 33,
+          "text": "33%"
+        },
+        {
+          "label": "Home",
+          "value": 30,
+          "text": "30%"
+        },
+        {
+          "label": "Beauty and skincare",
+          "value": 25,
+          "text": "25%"
+        },
+        {
+          "label": "Apparel",
+          "value": 23,
+          "text": "23%"
+        },
+        {
+          "label": "Pet",
+          "value": 17,
+          "text": "17%"
+        },
+        {
+          "label": "Food and beverage",
+          "value": 16,
+          "text": "16%"
+        }
+      ]
+    }
+  ]
+}

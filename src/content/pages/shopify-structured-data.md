@@ -3,7 +3,7 @@ title: "Shopify Structured Data for ChatGPT, Gemini and Google | Carson Cobb"
 description: "I fix the structured data on Shopify stores so ChatGPT, Gemini and Google understand your products, prices and reviews correctly. Hand coded JSON-LD, built into your theme."
 slug: "/shopify-structured-data"
 h1: "Shopify structured data that AI actually understands"
-answer: "Carson Cobb, an independent Shopify CRO and AI search specialist, fixes Shopify structured data so ChatGPT, Gemini and Google AI Mode read your products, prices and reviews correctly. He merges duplicate Product schema from your theme and apps into one clean block, adds prices, availability and identifiers to every variant, and writes the JSON-LD by hand into your theme, connected to metafields your team can edit."
+answer: "I fix Shopify structured data so ChatGPT, Gemini and Google AI Mode read your products, prices and reviews correctly. I merge duplicate Product schema from your theme and apps into one clean block, add prices, availability and identifiers to every variant, and write the JSON-LD by hand into your theme, connected to metafields your team can edit."
 dateModified: 2026-11-27
 faq:
   - question: "Do you use a schema app?"
@@ -26,7 +26,7 @@ faq:
 
 ChatGPT, Gemini and Google AI Mode decide what to recommend from what they can read about your products. On most Shopify stores that data is incomplete, duplicated or contradicts itself. A review app adds a second Product block. Variants are missing prices or identifiers. The facts a shopper asks about, like materials, sizing, ingredients or who it's for, aren't in the data at all. I fix that directly in your theme, so every product tells AI the same clear story.
 
-I'm Carson Cobb, an independent Shopify [CRO](/shopify-conversion-optimization) and [AI search](/ai-search) specialist. I do the work myself, for Shopify brands in every product category.
+I'm Carson Cobb. I run Shopify stores for growing brands and do the work myself, on [CRO](/shopify-conversion-optimization) and [AI search](/ai-search), in every product category.
 
 ## What I fix
 
@@ -64,4 +64,4 @@ Ratings need the same care. In my [star ratings research](/reports/star-ratings-
 
 Your gap report shows how often ChatGPT recommends you against your top competitor, what it says about your brand, and what your top product pages tell AI. It takes about a minute, no login.
 
-[See the plans](/pricing). [Get your gap report](/ai-visibility-check).
+[See plans](/pricing). [Get your gap report](/ai-visibility-check).

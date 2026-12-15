@@ -1,0 +1,4 @@
+{"findings":[{"big":"604 KB","small":"of HTML sent by the median homepage before any images"},{"big":"21%","small":"of homepages send over 1 MB of HTML"},{"big":"28 script tags","small":"in the median homepage source"},{"big":"6 outside hosts","small":"load scripts on the median homepage"}],
+"charts":[
+{"section":"HTML size","title":"Share of homepages by HTML size","unit":"%","items":[{"label":"Under 250 KB","value":11,"text":"11%"},{"label":"250 to 499 KB","value":30,"text":"30%"},{"label":"500 to 999 KB","value":39,"text":"39%"},{"label":"1 MB or more","value":21,"text":"21%"}]},
+{"section":"By product area","title":"Median homepage HTML size, by area","unit":"","items":[{"label":"Apparel","value":762,"text":"762 KB"},{"label":"Home","value":701,"text":"701 KB"},{"label":"Beauty","value":647,"text":"647 KB"},{"label":"Pet","value":574,"text":"574 KB"},{"label":"Supplements","value":567,"text":"567 KB"},{"label":"Food and drink","value":454,"text":"454 KB"}]}]}

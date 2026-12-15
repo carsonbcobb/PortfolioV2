@@ -1,0 +1,111 @@
+{
+  "findings": [
+    {
+      "big": "65 of 71",
+      "small": "ChatGPT shopping answers carried an ad"
+    },
+    {
+      "big": "95%",
+      "small": "of ads ran where the advertiser was not named in the answer"
+    },
+    {
+      "big": "3 times out of 3",
+      "small": "brand name questions got another brand's ad"
+    },
+    {
+      "big": "32",
+      "small": "different advertisers across the 65 ads"
+    }
+  ],
+  "charts": [
+    {
+      "section": "How often does ChatGPT show ads in shopping answers?",
+      "title": "Share of answers with an ad, by topic",
+      "unit": "%",
+      "items": [
+        {
+          "label": "Japanese skincare",
+          "value": 85,
+          "text": "85%"
+        },
+        {
+          "label": "Australian skincare",
+          "value": 100,
+          "text": "100%"
+        },
+        {
+          "label": "Activewear",
+          "value": 95,
+          "text": "95%"
+        },
+        {
+          "label": "Shopify subscription apps",
+          "value": 87,
+          "text": "87%"
+        },
+        {
+          "label": "Agencies for international brands",
+          "value": 100,
+          "text": "100%"
+        }
+      ]
+    },
+    {
+      "section": "Who is buying ChatGPT ads?",
+      "title": "Ads in the sample, by advertiser",
+      "unit": "",
+      "items": [
+        {
+          "label": "Ulta Beauty",
+          "value": 8,
+          "text": "8"
+        },
+        {
+          "label": "Fabletics",
+          "value": 5,
+          "text": "5"
+        },
+        {
+          "label": "On",
+          "value": 5,
+          "text": "5"
+        },
+        {
+          "label": "Semrush",
+          "value": 5,
+          "text": "5"
+        },
+        {
+          "label": "Beauty of Joseon",
+          "value": 4,
+          "text": "4"
+        },
+        {
+          "label": "Quince",
+          "value": 4,
+          "text": "4"
+        },
+        {
+          "label": "Medik8",
+          "value": 3,
+          "text": "3"
+        },
+        {
+          "label": "SkinMedica",
+          "value": 2,
+          "text": "2"
+        },
+        {
+          "label": "Panasonic Beauty",
+          "value": 2,
+          "text": "2"
+        },
+        {
+          "label": "Lovely Skin",
+          "value": 2,
+          "text": "2"
+        }
+      ]
+    }
+  ]
+}

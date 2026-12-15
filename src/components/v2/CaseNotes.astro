@@ -1,0 +1,29 @@
+---
+// Case note cards: what I found, what I fixed and the result, in coral.
+import type { CaseNote } from '../../data/v2copy';
+const { notes } = Astro.props as { notes: CaseNote[] };
+---
+
+<div class="grid grid--300">
+  {
+    notes.map((n) => (
+      <article class="card casenote">
+        {n.tag && <p class="casenote__tag">{n.tag}</p>}
+        <dl class="casenote__rows">
+          <div>
+            <dt>FOUND</dt>
+            <dd>{n.found}</dd>
+          </div>
+          <div>
+            <dt>FIXED</dt>
+            <dd>{n.fixed}</dd>
+          </div>
+          <div class="casenote__result">
+            <dt>RESULT</dt>
+            <dd>{n.result}</dd>
+          </div>
+        </dl>
+      </article>
+    ))
+  }
+</div>

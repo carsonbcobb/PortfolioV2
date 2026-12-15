@@ -1,25 +1,42 @@
 ---
-// Dark top nav on every page. Wide screens: the brand, five page links and the See the plans button on one row.
-// Below 960px (they need about 890px, so this keeps room to spare): the brand and a menu button, which opens a full
-// width dark panel from the top with every link (NAV_LINKS, then NAV_MORE) and the button.
-import { NAV_LINKS, MENU_LINKS, NAV_CTA } from '../data/site';
+// Dark top nav on every page. Wide screens: the wordmark, Services and Pricing (each opens a small menu), Results,
+// Research and About, and the See plans button. Below 960px: the wordmark and a menu button, which opens a full width
+// dark panel with every link, grouped, and the button.
+import { NAV, NAV_CTA } from '../data/site';
 
 const { hideCta = false } = Astro.props as { hideCta?: boolean };
 const here = Astro.url.pathname.replace(/(\.html|\/)$/, '') || '/';
+const inGroup = (items?: { href: string }[]) => !!items?.some((i) => i.href === here);
 ---
 
 <header class="dark">
   <nav class="wrap nav" aria-label="Main">
-    <a href="/" class="nav__brand">Carson Cobb</a>
-    <div class="nav__links">
+    <a href="/" class="nav__brand"><span class="nav__dot" aria-hidden="true"></span>Carson Cobb</a>
+    <ul class="nav__links">
       {
-        NAV_LINKS.map((l) => (
-          <a href={l.href} aria-current={here === l.href ? 'page' : undefined}>
-            {l.label}
-          </a>
-        ))
+        NAV.map((l, n) =>
+          l.items ? (
+            <li class="nav__group">
+              <button type="button" class="nav__menu-btn" aria-expanded="false" aria-controls={`nav-sub-${n}`} data-current={inGroup(l.items) ? 'true' : undefined}>
+                {l.label}
+                <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+              </button>
+              <ul class="nav__sub" id={`nav-sub-${n}`}>
+                {l.items.map((i) => (
+                  <li>
+                    <a href={i.href} aria-current={here === i.href ? 'page' : undefined}>{i.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ) : (
+            <li>
+              <a href={l.href} aria-current={here === l.href ? 'page' : undefined}>{l.label}</a>
+            </li>
+          ),
+        )
       }
-    </div>
+    </ul>
     {!hideCta && <a href={NAV_CTA.href} data-track="nav_see_plans" class="btn btn--accent nav__cta">{NAV_CTA.label}</a>}
     <button type="button" class="nav__toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
       <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
@@ -30,7 +47,7 @@ const here = Astro.url.pathname.replace(/(\.html|\/)$/, '') || '/';
     <div class="navmenu__backdrop" data-navmenu-close></div>
     <div class="navmenu__panel dark" role="dialog" aria-modal="true" aria-label="Menu">
       <div class="wrap navmenu__top">
-        <a href="/" class="nav__brand">Carson Cobb</a>
+        <a href="/" class="nav__brand"><span class="nav__dot" aria-hidden="true"></span>Carson Cobb</a>
         <button type="button" class="nav__toggle navmenu__close" data-navmenu-close aria-label="Close menu">
           <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>
         </button>
@@ -38,13 +55,24 @@ const here = Astro.url.pathname.replace(/(\.html|\/)$/, '') || '/';
       <div class="wrap navmenu__body">
         <ul class="navmenu__links">
           {
-            MENU_LINKS.map((l) => (
-              <li>
-                <a href={l.href} aria-current={here === l.href ? 'page' : undefined}>
-                  {l.label}
-                </a>
-              </li>
-            ))
+            NAV.map((l) =>
+              l.items ? (
+                <li>
+                  <p class="navmenu__group">{l.label}</p>
+                  <ul class="navmenu__sub">
+                    {l.items.map((i) => (
+                      <li>
+                        <a href={i.href} aria-current={here === i.href ? 'page' : undefined}>{i.label}</a>
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              ) : (
+                <li>
+                  <a href={l.href} aria-current={here === l.href ? 'page' : undefined}>{l.label}</a>
+                </li>
+              ),
+            )
           }
         </ul>
         {!hideCta && <a href={NAV_CTA.href} data-track="nav_see_plans" class="btn btn--accent navmenu__cta">{NAV_CTA.label}</a>}
@@ -54,6 +82,34 @@ const here = Astro.url.pathname.replace(/(\.html|\/)$/, '') || '/';
 </header>
 
 <script>
+  // Services and Pricing: click (or Enter) toggles the small menu; Escape or a click elsewhere closes it.
+  const groups = Array.from(document.querySelectorAll<HTMLButtonElement>('.nav__menu-btn'));
+  const closeGroups = (except?: HTMLButtonElement) =>
+    groups.forEach((b) => b !== except && b.setAttribute('aria-expanded', 'false'));
+  groups.forEach((b) =>
+    b.addEventListener('click', () => {
+      const open = b.getAttribute('aria-expanded') === 'true';
+      closeGroups(b);
+      b.setAttribute('aria-expanded', open ? 'false' : 'true');
+    }),
+  );
+  document.addEventListener('click', (e) => {
+    if (!(e.target as HTMLElement).closest('.nav__group')) closeGroups();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const open = groups.find((b) => b.getAttribute('aria-expanded') === 'true');
+    if (open) {
+      closeGroups();
+      open.focus();
+    }
+  });
+  document.querySelectorAll('.nav__group').forEach((g) =>
+    g.addEventListener('focusout', (e) => {
+      if (!g.contains((e as FocusEvent).relatedTarget as Node)) closeGroups();
+    }),
+  );
+
   const menu = document.getElementById('nav-menu');
   const toggle = document.querySelector<HTMLButtonElement>('.nav .nav__toggle');
   if (menu && toggle) {

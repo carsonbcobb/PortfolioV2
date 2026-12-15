@@ -3,7 +3,7 @@ title: "Black Friday 2026: Which Deals Does AI Recommend?"
 description: "What ChatGPT and Google AI Mode recommended for Black Friday 2026, across 20 real shopping questions: an ad under every ChatGPT answer, 25% brand overlap, and live sales AI missed. Lessons for the next sale."
 slug: "/reports/black-friday-ai-deals-2026"
 h1: "Which Black Friday Deals Do ChatGPT and Google AI Mode Recommend? (2026)"
-answer: "It depends a lot on which AI the shopper asks. We asked ChatGPT and Google AI Mode 20 real Black Friday shopping questions three days before Black Friday. Of the 202 brands they named, only 50 (25%) were named by both. Google AI Mode matched the brand's own site on 8 of the 9 deals we checked. ChatGPT matched on 4, and it missed live sales from AG1, Field Company and Salt & Stone that were posted on each brand's homepage. Every one of the 20 ChatGPT answers also came with a sponsored ad, and in 14 of the 16 brand ads, the advertiser wasn't named in ChatGPT's own answer. For a brand, being in the answer this week depends on whether AI can find your offer, and ChatGPT mostly finds offers through deal roundups."
+answer: "It depends a lot on which AI the shopper asks. I asked ChatGPT and Google AI Mode 20 real Black Friday shopping questions three days before Black Friday. Of the 202 brands they named, only 50 (25%) were named by both. Google AI Mode matched the brand's own site on 8 of the 9 deals I checked. ChatGPT matched on 4, and it missed live sales from AG1, Field Company and Salt & Stone that were posted on each brand's homepage. Every one of the 20 ChatGPT answers also came with a sponsored ad, and in 14 of the 16 brand ads, the advertiser wasn't named in ChatGPT's own answer. For a brand, being in the answer this week depends on whether AI can find your offer, and ChatGPT mostly finds offers through deal roundups."
 datePublished: 2026-11-24
 dateModified: 2026-12-01
 dataFiles:
@@ -20,11 +20,11 @@ dataset:
   us: true
 faq:
   - question: "Does ChatGPT show ads in shopping answers?"
-    answer: "In our test, yes. All 20 logged out ChatGPT answers to Black Friday shopping questions showed one sponsored placement under the answer, labeled \"Ad.\" 16 were from brands."
+    answer: "In my test, yes. All 20 logged out ChatGPT answers to Black Friday shopping questions showed one sponsored placement under the answer, labeled \"Ad.\" 16 were from brands."
   - question: "Is Google AI Mode accurate about Black Friday deals?"
-    answer: "In our checks, mostly. It matched the brand's own site on 8 of 9 deals. The one miss was a bundle discount in a product name that it presented as a Black Friday sale."
+    answer: "In my checks, mostly. It matched the brand's own site on 8 of 9 deals. The one miss was a bundle discount in a product name that it presented as a Black Friday sale."
   - question: "Why didn't ChatGPT mention my brand's Black Friday sale?"
-    answer: "In our test, ChatGPT mostly repeated deals that appeared in publisher roundups. It missed live sales from AG1, Field Company and Salt & Stone that were posted on each brand's homepage. Getting your offer into the roundups that cover your category helps, along with clear sale text on your own site."
+    answer: "In my test, ChatGPT mostly repeated deals that appeared in publisher roundups. It missed live sales from AG1, Field Company and Salt & Stone that were posted on each brand's homepage. Getting your offer into the roundups that cover your category helps, along with clear sale text on your own site."
   - question: "Do ChatGPT and Google AI Mode recommend the same brands for Black Friday?"
     answer: "Not often. Of 202 brands named across 20 questions, 50 (25%) were named by both."
   - question: "How can a brand get its Black Friday deal recommended by AI?"
@@ -37,10 +37,10 @@ faq:
 ## Key findings
 
 - **The two AIs mostly named different brands.** Across 20 questions, Google AI Mode named 125 brands and ChatGPT named 127. Only 50 brands were named by both. On the dog food question, they had no brands in common at all.
-- **Google AI Mode matched the brand's site on 8 of 9 deals we checked.** ChatGPT matched on 4. It said it couldn't find or confirm a deal from AG1, Field Company and Salt & Stone, even though each sale was on the brand's homepage, and for AG1 and Field Company the code was in the page's HTML.
+- **Google AI Mode matched the brand's site on 8 of 9 deals I checked.** ChatGPT matched on 4. It said it couldn't find or confirm a deal from AG1, Field Company and Salt & Stone, even though each sale was on the brand's homepage, and for AG1 and Field Company the code was in the page's HTML.
 - **ChatGPT leaned on deal roundups.** It credited its deals to publisher roundups like Tom's Guide, Good Housekeeping, Sleep Foundation and Organic Authority. Brands that weren't in a roundup were often listed as "worth checking" with no deal.
 - **Every ChatGPT answer came with an ad.** All 20 logged out ChatGPT answers showed a sponsored placement under the answer. 16 were from brands, and 14 of those 16 brands weren't named in ChatGPT's own answer. One ad showed a US shopper a price in British pounds.
-- **Brands sold their own products more often than in our Korean skincare test.** The brand's own store was the seller on 39 of 71 Google AI Mode product cards (55%) and 18 of 44 ChatGPT cards (41%). In our [Korean skincare test](/reports/korean-skincare-ai-recommendations-us-2026), it was 15%.
+- **Brands sold their own products more often than in my Korean skincare test.** The brand's own store was the seller on 39 of 71 Google AI Mode product cards (55%) and 18 of 44 ChatGPT cards (41%). In my [Korean skincare test](/reports/korean-skincare-ai-recommendations-us-2026), it was 15%.
 - **AI shared discount codes, including ones that weren't the brand's.** Google AI Mode quoted 14 codes in 10 answers and ChatGPT 15 codes in 8 answers. One was an influencer's personal code. Another was a publisher's code that gave a different discount from the one on the brand's site.
 - **One community thread can write the answer.** For candles, Google AI Mode credited 9 brand deals to a single Reddit thread in r/luxurycandles. ChatGPT said it checked its candle deals against one deal roundup.
 - **Old pages still show up.** For supplements, the only source Google AI Mode showed was a 2025 article. For smart rings, one of its sources was a video from January 2025.
@@ -70,7 +70,7 @@ The categories with well known leaders, like leggings and cookware, overlapped t
 
 ## How accurate were the deals AI recommended?
 
-We checked 9 deals against the brand's own homepage on the same day.
+I checked 9 deals against the brand's own homepage on the same day.
 
 | Brand | Google AI Mode | ChatGPT | What the brand's site showed |
 |---|---|---|---|
@@ -111,7 +111,7 @@ ChatGPT built some answers around retailers instead of brands. Asked about dog f
 
 ## What about the ads in ChatGPT?
 
-Every ChatGPT answer we got showed one sponsored placement under the answer, labeled "Ad."
+Every ChatGPT answer I got showed one sponsored placement under the answer, labeled "Ad."
 
 | Advertiser type | Ads |
 |---|---|
@@ -121,7 +121,7 @@ Every ChatGPT answer we got showed one sponsored placement under the answer, lab
 
 Most brand ads came from brands ChatGPT didn't name in its own answer: On for running shoes, WHOOP for fitness trackers, Pact for sheets, Bearaby for weighted blankets, Dr. Squatch for deodorant and grooming kits, Spot & Tango for dog food. Only Helix and Nike appeared in both the answer and the ad. Bearaby's ad showed a US shopper a price in British pounds.
 
-We ran ChatGPT logged out, so these ads may differ for signed in users and paid plans.
+I ran ChatGPT logged out, so these ads may differ for signed in users and paid plans.
 
 ## What this means for your brand this Black Friday
 
@@ -133,17 +133,17 @@ We ran ChatGPT logged out, so these ads may differ for signed in users and paid 
 6. **Keep Google's shopping data current.** Google AI Mode's product cards showed sale prices and sellers from Google's shopping results. If your feed shows the sale price and your store as the seller, the card can be yours.
 7. **Ask the AIs yourself this week.** Ask the way a shopper would ("Which natural deodorant brands are doing Black Friday deals?") in both ChatGPT and Google AI Mode, and check whether you're named and whether the deal is right.
 
-## How we ran this test
+## How I ran this test
 
 - **Questions:** 20 Black Friday questions written the way US shoppers ask, across fitness, food and drink, supplements, beauty and personal care, home, pets, apparel, travel and gifts (for example: "I have a big dog. What Black Friday deals are there on dog food or dog treats?"). Full list in [black_friday_ai_answers.csv](/data/reports/black-friday-ai-deals-2026/black_friday_ai_answers.csv).
 - **AIs:** Google AI Mode (US and English settings, signed in to a Google account) and ChatGPT (logged out, default model). Each question asked once per AI. 40 answers in total.
 - **Date:** November 24, 2026, three days before Black Friday.
-- **What we recorded:** brands named, product cards (product, price and seller), deal claims and discount codes, the sources shown, and any sponsored placement.
-- **Deal checks:** 9 deals checked against the brand's own homepage on the same day. We counted a deal as right when the discount on the homepage matched what the AI said.
-- **Gemini:** We also ran these questions in Gemini, but its answers were personalized to the signed in account's location settings rather than a US shopper, so Gemini isn't included in this report.
+- **What I recorded:** brands named, product cards (product, price and seller), deal claims and discount codes, the sources shown, and any sponsored placement.
+- **Deal checks:** 9 deals checked against the brand's own homepage on the same day. I counted a deal as right when the discount on the homepage matched what the AI said.
+- **Gemini:** I also ran these questions in Gemini, but its answers were personalized to the signed in account's location settings rather than a US shopper, so Gemini isn't included in this report.
 - **Limits:** One snapshot, three days before Black Friday. Deals change daily this week. Google AI Mode shows only a few sources before "Show all," so source notes cover what was visible on screen. Brand counts include every brand named in the answer, and ChatGPT counts exclude brands that appeared only in the ad.
 
 ## Data
 
 - [black_friday_ai_answers.csv](/data/reports/black-friday-ai-deals-2026/black_friday_ai_answers.csv): every question, AI, brand named, product card, deal claim, source and ad
-- [black_friday_deal_checks.csv](/data/reports/black-friday-ai-deals-2026/black_friday_deal_checks.csv): the 9 deals we checked against brand sites
+- [black_friday_deal_checks.csv](/data/reports/black-friday-ai-deals-2026/black_friday_deal_checks.csv): the 9 deals I checked against brand sites

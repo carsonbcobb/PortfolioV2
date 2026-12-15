@@ -1,0 +1,136 @@
+{
+  "findings": [
+    {
+      "big": "23%",
+      "small": "of 94 product pages explain how to use the product"
+    },
+    {
+      "big": "16%",
+      "small": "of product pages compare the product to anything"
+    },
+    {
+      "big": "79%",
+      "small": "of pages mention ingredients or materials, and 79% returns or a guarantee"
+    },
+    {
+      "big": "40%",
+      "small": "of pages say who the product is for"
+    }
+  ],
+  "charts": [
+    {
+      "section": "What product pages cover",
+      "title": "Share of 94 product pages covering each topic",
+      "unit": "%",
+      "items": [
+        {
+          "label": "Ingredients or materials",
+          "value": 79,
+          "text": "79%"
+        },
+        {
+          "label": "Returns or guarantee",
+          "value": 79,
+          "text": "79%"
+        },
+        {
+          "label": "Shipping or delivery",
+          "value": 74,
+          "text": "74%"
+        },
+        {
+          "label": "FAQ",
+          "value": 71,
+          "text": "71%"
+        },
+        {
+          "label": "Visible review count",
+          "value": 67,
+          "text": "67%"
+        },
+        {
+          "label": "Who it's for",
+          "value": 40,
+          "text": "40%"
+        },
+        {
+          "label": "Certifications or testing",
+          "value": 38,
+          "text": "38%"
+        },
+        {
+          "label": "How to use",
+          "value": 23,
+          "text": "23%"
+        },
+        {
+          "label": "Size or fit guide",
+          "value": 16,
+          "text": "16%"
+        },
+        {
+          "label": "A comparison",
+          "value": 16,
+          "text": "16%"
+        }
+      ]
+    },
+    {
+      "section": "November 2026 update: 598 product pages",
+      "title": "Share of 598 product pages mentioning each topic",
+      "unit": "%",
+      "items": [
+        {
+          "label": "Shipping",
+          "value": 93,
+          "text": "93%"
+        },
+        {
+          "label": "FAQ content",
+          "value": 83,
+          "text": "83%"
+        },
+        {
+          "label": "Ingredients or materials",
+          "value": 75,
+          "text": "75%"
+        },
+        {
+          "label": "Returns",
+          "value": 67,
+          "text": "67%"
+        },
+        {
+          "label": "Who it's for",
+          "value": 38,
+          "text": "38%"
+        },
+        {
+          "label": "A guarantee",
+          "value": 33,
+          "text": "33%"
+        },
+        {
+          "label": "How to use it",
+          "value": 31,
+          "text": "31%"
+        },
+        {
+          "label": "Testing or certification",
+          "value": 30,
+          "text": "30%"
+        },
+        {
+          "label": "A comparison",
+          "value": 25,
+          "text": "25%"
+        },
+        {
+          "label": "Size or fit guide",
+          "value": 13,
+          "text": "13%"
+        }
+      ]
+    }
+  ]
+}

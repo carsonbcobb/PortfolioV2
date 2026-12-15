@@ -47,7 +47,7 @@ Skincare shoppers describe their skin to AI before they ever see a brand: "My sk
 
 The AI answers with a few products and a reason for each. If your product isn't one of them, that shopper never sees your site. If it is, they arrive expecting a product made for their skin, and your product page has to confirm it fast.
 
-I'm Carson Cobb, an independent [AI search](/ai-search) and conversion specialist for Shopify brands, working with brands in every product area. I look at how AI answers the questions your buyers ask, category by category, then make the store turn those visitors into orders. My [beauty brands report](/reports/ai-search-beauty-brands-2026) shows which brands AI names today. You can see where you stand today with the [gap report](/ai-visibility-check).
+I'm Carson Cobb. I run Shopify stores for growing brands and do the work myself, on [AI search](/ai-search) and conversion, in every product area. I look at how AI answers the questions your buyers ask, category by category, then make the store turn those visitors into orders. My [beauty brands report](/reports/ai-search-beauty-brands-2026) shows which brands AI names today. You can see where you stand today with the [gap report](/ai-visibility-check).
 
 ## What I found when I tested products like yours
 

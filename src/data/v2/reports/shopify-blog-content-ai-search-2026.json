@@ -1,0 +1,4 @@
+{"findings":[{"big":"85%","small":"of Shopify brands have a blog"},{"big":"52%","small":"updated an article in the last 90 days"},{"big":"17%","small":"of 16,726 articles answered a question"},{"big":"2%","small":"of articles were comparisons"}],
+"charts":[
+{"section":"What they publish","title":"Share of articles by type","unit":"%","items":[{"label":"How to, what is, why, guides","value":17,"text":"17%"},{"label":"Best of and top lists","value":6,"text":"6%"},{"label":"Comparisons","value":2,"text":"2%"}]},
+{"section":"November 2026 update: 617 stores","title":"Stores with a blog, by product area","unit":"%","items":[{"label":"Supplements","value":88,"text":"88%"},{"label":"Beauty","value":84,"text":"84%"},{"label":"Food and drink","value":86,"text":"86%"},{"label":"Pet","value":93,"text":"93%"},{"label":"Home","value":80,"text":"80%"},{"label":"Apparel","value":80,"text":"80%"}]}]}

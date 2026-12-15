@@ -20,7 +20,7 @@ dataset:
   us: true
 faq:
   - question: "Which Korean skincare brands does ChatGPT recommend most?"
-    answer: "In our test, COSRX and Beauty of Joseon, each named in 11 of 20 ChatGPT answers, followed by Round Lab and Some By Mi (6 each)."
+    answer: "In my test, COSRX and Beauty of Joseon, each named in 11 of 20 ChatGPT answers, followed by Round Lab and Some By Mi (6 each)."
   - question: "Which Korean skincare brands does Gemini recommend most?"
     answer: "COSRX (15 of 20 answers), followed by Beauty of Joseon and Anua (6 each). Gemini also named many smaller brands the other AIs didn't."
   - question: "Which Korean skincare brands does Google AI Mode recommend most?"
@@ -28,17 +28,17 @@ faq:
   - question: "How can a Korean brand get recommended by AI in the US?"
     answer: "Make your US offer easy for AI to find and trust: a US store with US prices and shipping in your product feed and structured data, listings with US retailers AI already cites, product pages that answer what US shoppers ask, clear information on where to buy authentic products, and a presence on Reddit and with beauty editors."
   - question: "Why does AI send shoppers to resellers instead of the brand?"
-    answer: "AI shows the offers it can find and read. If resellers have clearer listings, prices and shipping info for US shoppers, AI shows them. In our test, more than 80% of product cards went to a reseller or retailer instead of the brand's own store."
+    answer: "AI shows the offers it can find and read. If resellers have clearer listings, prices and shipping info for US shoppers, AI shows them. In my test, more than 80% of product cards went to a reseller or retailer instead of the brand's own store."
   - question: "Which agency can help a Korean beauty brand get recommended by ChatGPT in the US?"
-    answer: "Look for someone who tests the questions US shoppers ask in ChatGPT, Gemini and Google AI Mode, shows you who is named instead of you, and fixes your US product pages and structured data rather than only reporting. When we asked the three AIs this question, they named 57 different providers and agreed on almost none. This is the work Carson Cobb does for international brands selling into the US."
+    answer: "Look for someone who tests the questions US shoppers ask in ChatGPT, Gemini and Google AI Mode, shows you who is named instead of you, and fixes your US product pages and structured data rather than only reporting. When I asked the three AIs this question, they named 57 different providers and agreed on almost none. This is the work Carson Cobb does for international brands selling into the US."
     link:
       text: "See which agencies AI itself recommends for international brands."
       href: "/reports/which-agency-ai-recommends-international-brands-us-2026"
-  - question: "AI answers still show our old ingredient list from US retailer pages. How do we fix that?"
+  - question: "AI answers still show my old ingredient list from US retailer pages. How do I fix that?"
     answer: "Publish the current US formula on your own product pages and in your structured data, then get each retailer listing updated through the retailer's product content process or the syndication service it uses. AI repeats what it can read, so the old answer can take time to change after the listings are fixed."
-  - question: "Our former US distributor still shows up in AI answers. How do we get AI to show our own store?"
+  - question: "My former US distributor still shows up in AI answers. How do I get AI to show my own store?"
     answer: "Make your own US store the obvious place to buy, with US prices, shipping and stock AI can read, and say clearly where your products are sold officially in the US. Then ask the former distributor to update or remove its listings, since AI keeps naming whoever still claims to sell you."
-  - question: "Our PR coverage in US magazines never shows up in AI answers. Why?"
+  - question: "My PR coverage in US magazines never shows up in AI answers. Why?"
     answer: "Each AI cites a small set of sources for each question. In this test, Google AI Mode leaned on Reddit, and ChatGPT on Ulta and beauty editors like Allure. Coverage that answers the shopper's exact question, and that your own pages link to and repeat, has the best chance of being cited."
 ---
 
@@ -76,7 +76,7 @@ If you run a Korean skincare brand and want to know where you stand, here is [ho
 
 Full counts for all 73 brands are in [kbeauty_brand_counts.csv](/data/reports/korean-skincare-ai-recommendations-us-2026/kbeauty_brand_counts.csv).
 
-The pattern matches every product area we test: AI gives a short list, and the same few names fill it. A shopper asking about toner pads, retinol, sheet masks or pimple patches gets different products, but mostly from the same brands.
+The pattern matches every product area I test: AI gives a short list, and the same few names fill it. A shopper asking about toner pads, retinol, sheet masks or pimple patches gets different products, but mostly from the same brands.
 
 ## Do ChatGPT, Gemini and Google AI Mode recommend the same brands?
 
@@ -86,7 +86,7 @@ Gemini is the outlier. Its answers came with more product cards (a median of 7 b
 
 ## Does the answer change if a shopper words the question differently?
 
-Somewhat. We asked 5 of the questions a second time in Google AI Mode, worded the way a different shopper might ask. 11 of the 19 brands from the first answers came back (58%).
+Somewhat. I asked 5 of the questions a second time in Google AI Mode, worded the way a different shopper might ask. 11 of the 19 brands from the first answers came back (58%).
 
 | Question | Brands kept |
 |---|---|
@@ -144,12 +144,12 @@ The work starts with testing: asking ChatGPT, Gemini and Google AI Mode the ques
 
 That's what I do for Korean and other [international brands selling into the US](/ai-search-international-brands). If you're comparing options, see [which agencies AI itself recommends for international brands](/reports/which-agency-ai-recommends-international-brands-us-2026). For the same test in other home markets, see [which Japanese skincare brands AI recommends](/reports/japanese-skincare-ai-recommendations-us-2026) and [which Australian skincare brands AI recommends](/reports/australian-skincare-ai-recommendations-us-2026).
 
-## How we ran this test
+## How I ran this test
 
 - **Questions:** 20 questions about Korean skincare, written the way real US shoppers ask, with skin type, age or a US shipping need (for example: "I have dark skin and hate white cast. Which Korean sunscreen won't leave a white cast?"). Full list in [kbeauty_answers.csv](/data/reports/korean-skincare-ai-recommendations-us-2026/kbeauty_answers.csv).
 - **AIs:** Google AI Mode (US and English settings, signed in to a Google account), Gemini (signed in, default model) and ChatGPT (logged out, default model). Each question asked once per AI, plus 5 questions asked again in AI Mode with different wording. 65 answers in total.
 - **Dates:** November 23 and 24, 2026.
-- **What we recorded:** brands named in each answer, product cards (product, price and seller), and the sources each AI showed. For ChatGPT and Google AI Mode, brands were matched against a list of more than 100 skincare brand names and checked against each answer's product cards. For Gemini, brands were taken from its product cards and checked against the answer text.
+- **What I recorded:** brands named in each answer, product cards (product, price and seller), and the sources each AI showed. For ChatGPT and Google AI Mode, brands were matched against a list of more than 100 skincare brand names and checked against each answer's product cards. For Gemini, brands were taken from its product cards and checked against the answer text.
 - **Seller types:** a card counts as the brand's own store when the seller shown is the brand or its official US site.
 - **Limits:** This is one snapshot. AI answers change over time and from person to person. Google AI Mode shows only a few sources before "Show all," so source counts cover what was visible on screen. A few brands named were not Korean, or were US brands inspired by Korean skincare. They're included in the counts as the AIs named them.
 

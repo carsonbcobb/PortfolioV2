@@ -1,0 +1,3 @@
+{"findings":[{"big":"29%","small":"of product pages rename the product in their SEO title"},{"big":"15%","small":"keep the name and add keywords after it"},{"big":"33%","small":"of pages with Product markup gave a GTIN"},{"big":"330 of 330","small":"structured data names matched the product name"}],
+"charts":[
+{"section":"What I found on 128 Shopify stores","title":"How SEO titles compare to product names","unit":"%","items":[{"label":"Exactly the same","value":55,"text":"55%"},{"label":"Name changed","value":29,"text":"29%"},{"label":"Keywords added after name","value":15,"text":"15%"},{"label":"Name cut off","value":2,"text":"2%"}]}]}

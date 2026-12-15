@@ -1,0 +1,4 @@
+{"findings":[{"big":"98%","small":"of other runs named the same first pick again"},{"big":"56%","small":"of runs named brands in fifth place or lower again"},{"big":"10 of 12","small":"questions had the same top pick in every run"},{"big":"40%","small":"of brands were named in every run"}],
+"charts":[
+{"section":"Stability by position","title":"Named again in another run, by position","unit":"%","items":[{"label":"1st","value":98,"text":"98%"},{"label":"2nd","value":93,"text":"93%"},{"label":"3rd","value":74,"text":"74%"},{"label":"4th","value":65,"text":"65%"},{"label":"5th or lower","value":56,"text":"56%"}]},
+{"section":"How the lists changed","title":"How often brands were named across runs","unit":"%","items":[{"label":"Named in every run","value":40,"text":"40%"},{"label":"Named in some runs","value":41,"text":"41%"},{"label":"Named in only one run","value":19,"text":"19%"}]}]}

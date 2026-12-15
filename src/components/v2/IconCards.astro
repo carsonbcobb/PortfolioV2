@@ -1,0 +1,33 @@
+---
+// A row of cards, each with an icon, a title, one line and an optional link.
+import Icon from './Icon.astro';
+import type { IconName } from '../../data/v2copy';
+
+interface Props {
+  cards: { icon?: IconName; num?: string; title: string; text: string; link?: { href: string; text: string } }[];
+  size?: '260' | '300' | '330';
+}
+const { cards, size = '300' } = Astro.props;
+---
+
+<div class={`grid grid--${size}`}>
+  {
+    cards.map((c) => (
+      <div class="card icard">
+        {c.icon && (
+          <span class="icard__icon">
+            <Icon name={c.icon} />
+          </span>
+        )}
+        {c.num && <span class="icard__num">{c.num}</span>}
+        <h3 class="icard__title">{c.title}</h3>
+        <p class="icard__text" set:html={c.text} />
+        {c.link && (
+          <a class="icard__link" href={c.link.href}>
+            {c.link.text} →
+          </a>
+        )}
+      </div>
+    ))
+  }
+</div>

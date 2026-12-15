@@ -2,35 +2,33 @@
 import HomeLayout from '../layouts/HomeLayout.astro';
 import SiteNav from '../components/SiteNav.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import { HEADSHOT, CHECK_PATH, NAV_CTA, CHECK_ALT_LABEL } from '../data/site';
 import {
-  HEADSHOT,
-  HOME_STATS,
-  VERTICALS,
-  VERTICALS_NOTE,
-  RECOMMENDED,
-  GAP_COST,
-  CHAT_MOCK,
-  HOME_RESULTS,
-  STEPS,
-  FAQS,
-  ABOUT,
-  CHECK_PATH,
-  NAV_CTA,
-  CHECK_ALT_LABEL,
-} from '../data/site';
+  TRUST,
+  HERO_CHIPS,
+  RESULTS_BAND,
+  RESULTS_DISCLAIMER,
+  WHY_ONE,
+  TWO_LEAKS,
+  CASE_NOTES,
+  HOW_I_WORK,
+  ABOUT_HOME,
+  HOME_RESEARCH,
+  HOME_FAQ_HEAD,
+  HOME_FAQS,
+} from '../data/v2copy';
 import { homeSchema } from '../data/schema';
-import TopReports from '../components/TopReports.astro';
-import PriceSummary from '../components/PriceSummary.astro';
-import Testimonials from '../components/Testimonials.astro';
-import { IMPLEMENTATION_TEXT } from '../data/facts';
+import IconCards from '../components/v2/IconCards.astro';
+import CaseNotes from '../components/v2/CaseNotes.astro';
+import PricingTeaser from '../components/v2/PricingTeaser.astro';
+import Cta2 from '../components/v2/Cta2.astro';
 import '../styles/content.css';
 
 const title = 'Carson Cobb | Shopify CRO and AI Search';
 const description =
-  'I turn Shopify stores into conversion machines AI recommends. I fix what stops your visitors from buying, and what stops ChatGPT from recommending you. From $1,500 a month.';
+  'The Shopify expert growing brands hire instead of an agency. I find where your store loses sales, fix it myself, and get your products recommended by AI. From $1,500 a month.';
 
-const faqs = FAQS;
-
+const faqs = HOME_FAQS;
 const jsonLd = [homeSchema({ title, description, faqs })];
 ---
 
@@ -38,284 +36,153 @@ const jsonLd = [homeSchema({ title, description, faqs })];
   <SiteNav />
 
   <main id="main">
-    <!-- Hero, with the two lead results right under it -->
-    <section class="dark" aria-label="Introduction">
-      <div class="wrap hero hero--solo">
-        <div class="hero__text">
-          <p class="eyebrow">Shopify CRO and AI search</p>
-          <h1 class="hero__h1">I turn Shopify stores into <span class="accent">conversion machines</span> AI recommends.</h1>
-          <p class="hero__sub">
-            Most Shopify stores lose sales twice: shoppers who land and leave without buying, and shoppers who never arrive
-            because ChatGPT recommends a competitor. I fix both myself, every month.
+    <!-- 1. Hero -->
+    <section class="dark hero2" aria-label="Introduction">
+      <div class="wrap hero2__inner">
+        <div class="hero2__text">
+          <p class="eyebrow">Shopify conversion and AI search</p>
+          <h1 class="hero2__h1 hero2__h1--home">The Shopify expert growing brands hire instead of an agency.</h1>
+          <p class="hero2__sub">
+            I find where your store loses sales, fix it myself, and get your products recommended by ChatGPT and Google's
+            AI. No account managers, no juniors, no long contract.
           </p>
           <div class="btn-row">
-            <a href={NAV_CTA.href} data-track="see_plans" class="btn btn--accent"
-              >{NAV_CTA.label}
-              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
-            </a>
+            <a href={NAV_CTA.href} data-track="see_plans" class="btn btn--accent">{NAV_CTA.label}</a>
             <a href={CHECK_PATH} data-track="visibility_check" class="btn btn--ghost-dark">{CHECK_ALT_LABEL}</a>
           </div>
+          <ul class="trust">{TRUST.map((t) => <li>{t}</li>)}</ul>
         </div>
-      </div>
-      <div class="wrap heroproof">
-        {
-          HOME_RESULTS.slice(0, 2).map((r) => (
-            <div class="heroproof__item">
-              <span class="tag tag--dim">{r.tag}</span>
-              <div class="heroproof__stat">{r.stat}</div>
-              <p class="heroproof__label">{r.statLabel}</p>
-            </div>
-          ))
-        }
-      </div>
-    </section>
-
-    <!-- Stat strip -->
-    <section class="proof" aria-label="At a glance">
-      <div class="wrap proof__inner">
-        <div class="proof__stats">
-          {
-            HOME_STATS.map((s) => (
-              <div>
-                <div class="proof__value">{s.value}</div>
-                <div class="proof__label">{s.label}</div>
-              </div>
-            ))
-          }
-        </div>
-        <p class="tag">{VERTICALS.join(' · ')}</p>
-        <p class="tag">{VERTICALS_NOTE}</p>
-        <p>
-          I work with Shopify brands in every product category. If AI names someone else in yours, here's <a href="/guides/why-chatgpt-recommends-my-competitor">why ChatGPT recommends your competitor</a>.
-        </p>
-      </div>
-    </section>
-
-    <!-- What the gap costs you -->
-    <section class="section" aria-labelledby="gap-cost">
-      <div class="wrap stack">
-        <div class="head">
-          <p class="eyebrow">{GAP_COST.eyebrow}</p>
-          <h2 class="h2" id="gap-cost">{GAP_COST.heading}</h2>
-        </div>
-        <div class="grid grid--320">
-          {
-            GAP_COST.leaks.map((l) => (
-              <div class="card leakcard">
-                <span class="tag">{l.tag}</span>
-                <h3 class="h3">{l.title}</h3>
-                <p class="step__text">{l.text}</p>
-                <p class="leakcard__more"><a href={l.link.href}>{l.link.text} →</a></p>
-              </div>
-            ))
-          }
-        </div>
-        <div class="head">
-          <h3 class="h3">{GAP_COST.aiHeading}</h3>
-        </div>
-        <div class="gapcost">
-          <figure class="card gapcost__example" aria-label="Worked example">
-            <span class="tag tag--accent">{GAP_COST.example.label}</span>
-            <p class="gapcost__brand">{GAP_COST.example.brand}</p>
-            <ul class="gapcost__lines">
-              {GAP_COST.example.lines.map((l) => <li set:html={l} />)}
-            </ul>
-            <figcaption class="gapcost__note">{GAP_COST.example.note}</figcaption>
-          </figure>
-          <div class="gapcost__points">
+        <div class="hero2__visual">
+          <div class="photo-card">
             {
-              GAP_COST.points.map((s, i) => (
-                <div class="shift__item">
-                  <span class="tag tag--accent">{String(i + 1).padStart(2, '0')}</span>
-                  <h3 class="step__title">{s.title}</h3>
-                  <p class="step__text" set:html={s.text} />
+              HEADSHOT ? (
+                <img class="photo-card__img" src={HEADSHOT} alt="Carson Cobb" width="440" height="520" loading="eager" fetchpriority="high" />
+              ) : (
+                <div class="photo-card__img" aria-hidden="true" />
+              )
+            }
+            {
+              HERO_CHIPS.map((c, i) => (
+                <div class={`chip chip--${i + 1}`}>
+                  <strong>{c.big}</strong>
+                  <span>{c.small}</span>
                 </div>
               ))
             }
           </div>
         </div>
-        <div class="btn-row">
-          <a href={NAV_CTA.href} data-track="see_plans" class="btn btn--accent">{NAV_CTA.label}</a>
-          <a href={CHECK_PATH} data-track="visibility_check" class="btn btn--outline">{CHECK_ALT_LABEL}</a>
+      </div>
+    </section>
+
+    <!-- 2. Results band -->
+    <section class="dark section results-band" aria-labelledby="results-band">
+      <div class="wrap stack">
+        <h2 class="visually-hidden" id="results-band">Results</h2>
+        <ul class="statband">
+          {
+            RESULTS_BAND.map((r) => (
+              <li>
+                <strong>{r.big}</strong>
+                <span>{r.small}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="results-band__foot">
+          <p class="fineprint">{RESULTS_DISCLAIMER}</p>
+          <a href="/results" class="btn btn--ghost-dark">See all results</a>
         </div>
       </div>
     </section>
 
-    <!-- How it works -->
-    <section class="section section--sand">
+    <!-- 3. Why one person -->
+    <section class="section" aria-labelledby="why-one">
       <div class="wrap stack">
         <div class="head">
-          <p class="eyebrow">How it works</p>
-          <h2 class="h2">Find the leaks. Fix them. Build on it.</h2>
+          <p class="eyebrow">{WHY_ONE.eyebrow}</p>
+          <h2 class="h2" id="why-one">{WHY_ONE.heading}</h2>
+        </div>
+        <IconCards cards={WHY_ONE.cards} />
+      </div>
+    </section>
+
+    <!-- 4. The two leaks -->
+    <section class="section section--sand" aria-labelledby="two-leaks">
+      <div class="wrap stack">
+        <div class="head">
+          <p class="eyebrow">{TWO_LEAKS.eyebrow}</p>
+          <h2 class="h2" id="two-leaks">{TWO_LEAKS.heading}</h2>
+        </div>
+        <IconCards cards={TWO_LEAKS.cards} size="330" />
+      </div>
+    </section>
+
+    <!-- 5. Case notes -->
+    <section class="section" aria-labelledby="case-notes">
+      <div class="wrap stack">
+        <div class="head">
+          <p class="eyebrow">Case notes</p>
+          <h2 class="h2" id="case-notes">Three leaks I found and fixed.</h2>
+        </div>
+        <CaseNotes notes={CASE_NOTES} />
+      </div>
+    </section>
+
+    <!-- 6. How I work -->
+    <section class="section section--sand" aria-labelledby="how-i-work">
+      <div class="wrap stack">
+        <div class="head">
+          <p class="eyebrow">{HOW_I_WORK.eyebrow}</p>
+          <h2 class="h2" id="how-i-work">{HOW_I_WORK.heading}</h2>
+        </div>
+        <IconCards cards={HOW_I_WORK.steps.map((s, i) => ({ ...s, num: `Step ${i + 1}` }))} />
+      </div>
+    </section>
+
+    <!-- 7. Pricing teaser -->
+    <PricingTeaser />
+
+    <!-- 8. About me -->
+    <section class="section section--sand" aria-labelledby="about-me">
+      <div class="wrap split split--photo">
+        {HEADSHOT && <img class="portrait" src={HEADSHOT} alt="Carson Cobb" width="440" height="520" loading="lazy" />}
+        <div class="split__text">
+          <p class="eyebrow">{ABOUT_HOME.eyebrow}</p>
+          <h2 class="h2" id="about-me">{ABOUT_HOME.heading}</h2>
+          <p class="lede">{ABOUT_HOME.text}</p>
+          <p class="meta-line">{ABOUT_HOME.where}</p>
+          <p class="links-row"><a href="/about">About me →</a><a href="/results">Results →</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Research row -->
+    <section class="section" aria-labelledby="research">
+      <div class="wrap stack">
+        <div class="head">
+          <p class="eyebrow">Research</p>
+          <h2 class="h2" id="research">The research behind the work.</h2>
         </div>
         <div class="grid grid--300">
           {
-            STEPS.map((s) => (
-              <div class="step">
-                <span class="tag tag--accent">{s.when}</span>
-                <h3 class="step__title">{s.title}</h3>
-                <p class="step__text">{s.text}</p>
-              </div>
+            HOME_RESEARCH.map((r) => (
+              <a class="card rcard" href={r.href}>
+                <h3 class="rcard__title">{r.title}</h3>
+                <p class="rcard__text">{r.text}</p>
+                <span class="rcard__more">Read →</span>
+              </a>
             ))
           }
         </div>
-        <div class="head">
-          <h3 class="h3" id="who-does-the-work">Who does the work</h3>
-          <p class="lede">{IMPLEMENTATION_TEXT}</p>
-        </div>
       </div>
     </section>
 
-    <!-- The three Close the Gap plans, then one line about the AI Shelf Report -->
-    <PriceSummary id="pricing-summary" sand={false} heading="Pick how much of it I take on." />
-
-    <!-- What AI sees -->
-    <section class="section section--sand" aria-labelledby="ai-sees">
-      <div class="wrap ai-sees">
-        <div class="head ai-sees__text">
-          <p class="eyebrow">What AI sees</p>
-          <h2 class="h2" id="ai-sees">This is the new shelf.</h2>
-          <p class="lede">
-            Other CRO work starts when the shopper lands on your store. Mine starts one step earlier. When a shopper asks
-            ChatGPT what to buy, it names a few brands and moves on. There is no page two.
-          </p>
-          <p class="ai-sees__callout">{CHAT_MOCK.callout}</p>
-          <div class="btn-row">
-            <a href={NAV_CTA.href} data-track="see_plans" class="btn btn--accent">{NAV_CTA.label}</a>
-            <a href={CHECK_PATH} data-track="visibility_check" class="btn btn--outline">{CHECK_ALT_LABEL}</a>
-          </div>
-        </div>
-        <figure class="chat" aria-label="Example of an AI shopping answer with placeholder brands">
-          <div class="chat__bar" aria-hidden="true"><span></span><span></span><span></span></div>
-          <div class="chat__body">
-            <p class="chat__bubble chat__bubble--user">{CHAT_MOCK.question}</p>
-            <div class="chat__bubble chat__bubble--ai">
-              <p>{CHAT_MOCK.intro}</p>
-              <ol>
-                {
-                  CHAT_MOCK.picks.map((p) => (
-                    <li>
-                      <strong>{p.name}.</strong> {p.text}
-                    </li>
-                  ))
-                }
-              </ol>
-            </div>
-          </div>
-          <figcaption class="chat__caption">Example answer. Brand names are placeholders.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- What gets a product recommended -->
-    <section class="section" aria-labelledby="recommended">
-      <div class="wrap stack">
-        <div class="head">
-          <p class="eyebrow">{RECOMMENDED.eyebrow}</p>
-          <h2 class="h2" id="recommended">{RECOMMENDED.heading}</h2>
-          <p class="lede">{RECOMMENDED.text}</p>
-        </div>
-        <div class="levers">
-          {
-            RECOMMENDED.cards.map((c, i) => (
-              <div class="card lever">
-                <span class="tag tag--accent">{String(i + 1).padStart(2, '0')}</span>
-                <h3 class="lever__title">{c.title}</h3>
-                <p class="lever__text">{c.text}</p>
-              </div>
-            ))
-          }
-          <div class="card lever lever--wide">
-            <span class="tag tag--accent">Then</span>
-            <h3 class="lever__title">{RECOMMENDED.wide.title}</h3>
-            <p class="lever__text">{RECOMMENDED.wide.text}</p>
-          </div>
-        </div>
-        <p class="research-line">
-          How I fix it: <a href="/shopify-structured-data">Shopify structured data that AI understands</a>.
-          The research behind this: <a href="/reports/ai-search-benchmarks-shopify-2026">Shopify AI search benchmarks 2026</a>,
-          <a href="/reports/chatgpt-gemini-ai-mode-brand-overlap-2026">ChatGPT vs Gemini vs Google AI Mode</a>
-          and <a href="/reports/ai-search-statistics-2026">AI search statistics 2026</a>.
-          {
-            // Featured through December 2, 2026. Drops off at the first build after that date.
-            new Date() < new Date('2026-12-03T00:00:00Z') && (
-              <>New this week: <a href="/reports/black-friday-ai-deals-2026">which Black Friday deals AI recommends</a>.</>
-            )
-          }
-          <a href="/reports" class="research-line__all">See all research →</a>
-        </p>
-      </div>
-    </section>
-
-    <!-- Proof -->
-    <section id="results" class="section section--sand">
-      <div class="wrap stack">
-        <div class="head">
-          <p class="eyebrow">Proof</p>
-          <h2 class="h2">More visitors buying. More shoppers arriving.</h2>
-          <p class="lede">Real outcomes from past clients. Names withheld, since most of my work is under NDA or white label.</p>
-        </div>
-        <div class="grid grid--330">
-          {
-            HOME_RESULTS.map((r) => (
-              <article class="card result">
-                <div class="result__top">
-                  <span class="tag tag--dim">{r.tag}</span>
-                  <div class="result__stat">{r.stat}</div>
-                  <div class="result__stat-label">{r.statLabel}</div>
-                </div>
-                <div class="result__body">
-                  <h3 class="result__title">{r.title}</h3>
-                  <div class="result__row">
-                    <strong>Before:</strong> {r.before}
-                  </div>
-                  <div class="result__row">
-                    <strong>After:</strong> {r.after}
-                  </div>
-                </div>
-              </article>
-            ))
-          }
-        </div>
-        <div class="btn-row"><a href="/results" class="btn btn--outline">See all results</a></div>
-        <p class="fineprint">Past client outcomes, shown as examples. Not a guarantee of results for any other store.</p>
-      </div>
-    </section>
-
-    <Testimonials />
-
-    <TopReports />
-
-    <!-- About -->
-    <section class="section">
-      <div class="wrap">
-        <div class="about">
-          {
-            HEADSHOT ? (
-              <img class="about__photo" src={HEADSHOT} alt="Carson Cobb" width="220" height="260" loading="lazy" />
-            ) : (
-              <div class="about__photo" aria-hidden="true" />
-            )
-          }
-          <div class="about__text">
-            <p class="eyebrow">About</p>
-            <h2 class="h2 h2--36">{ABOUT.heading}</h2>
-            <p class="lede">{ABOUT.text}</p>
-            <p class="about__where">{ABOUT.where}</p>
-            <p class="about__where">
-              More <a href="/about">about me</a>, and the <a href="/results">results behind the work</a>.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section class="section section--flush">
+    <!-- 9. FAQ -->
+    <section class="section section--flush" id="faq">
       <div class="wrap faq">
         <div class="faq__head">
-          <p class="eyebrow">FAQ</p>
-          <h2 class="h2 h2--36">Questions, answered.</h2>
+          <p class="eyebrow">{HOME_FAQ_HEAD.eyebrow}</p>
+          <h2 class="h2 h2--36">{HOME_FAQ_HEAD.heading}</h2>
         </div>
         <div class="faq__list">
           {
@@ -330,21 +197,23 @@ const jsonLd = [homeSchema({ title, description, faqs })];
       </div>
     </section>
 
-    <!-- Final CTA -->
-    <section id="start" class="dark cta">
-      <div class="wrap cta__inner">
-        <h2 class="h2 cta__title">Two leaks. One person to fix them.</h2>
-        <p class="cta__sub">
-          Pick a plan and work starts the day after payment. Or get your gap report first: it takes about a minute, no login,
-          and shows how often ChatGPT recommends you against your top competitor.
-        </p>
-        <div class="btn-row btn-row--center">
-          <a href={NAV_CTA.href} data-track="see_plans" class="btn btn--accent">{NAV_CTA.label}</a>
-          <a href={CHECK_PATH} data-track="visibility_check" class="btn btn--ghost-dark">{CHECK_ALT_LABEL}</a>
-        </div>
-      </div>
-    </section>
+    <!-- 10. Closing call to action -->
+    <Cta2 />
   </main>
 
   <SiteFooter />
 </HomeLayout>
+
+<style>
+  .results-band {
+    border-top: 1px solid var(--dark-rule);
+    padding: 72px 0;
+  }
+  .results-band__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+</style>

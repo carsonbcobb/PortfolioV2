@@ -16,12 +16,12 @@ dataset:
 service:
   top:
     text: "I'm Carson Cobb. I help Shopify brands turn more of their visitors into buyers, and get their products recommended by ChatGPT, Gemini and Google AI Mode."
-    label: "See the plans"
+    label: "See plans"
     href: "/close-the-gap"
   end:
     title: "Want to be the jewelry brand AI recommends, and the store that gets the sale?"
     body: "This research comes from the same testing I run every week for the brands I work with. I check which brands ChatGPT, Gemini and Google AI Mode pick when your buyers ask, why they win, and make the changes that move you up."
-    label: "See the plans"
+    label: "See plans"
     href: "/close-the-gap"
     check: true
 faq:

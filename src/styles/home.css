@@ -105,11 +105,10 @@ img {
 
 .tag {
   margin: 0;
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.45;
   color: var(--muted);
 }
 
@@ -188,7 +187,12 @@ img {
 .btn--accent,
 .btn--accent:hover {
   background: var(--accent);
-  color: var(--ink);
+  color: #fff;
+  font-weight: 700;
+}
+
+.btn--accent:hover {
+  background: #f04a50;
 }
 
 .btn--outline,
@@ -215,7 +219,13 @@ img {
 }
 
 .section {
-  padding: 112px 0;
+  padding: 96px 0;
+}
+
+@media (max-width: 720px) {
+  .section {
+    padding: 64px 0;
+  }
 }
 
 .section--sand {
@@ -256,14 +266,70 @@ img {
   max-width: 420px;
 }
 
-/* Auto-fit grids. min() keeps a single column from overflowing narrow phones. */
+/* Card grids. The sized ones wrap as flex rows, so a last row that isn't full stretches to fill it (no orphans). */
 .grid {
   display: grid;
   gap: 20px;
 }
 
+.grid--260,
+.grid--300,
+.grid--320,
+.grid--330,
+.grid--three:not(.plans),
+.grid--four {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.grid--260 > *,
+.grid--300 > *,
+.grid--320 > *,
+.grid--330 > *,
+.grid--three:not(.plans) > *,
+.grid--four > * {
+  min-width: 0;
+}
+
+.grid--260 > * {
+  flex: 1 1 260px;
+}
+
+.grid--300 > * {
+  flex: 1 1 300px;
+}
+
+.grid--320 > * {
+  flex: 1 1 320px;
+}
+
+.grid--330 > * {
+  flex: 1 1 330px;
+}
+
+.grid--three:not(.plans) > * {
+  flex: 1 1 calc((100% - 40px) / 3);
+}
+
+.grid--four > * {
+  flex: 1 1 calc((100% - 60px) / 4);
+}
+
+@media (max-width: 1023px) {
+  .grid--four > * {
+    flex-basis: calc((100% - 20px) / 2);
+  }
+}
+
+@media (max-width: 720px) {
+  .grid--three:not(.plans) > *,
+  .grid--four > * {
+    flex-basis: 100%;
+  }
+}
+
 .grid--tight {
-  gap: 16px;
+  gap: 20px;
 }
 
 .grid--260 {
@@ -316,30 +382,110 @@ img {
 
 .nav__brand,
 .nav__brand:hover {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   color: #fff;
   text-decoration: none;
-  font-weight: 700;
-  font-size: 18px;
-  letter-spacing: -0.01em;
+  font-weight: 800;
+  font-size: 21px;
+  letter-spacing: -0.03em;
   white-space: nowrap;
+}
+
+/* The mark: a small coral dot before the name. */
+.nav__dot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
 }
 
 .nav__links {
   display: flex;
   align-items: center;
   gap: 28px;
-  margin-left: auto;
+  margin: 0 0 0 auto;
+  padding: 0;
+  list-style: none;
   font-size: 15px;
   white-space: nowrap;
 }
 
-.nav__links a:not(.btn) {
+.nav__links a:not(.btn),
+.nav__menu-btn {
   color: var(--soft);
   text-decoration: none;
 }
 
-.nav__links a:not(.btn):hover {
+.nav__links a:not(.btn):hover,
+.nav__menu-btn:hover,
+.nav__menu-btn[aria-expanded='true'] {
   color: #fff;
+}
+
+/* Services and Pricing: a button that opens a small light menu under it. */
+.nav__group {
+  position: relative;
+}
+
+.nav__menu-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.nav__menu-btn[data-current] {
+  color: #fff;
+}
+
+.nav__menu-btn svg {
+  transition: transform 0.15s ease;
+}
+
+.nav__menu-btn[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+
+.nav__sub {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: -16px;
+  z-index: 50;
+  display: none;
+  min-width: 240px;
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 18px 40px rgba(15, 16, 18, 0.28);
+}
+
+.nav__menu-btn[aria-expanded='true'] + .nav__sub {
+  display: block;
+}
+
+.nav__links .nav__sub a:not(.btn) {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.nav__links .nav__sub a:not(.btn):hover,
+.nav__links .nav__sub a[aria-current='page'] {
+  background: var(--sand);
+  color: var(--accent-text);
+  text-decoration: none;
 }
 
 .nav .nav__cta {
@@ -439,6 +585,26 @@ img {
 
 .navmenu__links li + li {
   border-top: 1px solid var(--dark-rule);
+}
+
+.navmenu__group {
+  margin: 0;
+  padding: 14px 0 4px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--dim);
+}
+
+.navmenu__sub {
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.navmenu__sub a {
+  font-size: 17px !important;
+  padding: 8px 0 !important;
+  font-weight: 500 !important;
 }
 
 .navmenu__links a {
@@ -774,6 +940,31 @@ html.navmenu-open body {
   gap: 8px;
 }
 
+/* The name with the badge beside it, on one line. The row has a fixed height, so a badge never moves the price. */
+.plan__name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 32px;
+}
+
+.plan__name .h3 {
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.plan__sample {
+  align-self: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+.plan--featured .plan__sample {
+  color: var(--soft);
+}
+
 .plan__price {
   font-size: 42px;
   font-weight: 800;
@@ -838,17 +1029,23 @@ html.navmenu-open body {
   color: #fff;
 }
 
+.plan {
+  position: relative;
+}
+
+/* Top right, on the name's line. Positioned, so it never moves the name, price or button. */
 .plan__badge {
   position: absolute;
-  top: -13px;
-  left: 28px;
-  padding: 6px 12px;
+  top: 32px;
+  right: 24px;
+  padding: 4px 10px;
   border-radius: 999px;
   background: var(--accent);
-  color: var(--ink);
+  color: #fff;
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  line-height: 1.4;
+  white-space: nowrap;
 }
 
 .plan--featured .plan__price span {

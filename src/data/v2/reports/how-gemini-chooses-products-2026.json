@@ -1,0 +1,3 @@
+{"findings":[{"big":"23 of 48","small":"Gemini answers cited certifications, against 12 for ChatGPT"},{"big":"12 of 48","small":"Gemini answers showed prices"},{"big":"254","small":"different brands named across 48 Gemini answers"},{"big":"22 of 24","small":"prices Gemini got right for a specific product"}],
+"charts":[
+{"section":"Gemini, ChatGPT and AI Mode side by side","title":"Answers showing prices, out of 48","unit":"","items":[{"label":"ChatGPT","value":38,"text":"38"},{"label":"Google AI Mode","value":30,"text":"30"},{"label":"Gemini","value":12,"text":"12"}]}]}

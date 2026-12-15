@@ -1,0 +1,44 @@
+{
+  "findings": [
+    {
+      "big": "11 of 12",
+      "small": "questions had a brand named by all three AIs"
+    },
+    {
+      "big": "11%",
+      "small": "top share of answers for any one baby brand"
+    },
+    {
+      "big": "53%",
+      "small": "of the 87 brands named appeared in only one AI"
+    },
+    {
+      "big": "42%",
+      "small": "of brands shared on average between any two AIs"
+    }
+  ],
+  "charts": [
+    {
+      "section": "Each AI still adds its own picks",
+      "title": "Different brands named by each AI",
+      "unit": "",
+      "items": [
+        {
+          "label": "ChatGPT",
+          "value": 45,
+          "text": "45"
+        },
+        {
+          "label": "Gemini",
+          "value": 53,
+          "text": "53"
+        },
+        {
+          "label": "Google AI Mode",
+          "value": 52,
+          "text": "52"
+        }
+      ]
+    }
+  ]
+}

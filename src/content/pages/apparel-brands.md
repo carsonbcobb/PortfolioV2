@@ -3,7 +3,7 @@ title: "AEO for Apparel and Fashion Brands | Carson Cobb"
 description: "AEO for apparel and fashion brands: AI named only 6 of 96 Shopify apparel stores in my tests, and 56% of Google AI Mode links went to brand sites. What it takes."
 slug: "/apparel-brands"
 h1: "AEO for apparel and fashion brands: get recommended by AI, then sold on your site"
-answer: "AEO for apparel and fashion brands means getting your products named when shoppers describe the fit, fabric and occasion they need to ChatGPT, Gemini and Google AI Mode and ask what to buy. Carson Cobb, an independent AI search and CRO specialist for Shopify brands, does it by putting fit, fabric, care and sizing into product pages and structured data AI can read, and working on the sources AI trusts for apparel."
+answer: "AEO for apparel and fashion brands means getting your products named when shoppers describe the fit, fabric and occasion they need to ChatGPT, Gemini and Google AI Mode and ask what to buy. I do it by putting fit, fabric, care and sizing into product pages and structured data AI can read, and working on the sources AI trusts for apparel."
 dateModified: 2026-12-06
 faq:
   - question: "How do I get my apparel brand recommended by ChatGPT?"
@@ -37,7 +37,7 @@ Apparel shoppers describe the fit before they ever see a brand: "Breathable line
 
 The AI answers with a few products and a reason for each. If your product isn't one of them, that shopper never sees your site. If it is, they arrive expecting the exact fit and fabric AI described, and your product page has to confirm it fast.
 
-I'm Carson Cobb, an independent [AI search](/ai-search) and CRO specialist for Shopify brands, working with brands in every product area. I look at how AI answers the questions your buyers ask, category by category, then make the store turn those visitors into orders. You can see where you stand today with the [gap report](/ai-visibility-check).
+I'm Carson Cobb. I run Shopify stores for growing brands and do the work myself, on [AI search](/ai-search) and CRO, in every product area. I look at how AI answers the questions your buyers ask, category by category, then make the store turn those visitors into orders. You can see where you stand today with the [gap report](/ai-visibility-check).
 
 ## What I found when I tested products like yours
 

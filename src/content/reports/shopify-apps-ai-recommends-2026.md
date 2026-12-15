@@ -1,9 +1,9 @@
 ---
 title: "Which Shopify Apps Does AI Recommend? (2026)"
-description: "We asked ChatGPT and Google AI Mode 12 questions Shopify merchants ask about apps. They agreed on the top pick only 5 times in 11, the Shopify App Store was linked in 17 of 24 answers, and every ChatGPT answer carried an ad."
+description: "I asked ChatGPT and Google AI Mode 12 questions Shopify merchants ask about apps. They agreed on the top pick only 5 times in 11, the Shopify App Store was linked in 17 of 24 answers, and every ChatGPT answer carried an ad."
 slug: "/reports/shopify-apps-ai-recommends-2026"
 h1: "Which Shopify Apps Do ChatGPT and Google AI Mode Recommend? (2026)"
-answer: "More and more merchants ask AI which app to install, and the two biggest AI assistants often give different top picks. We asked ChatGPT and Google AI Mode 12 questions Shopify merchants ask about subscriptions, reviews, upsells, email, bundles, search, loyalty, testing, stock alerts and FAQs. They chose the same top app in only 5 of the 11 questions where both picked one. Their shortlists overlapped more: 30 of the 57 apps named were named by both. The Shopify App Store listing was the most common link, in 17 of 24 answers, and ChatGPT often quoted the app's star rating and review count. Every one of the 12 ChatGPT answers also showed a sponsored ad, often from an app that wasn't in the answer."
+answer: "More and more merchants ask AI which app to install, and the two biggest AI assistants often give different top picks. I asked ChatGPT and Google AI Mode 12 questions Shopify merchants ask about subscriptions, reviews, upsells, email, bundles, search, loyalty, testing, stock alerts and FAQs. They chose the same top app in only 5 of the 11 questions where both picked one. Their shortlists overlapped more: 30 of the 57 apps named were named by both. The Shopify App Store listing was the most common link, in 17 of 24 answers, and ChatGPT often quoted the app's star rating and review count. Every one of the 12 ChatGPT answers also showed a sponsored ad, often from an app that wasn't in the answer."
 datePublished: 2026-11-24
 dateModified: 2026-11-28
 dataFiles:
@@ -84,7 +84,7 @@ All 12 ChatGPT answers showed one sponsored placement. Most were from software c
 | Getting into ChatGPT | Go Fish Digital |
 | FAQs and schema | SpangleAI |
 
-The full list is in the data file. We ran ChatGPT logged out, so ads may differ for signed in users.
+The full list is in the data file. I ran ChatGPT logged out, so ads may differ for signed in users.
 
 ## What this means if you're choosing an app
 
@@ -99,12 +99,12 @@ On structured data specifically: in my research, [29% of the Shopify stores I ch
 3. **Comparison articles get cited.** Google AI Mode used app makers' "best apps" posts as sources. A fair comparison that answers the merchant's question gets used.
 4. **Show up for the native option.** When Shopify has its own app for the job, AI often recommends it first. Explain clearly when a merchant has outgrown it.
 
-## How we ran this test
+## How I ran this test
 
 - **Questions:** 12 questions written the way Shopify merchants ask about apps (for example: "Which search and filter app is best for a Shopify store with a few hundred products?"). Full list in [shopify_apps_ai_answers.csv](/data/reports/shopify-apps-ai-recommends-2026/shopify_apps_ai_answers.csv).
 - **AIs:** Google AI Mode (US and English settings, signed in to a Google account) and ChatGPT (logged out, default model). Each question asked once per AI. 24 answers in total.
 - **Date:** November 24, 2026.
-- **What we recorded:** the top pick (when the AI named one), every app named, the links and sources shown, and any sponsored placement.
+- **What I recorded:** the top pick (when the AI named one), every app named, the links and sources shown, and any sponsored placement.
 - **Matching:** apps were matched by name across the two AIs. Shopify's own apps (Search & Discovery, Subscriptions, Bundles, Messaging) count as apps.
 - **Limits:** One snapshot, one question per topic. App recommendations change with wording, store size and budget, and both AIs asked follow up questions to narrow their picks.
 

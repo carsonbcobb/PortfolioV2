@@ -1,0 +1,90 @@
+{
+  "heroSub": "Email that brings customers back and earns the second order. I build and fix the Klaviyo flows every Shopify store needs, timed to how your customers actually buy.",
+  "heroStat": {
+    "big": "40%",
+    "small": "average lift in email revenue"
+  },
+  "fixIntro": "Most brands pay for Klaviyo and haven't touched the flows in years. These are the ones I check first.",
+  "fixes": [
+    {
+      "title": "Welcome",
+      "text": "Short: what makes the brand different, the product most people start with, and an offer if margins allow."
+    },
+    {
+      "title": "Browse and cart abandonment",
+      "text": "The first reminder arrives while they still remember, and shows the actual items they left."
+    },
+    {
+      "title": "Post purchase",
+      "text": "How to use the product, what to expect, and when to reorder, timed to how long it lasts."
+    },
+    {
+      "title": "Back in stock",
+      "text": "Everyone who signed up to wait hears from you the moment it's back."
+    },
+    {
+      "title": "Winback",
+      "text": "Starts when a normal customer would have reordered, with the offer coming later."
+    },
+    {
+      "title": "Subscriber flows",
+      "text": "Upcoming order, failed payment, cancellation follow up and milestone emails using Recharge or Skio data."
+    }
+  ],
+  "steps": [
+    {
+      "title": "Fix tracking first",
+      "text": "If the store isn't sending clean order and product data to Klaviyo, flows can't trigger and reports can't be trusted."
+    },
+    {
+      "title": "Build and fix the flows",
+      "text": "I check the core flows, then rebuild what's stale, with segments that match how people buy."
+    },
+    {
+      "title": "Plan email with the store",
+      "text": "Every flow comes to you for sign off, and promos go on one calendar so the site and email say the same thing."
+    }
+  ],
+  "stats": [
+    {
+      "big": "40%",
+      "small": "average lift in email revenue"
+    },
+    {
+      "big": "30%",
+      "small": "average share of store revenue from email"
+    },
+    {
+      "big": "$40M+",
+      "small": "in client revenue supported"
+    },
+    {
+      "big": "7+",
+      "small": "years of Shopify work"
+    }
+  ],
+  "caseNote": {
+    "tag": "Across my email work",
+    "found": "A welcome series runs, a cart email goes out, and nobody has touched the flows in two years while the store changed around them.",
+    "fixed": "I rebuild the flows around what happens on the site, from welcome and abandonment to post purchase, replenishment and win back.",
+    "result": "A 40% average lift in email revenue across my email work."
+  },
+  "links": [
+    {
+      "text": "Shopify subscriptions",
+      "href": "/shopify-subscriptions"
+    },
+    {
+      "text": "Conversion optimization",
+      "href": "/shopify-conversion-optimization"
+    },
+    {
+      "text": "Supplement brands",
+      "href": "/supplement-brands"
+    },
+    {
+      "text": "Pet brands",
+      "href": "/pet-brands"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "findings": [
+    {
+      "big": "54%",
+      "small": "of answers named Ultra Violette, the top brand"
+    },
+    {
+      "big": "42%",
+      "small": "of answers named Bondi Sands"
+    },
+    {
+      "big": "3 of 8",
+      "small": "ChatGPT answers linked to Australian .com.au sites"
+    },
+    {
+      "big": "57 brands",
+      "small": "named across 24 answers"
+    }
+  ],
+  "charts": [
+    {
+      "section": "Which Australian skincare brands does AI recommend most?",
+      "title": "Answers naming each brand (of 24)",
+      "unit": "",
+      "items": [
+        {
+          "label": "Ultra Violette",
+          "value": 13,
+          "text": "13"
+        },
+        {
+          "label": "Bondi Sands",
+          "value": 10,
+          "text": "10"
+        },
+        {
+          "label": "Sukin",
+          "value": 7,
+          "text": "7"
+        },
+        {
+          "label": "Alpha-H",
+          "value": 6,
+          "text": "6"
+        },
+        {
+          "label": "Jurlique",
+          "value": 5,
+          "text": "5"
+        },
+        {
+          "label": "Aesop",
+          "value": 5,
+          "text": "5"
+        },
+        {
+          "label": "Frank Body",
+          "value": 5,
+          "text": "5"
+        },
+        {
+          "label": "Standard Procedure",
+          "value": 5,
+          "text": "5"
+        },
+        {
+          "label": "Australian Gold",
+          "value": 4,
+          "text": "4"
+        },
+        {
+          "label": "Blue Lizard",
+          "value": 4,
+          "text": "4"
+        }
+      ]
+    }
+  ]
+}

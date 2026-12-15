@@ -1,0 +1,38 @@
+---
+// The pricing teaser on the homepage, the product area pages and the end of every report: the three Close the Gap
+// cards in their short form, then one row of other ways to start.
+import SizeCard from '../SizeCard.astro';
+import { PROGRAM_SIZES } from '../../data/site';
+import { PRICING_TEASER } from '../../data/v2copy';
+
+interface Props {
+  sand?: boolean;
+}
+const { sand = false } = Astro.props;
+---
+
+<section class:list={['section', { 'section--sand': sand }]} aria-labelledby="pricing-teaser">
+  <div class="wrap stack">
+    <div class="head">
+      <p class="eyebrow">{PRICING_TEASER.eyebrow}</p>
+      <h2 class="h2" id="pricing-teaser">{PRICING_TEASER.heading}</h2>
+      <p class="lede">{PRICING_TEASER.sub}</p>
+    </div>
+    <div class="grid grid--three plans ladder__plans">
+      {PROGRAM_SIZES.map((z) => <SizeCard size={z} teaser />)}
+    </div>
+    <p class="other-ways">
+      <strong>Other ways to start</strong>
+      {PRICING_TEASER.other.map((o) => <a href={o.href}>{o.text} →</a>)}
+    </p>
+  </div>
+</section>
+
+<style>
+  @media (max-width: 1023px) {
+    .ladder__plans {
+      grid-template-columns: minmax(0, 560px);
+      row-gap: 20px;
+    }
+  }
+</style>

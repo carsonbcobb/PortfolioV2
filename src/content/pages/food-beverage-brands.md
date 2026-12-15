@@ -3,7 +3,7 @@ title: "AEO for Food and Beverage Brands | Carson Cobb"
 description: "AEO for food and beverage brands: AI named 19 of 154 Shopify food and drink brands in my tests, and Google AI Mode sent 63% of links to brand sites. What gets you named."
 slug: "/food-beverage-brands"
 h1: "AEO for food and beverage brands: get recommended by AI, then sold on your site"
-answer: "AEO for food and beverage brands means getting your products named when shoppers ask ChatGPT, Gemini and Google AI Mode what to eat or drink. Carson Cobb is an independent AI search and CRO specialist for Shopify brands in every product area, food and beverage among them. AI recommends food and drinks whose product pages say who they are for, the ingredients and allergens, how to serve them and how they taste. In his November 2026 check, Google AI Mode sent 63% of food and beverage links to brand websites."
+answer: "AEO for food and beverage brands means getting your products named when shoppers ask ChatGPT, Gemini and Google AI Mode what to eat or drink. I do AI search and CRO work for Shopify brands in every product area, food and beverage among them. AI recommends food and drinks whose product pages say who they are for, the ingredients and allergens, how to serve them and how they taste. In my November 2026 check, Google AI Mode sent 63% of food and beverage links to brand websites."
 dateModified: 2026-12-06
 faq:
   - question: "What is AEO for food and beverage brands?"

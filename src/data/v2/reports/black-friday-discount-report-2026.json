@@ -1,0 +1,96 @@
+{
+  "findings": [
+    {
+      "big": "73%",
+      "small": "of 606 Shopify stores showed a crossed out price before Black Friday"
+    },
+    {
+      "big": "20%",
+      "small": "typical markdown among stores with markdowns"
+    },
+    {
+      "big": "23%",
+      "small": "of stores had a Black Friday collection published"
+    },
+    {
+      "big": "68%",
+      "small": "of reorderable brands mark down deeper than their subscribe and save discount"
+    }
+  ],
+  "charts": [
+    {
+      "section": "Markdowns by category",
+      "title": "Share of stores with any product marked down",
+      "unit": "%",
+      "items": [
+        {
+          "label": "Apparel",
+          "value": 84,
+          "text": "84%"
+        },
+        {
+          "label": "Home",
+          "value": 83,
+          "text": "83%"
+        },
+        {
+          "label": "Beauty and skincare",
+          "value": 78,
+          "text": "78%"
+        },
+        {
+          "label": "Supplements",
+          "value": 75,
+          "text": "75%"
+        },
+        {
+          "label": "Pet",
+          "value": 68,
+          "text": "68%"
+        },
+        {
+          "label": "Food and beverage",
+          "value": 56,
+          "text": "56%"
+        }
+      ]
+    },
+    {
+      "section": "Who is ready for Black Friday",
+      "title": "Share of stores with a Black Friday collection live",
+      "unit": "%",
+      "items": [
+        {
+          "label": "Apparel",
+          "value": 41,
+          "text": "41%"
+        },
+        {
+          "label": "Beauty and skincare",
+          "value": 30,
+          "text": "30%"
+        },
+        {
+          "label": "Home",
+          "value": 29,
+          "text": "29%"
+        },
+        {
+          "label": "Supplements",
+          "value": 18,
+          "text": "18%"
+        },
+        {
+          "label": "Pet",
+          "value": 15,
+          "text": "15%"
+        },
+        {
+          "label": "Food and beverage",
+          "value": 11,
+          "text": "11%"
+        }
+      ]
+    }
+  ]
+}

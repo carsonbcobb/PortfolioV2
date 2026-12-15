@@ -1,0 +1,21 @@
+{
+  "findings": [
+    {
+      "big": "10 of 41",
+      "small": "pet stores were named by ChatGPT, Gemini or Google AI Mode"
+    },
+    {
+      "big": "24%",
+      "small": "of pet stores named, against 11% across all areas"
+    },
+    {
+      "big": "71%",
+      "small": "of pet product pages mention a guarantee, against 33% overall"
+    },
+    {
+      "big": "142",
+      "small": "blog articles at the median pet store"
+    }
+  ],
+  "charts": []
+}

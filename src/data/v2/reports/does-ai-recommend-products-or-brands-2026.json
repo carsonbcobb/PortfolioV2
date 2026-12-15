@@ -1,0 +1,49 @@
+{
+  "findings": [
+    {
+      "big": "107 of 181",
+      "small": "ranked ChatGPT picks named a specific product"
+    },
+    {
+      "big": "59%",
+      "small": "of picks named a specific product, not just a brand"
+    },
+    {
+      "big": "23 of 37",
+      "small": "ranked lists named only products"
+    },
+    {
+      "big": "11 answers",
+      "small": "had no numbered list at all"
+    }
+  ],
+  "charts": [
+    {
+      "section": "What ChatGPT named",
+      "title": "ChatGPT answers by type of list",
+      "unit": "",
+      "items": [
+        {
+          "label": "Only products",
+          "value": 23,
+          "text": "23"
+        },
+        {
+          "label": "Only brands",
+          "value": 6,
+          "text": "6"
+        },
+        {
+          "label": "Products and brands mixed",
+          "value": 8,
+          "text": "8"
+        },
+        {
+          "label": "No ranked list",
+          "value": 11,
+          "text": "11"
+        }
+      ]
+    }
+  ]
+}

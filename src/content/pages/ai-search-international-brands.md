@@ -3,7 +3,7 @@ title: "AI Search for International Brands Selling in the US | Carson Cobb"
 description: "For brands from Korea, Japan, Europe, the UK, Australia and beyond: get named when US shoppers ask ChatGPT, Gemini and Google AI Mode, and fix the outdated listings AI repeats."
 slug: "/ai-search-international-brands"
 h1: "Get your international brand recommended by AI to US shoppers"
-answer: "I'm Carson Cobb, an independent Shopify CRO and AI search specialist. I help brands from outside the US get named when American shoppers ask ChatGPT, Gemini and Google AI Mode what to buy: I fix your US product pages and structured data myself, work with your team to correct retailer and distributor listings, and go after the US sources each AI cites."
+answer: "I help brands from outside the US get named when American shoppers ask ChatGPT, Gemini and Google AI Mode what to buy: I fix your US product pages and structured data myself, work with your team to correct retailer and distributor listings, and go after the US sources each AI cites."
 faq:
   - question: "Which agency can help an international brand get recommended by ChatGPT in the US?"
     answer: "Size matters less than who does the work. Look for someone who tests the exact questions US shoppers ask in ChatGPT, Gemini and Google AI Mode, shows you who gets named instead of you and the sources behind each answer, and fixes your product pages, structured data and listings rather than only reporting on them. Ask for an example of a product page they changed. When I asked the three AIs this question, they named 57 different providers and agreed on almost none, so the AI's own list is a weak guide. This is the work I do for international brands selling into the US. I work alone, I publish my tests, and I make the store changes myself."
@@ -66,7 +66,7 @@ The same thing happens to a Japanese sunscreen, a UK supplement or an Australian
 
 ## Which agency can help a Korean brand get recommended by AI in the US?
 
-Korean brands ask me this most directly, and the answer is the same for a brand from Japan, Europe, the UK or Australia. I'm an independent specialist, so you work with me and nobody else. I test what US shoppers are told about products like yours, fix your US pages and structured data on Shopify, and give your team a clear list of outside listings to correct.
+Korean brands ask me this most directly, and the answer is the same for a brand from Japan, Europe, the UK or Australia. You work with me and nobody else. I test what US shoppers are told about products like yours, fix your US pages and structured data on Shopify, and give your team a clear list of outside listings to correct.
 
 If you sell Korean skincare, I have [a page just for Korean skincare brands](/korean-skincare-brands), built on [my test of 20 US shopper questions](/reports/korean-skincare-ai-recommendations-us-2026). I also asked the AIs [who they'd recommend for this work](/reports/which-agency-ai-recommends-international-brands-us-2026), so you can see how thin their own answers are. I won't promise you a mention. You'll see what AI says now, what I changed and whether the answers moved.
 

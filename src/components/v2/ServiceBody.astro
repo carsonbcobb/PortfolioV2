@@ -1,0 +1,89 @@
+---
+// The body of a service page: What I fix as cards, How I work as three steps, a stat band, one case note, and a
+// row of related reading. The page's FAQ and the closing call to action come from ContentPage.
+import IconCards from './IconCards.astro';
+import CaseNotes from './CaseNotes.astro';
+import type { ServiceData } from '../../data/v2/index';
+import type { IconName } from '../../data/v2copy';
+
+const { data } = Astro.props as { data: ServiceData };
+const stepIcons: IconName[] = ['search', 'wrench', 'growth'];
+---
+
+<section class="section" aria-labelledby="what-i-fix">
+  <div class="wrap stack">
+    <div class="head">
+      <p class="eyebrow">What I fix</p>
+      <h2 class="h2" id="what-i-fix">Where the sales slip, and what I change.</h2>
+      {data.fixIntro && <p class="lede measure">{data.fixIntro}</p>}
+    </div>
+    <IconCards cards={data.fixes.map((f) => ({ icon: 'check' as IconName, ...f }))} />
+  </div>
+</section>
+
+<section class="section section--sand" aria-labelledby="how-i-work">
+  <div class="wrap stack">
+    <div class="head">
+      <p class="eyebrow">How I work</p>
+      <h2 class="h2" id="how-i-work">Find it. Fix it. Measure it.</h2>
+    </div>
+    <IconCards cards={data.steps.map((s, i) => ({ ...s, icon: stepIcons[i], num: `Step ${i + 1}` }))} />
+  </div>
+</section>
+
+<section class="section" aria-labelledby="by-the-numbers">
+  <div class="wrap stack">
+    <div class="head">
+      <p class="eyebrow">By the numbers</p>
+      <h2 class="h2" id="by-the-numbers">What the work has produced.</h2>
+    </div>
+    <ul class="statband statband--light">
+      {
+        data.stats.map((s) => (
+          <li>
+            <strong>{s.big}</strong>
+            <span>{s.small}</span>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="split split--case">
+      <div class="split__text">
+        <p class="eyebrow">Case note</p>
+        <h3 class="h2 h2--36">One leak, found and fixed.</h3>
+        <p class="fineprint">Past client outcome, shown as an example. Not a guarantee of results for any other store.</p>
+        <p class="links-row"><a href="/results">See all results →</a></p>
+      </div>
+      <div class="case-one"><CaseNotes notes={[data.caseNote]} /></div>
+    </div>
+    <slot />
+  </div>
+</section>
+
+{
+  data.links && data.links.length > 0 && (
+    <section class="section section--sand section--compact" aria-labelledby="related">
+      <div class="wrap">
+        <p class="other-ways">
+          <strong id="related">Related reading</strong>
+          {data.links.map((l) => (
+            <a href={l.href}>{l.text} →</a>
+          ))}
+        </p>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .section--compact {
+    padding: 48px 0;
+  }
+  .section--compact .other-ways {
+    background: #fff;
+  }
+  .split--case {
+    align-items: center;
+    padding-top: 24px;
+  }
+</style>

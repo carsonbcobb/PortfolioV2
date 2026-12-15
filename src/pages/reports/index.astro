@@ -1,44 +1,59 @@
 ---
-// The /reports hub, from src/content/reports/index.md. The markdown renders as written, except each
-// section whose items are report links (### [Title](/reports/...)), which becomes one card per report
-// with its checked month. An item without a summary paragraph uses the first sentence of the report's
-// first "The short version" bullet, or its description if it has none. The cards under "Start here" are featured,
-// with the gap report card below them.
+// The /reports hub, from src/content/reports/index.md. Every "### [Title](/reports/...)" item becomes a card with its
+// topic (the H2 it sits under), title, one line finding and checked month. Topic chips filter the cards in place.
+// The first "Start here" report is the featured card, two columns wide. Sections with no report links (how the data
+// is collected) render as written, after the cards.
 import ContentPage from '../../layouts/ContentPage.astro';
-import ReportCta from '../../components/ReportCta.astro';
 import { reportsIndexSchema } from '../../data/schema';
 import { REPORT_HUB, REPORTS, slugOf, isoDate, monthYear, checkedDate, shortVersion, hasShortVersion, firstSentence } from '../../data/reports';
+import { reportData } from '../../data/v2/index';
+import { textOf } from '../../data/v2/reportHtml';
 
 const fm = REPORT_HUB.frontmatter;
 const faqs = (fm.faq ?? []).map((f) => ({ q: f.question, a: f.answer }));
 const modified = fm.dateModified ? isoDate(fm.dateModified) : undefined;
-const FEATURED_SECTION = 'start-here';
-const FEATURED_COUNT = 3;
 
-const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const CARD = /<h3[^>]*><a href="([^"]+)">([\s\S]*?)<\/a><\/h3>(?:\s*<p>([\s\S]*?)<\/p>)?/g;
-
-// Split the rendered markdown at each h2. A section with report links becomes a heading plus cards.
 const html = await REPORT_HUB.compiledContent();
-const blocks = html.split(/(?=<h2[ >])/).map((part) => {
-  const head = part.match(/^<h2 id="([^"]+)">[\s\S]*?<\/h2>/);
+const parts = html.split(/(?=<h2[ >])/);
+const intro = parts[0];
+
+type Card = { href: string; title: string; line: string; checked: string; topics: string[] };
+const cards: Card[] = [];
+const topics: { id: string; name: string }[] = [];
+const extra: string[] = [];
+for (const part of parts.slice(1)) {
+  const head = part.match(/^<h2 id="([^"]+)">([\s\S]*?)<\/h2>/);
   const items = head ? [...part.matchAll(CARD)] : [];
-  if (!head || items.length === 0) return { html: part };
-  const cards = items.map(([, href, title, summary], i) => {
+  if (!head || !items.length) {
+    extra.push(part);
+    continue;
+  }
+  const topic = { id: head[1], name: textOf(head[2]) };
+  if (topic.id !== 'start-here') topics.push(topic);
+  for (const [, href, title] of items) {
     const report = REPORTS.find((r) => `/${slugOf(r)}` === href);
     if (!report) throw new Error(`The reports hub links to ${href}, which is not a report`);
-    return {
+    const seen = cards.find((c) => c.href === href);
+    if (seen) {
+      seen.topics.push(topic.id);
+      continue;
+    }
+    const f = reportData(slugOf(report))?.findings?.[0];
+    cards.push({
       href,
       title,
-      summary:
-        summary ??
-        escape(hasShortVersion(report) ? firstSentence(shortVersion(report)) : report.frontmatter.description),
+      line: f
+        ? `${f.big} ${f.small}`
+        : textOf(hasShortVersion(report) ? firstSentence(shortVersion(report)) : report.frontmatter.description),
       checked: checkedDate(report),
-      featured: head[1] === FEATURED_SECTION && i < FEATURED_COUNT,
-    };
-  });
-  return { html: head[0], cards, featured: head[1] === FEATURED_SECTION };
-});
+      topics: [topic.id],
+    });
+  }
+}
+const topicName = (id: string) => topics.find((t) => t.id === id)?.name ?? 'Start here';
+const [featured, ...rest] = cards;
+const stackCards = cards.slice(0, 3);
 
 const jsonLd = [
   reportsIndexSchema(
@@ -47,48 +62,158 @@ const jsonLd = [
     faqs,
   ),
 ];
+const introText = textOf(intro);
 ---
 
-<ContentPage
-  title={fm.title}
-  description={fm.description}
-  h1={fm.h1}
-  trail={[{ name: 'Reports' }]}
-  dates={{ modified }}
-  {faqs}
-  {jsonLd}
->
-  <section class="section page-body">
-    <div class="wrap">
+<ContentPage title={fm.title} description={fm.description} h1={fm.h1} intro={introText} trail={[{ name: 'Research' }]} {faqs} {jsonLd}>
+  <div slot="visual" class="stacked" aria-hidden="true">
+    {
+      stackCards.map((c) => (
+        <div class="vcard">
+          <p class="vcard__label">{topicName(c.topics.find((t) => t !== 'start-here') ?? c.topics[0])}</p>
+          <p class="vcard__title" set:html={c.title} />
+          <p class="vcard__text">{c.line}</p>
+        </div>
+      ))
+    }
+  </div>
+
+  <section class="section" aria-label="Reports">
+    <div class="wrap stack">
+      <div class="chips" role="group" aria-label="Filter by topic">
+        <button type="button" class="chipf" aria-pressed="true" data-topic="all">All reports</button>
+        {topics.map((t) => <button type="button" class="chipf" aria-pressed="false" data-topic={t.id}>{t.name}</button>)}
+      </div>
+      <div class="rgrid" id="report-grid">
+        {
+          [featured, ...rest].map((c, i) => (
+            <a class:list={['card rcard', { 'rcard--featured': i === 0 }]} href={c.href} data-topics={c.topics.join(' ')}>
+              <p class="rcard__topic">{topicName(c.topics.find((t) => t !== 'start-here') ?? c.topics[0])}</p>
+              <h3 class="rcard__title" set:html={c.title} />
+              <p class="rcard__text">{c.line}</p>
+              <p class="rcard__checked">
+                Checked <time datetime={c.checked}>{monthYear(c.checked)}</time>
+              </p>
+            </a>
+          ))
+        }
+      </div>
       <p class="report-guides"><a href="/guides">New to this? Start with the guides →</a></p>
-      {
-        blocks.map((b) =>
-          b.cards ? (
-            <>
-              <article class="prose" set:html={b.html} />
-              {[b.cards.filter((c) => c.featured), b.cards.filter((c) => !c.featured)]
-                .filter((group) => group.length)
-                .map((group) => (
-                  <div class:list={['tool-list report-list', group[0].featured && 'report-list--featured']}>
-                    {group.map((c) => (
-                      <a class:list={['card tool-card', c.featured && 'report-card--featured']} href={c.href}>
-                        <p class="report-card__date">
-                          Checked <time datetime={c.checked}>{monthYear(c.checked)}</time>
-                        </p>
-                        <h3 class="h3" set:html={c.title} />
-                        <p set:html={c.summary} />
-                        <span class="tool-card__go">Read the report →</span>
-                      </a>
-                    ))}
-                  </div>
-                ))}
-              {b.featured && <ReportCta variant="ai" size="full" slug="hub" position="hub" />}
-            </>
-          ) : (
-            <article class="prose" set:html={b.html} />
-          ),
-        )
-      }
     </div>
   </section>
+
+  {
+    extra.length > 0 && (
+      <section class="section section--sand">
+        <div class="wrap">
+          <article class="prose measure" set:html={extra.join('')} />
+        </div>
+      </section>
+    )
+  }
 </ContentPage>
+
+<script>
+  const grid = document.getElementById('report-grid');
+  const chips = Array.from(document.querySelectorAll<HTMLButtonElement>('.chipf'));
+  chips.forEach((chip) =>
+    chip.addEventListener('click', () => {
+      const topic = chip.dataset.topic!;
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+      grid?.classList.toggle('rgrid--filtered', topic !== 'all');
+      grid?.querySelectorAll<HTMLElement>('[data-topics]').forEach((card) => {
+        card.hidden = topic !== 'all' && !card.dataset.topics!.split(' ').includes(topic);
+      });
+    }),
+  );
+</script>
+
+<style>
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .chipf {
+    padding: 8px 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: #fff;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink-2);
+    cursor: pointer;
+  }
+  .chipf:hover {
+    border-color: var(--ink);
+  }
+  .chipf[aria-pressed='true'] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+  }
+  .rgrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .rgrid [hidden] {
+    display: none;
+  }
+  .rcard--featured {
+    grid-column: span 2;
+    grid-row: span 2;
+    justify-content: flex-end;
+    background: var(--dark);
+    border-color: var(--dark);
+    color: #fff;
+  }
+  .rgrid--filtered .rcard--featured {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  .rcard--featured .rcard__title {
+    font-size: 34px;
+    color: #fff;
+  }
+  .rcard--featured .rcard__text {
+    font-size: 17px;
+    color: var(--soft);
+  }
+  .rcard--featured:hover {
+    color: #fff;
+  }
+  .rcard__topic,
+  .rcard__checked {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+  .rcard__checked {
+    margin-top: auto;
+    padding-top: 6px;
+  }
+  .rcard--featured .rcard__topic,
+  .rcard--featured .rcard__checked {
+    color: var(--dim);
+  }
+  @media (max-width: 1023px) {
+    .rgrid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 720px) {
+    .rgrid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .rcard--featured {
+      grid-column: auto;
+      grid-row: auto;
+    }
+    .rcard--featured .rcard__title {
+      font-size: 26px;
+    }
+  }
+</style>

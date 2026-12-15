@@ -1,0 +1,42 @@
+{
+  "question": "Breathable linen pants for summer travel that don't wrinkle in a suitcase.",
+  "tiles": [
+    {
+      "big": "6 of 96",
+      "text": "Shopify apparel stores named at least once by the three AIs",
+      "href": "/reports/ai-search-apparel-brands-2026"
+    },
+    {
+      "big": "93%",
+      "text": "of apparel stores carry product structured data",
+      "href": "/reports/ai-search-apparel-brands-2026"
+    },
+    {
+      "big": "56%",
+      "text": "of Google AI Mode links in apparel answers went to brand websites",
+      "href": "/reports/where-ai-sends-shoppers-2026"
+    },
+    {
+      "big": "23%",
+      "text": "of apparel brands named came from all three AIs",
+      "href": "/reports/chatgpt-gemini-ai-mode-brand-overlap-2026"
+    },
+    {
+      "big": "44%",
+      "text": "of apparel stores published two or three Product blocks on their best seller",
+      "href": "/reports/duplicate-product-schema-ai-visibility"
+    }
+  ],
+  "introLinks": [
+    {
+      "text": "AI search",
+      "href": "/ai-search"
+    },
+    {
+      "text": "gap report",
+      "href": "/ai-visibility-check"
+    }
+  ],
+  "foundSection": "What I found when I tested products like yours",
+  "introStarts": "I'm Carson Cobb"
+}
