@@ -1,0 +1,41 @@
+{
+  "question": "What are the best workout leggings that don't go see through when you squat?",
+  "tiles": [
+    {
+      "big": "35 of 60",
+      "text": "answers named Lululemon, including ones that never mentioned it",
+      "href": "/reports/ai-search-activewear-brands-2026"
+    },
+    {
+      "big": "50 of 60",
+      "text": "answers named at least one of eight big activewear brands",
+      "href": "/reports/ai-search-activewear-brands-2026"
+    },
+    {
+      "big": "62%",
+      "text": "of the 124 brands named appeared in only one AI",
+      "href": "/reports/ai-search-activewear-brands-2026"
+    },
+    {
+      "big": "58%",
+      "text": "of 283 product cards linked to the brand's own store",
+      "href": "/reports/ai-search-activewear-brands-2026"
+    }
+  ],
+  "introLinks": [
+    {
+      "text": "AI search",
+      "href": "/ai-search"
+    },
+    {
+      "text": "activewear brands report",
+      "href": "/reports/ai-search-activewear-brands-2026"
+    },
+    {
+      "text": "gap report",
+      "href": "/ai-visibility-check"
+    }
+  ],
+  "foundSection": "What I found when I tested activewear",
+  "introStarts": "I'm Carson Cobb"
+}

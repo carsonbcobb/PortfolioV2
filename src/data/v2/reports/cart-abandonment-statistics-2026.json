@@ -1,0 +1,79 @@
+{
+  "findings": [
+    {
+      "big": "70.22%",
+      "small": "average documented cart abandonment rate across 50 studies"
+    },
+    {
+      "big": "40%",
+      "small": "of abandoners cited extra costs like shipping, tax and fees"
+    },
+    {
+      "big": "11%",
+      "small": "of Shopify product pages showed a delivery estimate"
+    },
+    {
+      "big": "34%",
+      "small": "of product pages mentioned a guarantee or returns"
+    }
+  ],
+  "charts": [
+    {
+      "section": "Why shoppers abandon",
+      "title": "Share of abandoners giving each reason",
+      "unit": "%",
+      "items": [
+        {
+          "label": "Extra costs too high",
+          "value": 40,
+          "text": "40%"
+        },
+        {
+          "label": "Delivery too slow",
+          "value": 20,
+          "text": "20%"
+        },
+        {
+          "label": "Didn't trust the site",
+          "value": 19,
+          "text": "19%"
+        },
+        {
+          "label": "Had to create an account",
+          "value": 18,
+          "text": "18%"
+        },
+        {
+          "label": "Checkout too long",
+          "value": 17,
+          "text": "17%"
+        },
+        {
+          "label": "Website errors or crashes",
+          "value": 17,
+          "text": "17%"
+        },
+        {
+          "label": "Returns policy not good enough",
+          "value": 13,
+          "text": "13%"
+        },
+        {
+          "label": "Couldn't see total cost",
+          "value": 12,
+          "text": "12%"
+        },
+        {
+          "label": "Card declined",
+          "value": 10,
+          "text": "10%"
+        },
+        {
+          "label": "Not enough payment methods",
+          "value": 9,
+          "text": "9%"
+        }
+      ]
+    }
+  ]
+}

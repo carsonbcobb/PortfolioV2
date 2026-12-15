@@ -1,82 +1,29 @@
 ---
-// The monthly plans in the order they're sold: the three Close the Gap cards (Boost Sales marked Recommended) and
-// the hours fine print. The full version (/pricing) then shows the AI Shelf Report plans as a smaller section.
-// The compact version (the homepage, /close-the-gap, the service and industry pages) ends on one line about the report.
+// The three Close the Gap plan cards in the order they're sold (Fix the Leaks carries the "Where most brands start"
+// badge), then one line about how the plans stack and how hours work. Used on /pricing and /close-the-gap.
 import SizeCard from './SizeCard.astro';
-import { HOURS_ANSWER, PROGRAM_SIZES, REPORT, REPORT_PLANS, UPGRADE_CREDIT } from '../data/site';
+import { PROGRAM_SIZES, PLANS_LINE } from '../data/site';
 
 interface Props {
+  /** Card ids are only set once per page (on /pricing, where the plan anchors live) */
   compact?: boolean;
 }
 const { compact = false } = Astro.props;
-const from = `$${REPORT_PLANS[0].monthly.toLocaleString('en-US')}`;
 ---
 
 <div class="grid grid--three plans ladder__plans">
   {PROGRAM_SIZES.map((z) => <SizeCard size={z} id={compact ? undefined : z.key} />)}
 </div>
-<p class="lock__terms">{HOURS_ANSWER}</p>
-{
-  compact ? (
-    <p class="ladder__teaser">
-      {REPORT.teaser} <a href={REPORT.path}>The weekly AI Shelf Report</a> starts at {from} a month.
-    </p>
-  ) : (
-    <div class="ladder__report stack" id="ai-shelf-report-plans">
-      <div class="head">
-        <h3 class="h3">{REPORT.sectionTitle}</h3>
-        <p class="lede">{REPORT.sectionIntro}</p>
-      </div>
-      <div class="grid grid--320 plans">
-        {REPORT_PLANS.map((z) => <SizeCard size={z} id={z.key} plain />)}
-      </div>
-      <div class="btn-row">
-        <a href={REPORT.sampleFixes} target="_blank" rel="noopener" data-sample="sample-fixes" data-track="sample_report" class="btn btn--outline btn--small">
-          {REPORT.sampleFixesLabel}
-        </a>
-        <a href={REPORT.path} class="btn btn--outline btn--small">{REPORT.moreLabel}</a>
-      </div>
-      <p class="lock__terms">{UPGRADE_CREDIT}</p>
-    </div>
-  )
-}
+<p class="lock__terms">{PLANS_LINE}</p>
 
 <style>
   .ladder__plans {
-    padding-top: 14px;
-  }
-  .ladder__teaser {
-    margin: 0;
-    font-size: 17px;
-    line-height: 1.6;
-    color: var(--body);
-  }
-  .ladder__teaser a {
-    font-weight: 600;
-    color: var(--accent-text);
-    text-underline-offset: 3px;
-  }
-  .ladder__report {
-    padding: 32px;
-    border: 1px solid var(--line);
-    border-radius: 20px;
-    background: var(--sand);
-  }
-  :global(.section--sand) .ladder__report {
-    background: #fff;
-  }
-  .ladder__report :global(.card) {
-    background: #fff;
+    padding-top: 4px;
   }
   @media (max-width: 1023px) {
     .ladder__plans {
       grid-template-columns: minmax(0, 560px);
-      row-gap: 32px;
-    }
-  }
-  @media (max-width: 720px) {
-    .ladder__report {
-      padding: 20px 16px;
+      row-gap: 20px;
     }
   }
 </style>

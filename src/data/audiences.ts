@@ -238,7 +238,7 @@ export const articlesFor = (destination: string) =>
     .filter(([, key]) => GROUPS[key].destination === destination)
     .map(([slug]) => slug);
 
-const PLANS = { label: 'See the plans', href: '/pricing' };
+const PLANS = { label: 'See plans', href: '/pricing' };
 // The general AI search group's link goes to the plans; the product area groups keep their own page.
 const workWith = (g: Group) =>
   g.destination === '/ai-search' ? PLANS : { label: `See how I work with ${g.audience}`, href: g.destination };

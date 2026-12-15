@@ -1,6 +1,6 @@
 ---
 title: "Australian Skincare Brands AI Recommends in the US (2026)"
-description: "We asked ChatGPT, Gemini and Google AI Mode what Australian skincare and sunscreen US shoppers should buy. Gemini kept recommending US brands with Australian in the name, and ChatGPT linked to Australian stores."
+description: "I asked ChatGPT, Gemini and Google AI Mode what Australian skincare and sunscreen US shoppers should buy. Gemini kept recommending US brands with Australian in the name, and ChatGPT linked to Australian stores."
 slug: "/reports/australian-skincare-ai-recommendations-us-2026"
 h1: "Which Australian Skincare and Sunscreen Brands AI Recommends to US Shoppers (2026)"
 datePublished: 2026-12-01
@@ -39,7 +39,7 @@ faq:
 - **Gemini recommends US brands that sound Australian.** Australian Gold and Blue Lizard Australian Sunscreen, brands sold mainly in the US that use "Australian" in their names, appeared in 4 of Gemini's 8 answers. Blue Lizard is owned by US company Crown Laboratories. ChatGPT named neither.
 - **ChatGPT sends US shoppers to Australian stores.** In 3 of 8 answers ChatGPT linked to Australian (.com.au) sites, including Sephora Australia's site for "which australian skincare brands are sold at sephora".
 - **Ask if a brand is worth it and you get its controversies.** For "is ultra violette sunscreen worth it", Google AI Mode and Gemini both brought up SPF testing controversies, and ChatGPT pointed to Australia's medicines regulator, the TGA.
-- **Every ChatGPT answer carried an ad, and none came from an Australian skincare brand we could identify.** Ulta Beauty bought 4. Under "what's the best australian sunscreen i can buy in the us", the ad promoted Neutrogena.
+- **Every ChatGPT answer carried an ad, and none came from an Australian skincare brand I could identify.** Ulta Beauty bought 4. Under "what's the best australian sunscreen i can buy in the us", the ad promoted Neutrogena.
 - **The long tail is wide.** AI named 57 brands across 24 answers. Gemini filled its answers with small Australian pharmacy and natural brands that the other two never mentioned.
 
 ## Which Australian skincare brands does AI recommend most?
@@ -91,7 +91,7 @@ A US shopper who follows those links lands on a store that may not ship to them,
 
 ## What does AI say when a shopper asks about one brand?
 
-We asked "is ultra violette sunscreen worth it".
+I asked "is ultra violette sunscreen worth it".
 
 - **Google AI Mode** praised the textures and filters, then added a section it titled "The Australian SPF scandal", along with the high price and mixed formula reviews. It cited Reddit's r/AusSkincare and TikTok.
 - **Gemini** covered "SPF testing controversies" and "SPF trust and recalls" before giving a buy or skip verdict.
@@ -122,13 +122,13 @@ Under questions about Australian sunscreen, the ad slot promoted a US sunscreen 
 
 Want to know where your brand stands? [Check which brands AI names for your products](/ai-visibility-check), see [how Close the Gap works](/close-the-gap), or read about [AI search for international brands selling in the US](/ai-search-international-brands).
 
-## How we ran this test
+## How I ran this test
 
 - **Questions:** 8 questions written the way US shoppers ask about Australian skincare and sunscreen.
 - **AIs:** Google AI Mode (US English, signed in), Gemini (signed in, default model) and ChatGPT (logged out, default model). Fresh conversation for each question.
 - **Volume:** 24 answers. Collected December 1, 2026.
 - **Recorded:** brands named, product cards, visible sources and any ChatGPT ad.
-- **Counting:** a brand counts once per answer. Retailers (Sephora, Ulta, Mecca, Amazon, Target) are not counted as brands. We did not try to verify the country of origin of every brand AI named. We note it only where it changes the finding.
+- **Counting:** a brand counts once per answer. Retailers (Sephora, Ulta, Mecca, Amazon, Target) are not counted as brands. I did not try to verify the country of origin of every brand AI named. I note it only where it changes the finding.
 - **Limits:** a small, fast test. AI answers change, so treat this as a snapshot.
 
 ## Data

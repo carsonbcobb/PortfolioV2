@@ -1,0 +1,3 @@
+{"findings":[{"big":"79%","small":"of ChatGPT shopping answers showed a price"},{"big":"63%","small":"of Google AI Mode answers showed a price"},{"big":"25%","small":"of Gemini answers showed a price"},{"big":"22 of 24","small":"prices ChatGPT and Gemini got right for specific products"}],
+"charts":[
+{"section":"How often each AI shows prices","title":"Answers showing at least one price","unit":"%","items":[{"label":"ChatGPT","value":79,"text":"79%"},{"label":"Google AI Mode","value":63,"text":"63%"},{"label":"Gemini","value":25,"text":"25%"}]}]}

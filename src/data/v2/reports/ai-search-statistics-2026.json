@@ -1,0 +1,44 @@
+{
+  "findings": [
+    {
+      "big": "77.6%",
+      "small": "of US consumers used AI to shop in the past six months"
+    },
+    {
+      "big": "90%",
+      "small": "better conversion for AI traffic to US retail sites in September 2026"
+    },
+    {
+      "big": "1 billion",
+      "small": "monthly users reached by Google AI Mode"
+    },
+    {
+      "big": "23%",
+      "small": "of brands named came from all three AIs"
+    }
+  ],
+  "charts": [
+    {
+      "section": "The 2026 holiday season",
+      "title": "Forecast year over year rise in AI traffic by day",
+      "unit": "%",
+      "items": [
+        {
+          "label": "Thanksgiving",
+          "value": 159,
+          "text": "159%"
+        },
+        {
+          "label": "Black Friday",
+          "value": 95,
+          "text": "95%"
+        },
+        {
+          "label": "Cyber Monday",
+          "value": 88,
+          "text": "88%"
+        }
+      ]
+    }
+  ]
+}

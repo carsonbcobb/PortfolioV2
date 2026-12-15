@@ -1,0 +1,21 @@
+{
+  "findings": [
+    {
+      "big": "55%",
+      "small": "of AI referred sessions start on a product page, against 20%"
+    },
+    {
+      "big": "14%",
+      "small": "higher order value for AI attributed orders"
+    },
+    {
+      "big": "29%",
+      "small": "of Shopify stores publish two or three Product blocks on one page"
+    },
+    {
+      "big": "95%",
+      "small": "of stores now get a generated llms.txt from Shopify"
+    }
+  ],
+  "charts": []
+}

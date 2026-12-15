@@ -5,7 +5,9 @@ import HomeLayout from './HomeLayout.astro';
 import SiteNav from '../components/SiteNav.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import SampleViewer from '../components/SampleViewer.astro';
-import { CHECK_PATH, NAV_CTA, CHECK_ALT_LABEL } from '../data/site';
+import { NAV_CTA } from '../data/site';
+import { FACTS } from '../data/facts';
+import Cta2 from '../components/v2/Cta2.astro';
 import { monthYear, sameMonth } from '../data/reports';
 import '../styles/content.css';
 
@@ -47,7 +49,7 @@ const {
   trail,
   dates,
   faqs = [],
-  ctaTitle = 'Two leaks. One person to fix them.',
+  ctaTitle,
   hideCta = false,
   faqCollapsed = false,
   jsonLd,
@@ -63,8 +65,9 @@ const published =
   <SiteNav hideCta={hideNavCta} />
 
   <main id="main">
-    <section class="dark" aria-label="Introduction">
-      <div class:list={['wrap', 'page-hero', { 'page-hero--short': shortHero }]}>
+    <section class="dark hero2" aria-label="Introduction">
+      <div class:list={['wrap', 'hero2__inner', { 'hero2__inner--short': shortHero }]}>
+      <div class="hero2__text">
         {eyebrow ? <p class="eyebrow">{eyebrow}</p> : (
         <nav class="crumbs" aria-label="Breadcrumb">
           <ol>
@@ -77,26 +80,47 @@ const published =
           </ol>
         </nav>
         )}
-        <h1 class="page-hero__h1">{h1}</h1>
-        {intro && <p class="hero__sub">{intro}</p>}
+        <h1 class="hero2__h1">{h1}</h1>
+        {intro && <p class="hero2__sub">{intro}</p>}
         <slot name="hero" />
         {
           updated && (
-            <p class="page-hero__dates">
-              <span>
-                By <a href="/about" rel="author">Carson Cobb</a>, independent Shopify CRO and AI search specialist
-              </span>
+            <ul class="trust byline">
+              <li>
+                By <a href="/about" rel="author">Carson Cobb</a>
+              </li>
+              <li>
+                Published <time datetime={dates?.published ?? updated}>{monthYear(dates?.published ?? updated)}</time>
+              </li>
               {published && (
-                <span>
-                  Published <time datetime={published}>{monthYear(published)}</time>
-                </span>
+                <li>
+                  Updated <time datetime={updated}>{monthYear(updated)}</time>
+                </li>
               )}
-              <span>
-                Last updated <time datetime={updated}>{monthYear(updated)}</time>
-              </span>
-            </p>
+            </ul>
           )
         }
+      </div>
+      <div class="hero2__visual">
+        {
+          Astro.slots.has('visual') ? (
+            <slot name="visual" />
+          ) : (
+            <div class="vcard">
+              <p class="vcard__label">The work behind the numbers</p>
+              <ul class="vcard__stats">
+                {[FACTS.stats.lift, FACTS.stats.stores, FACTS.stats.revenue].map((s) => (
+                  <li>
+                    <strong>{s.value}</strong>
+                    <span>{s.label}</span>
+                  </li>
+                ))}
+              </ul>
+              <a class="vcard__link" href="/results">See all results →</a>
+            </div>
+          )
+        }
+      </div>
       </div>
     </section>
 
@@ -129,27 +153,7 @@ const published =
     {/* Reports and guides end on their own landing section (ServiceBlock) instead of the generic call to action. */}
     {Astro.slots.has('closing') && <slot name="closing" />}
 
-    {
-      !hideCta && !Astro.slots.has('closing') && (
-        <section class="dark cta">
-          <div class="wrap cta__inner">
-            <h2 class="h2 cta__title">{ctaTitle}</h2>
-            <p class="cta__sub">
-              I fix what stops your visitors from buying, and what stops ChatGPT, Gemini and Google AI Mode from recommending
-              you. Pick a plan, or get your gap report first: it takes about a minute, no login.
-            </p>
-            <div class="btn-row btn-row--center">
-              <a href={plansHref} data-track="see_plans" class="btn btn--accent">
-                {NAV_CTA.label}
-              </a>
-              <a href={CHECK_PATH} data-track="visibility_check" class="btn btn--ghost-dark">
-                {CHECK_ALT_LABEL}
-              </a>
-            </div>
-          </div>
-        </section>
-      )
-    }
+    {!hideCta && !Astro.slots.has('closing') && <Cta2 heading={ctaTitle} plansHref={plansHref} />}
   </main>
 
   <SiteFooter />

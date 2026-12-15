@@ -1,421 +1,77 @@
 ---
-// /ai-search as a designed sales page. Title, description and FAQ come from src/content/pages/ai-search.md,
-// whose sections are the collapsed "Read more" disclosures. Same URL and structured data as before.
+// /ai-search: the v2 service layout, plus what the second leak is worth and what gets a product recommended (both
+// moved here from the homepage). Title, description and FAQ come from src/content/pages/ai-search.md.
 import ContentPage from '../layouts/ContentPage.astro';
-import PriceSummary from '../components/PriceSummary.astro';
-import TopReports from '../components/TopReports.astro';
+import ServiceBody from '../components/v2/ServiceBody.astro';
+import IconCards from '../components/v2/IconCards.astro';
 import { contentSchema } from '../data/schema';
-import { pageBySlug, CONTENT_PAGES } from '../data/pages';
-import { designedPage, REPORTS, slugOf, shortVersion } from '../data/reports';
-import { guideNamed } from '../data/guides';
-import { AI_CASES, AI_CASES_NOTE, CHECK_PATH, HERO_PROOF, PROGRAM, NAV_CTA, CHECK_ALT_LABEL } from '../data/site';
-import { FACTS } from '../data/facts';
-import '../styles/sales.css';
+import { pageBySlug } from '../data/pages';
+import { designedPage } from '../data/reports';
+import { serviceData } from '../data/v2/index';
+import { CHECK_PATH, NAV_CTA, CHECK_ALT_LABEL, GAP_COST, RECOMMENDED } from '../data/site';
 
 const slug = 'ai-search';
-const { fm, section } = await designedPage(slug);
+const { fm } = await designedPage(slug);
 const info = pageBySlug(slug);
+const data = serviceData(slug)!;
 const faqs = (fm.faq ?? []).map((f) => ({ q: f.question, a: f.answer, link: f.link }));
 const jsonLd = [
   contentSchema({ slug, title: fm.title, description: fm.description, label: info.label, faqs, service: info.service }),
 ];
-
-// The mock answer. Placeholder brands only, and no real ChatGPT branding.
-const picks = [
-  { name: 'Brand A', text: 'Fragrance free, with a short ingredient list.', source: 'Review site' },
-  { name: 'Brand B', text: 'Dermatologist tested and widely reviewed.', source: 'Magazine' },
-  { name: 'Your brand?', text: 'This slot goes to whoever AI can read and trust.', source: 'Your store', you: true },
-  { name: 'Brand D', text: 'Rich and calming for dry, reactive skin.', source: 'Forum thread' },
-];
-
-const stats = [
-  {
-    value: '70/100',
-    text: "The typical Shopify store's AI readiness score.",
-    href: '/reports/shopify-ai-readiness-index-2026',
-  },
-  {
-    value: '29%',
-    text: 'Of stores publish duplicate product data, usually from a review app.',
-    href: '/reports/duplicate-product-schema-ai-visibility',
-  },
-  {
-    value: 'Reviews and magazines',
-    text: 'Review sites and magazines are the sources ChatGPT shows most.',
-    href: '/reports/sources-chatgpt-cites-2026',
-    words: true,
-  },
-];
-
-// Why some products get named and others don't. Outcome first, no steps.
-const reasons = [
-  {
-    title: 'AI recommends products it can describe with confidence.',
-    text: 'When the facts about a product are thin or conflicting, AI names someone else, or describes you wrong.',
-  },
-  {
-    title: 'AI checks what others say.',
-    text: 'In depth reviews and comparisons of your products carry more weight than anything on your own site.',
-  },
-  {
-    title: 'A recommendation only pays if the page converts.',
-    text: 'AI sends shoppers straight to product pages, already told what to expect.',
-  },
-];
-
-const steps = [
-  { title: 'Measure the gap against your competitors', text: 'I test the questions buyers ask about your products on ChatGPT, Gemini and Google AI Mode, and record how often you and each competitor get recommended, and why.' },
-  { title: 'Fix what AI reads on your site', text: 'Product data built for each product, and product pages that answer buyer questions.' },
-  { title: 'Map the sources AI relies on', text: "A ranked list of the sites AI cites for your products, and where you're missing from them, in every weekly AI Shelf Report." },
-  { title: 'Convert the traffic it sends', text: 'Product pages and checkout that confirm what AI told the shopper.' },
-];
-
-// "What you get", under the shopper's view.
-const deliverables = [
-  'Your products tested against the questions your buyers ask in ChatGPT, Gemini and Google AI Mode, each asked more than once.',
-  'The competing products AI names instead of you, and the sources it relies on.',
-  'Every on site fix to your product data and product pages, made by me. Boost Sales and Maximize Sales add content that answers the follow up questions AI asks shoppers.',
-  "The outside sources AI relies on in your market, and where you're missing from them.",
-  'Conversion work on the same pages, implemented by me on every Close the Gap plan, so the visits turn into sales.',
-  PROGRAM.always.items[1],
-];
-
-const promises = [
-  'No one controls AI answers. Anyone promising a ChatGPT ranking is guessing.',
-  'I make sure your store and your products are the easiest in your competitive set for AI to read, trust and recommend.',
-  'I report honestly on every question, and focus the work where you can win.',
-];
-
-// "The research behind this", under what the audit measures. Each finding is the report's first
-// "The short version" bullet, word for word, or for a report without one, the sentence below from its text.
-const FINDINGS: Record<string, string> = {
-  'reports/ai-search-benchmarks-shopify-2026':
-    "The access layer is solved for almost everyone, thanks to Shopify's defaults. The differences are in product data and content.",
-  'reports/how-chatgpt-chooses-products-2026': 'ChatGPT showed a source or store link in 45 of 48 answers.',
-  'reports/korean-skincare-ai-recommendations-us-2026':
-    'COSRX, Beauty of Joseon, Anua and Round Lab appeared in 56 of 60 answers (93%).',
-  'reports/black-friday-ai-deals-2026': "Google AI Mode matched the brand's site on 8 of 9 deals I checked. ChatGPT matched on 4.",
-  'reports/who-ai-recommends-ai-search-agencies-shopify-2026':
-    'Across 28 answers, ChatGPT and Google AI Mode named 60 agencies and consultants. Only 10 were named by both.',
-  'reports/ai-subscription-prices-shopify-2026':
-    'Google AI Mode got the price right in 11 of 11 answers. ChatGPT was fully right on 6 of 11 products, partly right on 2 and wrong on 3.',
-  'reports/shopify-apps-ai-recommends-2026': 'ChatGPT and Google AI Mode chose the same top app in only 5 of the 11 questions where both picked one.',
-  'reports/chatgpt-ads-shopping-answers-2026': '65 of 71 ChatGPT shopping answers carried an ad, and in 62 of them the advertiser was not named in the answer itself.',
-  'reports/which-agency-ai-recommends-international-brands-us-2026': 'Asked which agency can get an international brand recommended in the US, the three AIs named 57 providers. Only 2 were named by all three.',
-};
-const research = [
-  'reports/chatgpt-ads-shopping-answers-2026',
-  'reports/which-agency-ai-recommends-international-brands-us-2026',
-  'reports/black-friday-ai-deals-2026',
-  'reports/who-ai-recommends-ai-search-agencies-shopify-2026',
-  'reports/ai-search-benchmarks-shopify-2026',
-  'reports/what-ai-named-shopify-brands-have-in-common-2026',
-  'reports/how-chatgpt-chooses-products-2026',
-  'reports/chatgpt-gemini-ai-mode-brand-overlap-2026',
-  'reports/how-question-wording-changes-ai-recommendations',
-  'reports/what-ai-gets-wrong-about-products-2026',
-  'reports/shopify-agents-md-ai-agents-2026',
-  'reports/chatgpt-follow-up-questions-shoppers-2026',
-  'reports/shopify-structured-data-gaps-2026',
-  'reports/korean-skincare-ai-recommendations-us-2026',
-  'reports/ai-subscription-prices-shopify-2026',
-  'reports/shopify-apps-ai-recommends-2026',
-].map((slug) => {
-  const report = REPORTS.find((r) => slugOf(r) === slug);
-  if (!report) throw new Error(`/ai-search research links to /${slug}, which is not a report`);
-  return { href: `/${slug}`, title: report.frontmatter.h1, finding: FINDINGS[slug] ?? shortVersion(report) };
-});
-
-const readMore = (headings: { heading: string; label?: string }[]) =>
-  headings.map(({ heading, label }) => ({ title: label ?? heading, html: section(heading) }));
-const whyMore = readMore([{ heading: 'What is AI search?' }]);
-const workMore = readMore([
-  { heading: 'What do I do on your site?', label: 'Everything I do on your site' },
-  { heading: 'What about the sources off your site?', label: 'The sources off your site' },
-  { heading: 'How is AI search measured?' },
-]);
-// The guides linked from the Common questions block.
-const commonQuestions = ['why-chatgpt-recommends-my-competitor', 'shopify-products-in-chatgpt-shopping', 'ai-search-optimization-cost-shopify'].map(guideNamed);
-// The four product type pages, linked under the research card.
-const industries = CONTENT_PAGES.filter((p) => p.kind === 'industry');
 ---
 
-<ContentPage
-  title={fm.title}
-  description={fm.description}
-  h1={fm.h1}
-  intro="I'm Carson Cobb, an independent Shopify CRO and AI search specialist. I get products recommended when shoppers ask ChatGPT, Gemini and Google AI Mode what to buy, then make sure the pages AI sends them to turn the visit into a sale. I do both together, for Shopify brands in every product area."
-  trail={[{ name: info.label }]}
-  {faqs}
-  faqCollapsed
-  {jsonLd}
->
-  <Fragment slot="hero">
-    <div class="sales-hero__actions">
-      <a href={NAV_CTA.href} data-track="see_plans" class="btn btn--accent">{NAV_CTA.label}</a>
-      <a href={CHECK_PATH} data-track="visibility_check" class="btn btn--ghost-dark">{CHECK_ALT_LABEL}</a>
-    </div>
-    <p class="sales-hero__proof">{HERO_PROOF.join(' · ')}</p>
-  </Fragment>
+<ContentPage title={fm.title} description={fm.description} h1={fm.h1} intro={data.heroSub} trail={[{ name: info.label }]} {faqs} faqCollapsed {jsonLd}>
+  <div slot="hero" class="btn-row">
+    <a href={NAV_CTA.href} data-track="see_plans" class="btn btn--accent">{NAV_CTA.label}</a>
+    <a href={CHECK_PATH} data-track="visibility_check" class="btn btn--ghost-dark">{CHECK_ALT_LABEL}</a>
+  </div>
+  <div slot="visual" class="vcard">
+    <p class="vcard__label">Result</p>
+    <p class="vcard__big">{data.heroStat.big}</p>
+    <p class="vcard__text">{data.heroStat.small}</p>
+    <a class="vcard__link" href="/results">See all results →</a>
+  </div>
 
-  <!-- What the shopper sees -->
-  <section class="section" aria-labelledby="shelf">
+  <ServiceBody {data} />
+
+  <!-- What the second leak is worth (moved from the homepage) -->
+  <section class="section section--sand" aria-labelledby="gap-worth">
     <div class="wrap split">
-      <div class="head">
-        <p class="eyebrow">What the shopper sees</p>
-        <h2 class="h2" id="shelf">A short list, not ten blue links.</h2>
-        <p class="lede">Shoppers describe their problem to ChatGPT and get a few products back. There is no page two.</p>
-        <p class="shelf-note">
-          <span>
-            This is the shelf now. <a href="/reports/who-chatgpt-recommends-2026">About 4 brands per answer.</a>
-          </span>
-        </p>
+      <div class="split__text">
+        <p class="eyebrow">{GAP_COST.eyebrow}</p>
+        <h2 class="h2" id="gap-worth">{GAP_COST.aiHeading}</h2>
+        <figure class="card gapcost__example" aria-label="Worked example">
+          <span class="tag tag--accent">{GAP_COST.example.label}</span>
+          <p class="gapcost__brand">{GAP_COST.example.brand}</p>
+          <ul class="gapcost__lines">
+            {GAP_COST.example.lines.map((l) => <li set:html={l} />)}
+          </ul>
+          <figcaption class="gapcost__note">{GAP_COST.example.note}</figcaption>
+        </figure>
       </div>
-      <figure class="chat" aria-label="Example of an AI shopping answer with placeholder brands">
-        <div class="chat__bar" aria-hidden="true"><span></span><span></span><span></span></div>
-        <div class="chat__body">
-          <p class="chat__bubble chat__bubble--user">
-            I have sensitive skin and fragrance makes it worse. What's a good natural moisturizer?
-          </p>
-          <div class="chat__bubble chat__bubble--ai">
-            <p>Here are four good options for sensitive skin:</p>
-            <ol class="chat__picks">
-              {
-                picks.map((p, i) => (
-                  <li class:list={['chat__pick', p.you && 'chat__pick--you']}>
-                    <span class="chat__num">{i + 1}.</span>
-                    <p>
-                      <strong>{p.name}</strong> {p.text}
-                    </p>
-                    <span class="chat__src">Source: {p.source}</span>
-                  </li>
-                ))
-              }
-            </ol>
-          </div>
-        </div>
-        <figcaption class="chat__caption">Example answer. Brand names are placeholders.</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- Who does it, and the names for it -->
-  <section class="section section--sand" aria-labelledby="who-does-it">
-    <div class="wrap grid grid--320">
-      <div class="head">
-        <p class="eyebrow">Who does it</p>
-        <h2 class="h2 h2--36" id="who-does-it">Who does AI search and CRO for Shopify brands?</h2>
-        <p class="lede">
-          I do. If you're comparing AI search and CRO agencies for Shopify, I'm an independent specialist who does both, and
-          the person who audits your store is the person who fixes it. Nothing gets lost in a handoff between a strategist
-          and a junior team. I tested <a href="/reports/who-ai-recommends-ai-search-agencies-shopify-2026">who ChatGPT and Google AI Mode recommend</a> when Shopify brands look
-          for this kind of help, and both said most stores should start with an independent specialist.
-        </p>
-        <p class="lede" id="who-does-the-work">
-          {FACTS.implementation.headline} {FACTS.implementation.what} {FACTS.implementation.plans}
-          The structured data side is on its own page: <a href="/shopify-structured-data">Shopify structured data for ChatGPT, Gemini and Google</a>.
-        </p>
-        <p class="lede">
-          The two belong together because a recommendation only pays if the page converts. My
-          <a href="/shopify-conversion-optimization">conversion work</a> is the other half of every plan. AI sends shoppers straight to a
-          product page, already told what to expect. If the page doesn't confirm it, they leave. So I work on both: getting
-          your products named in ChatGPT, Gemini and Google AI Mode, and making the pages they land on close the sale. That's
-          50+ AI search projects and 50+ Shopify stores built, rebuilt or run, for brands in every product area.
-          <a href="/results">See the results</a>, or if you sell into the US from abroad, see
-          <a href="/ai-search-international-brands">getting recommended by AI in the US</a>.
-        </p>
-      </div>
-      <div class="head">
-        <p class="eyebrow">The names for it</p>
-        <h2 class="h2 h2--36" id="aeo-geo">AI search, AEO and GEO: what's the difference?</h2>
-        <p class="lede">
-          They're three names for the same work. AI search optimization is the plain name: getting your brand recommended
-          when people ask AI tools what to buy. Answer engine optimization (AEO) is the older name, from answer boxes and voice
-          assistants. Generative engine optimization (GEO) is the newer one, for tools like ChatGPT, Gemini and Google AI Mode.
-        </p>
-        <p class="lede">
-          Under any of the names, the work I do is the same: test how real shoppers ask, find where competitors get named
-          instead of you, fix the product pages and structured data AI reads, and work on the outside sources AI trusts. More
-          in <a href="/reports/geo-vs-seo-ecommerce-2026">GEO vs SEO for ecommerce</a>.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- What you get -->
-  <section class="section section--tight" aria-labelledby="what-you-get">
-    <div class="wrap">
-      <div class="card research-behind">
-        <h2 class="h3" id="what-you-get">What you get</h2>
-        <ul>
-          {deliverables.map((d) => <li>{d}</li>)}
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- Research stats -->
-  <section class="section section--sand section--tight" aria-labelledby="research">
-    <div class="wrap stack">
-      <div class="head">
-        <p class="eyebrow">From my research</p>
-        <h2 class="h2" id="research">What AI finds on Shopify stores today.</h2>
-      </div>
-      <div class="grid grid--three">
+      <div class="gapcost__points">
         {
-          stats.map((s) => (
-            <a class="card stat-card" href={s.href}>
-              <span class:list={['stat-card__value', s.words && 'stat-card__value--words']}>{s.value}</span>
-              <p class="stat-card__text">{s.text}</p>
-              <span class="stat-card__go">Read the report →</span>
-            </a>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <!-- What decides -->
-  <section class="section" aria-labelledby="decides">
-    <div class="wrap stack">
-      <div class="head">
-        <p class="eyebrow">How AI chooses</p>
-        <h2 class="h2" id="decides">Why some products get named and others don't.</h2>
-      </div>
-      <div class="grid grid--three">
-        {
-          reasons.map((r, i) => (
-            <div class="card reason">
-              <span class="tag tag--accent">{String(i + 1).padStart(2, '0')}</span>
-              <h3 class="h3">{r.title}</h3>
-              <p>{r.text}</p>
+          GAP_COST.points.map((s, i) => (
+            <div class="shift__item">
+              <span class="icard__num">{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="step__title">{s.title}</h3>
+              <p class="step__text" set:html={s.text} />
             </div>
           ))
         }
       </div>
-      <p class="lede">I work through all three for the products that matter most to your revenue, and measure the change.</p>
-      <p class="research">
-        Related research: <a href="/reports/sources-chatgpt-cites-2026">the sources ChatGPT cites</a>,
-        <a href="/reports/shopify-product-data-depth-2026">how deep Shopify product data is</a>,
-        <a href="/reports/shopify-catalog-data-ai-shopping-2026">whether Shopify product data is ready for AI shopping</a>,
-        <a href="/reports/ai-crawler-access-shopify">AI crawler access on Shopify</a> and
-        <a href="/reports/duplicate-product-schema-ai-visibility">conflicting product data from apps</a>.
-      </p>
-      <div class="readmore">
-        {
-          whyMore.map((m) => (
-            <details>
-              <summary>{m.title}</summary>
-              <div class="prose" set:html={m.html} />
-            </details>
-          ))
-        }
-      </div>
     </div>
   </section>
 
-  <!-- What I do -->
-  <section class="section section--sand" aria-labelledby="what-i-do">
+  <!-- What gets a product recommended (moved from the homepage) -->
+  <section class="section" aria-labelledby="recommended">
     <div class="wrap stack">
       <div class="head">
-        <p class="eyebrow">What I do</p>
-        <h2 class="h2" id="what-i-do">From measured to recommended to sold.</h2>
+        <p class="eyebrow">{RECOMMENDED.eyebrow}</p>
+        <h2 class="h2" id="recommended">{RECOMMENDED.heading}</h2>
+        <p class="lede measure">{RECOMMENDED.text}</p>
       </div>
-      <ol class="process">
-        {
-          steps.map((s) => (
-            <li>
-              <h3 class="step__title">{s.title}</h3>
-              <p class="step__text">{s.text}</p>
-            </li>
-          ))
-        }
-      </ol>
-      <div class="card research-behind">
-        <h3 class="h3">The research behind this</h3>
-        <ul>
-          {
-            research.map((r) => (
-              <li>
-                <a href={r.href}>{r.title}</a>: {r.finding}
-              </li>
-            ))
-          }
-        </ul>
-        <p class="research-behind__types">
-          By product type:{' '}
-          {industries.map((p, i) => (
-            <><a href={`/${p.slug}`}>{p.label}</a>{i < industries.length - 2 ? ', ' : i === industries.length - 2 ? ' and ' : '.'}</>
-          ))}
-        </p>
-      </div>
-      <div class="readmore">
-        {
-          workMore.map((m) => (
-            <details>
-              <summary>{m.title}</summary>
-              <div class="prose" set:html={m.html} />
-            </details>
-          ))
-        }
-      </div>
+      <IconCards cards={[...RECOMMENDED.cards, RECOMMENDED.wide].map((c, i) => ({ ...c, num: String(i + 1).padStart(2, '0') }))} size="260" />
     </div>
   </section>
-
-  <!-- Results -->
-  <section class="section" aria-labelledby="ai-results">
-    <div class="wrap stack">
-      <div class="head">
-        <p class="eyebrow">Results</p>
-        <h2 class="h2" id="ai-results">What AI search work has produced.</h2>
-      </div>
-      <div class="grid grid--330">
-        {
-          AI_CASES.map((r) => (
-            <article class="card result">
-              <div class="result__top">
-                <span class="tag tag--dim">{r.tag}</span>
-                <div class="result__stat">{r.stat}</div>
-                <div class="result__stat-label">{r.statLabel}</div>
-              </div>
-              <div class="result__body">
-                <h3 class="result__title">{r.title}</h3>
-              </div>
-            </article>
-          ))
-        }
-      </div>
-      <p class="fineprint">{AI_CASES_NOTE}</p>
-      <p class="ways__more"><a href="/results#seo-aeo-and-ai-search">The full before and after for each →</a></p>
-    </div>
-  </section>
-
-  <!-- What I won't promise -->
-  <section class="section section--sand section--tight" aria-labelledby="promise">
-    <div class="wrap">
-      <div class="promise">
-        <p class="eyebrow">Straight talk</p>
-        <h2 class="h3" id="promise">What I won't promise.</h2>
-        <ul>
-          {promises.map((p) => <li>{p}</li>)}
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- Common questions -->
-  <section class="section section--tight" aria-labelledby="common-questions">
-    <div class="wrap">
-      <div class="card research-behind">
-        <h2 class="h3" id="common-questions">Common questions</h2>
-        <ul>
-          {commonQuestions.map((g) => <li><a href={`/${slugOf(g)}`}>{g.frontmatter.h1}</a></li>)}
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <TopReports sand service={false} />
-  <PriceSummary id="ai-pricing" sand={false} flush eyebrow="How to hire me" heading="AI search and conversion, in one plan." />
-
 </ContentPage>

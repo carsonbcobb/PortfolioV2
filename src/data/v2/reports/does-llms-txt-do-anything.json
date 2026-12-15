@@ -1,0 +1,44 @@
+{
+  "findings": [
+    {
+      "big": "95%",
+      "small": "of stores serve Shopify's default llms.txt"
+    },
+    {
+      "big": "89 of 94",
+      "small": "Shopify stores returned the default llms.txt"
+    },
+    {
+      "big": "0.1%",
+      "small": "of AI bot visits requested llms.txt in the one public log study"
+    },
+    {
+      "big": "98%",
+      "small": "of 617 stores now serve llms.txt"
+    }
+  ],
+  "charts": [
+    {
+      "section": "What's in the file Shopify generates",
+      "title": "Share of 94 stores by llms.txt type",
+      "unit": "%",
+      "items": [
+        {
+          "label": "Shopify's default file",
+          "value": 95,
+          "text": "95%"
+        },
+        {
+          "label": "Custom file the brand wrote",
+          "value": 4,
+          "text": "4%"
+        },
+        {
+          "label": "No llms.txt",
+          "value": 1,
+          "text": "1%"
+        }
+      ]
+    }
+  ]
+}

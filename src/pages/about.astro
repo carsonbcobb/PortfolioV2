@@ -1,89 +1,132 @@
 ---
-// /about: who Carson is now, how he works, the numbers, then his background. ProfilePage JSON-LD with Carson
-// as the main entity. Every number comes from facts.ts.
+// /about: who Carson is, the numbers, what he does, how he works and who he works with. ProfilePage JSON-LD with
+// Carson as the main entity. Every number comes from facts.ts.
 import ContentPage from '../layouts/ContentPage.astro';
+import IconCards from '../components/v2/IconCards.astro';
 import { aboutSchema } from '../data/schema';
 import { HEADSHOT, GHOST_REVENUE_URL, LINKEDIN_URL } from '../data/site';
-import { FACTS, FACTS_SENTENCE } from '../data/facts';
+import { FACTS } from '../data/facts';
 
 const title = 'About Carson Cobb | Shopify CRO and AI Search';
 const description =
-  'Carson Cobb is an independent Shopify CRO and AI search specialist, with 7+ years of Shopify development and conversion work. What he does and how he works.';
-const jsonLd = [aboutSchema({ title, description, dateModified: '2026-12-08' })];
-const stats = Object.values(FACTS.stats);
+  'Carson Cobb runs Shopify stores for brands that want an expert, not an agency: conversion, retention and AI search, with 7+ years of Shopify development and conversion work.';
+const jsonLd = [aboutSchema({ title, description, dateModified: '2026-12-14' })];
+
+const numbers = [
+  { big: FACTS.stats.stores.value, small: 'stores built, rebuilt or run' },
+  { big: FACTS.stats.revenue.value, small: 'client revenue supported' },
+  { big: FACTS.stats.aiProjects.value, small: 'AI search projects' },
+  { big: '15+', small: 'industries' },
+];
+
+const work = [
+  { title: 'Product pages and copy', text: 'Pages that answer what buyers ask, with benefits before ingredients and trust where the buyer needs it.' },
+  { title: 'Cart and checkout', text: 'The steps between Add to cart and the order, cleared of anything that makes a buyer stop.' },
+  { title: 'Offers and subscriptions', text: 'Bundles, subscribe and save, and the flows that keep subscribers from canceling.' },
+  { title: 'Speed and development', text: 'Full builds, rebuilds, theme migrations and speed work.' },
+  { title: 'Product data and structured data', text: 'One consistent set of product facts that AI can read and trust.' },
+  { title: 'AI search tracking', text: 'What ChatGPT, Gemini and Google AI Mode say about you, checked on the same buyer questions over time.' },
+];
+
+const principles = [
+  { title: 'I do the work myself.', text: 'The theme edits, the page rebuilds and the product data, all by the person who found the problem.' },
+  { title: 'Your approval first.', text: 'Everything is built on a duplicate theme and goes live only when you sign off.' },
+  { title: 'Measured in orders.', text: 'Every change is checked against your own numbers, and you see the result monthly.' },
+  { title: 'Nothing lost.', text: 'A documented plan and version history on every change, so the work never depends on memory.' },
+];
 ---
 
-<ContentPage {title} {description} h1="About Carson Cobb" intro={`${FACTS_SENTENCE} I turn Shopify stores into conversion machines AI recommends: more of your visitors buy, and ChatGPT, Gemini and Google AI Mode send you more of the right ones. I work with Shopify brands in every product category, and I do the work myself.`} trail={[{ name: 'About' }]} {jsonLd}>
-  <section class="section page-body">
+<ContentPage
+  {title}
+  {description}
+  eyebrow="About"
+  h1="I run Shopify stores for brands that want an expert, not an agency."
+  intro="Seven years in Shopify conversion and development, and the last two getting brands recommended by AI."
+  trail={[{ name: 'About' }]}
+  {jsonLd}
+>
+  {HEADSHOT && <img slot="visual" class="portrait" src={HEADSHOT} alt="Carson Cobb" width="440" height="520" loading="eager" />}
+
+  <!-- Numbers -->
+  <section class="section numbers" aria-label="The numbers">
     <div class="wrap">
-      <article class="prose">
-        <p><strong>By Carson Cobb. Last updated December 2026.</strong></p>
+      <ul class="statband statband--light">
         {
-          HEADSHOT && (
-            <img class="about-photo" src={HEADSHOT} alt="Carson Cobb" width="160" height="160" loading="eager" />
-          )
+          numbers.map((n) => (
+            <li>
+              <strong>{n.big}</strong>
+              <span>{n.small}</span>
+            </li>
+          ))
         }
+      </ul>
+    </div>
+  </section>
 
-        <h2>What I do</h2>
-        <p>
-          I'm an independent Shopify CRO and AI search specialist. Most stores lose sales in two places. Some shoppers land and
-          leave without buying, so I fix the product pages, the cart, the offers, the mobile experience and the speed, and
-          test what's worth testing. Other shoppers never arrive, because they asked ChatGPT, Gemini or Google AI Mode what to
-          buy and it named a competitor. So I also fix the product data and
-          <a href="/shopify-structured-data">structured data</a> AI reads, and the pages that answer what shoppers ask it.
+  <!-- What I do -->
+  <section class="section section--flush" aria-labelledby="what-i-do">
+    <div class="wrap split">
+      <div class="split__text">
+        <p class="eyebrow">What I do</p>
+        <h2 class="h2" id="what-i-do">Both leaks, fixed on your store.</h2>
+        <p class="lede">
+          Most stores lose sales in two places: shoppers who land and leave, and shoppers who never arrive because AI names a
+          competitor. I fix both on your store myself, from the first page a buyer sees to the product data AI reads.
         </p>
-        <p>
-          I work with Shopify brands in every product category: {FACTS.categories}. If people compare your product before
-          they buy it, AI is already recommending someone in your market.
-        </p>
+      </div>
+      <ul class="checklist">
+        {
+          work.map((w) => (
+            <li>
+              <strong>{w.title}</strong>
+              <span>{w.text}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
 
-        <h2 id="who-does-the-work">I implement the work</h2>
-        <p>{FACTS.implementation.what}</p>
-        <p>
-          {FACTS.implementation.plans} Every price is on the
-          <a href="/pricing">pricing page</a>.
-        </p>
+  <!-- How I work -->
+  <section class="section section--sand" aria-labelledby="how-i-work">
+    <div class="wrap stack">
+      <div class="head">
+        <p class="eyebrow">How I work</p>
+        <h2 class="h2" id="how-i-work">Four rules I don't bend.</h2>
+      </div>
+      <IconCards cards={principles.map((p, i) => ({ ...p, num: String(i + 1).padStart(2, '0') }))} size="260" />
+    </div>
+  </section>
 
-        <h2>The numbers</h2>
-        <ul>
-          {stats.map((s) => <li><strong>{s.value}</strong> {s.label}</li>)}
-        </ul>
-        <p>
-          {FACTS.abTesting} Client work is under NDA, so client names stay off this site. The full numbers and anonymous case
-          studies are on my <a href="/results">results page</a>.
+  <!-- Who I work with -->
+  <section class="section" aria-labelledby="who-with">
+    <div class="wrap split">
+      <div class="split__text">
+        <p class="eyebrow">Who I work with</p>
+        <h2 class="h2" id="who-with">Growing Shopify brands.</h2>
+      </div>
+      <div class="split__text">
+        <p class="lede">
+          Brands in every product category, from seed stage startups to billion dollar companies. Most are doing about $25K to
+          $200K a month.
         </p>
-
-        <h2>How I work</h2>
-        <p>
-          You work with me directly, with no handoff to a junior team. I work over email and recorded video, and nothing goes
-          live without your sign off. {FACTS.location.serves}
+        <p class="links-row"><a href="/pricing">See the plans and pricing →</a></p>
+        <p class="meta-line">
+          Before this I worked in house at BiOptimizers, Organifi and Gem, and on conversion optimization at Single Grain. I
+          also founded <a href={GHOST_REVENUE_URL} rel="noopener">Ghost Revenue</a>, and you can find me on
+          <a href={LINKEDIN_URL} rel="noopener">LinkedIn</a>.
         </p>
-        <p>
-          The way to hire me is <a href="/close-the-gap">Close the Gap</a>, three monthly plans that cover both leaks. More on
-          the work itself is on my <a href="/shopify-conversion-optimization">conversion optimization</a> and
-          <a href="/ai-search">AI search optimization</a> pages. If you're still working out the AI side, start with
-          <a href="/guides/why-chatgpt-recommends-my-competitor">why ChatGPT recommends your competitor</a>, or get your
-          <a href="/ai-visibility-check">gap report</a>.
-        </p>
-
-        <h2>Background</h2>
-        <p>
-          I've spent 7+ years on Shopify development and conversion work. Along the way I worked in house at BiOptimizers, Organifi and Gem, and on conversion
-          optimization at Single Grain. I also founded <a href={GHOST_REVENUE_URL} rel="noopener">Ghost Revenue</a>.
-        </p>
-        <p>You can also find me on <a href={LINKEDIN_URL} rel="noopener">LinkedIn</a>.</p>
-      </article>
+      </div>
     </div>
   </section>
 </ContentPage>
 
 <style>
-  .about-photo {
-    display: block;
-    width: 160px;
-    height: 160px;
-    object-fit: cover;
-    border-radius: 50%;
-    margin: 0 0 24px;
+  .numbers {
+    padding-bottom: 72px;
+  }
+  .meta-line a {
+    color: var(--ink);
+    text-underline-offset: 3px;
   }
 </style>

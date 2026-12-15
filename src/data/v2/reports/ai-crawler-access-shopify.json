@@ -1,0 +1,91 @@
+{
+  "findings": [
+    {
+      "big": "0 of 94",
+      "small": "stores blocked ChatGPT's search crawler in robots.txt"
+    },
+    {
+      "big": "11%",
+      "small": "of stores had product data that only appeared after scripts ran"
+    },
+    {
+      "big": "89%",
+      "small": "of stores had Shopify default rules only, no AI rules"
+    },
+    {
+      "big": "1%",
+      "small": "of 617 stores fully block any major AI crawler"
+    }
+  ],
+  "charts": [
+    {
+      "section": "What the robots.txt files say",
+      "title": "Share of 94 stores by robots.txt setup",
+      "unit": "%",
+      "items": [
+        {
+          "label": "Default rules only",
+          "value": 89,
+          "text": "89%"
+        },
+        {
+          "label": "Explicitly allow AI crawlers",
+          "value": 7,
+          "text": "7%"
+        },
+        {
+          "label": "Block training crawlers only",
+          "value": 1,
+          "text": "1%"
+        },
+        {
+          "label": "AI entries, empty disallow",
+          "value": 2,
+          "text": "2%"
+        },
+        {
+          "label": "Block ChatGPT's search crawler",
+          "value": 0,
+          "text": "0%"
+        }
+      ]
+    },
+    {
+      "section": "November 2026 update: 617 stores",
+      "title": "Stores fully blocking any major AI crawler, by product area",
+      "unit": "%",
+      "items": [
+        {
+          "label": "Supplements",
+          "value": 2,
+          "text": "2%"
+        },
+        {
+          "label": "Beauty",
+          "value": 1,
+          "text": "1%"
+        },
+        {
+          "label": "Food and drink",
+          "value": 0,
+          "text": "0%"
+        },
+        {
+          "label": "Pet",
+          "value": 2,
+          "text": "2%"
+        },
+        {
+          "label": "Home",
+          "value": 0,
+          "text": "0%"
+        },
+        {
+          "label": "Apparel",
+          "value": 4,
+          "text": "4%"
+        }
+      ]
+    }
+  ]
+}

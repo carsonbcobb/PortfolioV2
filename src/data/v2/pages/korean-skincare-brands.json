@@ -1,0 +1,42 @@
+{
+  "question": "I have dark skin and hate white cast. Which Korean sunscreen won't leave a white cast?",
+  "tiles": [
+    {
+      "big": "56 of 60",
+      "text": "answers named COSRX, Beauty of Joseon, Anua or Round Lab",
+      "href": "/reports/korean-skincare-ai-recommendations-us-2026"
+    },
+    {
+      "big": "15%",
+      "text": "of 241 product cards had the brand's own store as the seller",
+      "href": "/reports/korean-skincare-ai-recommendations-us-2026"
+    },
+    {
+      "big": "9%",
+      "text": "of Gemini product cards went to the brand's own store",
+      "href": "/reports/korean-skincare-ai-recommendations-us-2026"
+    },
+    {
+      "big": "20 of 39",
+      "text": "sources Google AI Mode showed were Reddit threads",
+      "href": "/reports/korean-skincare-ai-recommendations-us-2026"
+    },
+    {
+      "big": "58%",
+      "text": "of brands came back when the question was reworded in Google AI Mode",
+      "href": "/reports/korean-skincare-ai-recommendations-us-2026"
+    }
+  ],
+  "introLinks": [
+    {
+      "text": "AI search",
+      "href": "/ai-search"
+    },
+    {
+      "text": "gap report",
+      "href": "/ai-visibility-check"
+    }
+  ],
+  "foundSection": "What I found when I asked AI like a US shopper would",
+  "introStarts": "I'm Carson Cobb"
+}

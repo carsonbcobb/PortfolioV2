@@ -1,0 +1,51 @@
+{
+  "question": "I'm gluten free and want a granola that's actually crunchy and not loaded with sugar.",
+  "tiles": [
+    {
+      "big": "19 of 154",
+      "text": "Shopify food and drink stores named at least once by the three AIs",
+      "href": "/reports/ai-search-food-beverage-brands-2026"
+    },
+    {
+      "big": "63%",
+      "text": "of Google AI Mode links in food and beverage answers went to brand websites",
+      "href": "/reports/where-ai-sends-shoppers-2026"
+    },
+    {
+      "big": "16%",
+      "text": "of food and beverage brands named came from all three AIs, the lowest of any type",
+      "href": "/reports/chatgpt-gemini-ai-mode-brand-overlap-2026"
+    },
+    {
+      "big": "63%",
+      "text": "of food and beverage products had no barcode on any variant",
+      "href": "/reports/shopify-catalog-data-ai-shopping-2026"
+    },
+    {
+      "big": "0 of 16",
+      "text": "food and beverage product pages explained how to use or serve the product",
+      "href": "/reports/do-product-pages-answer-ai-shopper-questions"
+    },
+    {
+      "big": "9 of 24",
+      "text": "questions kept the same top ChatGPT pick after rewording",
+      "href": "/reports/how-question-wording-changes-ai-recommendations"
+    }
+  ],
+  "introLinks": [
+    {
+      "text": "AI search",
+      "href": "/ai-search"
+    },
+    {
+      "text": "food and drink brands report",
+      "href": "/reports/ai-search-food-beverage-brands-2026"
+    },
+    {
+      "text": "gap report",
+      "href": "/ai-visibility-check"
+    }
+  ],
+  "foundSection": "What I found when I tested products like yours",
+  "introStarts": "I'm Carson Cobb"
+}

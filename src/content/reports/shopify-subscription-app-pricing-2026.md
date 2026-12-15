@@ -8,12 +8,12 @@ dateModified: 2026-12-10
 service:
   top:
     text: "I'm Carson Cobb. I help Shopify brands turn more of their visitors into buyers, including more subscribers, and get their products recommended by ChatGPT, Gemini and Google AI Mode."
-    label: "See the plans"
+    label: "See plans"
     href: "/close-the-gap"
   end:
     title: "Want more of your customers subscribing, and the subscription app set up so it actually sells?"
     body: "I've run subscriptions for dozens of Shopify brands and I can tell you where yours is leaking."
-    label: "See the plans"
+    label: "See plans"
     href: "/close-the-gap"
 faq:
   - question: "How much does Skio cost?"

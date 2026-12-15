@@ -1,0 +1,24 @@
+---
+// The closing call to action on the homepage and every inner page: dark, with the glow and the grid.
+import { NAV_CTA, CHECK_PATH, CHECK_ALT_LABEL } from '../../data/site';
+import { CLOSING } from '../../data/v2copy';
+
+interface Props {
+  heading?: string;
+  sub?: string;
+  /** On /pricing, See plans goes up to the cards */
+  plansHref?: string;
+}
+const { heading = CLOSING.heading, sub = CLOSING.sub, plansHref = NAV_CTA.href } = Astro.props;
+---
+
+<section class="dark cta2" id="start" aria-labelledby="closing-title">
+  <div class="wrap cta2__inner">
+    <h2 class="cta2__title" id="closing-title">{heading}</h2>
+    <p class="cta2__sub">{sub}</p>
+    <div class="btn-row btn-row--center">
+      <a href={plansHref} data-track="see_plans" class="btn btn--accent">{NAV_CTA.label}</a>
+      <a href={CHECK_PATH} data-track="visibility_check" class="cta2__link">{CHECK_ALT_LABEL} →</a>
+    </div>
+  </div>
+</section>

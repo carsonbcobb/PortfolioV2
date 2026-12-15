@@ -1,0 +1,4 @@
+{"findings":[{"big":"44 of 48","small":"ChatGPT answers had at least one best for label"},{"big":"149","small":"labels given by ChatGPT in total"},{"big":"45%","small":"of ChatGPT labels named a specific shopper need"},{"big":"51%","small":"of Google AI Mode labels named a specific need"}],
+"charts":[
+{"section":"How often each AI labels picks","title":"Answers with at least one label","unit":"","items":[{"label":"ChatGPT","value":44,"text":"44 of 48"},{"label":"Gemini","value":31,"text":"31 of 48"},{"label":"Google AI Mode","value":29,"text":"29 of 48"}]},
+{"section":"What kind of labels","title":"Kinds of labels ChatGPT gave","unit":"%","items":[{"label":"Specific need","value":45,"text":"45%"},{"label":"Best overall","value":34,"text":"34%"},{"label":"Value or budget","value":17,"text":"17%"},{"label":"Premium or splurge","value":4,"text":"4%"}]}]}

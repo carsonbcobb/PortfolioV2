@@ -1,0 +1,3 @@
+{"findings":[{"big":"45 of 48","small":"ChatGPT answers showed sources"},{"big":"98%","small":"of repeat runs brought back the first pick"},{"big":"45%","small":"of ChatGPT labels named a specific need"},{"big":"18 of 48","small":"answers asked a follow up question about the shopper"}],
+"charts":[
+{"section":"1. What independent sources say","title":"Share of answers showing each source type","unit":"%","items":[{"label":"Review and testing sites","value":35,"text":"35%"},{"label":"Magazines and publishers","value":33,"text":"33%"},{"label":"Medical and research sources","value":29,"text":"29%"}]}]}

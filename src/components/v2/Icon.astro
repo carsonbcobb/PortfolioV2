@@ -1,0 +1,7 @@
+---
+// A line icon from ICONS in src/data/v2.ts.
+import { ICONS, type IconName } from '../../data/v2copy';
+const { name, size = 22 } = Astro.props as { name: IconName; size?: number };
+---
+
+<svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={ICONS[name]} />

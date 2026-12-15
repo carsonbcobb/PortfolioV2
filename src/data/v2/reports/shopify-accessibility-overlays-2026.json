@@ -1,0 +1,4 @@
+{"findings":[{"big":"26%","small":"of 609 brand homepages load an accessibility overlay"},{"big":"18%","small":"load accessiBe, the most common overlay"},{"big":"32%","small":"of supplements homepages load an overlay"},{"big":"35%","small":"of stores had no alt text on any sampled product image"}],
+"charts":[
+{"section":"Overlay code on homepages","title":"Share of homepages loading each overlay","unit":"%","items":[{"label":"accessiBe","value":18,"text":"18%"},{"label":"UserWay","value":6,"text":"6%"},{"label":"AudioEye","value":3,"text":"3%"}]},
+{"section":"By product area","title":"Homepages with any overlay, by area","unit":"%","items":[{"label":"Supplements","value":32,"text":"32%"},{"label":"Beauty","value":31,"text":"31%"},{"label":"Food and drink","value":24,"text":"24%"},{"label":"Home","value":23,"text":"23%"},{"label":"Pet","value":22,"text":"22%"},{"label":"Apparel","value":18,"text":"18%"}]}]}

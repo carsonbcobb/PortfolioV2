@@ -1,0 +1,51 @@
+{
+  "question": "I'm starting creatine for strength training and want one that's third party tested and doesn't upset my stomach. Which brand should I buy?",
+  "tiles": [
+    {
+      "big": "14 of 123",
+      "text": "Shopify supplement stores named at least once by the three AIs",
+      "href": "/reports/ai-search-supplement-brands-2026"
+    },
+    {
+      "big": "28%",
+      "text": "of Google AI Mode links in supplement answers went to health and expert sources",
+      "href": "/reports/where-ai-sends-shoppers-2026"
+    },
+    {
+      "big": "33%",
+      "text": "of supplement brands named came from all three AIs, the highest of any product type",
+      "href": "/reports/chatgpt-gemini-ai-mode-brand-overlap-2026"
+    },
+    {
+      "big": "None",
+      "text": "named by any of the three AIs for perimenopause and focus drink questions",
+      "href": "/reports/chatgpt-gemini-ai-mode-brand-overlap-2026"
+    },
+    {
+      "big": "80%",
+      "text": "of supplement product pages mention testing or certification",
+      "href": "/reports/do-product-pages-answer-ai-shopper-questions"
+    },
+    {
+      "big": "40%",
+      "text": "of supplement products had no barcode on any variant",
+      "href": "/reports/shopify-catalog-data-ai-shopping-2026"
+    }
+  ],
+  "introLinks": [
+    {
+      "text": "AI search",
+      "href": "/ai-search"
+    },
+    {
+      "text": "supplement brands report",
+      "href": "/reports/ai-search-supplement-brands-2026"
+    },
+    {
+      "text": "gap report",
+      "href": "/ai-visibility-check"
+    }
+  ],
+  "foundSection": "What I found when I tested products like yours",
+  "introStarts": "I'm Carson Cobb"
+}

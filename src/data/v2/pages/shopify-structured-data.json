@@ -1,0 +1,36 @@
+{
+  "heroSub": "ChatGPT, Gemini and Google AI Mode read your products, prices and reviews correctly. I fix the structured data directly in your theme, so every product tells AI the same clear story.",
+  "heroStat": { "big": "4,000+", "small": "products restructured with machine readable attributes" },
+  "fixIntro": "On most Shopify stores the data is incomplete, duplicated or contradicts itself.",
+  "fixes": [
+    { "title": "Duplicate Product schema", "text": "Conflicting blocks from your theme and apps, merged into one clean block." },
+    { "title": "Offer and variant data", "text": "Prices, availability, GTINs and SKUs on every variant." },
+    { "title": "Review and rating data", "text": "Markup that matches what is on the page." },
+    { "title": "Product attributes", "text": "The facts shoppers ask AI about, built from metafields your team can edit in Shopify." },
+    { "title": "Store level markup", "text": "Organization, Brand, Breadcrumb, FAQ, shipping and return policy." },
+    { "title": "Validation", "text": "So Google reads it cleanly and nothing breaks on the next app update." }
+  ],
+  "steps": [
+    { "title": "Audit what AI sees", "text": "I check your structured data across the catalog and show you exactly what AI sees today." },
+    { "title": "Write it into your theme", "text": "I write the JSON-LD by hand and connect it to metafields where your team needs to edit it. No schema app layered on top." },
+    { "title": "Test and ship", "text": "I test it and ship it with your sign off." }
+  ],
+  "stats": [
+    { "big": "29%", "small": "of 94 Shopify stores published duplicate product data, usually from a review app" },
+    { "big": "79 of 82", "small": "rated products on Google AI Mode's cards were 4.0 stars or higher" },
+    { "big": "50+", "small": "AI search projects" },
+    { "big": "48%", "small": "average organic traffic growth" }
+  ],
+  "caseNote": {
+    "tag": "Billion dollar brand, consumer health",
+    "found": "AI described several products incorrectly because of conflicting data across the site.",
+    "fixed": "Clean, consistent product data across hundreds of products.",
+    "result": "Mention rate on product level buyer questions went from 31% to 74%, with AI referral traffic up 3.4x."
+  },
+  "links": [
+    { "text": "Duplicate product schema", "href": "/reports/duplicate-product-schema-ai-visibility" },
+    { "text": "Does schema change what ChatGPT says?", "href": "/reports/does-schema-change-what-chatgpt-says" },
+    { "text": "Star ratings research", "href": "/reports/star-ratings-reviews-ai-answers" },
+    { "text": "Structured data gaps", "href": "/reports/shopify-structured-data-gaps-2026" }
+  ]
+}

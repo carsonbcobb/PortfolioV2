@@ -31,7 +31,7 @@ faq:
 
 From each company's own announcement. Sources are listed at the end.
 
-I'm Carson Cobb, a subscription and CRO specialist. I set up and fix subscription programs on Recharge, Skio and Loop for Shopify brands, and I don't get paid by any of them. For all three apps side by side, see my main [Recharge vs Skio vs Loop comparison](/recharge-vs-skio-vs-loop).
+I set up and fix subscription programs on Recharge, Skio and Loop for Shopify brands, and I don't get paid by any of them. I'm Carson Cobb, and I do the work myself. For all three apps side by side, see my main [Recharge vs Skio vs Loop comparison](/recharge-vs-skio-vs-loop).
 
 ## What was announced
 

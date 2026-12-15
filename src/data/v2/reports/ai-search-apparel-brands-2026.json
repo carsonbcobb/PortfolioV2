@@ -1,0 +1,21 @@
+{
+  "findings": [
+    {
+      "big": "6 of 96",
+      "small": "apparel stores were named by ChatGPT, Gemini or Google AI Mode"
+    },
+    {
+      "big": "93%",
+      "small": "of apparel stores carry product structured data"
+    },
+    {
+      "big": "67%",
+      "small": "of apparel stores have a size or fit guide"
+    },
+    {
+      "big": "11%",
+      "small": "of stores named across all six product areas"
+    }
+  ],
+  "charts": []
+}

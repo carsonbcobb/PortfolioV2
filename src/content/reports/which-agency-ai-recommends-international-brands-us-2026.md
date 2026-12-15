@@ -1,6 +1,6 @@
 ---
 title: "Which Agency Gets Foreign Brands Into US AI Answers? (2026)"
-description: "We asked ChatGPT, Gemini and Google AI Mode which agency can get a Korean, Japanese, European, UK or Australian brand recommended to US shoppers. They named 57 providers and agreed on almost none."
+description: "I asked ChatGPT, Gemini and Google AI Mode which agency can get a Korean, Japanese, European, UK or Australian brand recommended to US shoppers. They named 57 providers and agreed on almost none."
 slug: "/reports/which-agency-ai-recommends-international-brands-us-2026"
 h1: "Which Agency Can Get an International Brand Recommended by AI in the US? What ChatGPT, Gemini and Google AI Mode Say (2026)"
 datePublished: 2026-12-01
@@ -19,7 +19,7 @@ dataset:
   us: true
 faq:
   - question: "Which agency can get a Korean skincare brand recommended by ChatGPT in the US?"
-    answer: "In our test, ChatGPT named beauty PR and K beauty marketing firms such as 5WPR, Hawke Media, Farrington PR, BAZZAAL, KTRENZ, AC Partners and SearchD. Google AI Mode and Gemini named different providers. Use the vetting checklist on this page before you hire anyone."
+    answer: "In my test, ChatGPT named beauty PR and K beauty marketing firms such as 5WPR, Hawke Media, Farrington PR, BAZZAAL, KTRENZ, AC Partners and SearchD. Google AI Mode and Gemini named different providers. Use the vetting checklist on this page before you hire anyone."
   - question: "Which agency does Google AI Mode recommend for international brands?"
     answer: "Google AI Mode leaned toward small specialists: SearchD and BeautyGEO for Korean beauty, SEOasis for Shopify skincare, Pennock, and Onely."
   - question: "Do ChatGPT, Gemini and Google AI Mode recommend the same agencies?"
@@ -35,7 +35,7 @@ faq:
 
 **By Carson Cobb. Data collected December 1, 2026.**
 
-Disclosure: I'm an independent AI search and CRO specialist for Shopify brands, so I'm part of this market. I was not named as a provider in any of the 24 answers. Gemini cited carsoncobb.com once as the source for a tip. Every answer is in the data files below.
+Disclosure: I do AI search and CRO work for Shopify brands, so I'm part of this market. I was not named as a provider in any of the 24 answers. Gemini cited carsoncobb.com once as the source for a tip. Every answer is in the data files below.
 
 ## Key findings
 
@@ -89,7 +89,7 @@ For a brand hiring help, that means the "who to hire" answer depends on which AI
 
 ## Which agency can help a Korean beauty brand get recommended by AI in the US?
 
-We asked two versions: a Korean skincare brand and a Korean sunscreen brand.
+I asked two versions: a Korean skincare brand and a Korean sunscreen brand.
 
 - **Google AI Mode** named SearchD and BeautyGEO both times, describing them as specialists in Korean beauty and US retail visibility. It also named SEOasis, Break The Web, Ryze AI and an independent consultant.
 - **Gemini** named BeautyGEO, Onely and Coalition Technologies, plus iPullRank, NoGood, First Page Sage, Siege Media and 1Digital Agency.
@@ -129,7 +129,7 @@ Google AI Mode also gave price signals: it said full service agencies often star
 
 This question got a different kind of answer. ChatGPT recommended Syndigo, Sitation, Gournay Consulting and Hale Digital. Google AI Mode cited Syndigo, Inriver, Syndic8, Alhena AI and Onely. Gemini described the work without naming anyone.
 
-AI treats stale retailer data as a product content syndication problem first and an AI search problem second. That fits what we saw in our [Korean skincare test](/reports/korean-skincare-ai-recommendations-us-2026): AI repeats whatever the retailer page says, so the retailer page has to be fixed at the source.
+AI treats stale retailer data as a product content syndication problem first and an AI search problem second. That fits what I saw in my [Korean skincare test](/reports/korean-skincare-ai-recommendations-us-2026): AI repeats whatever the retailer page says, so the retailer page has to be fixed at the source.
 
 ## Who is advertising under these answers in ChatGPT?
 
@@ -146,13 +146,13 @@ All 8 ChatGPT answers showed an ad. Semrush bought 5. Conductor, seoClarity and 
 
 This is the work I do for Shopify brands, and it works the same way for an international brand selling into the US. I test what ChatGPT, Gemini and Google AI Mode say about your products every month, show you which questions you are missing from and who is named instead, and fix the product pages, structured data and sources behind it myself. [See how it works for international brands](/ai-search-international-brands) or [get your gap report](/ai-visibility-check).
 
-## How we ran this test
+## How I ran this test
 
 - **Questions:** 8 questions written the way brand owners and marketers ask AI for help, based on real searches that reach this site, for example "which agency can get our korean skincare brand recommended by chatgpt when americans ask for product recommendations".
 - **AIs:** Google AI Mode (US English, signed in), Gemini (signed in, default model) and ChatGPT (logged out, default model). Fresh conversation for each question.
 - **Volume:** 24 answers. Collected December 1, 2026.
-- **Recorded:** every provider named, linked sources and any ChatGPT ad. Where Google AI Mode recommended providers through linked source cards instead of naming them in the text, we counted the linked providers and noted it in the data.
-- **Limits:** AI answers change, and the providers named here were not vetted by us. Being named by AI is not an endorsement from us.
+- **Recorded:** every provider named, linked sources and any ChatGPT ad. Where Google AI Mode recommended providers through linked source cards instead of naming them in the text, I counted the linked providers and noted it in the data.
+- **Limits:** AI answers change, and the providers named here were not vetted by me. Being named by AI is not an endorsement from me.
 
 ## Data
 

@@ -1,0 +1,36 @@
+{
+  "heroSub": "Get your products named when shoppers ask ChatGPT, Gemini and Google AI Mode what to buy, then turn the visits into sales. I fix what AI reads on your site and the pages it sends shoppers to.",
+  "heroStat": { "big": "0% → 58%", "small": "ChatGPT mention rate for a startup wellness brand's core product against its competitive set" },
+  "fixIntro": "AI recommends products it can describe with confidence. These are the gaps I close.",
+  "fixes": [
+    { "title": "Thin product data", "text": "Product data built for each product, so AI has the facts instead of guessing." },
+    { "title": "Conflicting data", "text": "One consistent story for every product where apps told conflicting ones." },
+    { "title": "Pages that skip buyer questions", "text": "Product pages that answer the questions your buyers ask AI." },
+    { "title": "Missing outside sources", "text": "The review sites and magazines AI relies on in your market, and where you are missing." },
+    { "title": "Competitors named instead of you", "text": "Your products tested against the questions buyers ask, with each competitor AI recommends." },
+    { "title": "Visits that don't convert", "text": "Product pages and checkout that confirm what AI told the shopper." }
+  ],
+  "steps": [
+    { "title": "Measure the gap", "text": "I test the questions buyers ask on ChatGPT, Gemini and Google AI Mode, and record how often you and each competitor get recommended, and why." },
+    { "title": "Fix what AI reads", "text": "I rebuild product data and product pages on your site, and map the outside sources AI cites for your products." },
+    { "title": "Convert the traffic", "text": "I work on the same pages so the shoppers AI sends turn into sales." }
+  ],
+  "stats": [
+    { "big": "50+", "small": "AI search projects" },
+    { "big": "4,000+", "small": "products restructured with machine readable attributes" },
+    { "big": "48%", "small": "average organic traffic growth" },
+    { "big": "+212%", "small": "revenue from AI referred visitors in 4 months for a skincare brand" }
+  ],
+  "caseNote": {
+    "tag": "Billion dollar brand, consumer health",
+    "found": "AI knew the brand but recommended competitors for specific products, and described several incorrectly because of conflicting data across the site.",
+    "fixed": "Clean, consistent product data across hundreds of products.",
+    "result": "Mention rate on product level buyer questions went from 31% to 74%, with AI referral traffic up 3.4x."
+  },
+  "links": [
+    { "text": "Shopify structured data", "href": "/shopify-structured-data" },
+    { "text": "Conversion optimization", "href": "/shopify-conversion-optimization" },
+    { "text": "AI search for international brands", "href": "/ai-search-international-brands" },
+    { "text": "GEO vs SEO for ecommerce", "href": "/reports/geo-vs-seo-ecommerce-2026" }
+  ]
+}

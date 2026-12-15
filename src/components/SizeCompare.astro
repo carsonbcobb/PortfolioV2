@@ -29,7 +29,7 @@ import { SIZE_COMPARE, ALL_PLANS, GHOST_REVENUE } from '../data/site';
                 )}
               </th>
               {cells.map((c) => (
-                <td>{c}</td>
+                <td class:list={[{ muted: c === 'No' }]}>{c}</td>
               ))}
             </tr>
           ))
@@ -96,10 +96,13 @@ import { SIZE_COMPARE, ALL_PLANS, GHOST_REVENUE } from '../data/site';
     min-width: 160px;
     border-right: 1px solid var(--line);
   }
-  /* Boost Sales, the recommended plan, is shaded. */
-  td:nth-child(3),
-  thead th:nth-child(3) {
+  /* Fix the Leaks, where most brands start, is shaded. */
+  td:nth-child(2),
+  thead th:nth-child(2) {
     background: var(--sand);
+  }
+  td.muted {
+    color: var(--dim);
   }
   .compare__note {
     margin: 0;

@@ -1,6 +1,6 @@
 ---
 title: "Which Shopify Subscription App AI Recommends (2026 Test)"
-description: "We asked ChatGPT, Gemini and Google AI Mode 15 founder questions about Shopify subscription apps. Recharge was named in 95% of answers and Skio in 80%, even though Recharge now owns Skio."
+description: "I asked ChatGPT, Gemini and Google AI Mode 15 founder questions about Shopify subscription apps. Recharge was named in 95% of answers and Skio in 80%, even though Recharge now owns Skio."
 slug: "/reports/shopify-subscription-apps-ai-recommends-2026"
 h1: "Which Shopify Subscription App Do ChatGPT, Gemini and Google AI Mode Recommend? (2026)"
 datePublished: 2026-12-01
@@ -73,7 +73,7 @@ faq:
 
 When asked directly ("did recharge buy skio and what does that mean for shopify brands"), all three got the core facts right: Recharge acquired Skio in April 2026, the companies serve 20,000+ brands and over $20B in annual GMV together, and both products still operate separately for now. That matches [Recharge's announcement](https://getrecharge.com/blog/recharge-welcomes-skio-to-build-the-future-of-subscription-commerce/).
 
-They did not agree on every detail. Google AI Mode added that Skio merchants were told nothing would change "through at least 2028", citing a third party site. We could not find that commitment in Recharge's announcement, which says nothing is changing today and that a combined product plan will follow.
+They did not agree on every detail. Google AI Mode added that Skio merchants were told nothing would change "through at least 2028", citing a third party site. I could not find that commitment in Recharge's announcement, which says nothing is changing today and that a combined product plan will follow.
 
 When the question was not about the deal, the acquisition mostly disappeared. For "what's the best alternative to recharge for shopify subscriptions", ChatGPT and Google AI Mode both offered Skio as an alternative. A founder trying to leave Recharge could end up with a product Recharge owns.
 
@@ -122,7 +122,7 @@ ChatGPT showed a sponsored placement under 13 of the 15 answers (logged out, US 
 2. **Agency write ups decide Google AI Mode.** If the comparison posts AI Mode cites leave you out, you are out.
 3. **After an acquisition, AI keeps repeating the old story.** The independent alternative story keeps showing up until the sources AI uses are updated.
 
-## How we ran this test
+## How I ran this test
 
 - **Questions:** 15 questions written the way Shopify founders ask about subscription apps, including revenue, category and migration questions.
 - **AIs:** Google AI Mode (US English, signed in), Gemini (signed in, default model) and ChatGPT (logged out, default model). Fresh conversation for each question.

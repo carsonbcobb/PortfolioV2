@@ -3,7 +3,7 @@ title: "Klaviyo Flows for Shopify: What Every Store Needs"
 description: "Every Shopify store needs welcome, browse, cart, post purchase, back in stock and winback flows in Klaviyo. I build and fix them, plus subscriber flows."
 slug: "/klaviyo-email-for-shopify"
 h1: "Klaviyo email for Shopify, built around how your store sells"
-answer: "Carson Cobb is an independent Shopify CRO and AI search specialist who builds and fixes Klaviyo email flows. Every Shopify store needs welcome, browse abandonment, cart and checkout abandonment, post purchase, back in stock and winback flows. Brands that sell subscriptions also need subscriber flows for upcoming orders, failed payments and cancellations, timed to how their customers actually reorder."
+answer: "I build and fix Klaviyo email flows for Shopify brands. Every Shopify store needs welcome, browse abandonment, cart and checkout abandonment, post purchase, back in stock and winback flows. Brands that sell subscriptions also need subscriber flows for upcoming orders, failed payments and cancellations, timed to how their customers actually reorder."
 faq:
   - question: "Which Klaviyo flows should every Shopify store have?"
     answer: "Start with these: welcome, browse abandonment, cart and checkout abandonment, post purchase, back in stock and winback. If you sell subscriptions, add subscriber flows for upcoming orders, failed payments and cancellations."
@@ -102,4 +102,4 @@ Across my work, I've supported more than $40M in client revenue for growing bran
 
 If your Klaviyo account hasn't been touched in a while, the [Full Store Audit](/full-store-audit) reviews your email flows along with the rest of the store. To see how often ChatGPT recommends you against your top competitor, get your gap report. It takes about a minute, no login.
 
-[See the plans](/pricing). [Get your gap report](/ai-visibility-check).
+[See plans](/pricing). [Get your gap report](/ai-visibility-check).

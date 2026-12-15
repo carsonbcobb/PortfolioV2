@@ -1,0 +1,101 @@
+{
+  "findings": [
+    {
+      "big": "12 of 36",
+      "small": "answers named Mejuri, the default jewelry answer"
+    },
+    {
+      "big": "70%",
+      "small": "of the 106 brands appeared in only one AI"
+    },
+    {
+      "big": "27%",
+      "small": "of brands shared on average between any two AIs"
+    },
+    {
+      "big": "2 of 12",
+      "small": "questions had the same first brand in all three AIs"
+    }
+  ],
+  "charts": [
+    {
+      "section": "Who gets named most",
+      "title": "Share of 36 answers naming each jewelry brand",
+      "unit": "%",
+      "items": [
+        {
+          "label": "Mejuri",
+          "value": 33,
+          "text": "33%"
+        },
+        {
+          "label": "Catbird",
+          "value": 31,
+          "text": "31%"
+        },
+        {
+          "label": "Monica Vinader",
+          "value": 28,
+          "text": "28%"
+        },
+        {
+          "label": "Gorjana",
+          "value": 25,
+          "text": "25%"
+        },
+        {
+          "label": "Aurate",
+          "value": 22,
+          "text": "22%"
+        },
+        {
+          "label": "Missoma",
+          "value": 22,
+          "text": "22%"
+        },
+        {
+          "label": "Quince",
+          "value": 19,
+          "text": "19%"
+        },
+        {
+          "label": "Astrid & Miyu",
+          "value": 17,
+          "text": "17%"
+        },
+        {
+          "label": "Blue Nile",
+          "value": 14,
+          "text": "14%"
+        },
+        {
+          "label": "Ana Luisa",
+          "value": 14,
+          "text": "14%"
+        }
+      ]
+    },
+    {
+      "section": "Each AI builds its own list",
+      "title": "Different brands named by each AI",
+      "unit": "",
+      "items": [
+        {
+          "label": "ChatGPT",
+          "value": 45,
+          "text": "45"
+        },
+        {
+          "label": "Gemini",
+          "value": 51,
+          "text": "51"
+        },
+        {
+          "label": "Google AI Mode",
+          "value": 62,
+          "text": "62"
+        }
+      ]
+    }
+  ]
+}

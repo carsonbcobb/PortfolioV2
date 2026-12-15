@@ -1,0 +1,3 @@
+{"findings":[{"big":"23%","small":"of 516 product pages put a GTIN in structured data"},{"big":"41%","small":"had a GTIN or an MPN"},{"big":"40%","small":"of apparel pages included a GTIN"},{"big":"98%","small":"included a brand"}],
+"charts":[
+{"section":"Identifiers by product area","title":"Product pages with a GTIN, by area","unit":"%","items":[{"label":"Apparel","value":40,"text":"40%"},{"label":"Supplements","value":25,"text":"25%"},{"label":"Pet","value":25,"text":"25%"},{"label":"Home","value":24,"text":"24%"},{"label":"Beauty","value":15,"text":"15%"},{"label":"Food and drink","value":15,"text":"15%"}]}]}

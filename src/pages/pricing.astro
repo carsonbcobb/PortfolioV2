@@ -1,15 +1,13 @@
 ---
-// /pricing: the three Close the Gap plans, the AI Shelf Report plans as a smaller section, the comparison table, the
-// month 1 guarantee, the Full Store Audit and the gap report, Fit and terms, and the FAQ. Prices come from site.ts,
-// the same data the schema uses.
+// /pricing: the guarantee in the hero, the three Close the Gap plans, other ways to start (the AI Shelf Report plans and
+// the Full Store Audit), the comparison table, fit and terms, and the FAQ. Prices come from site.ts, the same data
+// the schema uses.
 import ContentPage from '../layouts/ContentPage.astro';
 import PlanLadder from '../components/PlanLadder.astro';
 import SizeCompare from '../components/SizeCompare.astro';
-import { PROGRAM, FULL_AUDIT, CHECK_OFFER, PRICING_FAQS, TERMS_LIST, CHECK_PATH, CTA_LABEL, GAP_FIRST_LABEL } from '../data/site';
+import Icon from '../components/v2/Icon.astro';
+import { PROGRAM, FULL_AUDIT, PRICING_FAQS_SHORT, TERMS_LIST, REPORT_PLANS, UPGRADE_CREDIT } from '../data/site';
 import { pricingSchema } from '../data/schema';
-import TopReports from '../components/TopReports.astro';
-import Testimonials from '../components/Testimonials.astro';
-import { FACTS } from '../data/facts';
 
 const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
 
@@ -18,14 +16,53 @@ const description =
   'Close the Gap: Fix the Leaks $1,500, Boost Sales $2,500 or Maximize Sales $5,000 a month. I fix conversion and AI search on your Shopify store myself. Month to month.';
 const h1 = 'Pricing';
 const intro =
-  "Your store loses sales in two places: shoppers who land and leave, and shoppers who never arrive because AI recommends a competitor. Close the Gap is me fixing both, every month. It's $1,500 for Fix the Leaks, $2,500 for Boost Sales or $5,000 for Maximize Sales, month to month. If you only want to see where you stand in AI, the weekly AI Shelf Report starts at $750 a month.";
+  'One person doing the work, at a price built for growing brands. Month to month, with a month 1 delivery guarantee.';
+
+const [report, reportFixes] = REPORT_PLANS;
+const other = [
+  {
+    name: report.name,
+    price: `From ${usd(report.monthly)}`,
+    per: ' a month',
+    text: 'Where you rank against competitors in ChatGPT, Gemini and Google AI Mode every week, and why the brands ahead get picked.',
+    href: '/ai-shelf-report',
+    button: 'See the AI Shelf Report',
+  },
+  {
+    name: reportFixes.name,
+    price: `From ${usd(reportFixes.monthly)}`,
+    per: ' a month',
+    text: 'The weekly report plus the exact changes that move you up, written for your own team to apply.',
+    href: `/ai-shelf-report#${reportFixes.key}`,
+    button: 'See the + Fixes plan',
+  },
+  {
+    name: FULL_AUDIT.name,
+    price: usd(FULL_AUDIT.price),
+    per: ' one time',
+    text: 'Every page on mobile and desktop, cart, checkout and email flows, with every fix ranked and walked through on video.',
+    href: '/full-store-audit',
+    button: 'See the Full Store Audit',
+  },
+];
 
 // The Fit and terms items are visible Q&A too, so they join the page's FAQPage.
-const jsonLd = [pricingSchema({ title, description, faqs: [...PRICING_FAQS, ...TERMS_LIST] })];
+const jsonLd = [pricingSchema({ title, description, faqs: [...PRICING_FAQS_SHORT, ...TERMS_LIST] })];
 ---
 
-<ContentPage {title} {description} {h1} {intro} trail={[{ name: 'Pricing' }]} faqs={PRICING_FAQS} {jsonLd}>
-  <!-- The plans: Close the Gap first, then the AI Shelf Report -->
+<ContentPage {title} {description} {h1} {intro} trail={[{ name: 'Pricing' }]} faqs={PRICING_FAQS_SHORT} {jsonLd}>
+  <div slot="visual" class="vcard">
+    <span class="lock__icon"><Icon name="shield" size={18} /></span>
+    <p class="vcard__title">Month 1 delivery guarantee.</p>
+    <p class="vcard__text">{PROGRAM.guaranteeAll}</p>
+    <ul class="vcard__chips">
+      <li>Month to month</li>
+      <li>30 days written notice</li>
+      <li>Ghost Revenue app included</li>
+    </ul>
+  </div>
+
+  <!-- The Close the Gap plans -->
   <section class="section" id="plans" aria-labelledby="plans-title">
     <div class="wrap stack">
       <div class="head">
@@ -34,94 +71,47 @@ const jsonLd = [pricingSchema({ title, description, faqs: [...PRICING_FAQS, ...T
         <p class="lede">{PROGRAM.plansIntro}</p>
       </div>
       <PlanLadder />
+      <div class="stack-tight">
+        <p class="lock__terms">{PROGRAM.continues}</p>
+        <p class="lock__terms">{PROGRAM.fit} {PROGRAM.under}</p>
+      </div>
+    </div>
+  </section>
 
+  <!-- Other ways to start -->
+  <section class="section section--sand" aria-labelledby="other-title">
+    <div class="wrap stack">
+      <div class="head">
+        <p class="eyebrow">Other ways to start</p>
+        <h2 class="h2" id="other-title">Not ready for a monthly plan?</h2>
+      </div>
+      <div class="grid grid--three">
+        {
+          other.map((o) => (
+            <div class="card pcard">
+              <h3 class="icard__title">{o.name}</h3>
+              <p class="pcard__price">
+                {o.price}
+                <span>{o.per}</span>
+              </p>
+              <p class="pcard__text">{o.text}</p>
+              <a href={o.href} class="btn btn--outline">{o.button}</a>
+            </div>
+          ))
+        }
+      </div>
+      <p class="lock__terms">{UPGRADE_CREDIT}</p>
+    </div>
+  </section>
+
+  <!-- Compare -->
+  <section class="section" aria-label="Compare the plans">
+    <div class="wrap stack">
       <SizeCompare />
-
-      <div class="head">
-        <h3 class="h3" id="who-does-the-work">Who does the work</h3>
-        <p class="lede">{FACTS.implementation.headline} {FACTS.implementation.what} {FACTS.implementation.plans} {FACTS.implementation.fixes} {FACTS.implementation.audit}</p>
-      </div>
-
-      <div class="locks">
-        <div class="card lock">
-          <span class="lock__icon">
-            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111214" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"></path><path d="M9 12l2 2 4-4"></path></svg>
-          </span>
-          <div class="lock__body">
-            <p class="lock__title">Month 1 delivery guarantee.</p>
-            <p class="lock__text">{PROGRAM.guaranteeAll}</p>
-          </div>
-        </div>
-      </div>
-      <p class="lock__terms">{PROGRAM.continues}</p>
-      <p class="lock__terms">{PROGRAM.fit} {PROGRAM.under}</p>
     </div>
   </section>
 
-  <Testimonials />
-
-  <!-- Full Store Audit and the gap report -->
-  <section class="section section--sand" aria-labelledby="more-title">
-    <div class="wrap stack">
-      <div class="head">
-        <h2 class="h2" id="more-title">Also available</h2>
-      </div>
-      <div class="grid grid--320 plans">
-        <div class="card plan" id="full-store-audit">
-          <div class="plan__head">
-            <span class="tag">One time · Conversion</span>
-            <h3 class="h3">{FULL_AUDIT.name}</h3>
-            <div class="plan__price">{usd(FULL_AUDIT.price)}</div>
-          </div>
-          <ul class="plan__list">
-            {
-              FULL_AUDIT.includes.map((i) => (
-                <li>
-                  <span aria-hidden="true">✓</span>
-                  {i}
-                </li>
-              ))
-            }
-          </ul>
-          <div class="plan__foot">
-            <a href="/start?offer=full-store-audit" data-track="start_now" class="btn btn--outline">Start now</a>
-            <a href={CHECK_PATH} data-track="visibility_check" class="btn btn--outline btn--small">{GAP_FIRST_LABEL}</a>
-          </div>
-        </div>
-
-        <div class="card plan" id="check">
-          <div class="plan__head">
-            <span class="tag">About a minute, no login</span>
-            <h3 class="h3">{CHECK_OFFER.name}</h3>
-            <p class="plan__summary">{CHECK_OFFER.summary}</p>
-          </div>
-          <ul class="plan__list">
-            <li><span aria-hidden="true">✓</span>Whether ChatGPT recommends you, and how often it picks your top competitor instead</li>
-            <li><span aria-hidden="true">✓</span>What it says about your brand</li>
-            <li><span aria-hidden="true">✓</span>Whether AI can read your store</li>
-            <li><span aria-hidden="true">✓</span>{CHECK_OFFER.note}</li>
-          </ul>
-          <div class="plan__foot">
-            <a href={CHECK_PATH} data-track="visibility_check" class="btn btn--outline">{CTA_LABEL}</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="ai-costs-title">
-    <div class="wrap stack">
-      <div class="head">
-        <p class="eyebrow">For comparison</p>
-        <h2 class="h2 h2--36" id="ai-costs-title">How this compares</h2>
-        <p class="lede">
-          Wondering how this compares? I tested <a href="/reports/who-ai-recommends-ai-search-agencies-shopify-2026">what ChatGPT and Google AI Mode tell Shopify brands AI search help costs</a>, and who they recommend.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="terms" aria-labelledby="terms-title">
+  <section class="section section--flush" id="terms" aria-labelledby="terms-title">
     <div class="wrap faq">
       <div class="faq__head">
         <p class="eyebrow">Before you start</p>
@@ -139,6 +129,15 @@ const jsonLd = [pricingSchema({ title, description, faqs: [...PRICING_FAQS, ...T
       </div>
     </div>
   </section>
-
-  <TopReports sand />
 </ContentPage>
+
+<style>
+  .stack-tight {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .vcard .lock__icon {
+    color: #fff;
+  }
+</style>

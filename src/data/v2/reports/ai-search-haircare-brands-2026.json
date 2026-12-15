@@ -1,0 +1,101 @@
+{
+  "findings": [
+    {
+      "big": "9 of 36",
+      "small": "answers named Olaplex, the closest thing to a default"
+    },
+    {
+      "big": "56%",
+      "small": "of brands appeared in only one AI"
+    },
+    {
+      "big": "30%",
+      "small": "of brands shared on average between any two AIs"
+    },
+    {
+      "big": "2 of 12",
+      "small": "questions had the same first brand in all three AIs"
+    }
+  ],
+  "charts": [
+    {
+      "section": "Who gets named most",
+      "title": "Share of 36 answers naming each haircare brand",
+      "unit": "%",
+      "items": [
+        {
+          "label": "Olaplex",
+          "value": 25,
+          "text": "25%"
+        },
+        {
+          "label": "Kérastase",
+          "value": 22,
+          "text": "22%"
+        },
+        {
+          "label": "L'Oréal Paris",
+          "value": 22,
+          "text": "22%"
+        },
+        {
+          "label": "Moroccanoil",
+          "value": 19,
+          "text": "19%"
+        },
+        {
+          "label": "Living Proof",
+          "value": 14,
+          "text": "14%"
+        },
+        {
+          "label": "Amika",
+          "value": 14,
+          "text": "14%"
+        },
+        {
+          "label": "K18",
+          "value": 14,
+          "text": "14%"
+        },
+        {
+          "label": "Innersense",
+          "value": 11,
+          "text": "11%"
+        },
+        {
+          "label": "Redken",
+          "value": 11,
+          "text": "11%"
+        },
+        {
+          "label": "Pureology",
+          "value": 11,
+          "text": "11%"
+        }
+      ]
+    },
+    {
+      "section": "Each AI builds its own list",
+      "title": "Different brands named by each AI",
+      "unit": "",
+      "items": [
+        {
+          "label": "ChatGPT",
+          "value": 33,
+          "text": "33"
+        },
+        {
+          "label": "Gemini",
+          "value": 37,
+          "text": "37"
+        },
+        {
+          "label": "Google AI Mode",
+          "value": 44,
+          "text": "44"
+        }
+      ]
+    }
+  ]
+}

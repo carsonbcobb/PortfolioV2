@@ -1,0 +1,21 @@
+{
+  "findings": [
+    {
+      "big": "22 of 24",
+      "small": "products got the correct price from ChatGPT"
+    },
+    {
+      "big": "17 of 23",
+      "small": "verifiable answers had the right rating and review count"
+    },
+    {
+      "big": "3 of 8",
+      "small": "products with clean data still got a wrong rating or count"
+    },
+    {
+      "big": "2 of 4",
+      "small": "products with no structured data got no price"
+    }
+  ],
+  "charts": []
+}

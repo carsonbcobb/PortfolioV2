@@ -48,9 +48,15 @@ const jsonLd = [closeTheGapSchema({ title, description, faqs: PROGRAM_FAQS })];
 ---
 
 <ContentPage {title} {description} {h1} {intro} trail={[{ name: 'Pricing', href: '/pricing' }, { name: PROGRAM.name }]} faqs={PROGRAM_FAQS} {jsonLd}>
+  <div slot="visual" class="vcard">
+    <span class="lock__icon" style="color:#fff"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"></path><path d="M9 12l2 2 4-4"></path></svg></span>
+    <p class="vcard__title">Month 1 delivery guarantee.</p>
+    <p class="vcard__text">{PROGRAM.guaranteeAll}</p>
+    <ul class="vcard__chips"><li>Month to month</li><li>30 days written notice</li><li>Ghost Revenue app included</li></ul>
+  </div>
   <div slot="hero" class="stack">
     <div class="btn-row">
-      <a href="#plans" data-track="see_plans" class="btn btn--accent">See the plans</a>
+      <a href="#plans" data-track="see_plans" class="btn btn--accent">See plans</a>
       <a href={CHECK_PATH} data-track="visibility_check" class="btn btn--ghost-dark">{CHECK_ALT_LABEL}</a>
     </div>
     <p class="hero__note">From $1,500 a month. Month to month, and I do the work myself.</p>

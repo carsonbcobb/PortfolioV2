@@ -1,0 +1,90 @@
+{
+  "heroSub": "Get named when US shoppers ask ChatGPT, Gemini and Google AI Mode what to buy. I fix your US product pages and structured data, and work with your team on the outside listings AI repeats.",
+  "heroStat": {
+    "big": "0% → 58%",
+    "small": "ChatGPT mention rate for a startup brand's core product, within 90 days"
+  },
+  "fixIntro": "AI answers US shoppers from what it can read about your brand in the US.",
+  "fixes": [
+    {
+      "title": "US price and shipping",
+      "text": "Dollar prices and US shipping and availability that AI can read in the page and the structured data."
+    },
+    {
+      "title": "Pages for US questions",
+      "text": "Product pages that say who it's for, how to use it and what's in it, in terms US shoppers use."
+    },
+    {
+      "title": "Outdated ingredient lists",
+      "text": "The current US formula on your own pages, and corrected retailer listings."
+    },
+    {
+      "title": "A former distributor still named",
+      "text": "A clear page of official US sellers, and a request to the old distributor to update its listings."
+    },
+    {
+      "title": "Retailer assortment missing",
+      "text": "A where to buy page naming your US retailers and the products each carries."
+    },
+    {
+      "title": "PR coverage not cited",
+      "text": "I find which sources each AI cites for your questions and link your pages to the coverage you have."
+    }
+  ],
+  "steps": [
+    {
+      "title": "Test what US shoppers hear",
+      "text": "I test what ChatGPT, Gemini and Google AI Mode tell US shoppers about products like yours."
+    },
+    {
+      "title": "Fix your US store",
+      "text": "I fix your US product pages and structured data myself on Shopify."
+    },
+    {
+      "title": "Correct the outside listings",
+      "text": "I give your team a clear list of retailer and distributor listings to correct, and show whether the answers moved."
+    }
+  ],
+  "stats": [
+    {
+      "big": "93%",
+      "small": "of Korean skincare answers named one of four brands"
+    },
+    {
+      "big": "53 of 60",
+      "small": "Japanese skincare answers named Hada Labo, Shiseido, Curél or SK-II"
+    },
+    {
+      "big": "207 of 316",
+      "small": "Japanese skincare products shown by AI were sold by resellers"
+    },
+    {
+      "big": "45 of 48",
+      "small": "ChatGPT product answers showed a source"
+    }
+  ],
+  "caseNote": {
+    "tag": "Startup brand, wellness",
+    "found": "A strong product that AI had never heard of, with thin product pages and no presence in the sources AI relies on.",
+    "fixed": "Product pages that answer what buyers ask, and product data AI can read and trust.",
+    "result": "Recommended for its core product in 58% of its buyers' questions within 90 days."
+  },
+  "links": [
+    {
+      "text": "Korean skincare brands",
+      "href": "/korean-skincare-brands"
+    },
+    {
+      "text": "Which agency AI recommends",
+      "href": "/reports/which-agency-ai-recommends-international-brands-us-2026"
+    },
+    {
+      "text": "AI search optimization",
+      "href": "/ai-search"
+    },
+    {
+      "text": "Beauty and skincare brands",
+      "href": "/beauty-skincare-brands"
+    }
+  ]
+}

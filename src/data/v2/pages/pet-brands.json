@@ -1,0 +1,51 @@
+{
+  "question": "My dog has a sensitive stomach and I'm thinking about switching to fresh dog food, but it needs to be worth the price.",
+  "tiles": [
+    {
+      "big": "10 of 41",
+      "text": "Shopify pet brands named at least once by the three AIs",
+      "href": "/reports/ai-search-pet-brands-2026"
+    },
+    {
+      "big": "20%",
+      "text": "of Google AI Mode links in pet answers went to retailers",
+      "href": "/reports/where-ai-sends-shoppers-2026"
+    },
+    {
+      "big": "17%",
+      "text": "of pet brands named came from all three AIs",
+      "href": "/reports/chatgpt-gemini-ai-mode-brand-overlap-2026"
+    },
+    {
+      "big": "13%",
+      "text": "of pet product pages explained how to use the product",
+      "href": "/reports/do-product-pages-answer-ai-shopper-questions"
+    },
+    {
+      "big": "20%",
+      "text": "of pet products had no barcode on any variant",
+      "href": "/reports/shopify-catalog-data-ai-shopping-2026"
+    },
+    {
+      "big": "7 of 22",
+      "text": "products had rating and review count right on all three AIs",
+      "href": "/reports/what-ai-gets-wrong-about-products-2026"
+    }
+  ],
+  "introLinks": [
+    {
+      "text": "AI search",
+      "href": "/ai-search"
+    },
+    {
+      "text": "pet brands report",
+      "href": "/reports/ai-search-pet-brands-2026"
+    },
+    {
+      "text": "gap report",
+      "href": "/ai-visibility-check"
+    }
+  ],
+  "foundSection": "What I found when I tested products like yours",
+  "introStarts": "I'm Carson Cobb"
+}

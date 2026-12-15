@@ -1,0 +1,3 @@
+{"findings":[{"big":"12%","small":"of 105 brands have a comparison page"},{"big":"47%","small":"have no comparison content anywhere"},{"big":"91%","small":"have FAQ or help pages"},{"big":"43%","small":"have a science, ingredients or testing page"}],
+"charts":[
+{"section":"What pages stores have","title":"Stores with each page type, out of 105","unit":"%","items":[{"label":"FAQ, help or support","value":91,"text":"91%"},{"label":"About or our story","value":90,"text":"90%"},{"label":"Reviews or testimonials","value":59,"text":"59%"},{"label":"Science or testing","value":43,"text":"43%"},{"label":"Press or media","value":32,"text":"32%"},{"label":"Comparison","value":12,"text":"12%"}]}]}

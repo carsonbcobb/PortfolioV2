@@ -3,7 +3,7 @@ title: "Shopify Subscriptions: How I Took Opt In From 7% to 32%"
 description: "Most Shopify subscription leaks are missing plans, hidden widgets, weak offers and easy cancels. I fix them in Recharge or Skio. One brand went 7% to 32%."
 slug: "/shopify-subscriptions"
 h1: "Shopify subscriptions that actually get chosen"
-answer: "Carson Cobb is an independent Shopify CRO and AI search specialist who fixes subscription programs in Recharge, Skio and Shopify selling plans. Most leaks have nothing to do with the app: missing plans on hero products, widgets that never render, weak offers and cancellation in a single click. On one subscription brand, fixing those took subscribe and save opt in from 7% to 32%."
+answer: "I fix subscription programs in Recharge, Skio and Shopify selling plans. Most leaks have nothing to do with the app: missing plans on hero products, widgets that never render, weak offers and cancellation in a single click. On one subscription brand, fixing those took subscribe and save opt in from 7% to 32%."
 faq:
   - question: "Do you work with Recharge or Skio?"
     answer: "Both. I set up and fix plans in Recharge and Skio every week, and I also work directly with Shopify selling plans. If you're still choosing, my Recharge vs Skio vs Loop comparison walks through how I'd decide."
@@ -12,7 +12,7 @@ faq:
   - question: "Can you fix my subscription setup without migrating apps?"
     answer: "Usually, yes. Most of the leaks I find have nothing to do with which app you use. They're offer, widget and flow problems, and I fix them inside the app you already pay for. I only recommend a migration when the app is truly holding you back."
   - question: "Do you only do subscriptions?"
-    answer: "No. I'm an independent Shopify CRO and AI search specialist, and subscriptions are one of the first places I look for revenue a store is already losing. The same work covers product pages, speed and the pages AI sends shoppers to."
+    answer: "No. Subscriptions are one of the first places I look for revenue a store is already losing. The same work covers product pages, speed and the pages AI sends shoppers to."
   - question: "What do I need to give you to get started?"
     answer: "Collaborator access to Shopify, access to your subscription app and Klaviyo, and a quick rundown of your hero products and margins. I handle the rest."
   - question: "Is there a long contract?"
@@ -25,7 +25,7 @@ Not because subscriptions don't work for their products. Because the setup has g
 
 [See what 314 brands with subscriptions actually offer.](/reports/shopify-subscription-benchmarks-2026)
 
-I'm Carson Cobb, an independent Shopify CRO and AI search specialist. I help Shopify brands turn more visitors into buyers and get recommended in ChatGPT, Gemini and Google AI Mode, and subscription revenue is one of the first places I look. Benchmarks for what other brands offer are in my [Shopify subscription benchmarks](/reports/shopify-subscription-benchmarks-2026). Over 7+ years and 50+ Shopify stores, I've learned that the biggest wins usually aren't new tools. They're fixing what's already there.
+I help Shopify brands turn more visitors into buyers and get recommended in ChatGPT, Gemini and Google AI Mode, and subscription revenue is one of the first places I look. Benchmarks for what other brands offer are in my [Shopify subscription benchmarks](/reports/shopify-subscription-benchmarks-2026). I'm Carson Cobb. I run Shopify stores for growing brands and do the work myself. Over 7+ years and 50+ Shopify stores, I've learned that the biggest wins usually aren't new tools. They're fixing what's already there.
 
 ## Who this is for
 
@@ -110,4 +110,4 @@ Across all my work, rebuilt pages average a 2.1x conversion lift, and I've suppo
 
 If you think your subscription program should be doing more, the [Full Store Audit](/full-store-audit) covers your subscription setup along with the rest of the store. To see how often ChatGPT recommends you against your top competitor, get your gap report. It takes about a minute, no login.
 
-[See the plans](/pricing). [Get your gap report](/ai-visibility-check).
+[See plans](/pricing). [Get your gap report](/ai-visibility-check).

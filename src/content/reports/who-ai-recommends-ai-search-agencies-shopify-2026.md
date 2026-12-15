@@ -1,9 +1,9 @@
 ---
 title: "Who AI Recommends for AI Search Help on Shopify (2026)"
-description: "We asked ChatGPT and Google AI Mode 14 questions Shopify brands ask when looking for AI search help. 60 providers were named, only 10 by both AIs, and Google AI Mode often cited agencies' own 'best agency' lists."
+description: "I asked ChatGPT and Google AI Mode 14 questions Shopify brands ask when looking for AI search help. 60 providers were named, only 10 by both AIs, and Google AI Mode often cited agencies' own 'best agency' lists."
 slug: "/reports/who-ai-recommends-ai-search-agencies-shopify-2026"
 h1: "Who Does AI Recommend for AI Search Help on Shopify? (2026)"
-answer: "It depends on which AI you ask, and on who has published a list. We asked ChatGPT and Google AI Mode 14 questions a Shopify brand asks when it wants to get recommended by AI, and got 28 answers. They named 60 different agencies and consultants, and only 10 were named by both AIs. WRKNG Digital was named most often, in 10 of 28 answers. Google AI Mode leaned heavily on \"best agency\" articles that agencies publish about their own category: in 5 of the 8 answers where we recorded every source, it named an agency and cited that agency's own list as the source. ChatGPT leaned on larger, well known SEO agencies and quoted their Clutch ratings. And when the question was \"agency or freelancer?\", both AIs said most Shopify stores should start with an independent specialist."
+answer: "It depends on which AI you ask, and on who has published a list. I asked ChatGPT and Google AI Mode 14 questions a Shopify brand asks when it wants to get recommended by AI, and got 28 answers. They named 60 different agencies and consultants, and only 10 were named by both AIs. WRKNG Digital was named most often, in 10 of 28 answers. Google AI Mode leaned heavily on \"best agency\" articles that agencies publish about their own category: in 5 of the 8 answers where I recorded every source, it named an agency and cited that agency's own list as the source. ChatGPT leaned on larger, well known SEO agencies and quoted their Clutch ratings. And when the question was \"agency or freelancer?\", both AIs said most Shopify stores should start with an independent specialist."
 datePublished: 2026-11-24
 dateModified: 2026-12-01
 dataFiles:
@@ -20,7 +20,7 @@ dataset:
   us: true
 faq:
   - question: "Which agency does ChatGPT recommend for AI search on Shopify?"
-    answer: "In our test, ChatGPT most often named Siege Media (7 of 14 answers), WRKNG Digital (5) and Go Fish Digital (5), and it favored firms with public Clutch reviews."
+    answer: "In my test, ChatGPT most often named Siege Media (7 of 14 answers), WRKNG Digital (5) and Go Fish Digital (5), and it favored firms with public Clutch reviews."
   - question: "Which agency does Google AI Mode recommend for AI search on Shopify?"
     answer: "Google AI Mode most often named Succession Media (6 of 14 answers) and WRKNG Digital (5), usually citing \"best agency\" articles published by agencies."
   - question: "Should I hire a GEO agency or a freelancer for my Shopify store?"
@@ -33,7 +33,7 @@ faq:
 
 **By Carson Cobb. Data collected November 23 and 24, 2026.**
 
-Disclosure: I'm an independent AI search and CRO specialist for Shopify brands, so I'm part of this market. I was named in 3 of the 28 answers. Every answer is in the data files below, including the ones that named other people.
+Disclosure: I do AI search and CRO work for Shopify brands, so I'm part of this market. I was named in 3 of the 28 answers. Every answer is in the data files below, including the ones that named other people.
 
 
 ## Key findings
@@ -41,11 +41,11 @@ Disclosure: I'm an independent AI search and CRO specialist for Shopify brands, 
 - **60 providers, little agreement.** Across 28 answers, ChatGPT and Google AI Mode named 60 agencies and consultants. Only 10 were named by both.
 - **WRKNG Digital was named most:** 10 of 28 answers, 5 in each AI. iPullRank followed with 8.
 - **The two AIs favor different firms.** Siege Media was named in 7 ChatGPT answers and no Google AI Mode answers. Succession Media was named in 6 Google AI Mode answers and 1 ChatGPT answer. Go Fish Digital appeared only in ChatGPT.
-- **Google AI Mode cites agencies' own "best agency" lists.** In 5 of 8 Google AI Mode answers where we recorded every source, AI Mode named an agency and cited that same agency's "best agencies" article as the source.
+- **Google AI Mode cites agencies' own "best agency" lists.** In 5 of 8 Google AI Mode answers where I recorded every source, AI Mode named an agency and cited that same agency's "best agencies" article as the source.
 - **ChatGPT leans on reputation signals.** It favored larger SEO agencies and quoted Clutch ratings and review counts as reasons to shortlist them. On one question it showed a map of Los Angeles firms with star ratings.
 - **Both AIs said to start with an independent specialist.** Asked whether a Shopify store should hire a GEO agency or a freelancer, both recommended a specialist freelancer or consultant for most stores, and an agency for larger brands that need content and PR at scale.
 - **Independent people are rarely named by name.** Several answers described an independent Shopify consultant who pairs AI search with CRO as the right fit, then named only agencies. Only a handful of individuals were named.
-- **AI search firms are buying ads in ChatGPT.** In 4 of the 6 ChatGPT answers where we checked for ads, a sponsored placement came from an AI visibility tool or an SEO agency.
+- **AI search firms are buying ads in ChatGPT.** In 4 of the 6 ChatGPT answers where I checked for ads, a sponsored placement came from an AI visibility tool or an SEO agency.
 
 ## Which agencies and consultants does AI recommend most?
 
@@ -114,19 +114,19 @@ For reference, my own pricing is published: Close the Gap is $1,500 a month for 
 
 ## Where I fit, and where I don't
 
-I'm a good fit if you're a Shopify brand that wants one specialist to track what ChatGPT, Gemini and Google AI Mode say about your products, fix the store side (product data, structured data, conflicting facts, feeds, product pages), and make the pages AI sends shoppers to convert. The person who audits your store is the person who fixes it.
+I'm a good fit if you're a Shopify brand that wants one person to track what ChatGPT, Gemini and Google AI Mode say about your products, fix the store side (product data, structured data, conflicting facts, feeds, product pages), and make the pages AI sends shoppers to convert. The person who audits your store is the person who fixes it.
 
 I'm not the right fit if you need large scale content production, a digital PR team, or paid media management. An agency built for those will serve you better.
 
 I ran the same kind of test for brands from outside the US: [which agency AI recommends for international brands entering the US](/reports/which-agency-ai-recommends-international-brands-us-2026), where the three AIs named 57 providers and agreed on almost none.
 
-## How we ran this test
+## How I ran this test
 
 - **Questions:** 14 questions written the way Shopify founders and marketers ask when looking for help (for example: "My DTC brand gets traffic from Google but almost none from ChatGPT. Who specializes in fixing that for Shopify stores?"). Full list in [ai_search_help_answers.csv](/data/reports/who-ai-recommends-ai-search-agencies-shopify-2026/ai_search_help_answers.csv).
 - **AIs:** Google AI Mode (US and English settings, signed in to a Google account) and ChatGPT (logged out, default model). Each question asked once per AI. 28 answers in total.
 - **Dates:** November 23 and 24, 2026.
-- **What we recorded:** every agency, consultant or person named as a provider, the sources and links shown, and any sponsored placement. Software tools and marketplaces (Upwork, Fiverr, Shopify apps) were not counted as providers.
-- **Sources:** For 8 of the Google AI Mode answers we recorded every source link shown; for the others we recorded the visible sources.
+- **What I recorded:** every agency, consultant or person named as a provider, the sources and links shown, and any sponsored placement. Software tools and marketplaces (Upwork, Fiverr, Shopify apps) were not counted as providers.
+- **Sources:** For 8 of the Google AI Mode answers I recorded every source link shown; for the others I recorded the visible sources.
 - **Limits:** One snapshot. AI answers change over time and from person to person, and agency answers are especially sensitive to wording. I'm a provider in this market; I've reported the answers as given, including those that didn't name me.
 
 ## Data

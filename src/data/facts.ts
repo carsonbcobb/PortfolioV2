@@ -5,7 +5,7 @@
 
 export const FACTS = {
   name: 'Carson Cobb',
-  role: 'Independent Shopify CRO and AI search specialist',
+  role: 'Runs Shopify stores for growing brands: conversion, retention and AI search',
   location: {
     text: 'California, United States',
     region: 'CA',
@@ -114,10 +114,10 @@ const s = FACTS.stats;
 export const stat = (k: keyof typeof FACTS.stats) => `${s[k].value} ${s[k].label}`;
 
 /** One sentence: who Carson is. Used in the footer, schema, llms.txt and author lines. */
-export const FACTS_SENTENCE = `${FACTS.name} is an independent Shopify CRO and AI search specialist, with ${FACTS.experience}.`;
+export const FACTS_SENTENCE = `${FACTS.name} runs Shopify stores for growing brands: conversion, retention and AI search, done by the person who finds the problem.`;
 
 /** The Person and business description in the JSON-LD and the llms.txt summary. */
-export const FACTS_DESCRIPTION = `${FACTS_SENTENCE} He turns Shopify stores into conversion machines AI recommends: more of the shoppers who land on the store buy, and ChatGPT, Gemini and Google AI Mode recommend its products. He does the work himself: theme changes, product pages, cart, testing, product data and structured data, with the client's sign off before anything goes live. ${FACTS.location.serves} He works with Shopify brands in every product category.`;
+export const FACTS_DESCRIPTION = `${FACTS_SENTENCE} He has ${FACTS.experience}. More of the shoppers who land on a store buy, and ChatGPT, Gemini and Google AI Mode recommend its products. He does the work himself: theme changes, product pages, cart, testing, product data and structured data, with the client's sign off before anything goes live. ${FACTS.location.serves} He works with Shopify brands in every product category.`;
 
 /** The implementation statement as one paragraph. */
 export const IMPLEMENTATION_TEXT = `${FACTS.implementation.headline} ${FACTS.implementation.what} ${FACTS.implementation.plans}`;

@@ -1,0 +1,36 @@
+{
+  "heroSub": "More orders from the traffic you already pay for. Faster pages, product pages that answer what buyers ask, stronger offers and tested changes. Rebuilt pages average a 2.1x conversion lift.",
+  "heroStat": { "big": "2.4% → 6.7%", "small": "conversion rate for a health and wellness brand, nearly 3x the revenue from the same traffic" },
+  "fixIntro": "Six places the sale is won or lost.",
+  "fixes": [
+    { "title": "Product pages", "text": "The first screen, benefits in customer language, and reviews where doubt shows up." },
+    { "title": "Cart and checkout", "text": "Shipping progress, one relevant add on, and no surprises at the last step." },
+    { "title": "Mobile speed", "text": "Cut the app scripts and image weight that lose shoppers before the page loads." },
+    { "title": "Subscriptions and offers", "text": "Subscribe and save that is easy to choose, and offers that lift order value." },
+    { "title": "Testing", "text": "A plan of focused tests once the obvious problems are fixed." },
+    { "title": "Tracking", "text": "Orders, add to carts and revenue recorded correctly, so every decision rests on real numbers." }
+  ],
+  "steps": [
+    { "title": "Find the leaks", "text": "I go through the store on a phone first, with your analytics open, and rank every leak by what it costs you." },
+    { "title": "Fix in priority order", "text": "I ship the biggest leaks first: product pages, cart, speed and tracking." },
+    { "title": "Test and measure", "text": "I test what is worth testing, keep the winners and track the lift." }
+  ],
+  "stats": [
+    { "big": "2.1x", "small": "average conversion lift on rebuilt pages" },
+    { "big": "14%", "small": "average conversion lift from winning tests" },
+    { "big": "7.9s → 2.1s", "small": "mobile load time after a rebuild" },
+    { "big": "50+", "small": "Shopify stores built, rebuilt or run" }
+  ],
+  "caseNote": {
+    "tag": "Skincare, ongoing work",
+    "found": "One hero product carried the business, products were buried, and the mobile cart fought shoppers.",
+    "fixed": "Shoppers get guided to the right product, and checkout on a phone is effortless.",
+    "result": "+71% conversion rate at the same ad spend, and organic revenue up 62% in 6 months."
+  },
+  "links": [
+    { "text": "Product page benchmarks", "href": "/reports/shopify-product-page-benchmarks-2026" },
+    { "text": "Apps Shopify stores load", "href": "/reports/shopify-tech-stack-report-2026" },
+    { "text": "Subscription benchmarks", "href": "/reports/shopify-subscription-benchmarks-2026" },
+    { "text": "Close the Gap", "href": "/close-the-gap" }
+  ]
+}

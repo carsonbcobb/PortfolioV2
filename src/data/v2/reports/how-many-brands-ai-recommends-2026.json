@@ -1,0 +1,4 @@
+{"findings":[{"big":"193","small":"different brands ChatGPT named across 48 answers"},{"big":"53%","small":"of brand and question pairs were named by only one engine"},{"big":"23%","small":"were named by all three engines"},{"big":"5 of 48","small":"questions had no brand in common across engines"}],
+"charts":[
+{"section":"Brands named per answer","title":"Different brands named across 48 answers","unit":"","items":[{"label":"ChatGPT","value":193,"text":"193"},{"label":"Gemini","value":254,"text":"254"},{"label":"Google AI Mode","value":230,"text":"230"}]},
+{"section":"By product area","title":"Different brands named, by product area","unit":"","items":[{"label":"Supplements","value":41,"text":"41"},{"label":"Beauty","value":51,"text":"51"},{"label":"Food and drink","value":96,"text":"96"},{"label":"Pet","value":71,"text":"71"},{"label":"Home","value":61,"text":"61"},{"label":"Apparel","value":73,"text":"73"}]}]}

@@ -1,0 +1,21 @@
+{
+  "findings": [
+    {
+      "big": "11 of 11",
+      "small": "answers from Google AI Mode had the right subscription price"
+    },
+    {
+      "big": "6 of 11",
+      "small": "products ChatGPT got fully right"
+    },
+    {
+      "big": "2 of 13",
+      "small": "pages had no subscription price in the raw HTML"
+    },
+    {
+      "big": "13",
+      "small": "Shopify subscribe and save products tested"
+    }
+  ],
+  "charts": []
+}

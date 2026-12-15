@@ -1,0 +1,21 @@
+{
+  "findings": [
+    {
+      "big": "40%",
+      "small": "of sites Google AI Mode cited ranked on Google's first page"
+    },
+    {
+      "big": "37%",
+      "small": "of sites AI Mode cited were brand stores, against 16%"
+    },
+    {
+      "big": "45 of 48",
+      "small": "ChatGPT shopping answers showed sources"
+    },
+    {
+      "big": "38%",
+      "small": "of product pages say who the product is for"
+    }
+  ],
+  "charts": []
+}

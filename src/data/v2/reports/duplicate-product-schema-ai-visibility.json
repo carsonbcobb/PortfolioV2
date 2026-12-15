@@ -1,0 +1,91 @@
+{
+  "findings": [
+    {
+      "big": "29%",
+      "small": "of 94 stores publish two or three Product blocks"
+    },
+    {
+      "big": "6 of 8",
+      "small": "duplicate products were described correctly by ChatGPT"
+    },
+    {
+      "big": "3 of 27",
+      "small": "stores with duplicates had conflicting values"
+    },
+    {
+      "big": "9 of 27",
+      "small": "stores with duplicates had a rating only fragment"
+    }
+  ],
+  "charts": [
+    {
+      "section": "How common is it?",
+      "title": "Share of stores with two or more Product blocks",
+      "unit": "%",
+      "items": [
+        {
+          "label": "Apparel",
+          "value": 44,
+          "text": "44%"
+        },
+        {
+          "label": "Supplements",
+          "value": 33,
+          "text": "33%"
+        },
+        {
+          "label": "Pet",
+          "value": 27,
+          "text": "27%"
+        },
+        {
+          "label": "Food and beverage",
+          "value": 25,
+          "text": "25%"
+        },
+        {
+          "label": "Home",
+          "value": 25,
+          "text": "25%"
+        },
+        {
+          "label": "Beauty and skincare",
+          "value": 19,
+          "text": "19%"
+        }
+      ]
+    },
+    {
+      "section": "Where duplicates come from",
+      "title": "Stores with a duplicate from each source",
+      "unit": "",
+      "items": [
+        {
+          "label": "Yotpo's rich snippet block",
+          "value": 9,
+          "text": "9"
+        },
+        {
+          "label": "Okendo's Product block",
+          "value": 7,
+          "text": "7"
+        },
+        {
+          "label": "Judge.me's rating block",
+          "value": 5,
+          "text": "5"
+        },
+        {
+          "label": "Theme or custom code",
+          "value": 4,
+          "text": "4"
+        },
+        {
+          "label": "Other review or SEO apps",
+          "value": 4,
+          "text": "4"
+        }
+      ]
+    }
+  ]
+}

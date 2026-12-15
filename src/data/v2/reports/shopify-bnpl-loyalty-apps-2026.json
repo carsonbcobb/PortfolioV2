@@ -1,0 +1,4 @@
+{"findings":[{"big":"68%","small":"of stores offer Shop Pay Installments"},{"big":"28%","small":"also load Afterpay, Klarna or Affirm code"},{"big":"43%","small":"of beauty homepages load a buy now pay later provider"},{"big":"10%","small":"load a loyalty app such as LoyaltyLion or Smile"}],
+"charts":[
+{"section":"Buy now pay later","title":"Homepages loading each provider","unit":"%","items":[{"label":"Afterpay","value":20,"text":"20%"},{"label":"Klarna","value":15,"text":"15%"},{"label":"Affirm","value":4,"text":"4%"}]},
+{"section":"By product area","title":"Stores with Shop Pay Installments, by area","unit":"%","items":[{"label":"Home","value":79,"text":"79%"},{"label":"Pet","value":78,"text":"78%"},{"label":"Apparel","value":78,"text":"78%"},{"label":"Beauty","value":70,"text":"70%"},{"label":"Food and drink","value":62,"text":"62%"},{"label":"Supplements","value":56,"text":"56%"}]}]}

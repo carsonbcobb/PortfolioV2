@@ -350,7 +350,7 @@ export function homeSchema(meta: { title: string; description: string; faqs: { q
         name: 'Shopify CRO and AI Search',
         serviceType: 'Conversion rate optimization and AI search optimization',
         description:
-          'I turn Shopify stores into conversion machines AI recommends. I fix the two places a store loses sales: shoppers who land and leave without buying, and shoppers who never arrive because AI recommends a competitor. Founders stay in control: I propose, you decide.',
+          'More orders from the traffic a store already has, and products AI recommends. I fix the two places a store loses sales: shoppers who land and leave without buying, and shoppers who never arrive because AI recommends a competitor. Founders stay in control: I propose, you decide.',
         provider: ref(ID.business),
         areaServed: AREAS,
         audience: BRAND_AUDIENCE,

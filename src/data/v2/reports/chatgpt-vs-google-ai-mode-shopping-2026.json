@@ -1,0 +1,21 @@
+{
+  "findings": [
+    {
+      "big": "79%",
+      "small": "of ChatGPT answers showed prices, against 63% for AI Mode"
+    },
+    {
+      "big": "18 of 48",
+      "small": "ChatGPT answers asked about the shopper or offered to narrow"
+    },
+    {
+      "big": "6 of 48",
+      "small": "Google AI Mode answers asked about the shopper"
+    },
+    {
+      "big": "37%",
+      "small": "of sites AI Mode cited were brand stores, against 16%"
+    }
+  ],
+  "charts": []
+}

@@ -1,0 +1,21 @@
+{
+  "findings": [
+    {
+      "big": "4 of 127",
+      "small": "beauty stores were named by ChatGPT, Gemini or Google AI Mode"
+    },
+    {
+      "big": "3%",
+      "small": "of beauty stores named, against 11% across all areas"
+    },
+    {
+      "big": "51%",
+      "small": "of beauty product pages explain how to use the product"
+    },
+    {
+      "big": "34%",
+      "small": "of beauty product pages say who the product is for"
+    }
+  ],
+  "charts": []
+}

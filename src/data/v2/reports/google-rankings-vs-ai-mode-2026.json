@@ -1,0 +1,49 @@
+{
+  "findings": [
+    {
+      "big": "40%",
+      "small": "of sites AI Mode cited ranked on Google's first page"
+    },
+    {
+      "big": "7 of 19",
+      "small": "questions had Google's top result cited in AI Mode"
+    },
+    {
+      "big": "11 of 19",
+      "small": "AI Mode answers were built from product listings"
+    },
+    {
+      "big": "37%",
+      "small": "of AI Mode citations were brand stores, against 16% on Google's first page"
+    }
+  ],
+  "charts": [
+    {
+      "section": "Who each one shows",
+      "title": "Share of AI Mode citations by site type",
+      "unit": "%",
+      "items": [
+        {
+          "label": "Publishers and expert sites",
+          "value": 38,
+          "text": "38%"
+        },
+        {
+          "label": "Brand stores",
+          "value": 37,
+          "text": "37%"
+        },
+        {
+          "label": "Retailers and marketplaces",
+          "value": 16,
+          "text": "16%"
+        },
+        {
+          "label": "Forums, social and video",
+          "value": 8,
+          "text": "8%"
+        }
+      ]
+    }
+  ]
+}

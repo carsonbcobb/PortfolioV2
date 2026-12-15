@@ -1,0 +1,44 @@
+{
+  "findings": [
+    {
+      "big": "393%",
+      "small": "rise in AI traffic to US retail sites in Q1 2026"
+    },
+    {
+      "big": "42%",
+      "small": "better conversion for AI visitors in March 2026"
+    },
+    {
+      "big": "64%",
+      "small": "higher conversion for AI referred shoppers than organic search on Shopify"
+    },
+    {
+      "big": "2.6 times",
+      "small": "year over year growth in AI traffic to Shopify stores"
+    }
+  ],
+  "charts": [
+    {
+      "section": "Where it comes from",
+      "title": "Fastest growing industries for AI referrals",
+      "unit": "%",
+      "items": [
+        {
+          "label": "Beauty",
+          "value": 312.5,
+          "text": "312.5%"
+        },
+        {
+          "label": "Fashion",
+          "value": 278.2,
+          "text": "278.2%"
+        },
+        {
+          "label": "Marketplaces",
+          "value": 237.3,
+          "text": "237.3%"
+        }
+      ]
+    }
+  ]
+}

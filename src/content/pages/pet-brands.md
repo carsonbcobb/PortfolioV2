@@ -3,7 +3,7 @@ title: "AEO for Pet Brands: Get Recommended by ChatGPT, Gemini and AI Mode | Car
 description: "AI search and AEO for pet brands: AI named 10 of 41 Shopify pet brands in my tests, and Google AI Mode sent 34% of pet links to brand sites. What gets you named."
 slug: "/pet-brands"
 h1: "AI for pet brands: get recommended in AI search, then sold on your site"
-answer: "AI for pet brands now starts with the shopper: owners ask ChatGPT, Gemini and Google AI Mode what to buy, and AI search work, also called AEO or GEO, is how your products get named. AEO (answer engine optimization) for pet brands means getting your products recommended when owners ask those AIs what to buy. Carson Cobb is an independent AI search and CRO specialist for Shopify brands in every product area, pet brands among them. AI recommends pet products whose pages say which pet they are for, what is in them, how to feed or use them and how they fit. In his November 2026 check, Google AI Mode sent 34% of its pet links to brand websites and 20% to retailers."
+answer: "AI for pet brands now starts with the shopper: owners ask ChatGPT, Gemini and Google AI Mode what to buy, and AI search work, also called AEO or GEO, is how your products get named. AEO (answer engine optimization) for pet brands means getting your products recommended when owners ask those AIs what to buy. I do AI search and CRO work for Shopify brands in every product area, pet brands among them. AI recommends pet products whose pages say which pet they are for, what is in them, how to feed or use them and how they fit. In my November 2026 check, Google AI Mode sent 34% of its pet links to brand websites and 20% to retailers."
 dateModified: 2026-12-06
 faq:
   - question: "What is AI search (AEO and GEO) for pet brands?"

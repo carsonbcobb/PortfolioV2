@@ -1,0 +1,59 @@
+{
+  "findings": [
+    {
+      "big": "1%",
+      "small": "of 617 stores fully block any major AI crawler"
+    },
+    {
+      "big": "86%",
+      "small": "of product pages have Product structured data"
+    },
+    {
+      "big": "23%",
+      "small": "have a GTIN in structured data"
+    },
+    {
+      "big": "11%",
+      "small": "have return or shipping terms in structured data"
+    }
+  ],
+  "charts": [
+    {
+      "section": "Catalog and publishing",
+      "title": "Share of stores named by AI in my tests, by area",
+      "unit": "%",
+      "items": [
+        {
+          "label": "Supplements",
+          "value": 11,
+          "text": "11%"
+        },
+        {
+          "label": "Beauty",
+          "value": 3,
+          "text": "3%"
+        },
+        {
+          "label": "Food and drink",
+          "value": 12,
+          "text": "12%"
+        },
+        {
+          "label": "Pet",
+          "value": 24,
+          "text": "24%"
+        },
+        {
+          "label": "Home",
+          "value": 16,
+          "text": "16%"
+        },
+        {
+          "label": "Apparel",
+          "value": 6,
+          "text": "6%"
+        }
+      ]
+    }
+  ]
+}

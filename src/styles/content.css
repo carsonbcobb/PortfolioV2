@@ -32,11 +32,8 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  font-family: var(--mono);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 13px;
+  font-weight: 500;
   color: var(--dim);
 }
 
@@ -270,11 +267,9 @@
   flex-wrap: wrap;
   gap: 8px 20px;
   margin: 0;
-  font-family: var(--mono);
+  font-family: var(--font);
   font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--dim);
 }
 .page-hero__dates a {
@@ -320,11 +315,9 @@
 
 .report-card__date {
   margin: 0;
-  font-family: var(--mono);
+  font-family: var(--font);
   font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
   color: var(--muted);
 }
 
