@@ -181,6 +181,12 @@ I research how AI assistants read, describe and recommend Shopify brands, and ho
 
 ### [AI search for apparel brands](/reports/ai-search-apparel-brands-2026)
 
+### [AI search for jewelry brands](/reports/ai-search-jewelry-brands-2026)
+
+### [AI search for haircare brands](/reports/ai-search-haircare-brands-2026)
+
+### [AI search for baby brands](/reports/ai-search-baby-brands-2026)
+
 ### [The AI search checklist for Shopify](/reports/ai-search-checklist-shopify-2026)
 
 ## Conversion benchmarks
@@ -213,6 +219,8 @@ Five checks on the same 107 stores. Only half of shipping policies give a delive
 
 ### [Shopify Subscription Benchmarks 2026](/reports/shopify-subscription-benchmarks-2026)
 The real subscribe and save discounts, delivery frequencies and subscription apps behind 314 brands with subscriptions, out of 434 reorderable brands checked. 10% is the most common discount, and half of brands miss at least one best seller.
+
+### [Recharge vs Skio pricing 2026](/reports/shopify-subscription-app-pricing-2026)
 
 ### [Holiday Readiness Report 2026](/reports/holiday-readiness-report-2026)
 Gift collections, gift cards and bundles by category. 45% of supplement brands have no gift path at all eight weeks before Christmas.

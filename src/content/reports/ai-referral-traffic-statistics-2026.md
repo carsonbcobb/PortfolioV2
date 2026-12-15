@@ -1,5 +1,5 @@
 ---
-title: "AI Traffic Statistics 2026: AI Referral Growth and Conversion"
+title: "AI Traffic Statistics 2026: AI Retail Traffic Up 393%, Converting 42% Better"
 description: "AI traffic to US retail sites rose 393% in Q1 2026, and AI visitors converted 42% better by March 2026. Every key AI referral figure, with source and date."
 slug: "/reports/ai-referral-traffic-statistics-2026"
 h1: "AI referral traffic statistics for 2026, with sources"

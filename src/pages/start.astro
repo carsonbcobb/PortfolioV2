@@ -12,6 +12,7 @@ import ContentPage from '../layouts/ContentPage.astro';
 import {
   ALL_PLANS,
   FULL_AUDIT,
+  GHOST_REVENUE,
   QUICK_AUDIT,
   TERMS,
   AFTER_PAY,
@@ -319,7 +320,14 @@ const ICONS = [
                 {o.items.map((i) => (
                   <li>
                     <span aria-hidden="true">✓</span>
-                    {i}
+                    {i.startsWith(GHOST_REVENUE.name) ? (
+                      <div>
+                        <a href={GHOST_REVENUE.url} target="_blank" rel="noopener">{GHOST_REVENUE.name}</a>
+                        {i.slice(GHOST_REVENUE.name.length)}
+                      </div>
+                    ) : (
+                      i
+                    )}
                   </li>
                 ))}
                 {o.more && (

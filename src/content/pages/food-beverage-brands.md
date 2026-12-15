@@ -47,7 +47,7 @@ Food and drink shoppers now ask AI the way they'd ask a friend: "I'm gluten free
 
 The AI answers with a few products and a reason for each. In food and beverage, it often links straight to the brand's own product page. So the page that shopper lands on has to confirm everything they asked for, in their words, before they lose interest.
 
-I'm Carson Cobb, a Shopify expert who works on [AI search](/ai-search) and conversion for brands in every product area. I look at how AI answers the questions your buyers ask, category by category, then make the store turn those visitors into orders. You can see where you stand today with the [gap report](/ai-visibility-check).
+I'm Carson Cobb, a Shopify expert who works on [AI search](/ai-search) and conversion for brands in every product area. I look at how AI answers the questions your buyers ask, category by category, then make the store turn those visitors into orders. My [food and drink brands report](/reports/ai-search-food-beverage-brands-2026) shows which brands AI names today. You can see where you stand today with the [gap report](/ai-visibility-check).
 
 ## What I found when I tested products like yours
 

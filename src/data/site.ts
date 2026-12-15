@@ -37,6 +37,30 @@ export const OG_BY_PATH: Record<string, OgImage> = {
     width: 1200,
     height: 627,
   },
+  '/reports/ai-search-jewelry-brands-2026': {
+    path: '/og/og-jewelry.png',
+    alt: 'Chart of the jewelry brands ChatGPT, Gemini and Google AI Mode recommend most',
+    width: 1200,
+    height: 627,
+  },
+  '/reports/ai-search-haircare-brands-2026': {
+    path: '/og/og-haircare.png',
+    alt: 'Chart of the haircare brands ChatGPT, Gemini and Google AI Mode recommend most',
+    width: 1200,
+    height: 627,
+  },
+  '/reports/ai-search-baby-brands-2026': {
+    path: '/og/og-baby.png',
+    alt: 'Baby brands AI recommends. For 11 of 12 questions, ChatGPT, Gemini and Google AI Mode named at least one of the same brands.',
+    width: 1200,
+    height: 627,
+  },
+  '/reports/shopify-subscription-app-pricing-2026': {
+    path: '/og/og-subscription-app-pricing.png',
+    alt: 'Recharge vs Skio pricing 2026. Recharge Starter is the cheapest until about $140K a month in subscription revenue.',
+    width: 1200,
+    height: 627,
+  },
   '/reports/shopify-subscription-apps-ai-recommends-2026': {
     path: '/og/og-subscription-apps.png',
     alt: 'Chart of how often AI recommends Recharge, Skio, Loop, Appstle and other Shopify subscription apps',
@@ -459,6 +483,9 @@ export const hoursLine = (p: Plan) => (p.hours ? `Includes up to ${p.hours} hour
 // Close the Gap: the three plans. monthly is the one price, month to month. The same lines show on every plan card,
 // on /start, and in the structured data.
 const CTG_TERMS = 'Month to month. Covers your whole store.';
+// Carson's Shopify app, included on every Close the Gap plan. The plan cards link its name to the app's site.
+export const GHOST_REVENUE = { name: 'Ghost Revenue', url: 'https://ghostrevenue.co' };
+const GHOST_ITEM = `${GHOST_REVENUE.name} app included ($149/month value)`;
 export const PROGRAM_SIZES: Plan[] = [
   {
     key: 'fix-the-leaks',
@@ -473,6 +500,7 @@ export const PROGRAM_SIZES: Plan[] = [
       'I fix what stops AI from recommending your products: product data, structured data, and wrong or conflicting facts about your products',
       'A short monthly recap: what I shipped, what it changed, and the hours used',
       'Replies within 2 business days',
+      GHOST_ITEM,
     ],
     more: 'Want the weekly AI Shelf Report with competitor tracking too? That starts on Boost Sales.',
     monthly: LEAKS.price,
@@ -493,6 +521,7 @@ export const PROGRAM_SIZES: Plan[] = [
       'I get you recommended for your core shopper questions in ChatGPT, Gemini and Google AI Mode, and add content that answers the follow up questions AI asks shoppers about your products',
       'The weekly AI Shelf Report: where you stand against your competitors in all three engines, what changed, and what I shipped',
       'Replies within 1 business day',
+      GHOST_ITEM,
     ],
     monthly: BOOST.price,
     hours: BOOST.hours,
@@ -514,6 +543,7 @@ export const PROGRAM_SIZES: Plan[] = [
       'A continuous testing program across the pages AI and ads send shoppers to',
       "A monthly revenue report, including sales from AI (measured from referral data, a post purchase survey, and direct traffic signals), with a short recorded video on what moved and what's next",
       'Same business day replies',
+      GHOST_ITEM,
     ],
     monthly: MAX.price,
     hours: MAX.hours,
@@ -1010,10 +1040,15 @@ const WHICH_PLAN_FAQ = {
   q: 'Which plan fits my store?',
   a: "Go by monthly revenue. About $25K to $75K a month: Fix the Leaks. About $75K to $200K: Boost Sales, the plan I recommend most. About $200K and up: Maximize Sales. If you only want to see where you stand in AI, that's the AI Shelf Report. You can move up a plan when you need more.",
 };
+const GHOST_FAQ = {
+  q: 'What is the Ghost Revenue app?',
+  a: "Ghost Revenue is my Shopify app. It reviews your store the way I do, explains your numbers and tells you what to fix next, so you always know where sales are leaking between my updates. Every monthly plan includes it at no extra cost. On its own it's $149 a month.",
+};
 const SIZE_FAQS = [
   WHICH_PLAN_FAQ,
   { q: "What's the difference between the plans?", a: DIFF_ANSWER },
   HOURS_FAQ,
+  GHOST_FAQ,
   IMPLEMENTATION_FAQ,
   CORE_QUESTIONS_FAQ,
   REPORT_DIFF_FAQ,
@@ -1035,6 +1070,7 @@ export const FAQS: { q: string; a: string; link?: { href: string; text: string }
   },
   WHICH_PLAN_FAQ,
   HOURS_FAQ,
+  GHOST_FAQ,
   IMPLEMENTATION_FAQ,
   {
     q: 'Is this CRO or AI search?',

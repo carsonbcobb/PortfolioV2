@@ -190,7 +190,7 @@ if (report) {
             group ? (
               <>
                 <Fragment set:html={reportParts[0]} />
-                <ServiceBlock group={group.key} position="top" slug={slug} />
+                <ServiceBlock group={group.key} position="top" slug={slug} copy={fm.service} />
                 <Fragment set:html={reportParts[1]} />
                 <Fragment set:html={reportParts[2]} />
               </>
@@ -248,6 +248,6 @@ if (report) {
       </article>
     </div>
   </section>
-  {group && <ServiceBlock slot="closing" group={group.key} position="end" slug={slug} />}
+  {group && <ServiceBlock slot="closing" group={group.key} position="end" slug={slug} copy={fm.service} />}
   {industry && <PriceSummary id="work-together" eyebrow="Working together" heading="How I work with you" />}
 </ContentPage>

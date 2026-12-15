@@ -1,5 +1,5 @@
 ---
-title: "Why Does ChatGPT Recommend My Competitors and Not Me? (2026 Data)"
+title: "Why ChatGPT Recommends Your Competitor Instead of You"
 description: "ChatGPT names about 4 brands per shopping answer and showed sources in 45 of 48 I tested. If those sources skip you, so does ChatGPT. Here is how to fix it."
 slug: "/guides/why-chatgpt-recommends-my-competitor"
 h1: "Why ChatGPT recommends your competitors instead of you"
@@ -7,6 +7,14 @@ answer: "ChatGPT recommends your competitors because the sources it trusts menti
 datePublished: 2026-11-09
 dateModified: 2026-12-06
 faq:
+  - question: "Why is ChatGPT showing competitors instead of my product?"
+    answer: "Because the sources ChatGPT trusts for that question mention your competitors and not you, and their product pages state the facts the shopper asked about more clearly than yours do. ChatGPT showed a source or store link in 45 of 48 product answers I checked, so those outside pages decide most picks."
+  - question: "Why does AI recommend my competitor and not me?"
+    answer: "Because AI builds each answer from evidence, and right now it has more of it for them. Outside sources decide whether a brand gets considered, and the product page decides whether it gets picked. Size has little to do with it: 14 of 44 top picks in my test were growing Shopify brands."
+  - question: "How does ChatGPT decide which products to recommend?"
+    answer: "It looks at what other sites say about a product, how well its own page answers the exact question, and whether its product data is readable. Review sites, testing sites and magazines led the sources ChatGPT cited. Among the brands it finds there, it goes with the page that answers the shopper's question in plain words."
+  - question: "How do I know if AI is recommending my competitors?"
+    answer: "Ask the way a real shopper would, more than once, and count how many answers name you and how many name each competitor. Do the same in Gemini and Google AI Mode, since only 23% of the brands named came from all three. Write down the sources each answer cites, because those are the pages deciding who gets named."
   - question: "Why does ChatGPT recommend my competitor?"
     answer: "Because the sources ChatGPT trusts for that question mention your competitor, and their product page states the facts the shopper asked about more clearly than yours. ChatGPT showed a source or store link in 45 of 48 product answers I checked, and review and testing sites and magazines led those sources. Size matters less than you'd think: 14 of 44 top picks were growing Shopify brands."
   - question: "Why is ChatGPT mentioning my competitor instead of us?"
