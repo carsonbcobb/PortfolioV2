@@ -234,8 +234,6 @@ export default defineConfig({
     '/recharge-vs-loop': '/recharge-vs-skio-vs-loop#recharge-vs-loop',
     '/skio-vs-loop': '/recharge-vs-skio-vs-loop#skio-vs-loop',
     '/guides/why-chatgpt-doesnt-recommend-my-shopify-store': '/guides/why-chatgpt-recommends-my-competitor',
-    // Retired November 25, 2026: the fractional role is no longer sold.
-    '/fractional-head-of-ecommerce': '/pricing',
     // Five thin benchmark reports, merged into one report on November 25, 2026.
     '/reports/shopify-shipping-policy-benchmarks-2026': '/reports/shopify-store-benchmarks-2026#shipping-policies',
     '/reports/shopify-return-policy-benchmarks-2026': '/reports/shopify-store-benchmarks-2026#return-policies',

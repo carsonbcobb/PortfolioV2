@@ -1,13 +1,14 @@
 ---
-// The /reports hub, from src/content/reports/index.md. Every "### [Title](/reports/...)" item becomes a card with a
+// The /reports hub, from src/content/reports/index.md. Every "### [Title](/path)" item becomes a card with a
 // category chip, a headline stat from the report's own findings (src/data/v2/reports) and its checked month.
-// Reports sit in five groups, and the chips jump to them. The first "Start here" report is the featured split card,
-// with a bar chart from its own data. Sections with no report links (how the data is collected) render as written,
+// Reports and guides sit under seven headings, one per section of the markdown, and the chips jump to them.
+// FEATURED is the split card at the top, with a bar chart from its own data. Sections with no report links (how the data is collected) render as written,
 // after a band that sends readers to the plans.
 import ContentPage from '../../layouts/ContentPage.astro';
 import Icon from '../../components/v2/Icon.astro';
 import { reportsIndexSchema } from '../../data/schema';
-import { REPORT_HUB, REPORTS, slugOf, isoDate, monthYear, checkedDate, shortVersion, hasShortVersion, firstSentence } from '../../data/reports';
+import { ARTICLES, articleByPath, articleDates, HEADINGS, type Heading } from '../../data/articles';
+import { REPORT_HUB, REPORTS, MARKDOWN_PAGES, slugOf, isoDate, monthYear, checkedDate, shortVersion, hasShortVersion, firstSentence } from '../../data/reports';
 import { reportData } from '../../data/v2/index';
 import { textOf } from '../../data/v2/reportHtml';
 import { NAV_CTA, CHECK_PATH } from '../../data/site';
@@ -17,20 +18,26 @@ const fm = REPORT_HUB.frontmatter;
 const faqs = (fm.faq ?? []).map((f) => ({ q: f.question, a: f.answer }));
 const modified = fm.dateModified ? isoDate(fm.dateModified) : undefined;
 
-// The five groups, and which hub sections feed each one.
-const GROUPS: { id: string; name: string; intro: string; icon: LucideName; from: string[] }[] = [
-  { id: 'start-here', name: 'Start here', intro: 'The benchmarks, and what the brands AI recommends have in common.', icon: 'compass', from: ['start-here'] },
-  { id: 'conversion', name: 'Conversion benchmarks', intro: 'How real Shopify stores score on the basics that decide a sale.', icon: 'cart', from: ['conversion-benchmarks', 'conversion-and-ecommerce-benchmarks'] },
-  { id: 'how-ai-picks', name: 'How AI picks products', intro: 'What ChatGPT, Gemini and Google AI Mode look at before they recommend a brand.', icon: 'bot', from: ['how-ai-picks-products', 'ai-search-research'] },
-  { id: 'by-product-area', name: 'AI search by product area', intro: 'Who AI recommends in each category, tested with real buyer questions.', icon: 'layers', from: ['ai-search-by-product-area'] },
-  { id: 'stats', name: 'Statistics', intro: 'The numbers on AI shopping, sourced and dated.', icon: 'barChart', from: ['statistics'] },
-];
+const FEATURED = '/reports/ai-search-benchmarks-shopify-2026';
+
+// The groups, named by the headings in the markdown.
+const INTROS: Record<Heading, { intro: string; icon: LucideName }> = {
+  'Conversion and CRO': { intro: 'What stops shoppers from buying, how real stores score, and who to hire to fix it.', icon: 'cart' },
+  Subscriptions: { intro: 'What each app really costs, which one fits, and how to move without losing subscribers.', icon: 'repeat' },
+  'Shopify apps and tech stack': { intro: 'What growing brands run, and how the main apps compare.', icon: 'layers' },
+  'Platform and checkout': { intro: 'Moving to Shopify, Shopify Plus and what checkout can do on each plan.', icon: 'store' },
+  'Accessibility and risk': { intro: 'Accessibility checks, lawsuits and email that lands in spam.', icon: 'shieldCheck' },
+  Statistics: { intro: 'The numbers on ecommerce and AI shopping, sourced and dated.', icon: 'barChart' },
+  'AI search': { intro: 'What ChatGPT, Gemini and Google AI Mode look at, and who they recommend in each product area.', icon: 'bot' },
+};
+const idFor = (h: string) => h.toLowerCase().replace(/ /g, '-');
+const GROUPS = HEADINGS.map((name) => ({ id: idFor(name), name, ...INTROS[name] }));
 
 const CARD = /<h3[^>]*><a href="([^"]+)">([\s\S]*?)<\/a><\/h3>(?:\s*<p>([\s\S]*?)<\/p>)?/g;
 const html = await REPORT_HUB.compiledContent();
 const parts = html.split(/(?=<h2[ >])/);
 
-type Card = { href: string; title: string; slug: string; big?: string; line: string; checked: string };
+type Card = { href: string; title: string; slug: string; big?: string; line: string; label: string; checked: string };
 const grouped = new Map<string, Card[]>(GROUPS.map((g) => [g.id, []]));
 const seen = new Set<string>();
 const extra: string[] = [];
@@ -41,34 +48,43 @@ for (const part of parts.slice(1)) {
     extra.push(part);
     continue;
   }
-  const group = GROUPS.find((g) => g.from.includes(head[1]));
+  const group = GROUPS.find((g) => g.id === head[1]);
   if (!group) throw new Error(`The reports hub section "${head[1]}" has no group on /reports`);
   for (const [, href, title] of items) {
-    const report = REPORTS.find((r) => `/${slugOf(r)}` === href);
-    if (!report) throw new Error(`The reports hub links to ${href}, which is not a report`);
     if (seen.has(href)) continue;
     seen.add(href);
-    const f = reportData(slugOf(report))?.findings?.[0];
+    const article = articleByPath(href);
+    const report = MARKDOWN_PAGES.find((r) => `/${slugOf(r)}` === href);
+    if (!article && !report) throw new Error(`The reports hub links to ${href}, which is not a report or a guide`);
+    const f = reportData(href.slice(1))?.findings?.[0];
+    const summary = article
+      ? article.frontmatter.meta_description
+      : textOf(hasShortVersion(report!) ? firstSentence(shortVersion(report!)) : report!.frontmatter.description);
     grouped.get(group.id)!.push({
       href,
       title,
-      slug: slugOf(report),
+      slug: href.slice(1),
       big: f?.big,
-      line: f ? f.small : textOf(hasShortVersion(report) ? firstSentence(shortVersion(report)) : report.frontmatter.description),
-      checked: checkedDate(report),
+      line: f ? f.small : summary,
+      label: REPORTS.includes(report!) ? 'Checked' : 'Updated',
+      checked: article ? articleDates(article).modified : REPORTS.includes(report!) ? checkedDate(report!) : isoDate(report!.frontmatter.dateModified!),
     });
   }
 }
+// Every guide and comparison has to be on this page.
+for (const a of ARTICLES) if (!seen.has(a.frontmatter.slug)) throw new Error(`${a.frontmatter.slug} is missing from src/content/reports/index.md`);
 const sections = GROUPS.map((g) => ({ ...g, cards: grouped.get(g.id)! })).filter((g) => g.cards.length);
-const featured = sections[0].cards[0];
-sections[0] = { ...sections[0], cards: sections[0].cards.slice(1) };
+const featured = sections.flatMap((s) => s.cards).find((c) => c.href === FEATURED)!;
 const chart = reportData(featured.slug)?.charts?.[0];
 const chartMax = chart ? Math.max(...chart.items.map((i) => i.value)) : 0;
 
 const jsonLd = [
   reportsIndexSchema(
     { title: fm.title, description: fm.description, dateModified: modified },
-    REPORTS.map((r) => ({ slug: slugOf(r), name: r.frontmatter.h1 })),
+    [
+      ...REPORTS.map((r) => ({ slug: slugOf(r), name: r.frontmatter.h1 })),
+      ...ARTICLES.map((a) => ({ slug: a.frontmatter.slug.slice(1), name: a.frontmatter.h1 })),
+    ],
     faqs,
   ),
 ];
@@ -88,6 +104,8 @@ const heroStats = [
   trail={[{ name: 'Research' }]}
   ctaTitle="I turn this research into fixes on your store."
   ctaSub="Pick a plan and I start the day after payment."
+  dates={modified ? { modified } : undefined}
+  author
   {faqs}
   {jsonLd}
 >
@@ -176,7 +194,7 @@ const heroStats = [
                   <p class="rcard3__line">{c.line}</p>
                   <h3 class="rcard3__title" set:html={c.title} />
                   <p class="rcard3__checked">
-                    Checked <time datetime={c.checked}>{monthYear(c.checked)}</time>
+                    {c.label} <time datetime={c.checked}>{monthYear(c.checked)}</time>
                   </p>
                 </a>
               ))}

@@ -1,0 +1,30 @@
+---
+// The offer box on an article, from its frontmatter. Same card and button as ReportCta.
+interface Props {
+  offer: { headline: string; body: string; cta_label: string; cta_url: string };
+  slug: string;
+  position: 'top' | 'end';
+}
+const { offer, slug, position } = Astro.props;
+const name = slug.replace(/^\/(reports\/)?/, '');
+---
+
+<aside class="report-cta-box offer-box" aria-label={offer.headline}>
+  <p class="h3 report-cta-box__headline">{offer.headline}</p>
+  <p class="report-cta-box__body">{offer.body}</p>
+  <div class="report-cta-box__actions">
+    <a
+      class="btn btn--accent report-cta-box__button"
+      href={offer.cta_url}
+      data-from={`article-${name}`}
+      data-track="report_cta"
+      data-report-slug={name}
+      data-variant="offer"
+      data-position={position}
+      data-link="primary"
+    >
+      {offer.cta_label}
+      <span aria-hidden="true">→</span>
+    </a>
+  </div>
+</aside>

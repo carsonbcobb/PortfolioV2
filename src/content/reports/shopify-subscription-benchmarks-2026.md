@@ -1,11 +1,12 @@
 ---
-title: "Shopify Subscription Benchmarks 2026: Discounts and Apps"
-description: "10% is the most common Shopify subscribe and save discount, used by 32% of brands. 72% of 434 reorderable brands offer subscriptions, 13% on every product."
+title: "Shopify Subscription Benchmarks 2026: Discounts, Apps, Coverage"
+description: "72% of reorderable Shopify brands offer subscriptions, most at 10% or 15% off. Discounts, frequencies, app share and coverage gaps from 434 brands."
 slug: "/reports/shopify-subscription-benchmarks-2026"
-h1: "Shopify Subscription Benchmarks 2026"
-answer: "The most common subscribe and save discount on Shopify is 10%, used by 32% of reorderable brands with subscriptions, followed by 15% at 26%. In my November 2026 check of 434 reorderable Shopify brands, 72% offered subscriptions but only 13% on every product checked. Recharge ran plans for 46% of brands with subscriptions and Skio for 16%."
+h1: "Shopify subscription benchmarks 2026, from 434 reorderable brands"
+answer: "72% of reorderable Shopify brands offer subscriptions, most often at 10% off (32% of stores) or 15% off (26%), with every 30 days the most common frequency. But 52% of brands with subscriptions leave at least one best seller without a subscribe option, the cheapest revenue gap to close in the whole program."
 datePublished: 2026-11-01
-dateModified: 2026-12-01
+dateModified: 2026-12-18
+author: true
 reportStores: 606
 faq:
   - question: "What is the typical subscribe and save discount on Shopify?"
@@ -111,7 +112,7 @@ Share of reorderable brands with subscriptions whose checked products ran plans 
 
 Recharge is still the default for growing brands. Skio is strongest in supplements, where it runs plans for more than a quarter of brands with subscriptions. "Other or unidentified" covers Shopify's own subscription app and others that publish only a numeric ID; I only named apps I could confirm.
 
-If you're weighing a switch, I compare the three most common options in [Recharge vs Skio vs Loop](/recharge-vs-skio-vs-loop).
+If you're weighing a switch, I compare the three most common options in [Recharge vs Skio vs Loop](/recharge-vs-skio-vs-loop). See also [Skio alternatives](/skio-alternatives), [Recharge alternatives](/recharge-alternatives) and [how to migrate Shopify subscriptions without losing subscribers](/migrate-shopify-subscriptions).
 
 ## What this means for your store
 

@@ -34,5 +34,15 @@
     { "text": "Recharge vs Skio vs Loop", "href": "/recharge-vs-skio-vs-loop" },
     { "text": "Shopify subscriptions", "href": "/shopify-subscriptions" },
     { "text": "Full Store Audit", "href": "/full-store-audit" }
-  ]
+  ],
+  "guides": {
+    "title": "Shopify migration guides",
+    "pages": [
+      "/shopify-replatforming-checklist",
+      "/woocommerce-to-shopify",
+      "/shopify-plus-worth-it",
+      "/shopify-checkout-extensibility",
+      "/migrate-shopify-subscriptions"
+    ]
+  }
 }

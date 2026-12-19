@@ -4,6 +4,7 @@ import { SITE_URL } from '../data/site';
 import { CONTENT_PAGES, TOOLS } from '../data/pages';
 import { REPORTS, DESIGNED_PAGES, slugOf } from '../data/reports';
 import { GUIDES } from '../data/guides';
+import { ARTICLES } from '../data/articles';
 
 // Each page with the files its own content lives in. lastmod is the last commit touching any of them.
 // Shared code (site.ts, schema.ts, reports.ts, pages.ts) is left out on purpose: a change to it
@@ -22,12 +23,20 @@ const pages: [string, string[]][] = [
   // Designed pages (ai-search, shopify-conversion-optimization) also render from their own route file.
   ...CONTENT_PAGES.map((p): [string, string[]] => [
     `/${p.slug}`,
-    [`src/content/pages/${p.slug}.md`, ...(DESIGNED_PAGES.includes(p.slug) ? [`src/pages/${p.slug}.astro`] : [])],
+    [
+      `src/content/pages/${p.slug}.md`,
+      ...(p.kind === 'service' ? [`src/data/v2/pages/${p.slug}.json`] : []),
+      ...(DESIGNED_PAGES.includes(p.slug) ? [`src/pages/${p.slug}.astro`] : []),
+    ],
   ]),
   ['/reports', ['src/content/reports/index.md', 'src/pages/reports/index.astro']],
   ...REPORTS.map(slugOf)
     .filter((s) => s.startsWith('reports/'))
     .map((s): [string, string[]] => [`/${s}`, [`src/content/${s}.md`]]),
+  ...ARTICLES.map((a): [string, string[]] => [
+    a.frontmatter.slug,
+    [`src/content/articles/${a.file.split('/').pop()}`],
+  ]),
   // The hub shows each guide's heading and description, so it changes when they do.
   ['/guides', ['src/pages/guides/index.astro', 'src/content/guides']],
   ...GUIDES.map(slugOf).map((s): [string, string[]] => [`/${s}`, [`src/content/${s}.md`]]),

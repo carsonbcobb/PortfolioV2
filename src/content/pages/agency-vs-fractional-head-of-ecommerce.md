@@ -48,6 +48,8 @@ I asked ChatGPT and Google AI Mode whether a Shopify store should hire a GEO age
 
 **An independent specialist** is one senior person who owns a specific job end to end. With me, that job is AI search and conversion: finding why AI recommends your competitors, fixing it on your store and in the sources AI relies on, and making sure the shoppers AI sends actually buy.
 
+If you want one person running the whole store, see [how I work as a fractional head of ecommerce](/fractional-head-of-ecommerce).
+
 Agencies sit somewhere in the middle. Some are excellent. The question is less whether they're good and more whether their model fits what you need right now.
 
 ## Fractional SEO vs a full service agency for ecommerce

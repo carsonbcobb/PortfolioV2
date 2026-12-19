@@ -3,9 +3,10 @@
 // src/content/pages/shopify-conversion-optimization.md; the cards from src/data/v2/pages/shopify-conversion-optimization.json.
 import ContentPage from '../layouts/ContentPage.astro';
 import ServiceBody from '../components/v2/ServiceBody.astro';
+import Cta2 from '../components/v2/Cta2.astro';
 import { contentSchema } from '../data/schema';
 import { pageBySlug } from '../data/pages';
-import { designedPage } from '../data/reports';
+import { designedPage, isoDate } from '../data/reports';
 import { serviceData } from '../data/v2/index';
 import { NAV_CTA } from '../data/site';
 
@@ -14,12 +15,19 @@ const { fm } = await designedPage(slug);
 const info = pageBySlug(slug);
 const data = serviceData(slug)!;
 const faqs = (fm.faq ?? []).map((f) => ({ q: f.question, a: f.answer, link: f.link }));
+const modified = isoDate(fm.dateModified!);
+// What each way of getting CRO done costs. Sources are on /shopify-cro-cost.
+const costs = [
+  ['CRO agency', '$5,000 to $35,000 a month'],
+  ['In house CRO manager', 'About $107,000 a year salary'],
+  ['My plans', '$1,500, $2,500 or $5,000 a month, month to month'],
+];
 const jsonLd = [
-  contentSchema({ slug, title: fm.title, description: fm.description, label: info.label, faqs, service: info.service }),
+  contentSchema({ slug, title: fm.title, description: fm.description, label: info.label, faqs, service: info.service, dateModified: modified }),
 ];
 ---
 
-<ContentPage title={fm.title} description={fm.description} h1={fm.h1} intro={data.heroSub} trail={[{ name: info.label }]} {faqs} faqCollapsed {jsonLd}>
+<ContentPage title={fm.title} description={fm.description} h1={fm.h1} intro={data.heroSub} trail={[{ name: info.label }]} {faqs} faqCollapsed {jsonLd} dates={{ modified }} author>
   <div slot="hero" class="btn-row">
     <a href={NAV_CTA.href} data-track="see_plans" class="btn btn--accent">{NAV_CTA.label}</a>
     <a href="/tools/conversion-revenue-calculator" data-track="hero_calculator" class="textlink">What should your store be making? →</a>
@@ -30,5 +38,53 @@ const jsonLd = [
     <p class="vcard__text">{data.heroStat.small}</p>
     <a class="vcard__link" href="/results">See all results →</a>
   </div>
-  <ServiceBody {data} />
+  <ServiceBody {data}>
+    <Fragment slot="after-results">
+      <section class="section section--sand" aria-labelledby="cro-price">
+        <div class="wrap split split--prose">
+          <h2 class="h2 split__heading" id="cro-price">What Shopify CRO costs here, and what it costs elsewhere</h2>
+          <div class="prose measure">
+            <p>
+              Agencies price for a team, and an in house hire still needs a developer to build what they plan. My plans
+              are a fixed monthly price, and I build the fixes on your store myself.
+            </p>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Table">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Option</th>
+                    <th>Typical price</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {costs.map(([option, price]) => (
+                    <tr>
+                      <td>{option}</td>
+                      <td>{price}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p>See the <a href="/shopify-cro-cost">full breakdown of Shopify CRO pricing</a>.</p>
+          </div>
+        </div>
+      </section>
+      <section class="section" aria-labelledby="cro-who">
+        <div class="wrap split split--prose">
+          <h2 class="h2 split__heading" id="cro-who">Agency, freelancer or specialist?</h2>
+          <div class="prose measure">
+            <p>
+              Agencies fit brands with the traffic to run many tests at once. Most Shopify brands under $500,000 a month
+              get more from a specialist who fixes known problems first.
+            </p>
+            <p>
+              Compare all three: <a href="/shopify-cro-agency-vs-freelancer">Shopify CRO agency vs freelancer vs in house</a>.
+            </p>
+          </div>
+        </div>
+      </section>
+    </Fragment>
+  </ServiceBody>
+  <Cta2 slot="closing" quickLabel="Quick Audit, $300 one time" />
 </ContentPage>

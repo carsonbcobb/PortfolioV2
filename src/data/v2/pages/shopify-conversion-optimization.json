@@ -32,5 +32,22 @@
     { "text": "Apps Shopify stores load", "href": "/reports/shopify-tech-stack-report-2026" },
     { "text": "Subscription benchmarks", "href": "/reports/shopify-subscription-benchmarks-2026" },
     { "text": "Close the Gap", "href": "/close-the-gap" }
-  ]
+  ],
+  "guides": {
+    "title": "Guides to fixing a Shopify store",
+    "pages": [
+      "/shopify-cro-cost",
+      "/shopify-cro-audit",
+      "/shopify-cro-agency-vs-freelancer",
+      "/shopify-sales-dropped",
+      "/shopify-conversion-rate-benchmarks",
+      "/shopify-low-conversion-rate",
+      "/shopify-add-to-cart-rate",
+      "/shopify-cart-drawer",
+      "/shopify-free-shipping-threshold",
+      "/how-to-increase-aov-shopify",
+      "/shopify-speed-optimization",
+      "/shopify-developer-rates"
+    ]
+  }
 }

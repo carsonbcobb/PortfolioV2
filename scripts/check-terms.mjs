@@ -65,7 +65,6 @@ const BANNED = [
   /500\+ A\/B/i,
   /\b(three|3) month (program|sprint|minimum|commitment)/i,
   /\bsprint\b/i,
-  /fractional head of ecommerce/i,
   /full store management/i,
   /\bNovi\b/,
   /\bMexico\b/,
@@ -87,6 +86,11 @@ const ALLOWED = new Map([
   [/\bGEM\b/i.source, ['about.html']],
   // $3,000 appears only as market rates: other providers in two reports, and what an agency retainer costs in the home FAQ.
   [/\$3,000\b/.source, ['reports/who-ai-recommends-ai-search-agencies-shopify-2026.html', 'reports/which-agency-ai-recommends-international-brands-us-2026.html', 'index.html']],
+  // Market rates and vendor terms quoted for other providers, never for Carson's own plans (December 18, 2026).
+  [/\$3,500\b/.source, ['shopify-cro-cost.html']],
+  [/\bhourly\b/i.source, ['shopify-cro-cost.html', 'shopify-developer-rates.html']],
+  [/per hour/i.source, ['shopify-cro-cost.html', 'shopify-developer-rates.html']],
+  [/\b(three|3) month (program|sprint|minimum|commitment)/i.source, ['intelligems-vs-shoplift.html']],
 ]);
 const TEXT_EXT = new Set(['.html', '.xml', '.txt', '.json', '.js', '.css', '.svg', '.webmanifest']);
 

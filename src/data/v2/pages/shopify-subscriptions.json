@@ -86,5 +86,13 @@
       "text": "Does AI quote the right price?",
       "href": "/reports/ai-subscription-prices-shopify-2026"
     }
-  ]
+  ],
+  "guides": {
+    "title": "Shopify subscription guides",
+    "pages": [
+      "/best-shopify-subscription-apps",
+      "/migrate-shopify-subscriptions",
+      "/shopify-failed-payment-recovery"
+    ]
+  }
 }

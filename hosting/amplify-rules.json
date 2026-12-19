@@ -90,16 +90,6 @@
     "status": "301"
   },
   {
-    "source": "/fractional-head-of-ecommerce",
-    "target": "/pricing",
-    "status": "301"
-  },
-  {
-    "source": "/fractional-head-of-ecommerce/",
-    "target": "/pricing",
-    "status": "301"
-  },
-  {
     "source": "/reports/shopify-shipping-policy-benchmarks-2026",
     "target": "/reports/shopify-store-benchmarks-2026",
     "status": "301"
@@ -200,6 +190,26 @@
     "status": "301"
   },
   {
+    "source": "/best-shopify-loyalty-apps/",
+    "target": "/best-shopify-loyalty-apps",
+    "status": "301"
+  },
+  {
+    "source": "/best-shopify-search-apps/",
+    "target": "/best-shopify-search-apps",
+    "status": "301"
+  },
+  {
+    "source": "/best-shopify-subscription-apps/",
+    "target": "/best-shopify-subscription-apps",
+    "status": "301"
+  },
+  {
+    "source": "/best-shopify-upsell-apps/",
+    "target": "/best-shopify-upsell-apps",
+    "status": "301"
+  },
+  {
     "source": "/close-the-gap/",
     "target": "/close-the-gap",
     "status": "301"
@@ -210,8 +220,18 @@
     "status": "301"
   },
   {
+    "source": "/fractional-head-of-ecommerce/",
+    "target": "/fractional-head-of-ecommerce",
+    "status": "301"
+  },
+  {
     "source": "/full-store-audit/",
     "target": "/full-store-audit",
+    "status": "301"
+  },
+  {
+    "source": "/gorgias-vs-richpanel/",
+    "target": "/gorgias-vs-richpanel",
     "status": "301"
   },
   {
@@ -240,13 +260,58 @@
     "status": "301"
   },
   {
+    "source": "/how-to-increase-aov-shopify/",
+    "target": "/how-to-increase-aov-shopify",
+    "status": "301"
+  },
+  {
+    "source": "/intelligems-vs-shoplift/",
+    "target": "/intelligems-vs-shoplift",
+    "status": "301"
+  },
+  {
+    "source": "/judge-me-vs-loox/",
+    "target": "/judge-me-vs-loox",
+    "status": "301"
+  },
+  {
     "source": "/klaviyo-email-for-shopify/",
     "target": "/klaviyo-email-for-shopify",
     "status": "301"
   },
   {
+    "source": "/klaviyo-emails-going-to-spam/",
+    "target": "/klaviyo-emails-going-to-spam",
+    "status": "301"
+  },
+  {
+    "source": "/klaviyo-vs-attentive/",
+    "target": "/klaviyo-vs-attentive",
+    "status": "301"
+  },
+  {
+    "source": "/klaviyo-vs-omnisend/",
+    "target": "/klaviyo-vs-omnisend",
+    "status": "301"
+  },
+  {
     "source": "/korean-skincare-brands/",
     "target": "/korean-skincare-brands",
+    "status": "301"
+  },
+  {
+    "source": "/loop-subscriptions-review/",
+    "target": "/loop-subscriptions-review",
+    "status": "301"
+  },
+  {
+    "source": "/migrate-shopify-subscriptions/",
+    "target": "/migrate-shopify-subscriptions",
+    "status": "301"
+  },
+  {
+    "source": "/okendo-vs-judge-me/",
+    "target": "/okendo-vs-judge-me",
     "status": "301"
   },
   {
@@ -260,13 +325,48 @@
     "status": "301"
   },
   {
+    "source": "/quick-conversion-audit/",
+    "target": "/quick-conversion-audit",
+    "status": "301"
+  },
+  {
+    "source": "/rebuy-vs-aftersell-vs-zipify/",
+    "target": "/rebuy-vs-aftersell-vs-zipify",
+    "status": "301"
+  },
+  {
+    "source": "/recharge-alternatives/",
+    "target": "/recharge-alternatives",
+    "status": "301"
+  },
+  {
+    "source": "/recharge-pricing/",
+    "target": "/recharge-pricing",
+    "status": "301"
+  },
+  {
     "source": "/recharge-skio-acquisition/",
     "target": "/recharge-skio-acquisition",
     "status": "301"
   },
   {
+    "source": "/recharge-vs-bold/",
+    "target": "/recharge-vs-bold",
+    "status": "301"
+  },
+  {
+    "source": "/recharge-vs-shopify-subscriptions/",
+    "target": "/recharge-vs-shopify-subscriptions",
+    "status": "301"
+  },
+  {
     "source": "/recharge-vs-skio-vs-loop/",
     "target": "/recharge-vs-skio-vs-loop",
+    "status": "301"
+  },
+  {
+    "source": "/recharge-vs-stay-ai/",
+    "target": "/recharge-vs-stay-ai",
     "status": "301"
   },
   {
@@ -300,6 +400,11 @@
     "status": "301"
   },
   {
+    "source": "/reports/ai-search-baby-brands-2026/",
+    "target": "/reports/ai-search-baby-brands-2026",
+    "status": "301"
+  },
+  {
     "source": "/reports/ai-search-beauty-brands-2026/",
     "target": "/reports/ai-search-beauty-brands-2026",
     "status": "301"
@@ -325,8 +430,18 @@
     "status": "301"
   },
   {
+    "source": "/reports/ai-search-haircare-brands-2026/",
+    "target": "/reports/ai-search-haircare-brands-2026",
+    "status": "301"
+  },
+  {
     "source": "/reports/ai-search-home-brands-2026/",
     "target": "/reports/ai-search-home-brands-2026",
+    "status": "301"
+  },
+  {
+    "source": "/reports/ai-search-jewelry-brands-2026/",
+    "target": "/reports/ai-search-jewelry-brands-2026",
     "status": "301"
   },
   {
@@ -362,6 +477,11 @@
   {
     "source": "/reports/black-friday-discount-report-2026/",
     "target": "/reports/black-friday-discount-report-2026",
+    "status": "301"
+  },
+  {
+    "source": "/reports/bnpl-statistics-2026/",
+    "target": "/reports/bnpl-statistics-2026",
     "status": "301"
   },
   {
@@ -417,6 +537,11 @@
   {
     "source": "/reports/duplicate-product-schema-ai-visibility/",
     "target": "/reports/duplicate-product-schema-ai-visibility",
+    "status": "301"
+  },
+  {
+    "source": "/reports/ecommerce-conversion-rate-statistics-2026/",
+    "target": "/reports/ecommerce-conversion-rate-statistics-2026",
     "status": "301"
   },
   {
@@ -690,6 +815,11 @@
     "status": "301"
   },
   {
+    "source": "/reports/shopify-statistics-2026/",
+    "target": "/reports/shopify-statistics-2026",
+    "status": "301"
+  },
+  {
     "source": "/reports/shopify-store-benchmarks-2026/",
     "target": "/reports/shopify-store-benchmarks-2026",
     "status": "301"
@@ -702,6 +832,11 @@
   {
     "source": "/reports/shopify-structured-data-gaps-2026/",
     "target": "/reports/shopify-structured-data-gaps-2026",
+    "status": "301"
+  },
+  {
+    "source": "/reports/shopify-subscription-app-pricing-2026/",
+    "target": "/reports/shopify-subscription-app-pricing-2026",
     "status": "301"
   },
   {
@@ -732,6 +867,11 @@
   {
     "source": "/reports/star-ratings-reviews-ai-answers/",
     "target": "/reports/star-ratings-reviews-ai-answers",
+    "status": "301"
+  },
+  {
+    "source": "/reports/subscription-ecommerce-statistics-2026/",
+    "target": "/reports/subscription-ecommerce-statistics-2026",
     "status": "301"
   },
   {
@@ -775,13 +915,108 @@
     "status": "301"
   },
   {
+    "source": "/shop-pay-installments-vs-afterpay-vs-klarna/",
+    "target": "/shop-pay-installments-vs-afterpay-vs-klarna",
+    "status": "301"
+  },
+  {
+    "source": "/shopify-accessibility-checklist/",
+    "target": "/shopify-accessibility-checklist",
+    "status": "301"
+  },
+  {
+    "source": "/shopify-ada-lawsuits/",
+    "target": "/shopify-ada-lawsuits",
+    "status": "301"
+  },
+  {
+    "source": "/shopify-add-to-cart-rate/",
+    "target": "/shopify-add-to-cart-rate",
+    "status": "301"
+  },
+  {
+    "source": "/shopify-cart-drawer/",
+    "target": "/shopify-cart-drawer",
+    "status": "301"
+  },
+  {
+    "source": "/shopify-checkout-extensibility/",
+    "target": "/shopify-checkout-extensibility",
+    "status": "301"
+  },
+  {
     "source": "/shopify-conversion-optimization/",
     "target": "/shopify-conversion-optimization",
     "status": "301"
   },
   {
+    "source": "/shopify-conversion-rate-benchmarks/",
+    "target": "/shopify-conversion-rate-benchmarks",
+    "status": "301"
+  },
+  {
+    "source": "/shopify-cro-agency-vs-freelancer/",
+    "target": "/shopify-cro-agency-vs-freelancer",
+    "status": "301"
+  },
+  {
+    "source": "/shopify-cro-audit/",
+    "target": "/shopify-cro-audit",
+    "status": "301"
+  },
+  {
+    "source": "/shopify-cro-cost/",
+    "target": "/shopify-cro-cost",
+    "status": "301"
+  },
+  {
+    "source": "/shopify-developer-rates/",
+    "target": "/shopify-developer-rates",
+    "status": "301"
+  },
+  {
+    "source": "/shopify-failed-payment-recovery/",
+    "target": "/shopify-failed-payment-recovery",
+    "status": "301"
+  },
+  {
+    "source": "/shopify-free-shipping-threshold/",
+    "target": "/shopify-free-shipping-threshold",
+    "status": "301"
+  },
+  {
+    "source": "/shopify-low-conversion-rate/",
+    "target": "/shopify-low-conversion-rate",
+    "status": "301"
+  },
+  {
     "source": "/shopify-migration/",
     "target": "/shopify-migration",
+    "status": "301"
+  },
+  {
+    "source": "/shopify-page-builders/",
+    "target": "/shopify-page-builders",
+    "status": "301"
+  },
+  {
+    "source": "/shopify-plus-worth-it/",
+    "target": "/shopify-plus-worth-it",
+    "status": "301"
+  },
+  {
+    "source": "/shopify-replatforming-checklist/",
+    "target": "/shopify-replatforming-checklist",
+    "status": "301"
+  },
+  {
+    "source": "/shopify-sales-dropped/",
+    "target": "/shopify-sales-dropped",
+    "status": "301"
+  },
+  {
+    "source": "/shopify-speed-optimization/",
+    "target": "/shopify-speed-optimization",
     "status": "301"
   },
   {
@@ -792,6 +1027,21 @@
   {
     "source": "/shopify-subscriptions/",
     "target": "/shopify-subscriptions",
+    "status": "301"
+  },
+  {
+    "source": "/skio-alternatives/",
+    "target": "/skio-alternatives",
+    "status": "301"
+  },
+  {
+    "source": "/skio-pricing/",
+    "target": "/skio-pricing",
+    "status": "301"
+  },
+  {
+    "source": "/smile-vs-loyaltylion/",
+    "target": "/smile-vs-loyaltylion",
     "status": "301"
   },
   {
@@ -815,6 +1065,11 @@
     "status": "301"
   },
   {
+    "source": "/tools/conversion-revenue-calculator/",
+    "target": "/tools/conversion-revenue-calculator",
+    "status": "301"
+  },
+  {
     "source": "/tools/free-shipping-calculator/",
     "target": "/tools/free-shipping-calculator",
     "status": "301"
@@ -832,6 +1087,16 @@
   {
     "source": "/welcome/",
     "target": "/welcome",
+    "status": "301"
+  },
+  {
+    "source": "/woocommerce-to-shopify/",
+    "target": "/woocommerce-to-shopify",
+    "status": "301"
+  },
+  {
+    "source": "/yotpo-vs-okendo/",
+    "target": "/yotpo-vs-okendo",
     "status": "301"
   },
   {

@@ -5,7 +5,7 @@ slug: "/reports/shopify-bnpl-loyalty-apps-2026"
 h1: "Buy now pay later and loyalty on Shopify: what 609 brands actually offer"
 answer: "Most Shopify brand stores offer buy now pay later through Shop Pay Installments: 398 of 585 stores (68%) in my November 2026 check. On top of that, 28% of 609 homepages loaded Afterpay, Klarna or Affirm code, led by beauty at 43% and apparel at 42%. Loyalty apps are rarer: only 10% loaded LoyaltyLion or Smile."
 datePublished: 2026-11-17
-dateModified: 2026-11-28
+dateModified: 2026-12-18
 cta: cro
 reportStores: 617
 faq:
@@ -64,6 +64,8 @@ Loyalty is the surprise. Repeat purchase is the business model for most consumab
 2. **Don't stack providers without a reason.** Each adds code and a badge. Pick the one your shoppers use.
 3. **Decide what drives your repeat orders.** Subscription, loyalty points or reorder emails, and make one of them excellent.
 4. **Check the numbers.** Compare conversion and order value for shoppers who use installments against those who don't.
+
+Choosing a provider? See [Shop Pay Installments vs Afterpay vs Klarna](/shop-pay-installments-vs-afterpay-vs-klarna).
 
 Offers, payment options and repeat purchase are part of my [Full Store Audit](/full-store-audit). The [gap report](/ai-visibility-check) is a quick first look.
 

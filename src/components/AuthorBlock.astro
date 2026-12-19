@@ -1,0 +1,69 @@
+---
+// Who wrote the page, right under the H1: photo, name, what Carson does, his results, and when the page was updated.
+import Headshot from './v3/Headshot.astro';
+import { monthYear, sameMonth } from '../data/reports';
+
+interface Props {
+  /** ISO dates */
+  published?: string;
+  updated: string;
+  /** Show the first publish month too, when it differs */
+  showPublished?: boolean;
+}
+const { published, updated, showPublished = false } = Astro.props;
+---
+
+<div class="author">
+  <span class="author__photo"><Headshot width={56} eager /></span>
+  <div>
+    <p class="author__name">By <a href="/about" rel="author">Carson Cobb</a></p>
+    <p class="author__line">Shopify CRO and development, 7 years · <a href="/results">See my results</a></p>
+    <p class="author__line">
+      {showPublished && published && !sameMonth(published, updated) && (
+        <>Published <time datetime={published}>{monthYear(published)}</time> · </>
+      )}Updated <time datetime={updated}>{monthYear(updated)}</time>
+    </p>
+  </div>
+</div>
+
+<style>
+  .author {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .author__photo {
+    flex: none;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.08);
+  }
+  .author__photo :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+  .author p {
+    margin: 0;
+  }
+  .author__name {
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .author__name a {
+    color: inherit;
+  }
+  .author__line {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--dim);
+  }
+  .author__line a {
+    color: var(--soft);
+  }
+</style>

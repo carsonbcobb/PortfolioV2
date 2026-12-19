@@ -9,6 +9,8 @@ export type ServiceData = {
   stats: { big: string; small: string }[];
   caseNote: { tag?: string; found: string; fixed: string; result: string };
   links?: { text: string; href: string }[];
+  /** A titled list of guides this page is the hub for. Each link uses that page's own title. */
+  guides?: { title: string; pages: string[] };
 };
 export type IndustryData = {
   question: string;

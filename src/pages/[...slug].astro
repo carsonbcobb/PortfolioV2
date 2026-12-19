@@ -158,8 +158,8 @@ if (report) {
 } else {
   const info = pageBySlug(slug);
   trail = [{ name: info.label }];
-  // Comparison guides show their dates under the H1, matching the Article dates.
-  if (info.kind === 'guide' && fm.dateModified)
+  // Comparison guides show their dates under the H1, matching the Article dates. So does any page with the author block.
+  if ((info.kind === 'guide' || fm.author) && fm.dateModified)
     dates = { published: isoDate(fm.datePublished ?? fm.dateModified), modified: isoDate(fm.dateModified) };
   jsonLd = [
     contentSchema({
@@ -169,6 +169,7 @@ if (report) {
       label: info.label,
       faqs,
       service: info.service,
+      dateModified: fm.author && fm.dateModified ? isoDate(fm.dateModified) : undefined,
       // Comparison guides with dates in their frontmatter are Articles by Carson.
       ...(info.kind === 'guide' && fm.dateModified
         ? {
@@ -218,10 +219,10 @@ if (ind) {
 const sentences = (t: string, n: number) => (t.match(/[^.!?]+[.!?]+(\s|$)/g) ?? [t]).slice(0, n).join('').trim();
 // AI search pages keep the AI gap report as their closing call to action.
 const aiPage = !report && (!!industry || ['ai-search-international-brands', 'shopify-structured-data'].includes(slug));
-const heroIntro = svc ? svc.heroSub : fm.answer ? sentences(fm.answer, report ? 2 : 2) : undefined;
+const heroIntro = svc ? svc.heroSub : fm.answer ? (fm.author ? fm.answer : sentences(fm.answer, 2)) : undefined;
 ---
 
-<ContentPage title={fm.title} description={fm.description} h1={fm.h1} intro={heroIntro} {trail} {dates} {faqs} {jsonLd} ctaVariant={aiPage ? 'ai' : 'cro'}>
+<ContentPage title={fm.title} description={fm.description} h1={fm.h1} intro={heroIntro} {trail} {dates} author={fm.author} {faqs} {jsonLd} ctaVariant={aiPage ? 'ai' : 'cro'}>
   {
     rdata && (
       <div slot="visual" class="vcard">

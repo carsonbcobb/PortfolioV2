@@ -5,7 +5,8 @@ slug: "/recharge-vs-skio-vs-loop"
 h1: "Recharge vs Skio vs Smartrr vs Loop: real fees and which to pick"
 answer: "On public pricing, Loop is the cheapest of the four as you grow, from $99/month plus 1.0%, with managed migration on every paid plan. Smartrr starts at the same $99/month plus 1% and is built for consumable brands. Recharge, from $149/month plus 1.50% + 20¢, is the most established and has the most add ons on Scale. Skio, $499/month billed annually plus 1.25% + 20¢, fits brands where the portal and cancel flow matter most, and is now part of Recharge."
 datePublished: 2026-10-31
-dateModified: 2026-12-06
+dateModified: 2026-12-18
+author: true
 faq:
   - question: "Which is cheapest: Recharge, Skio or Loop?"
     answer: "At small volume, Loop. It has a Free Forever plan for up to 50 active subscriptions, and its Starter plan is $99/month plus a 1.0% transaction fee and 15¢ per loyalty order. Recharge Starter is $149/month plus 1.50% + 20¢ per transaction. Skio's Scale plan is $499/month billed annually or $599/month billed monthly, plus 1.25% + 20¢ per subscription order. At high volume all three offer custom pricing, so the real answer depends on your order count."
@@ -150,11 +151,26 @@ At low volume, I'd pick Loop for its free plan and $99 Starter. As subscriptions
 
 How stores set up subscriptions today, across 606 Shopify stores, is in my [State of Shopify Subscriptions 2026 report](/state-of-shopify-subscriptions-2026).
 
+## More subscription app comparisons
+
+Fees, alternatives and head to head comparisons, checked in December 2026:
+
+* [Skio alternatives](/skio-alternatives)
+* [Recharge alternatives](/recharge-alternatives)
+* [Skio pricing](/skio-pricing)
+* [Recharge pricing](/recharge-pricing)
+* [Recharge vs Stay AI](/recharge-vs-stay-ai)
+* [Recharge vs Bold](/recharge-vs-bold)
+* [Recharge vs Shopify Subscriptions](/recharge-vs-shopify-subscriptions)
+* [Migrate Shopify subscriptions](/migrate-shopify-subscriptions)
+* [Best Shopify subscription apps](/best-shopify-subscription-apps)
+* [Loop Subscriptions review](/loop-subscriptions-review)
+
 ## What switching costs, and how to migrate without losing subscribers
 
 The vendors' migration help is mostly free. Loop charges no setup, migration or onboarding fees on paid plans, Skio says free migration is included, and Recharge includes migration support on Scale. The real cost is risk: missed charges, broken payment methods and confused subscribers if the cutover goes wrong.
 
-Here's how I'd plan it:
+Here's how I'd plan it. The full steps are in [how to migrate without losing subscribers](/migrate-shopify-subscriptions).
 
 * **Time the cutover around your billing calendar.** Move between big billing days, not on one.
 * **Check the payment methods move cleanly.** A subscriber whose card doesn't come across won't be charged, and you won't notice until churn goes up.

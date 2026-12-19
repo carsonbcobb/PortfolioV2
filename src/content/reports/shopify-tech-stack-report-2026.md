@@ -1,12 +1,13 @@
 ---
-title: "Shopify Tech Stack Report 2026: What 153 Brands Load"
-description: "87% of 153 Shopify brands load Klaviyo, 82% a reviews app and only 23% an A/B testing tool. The typical homepage loads code from 20 outside companies."
+title: "Most Popular Shopify Apps 2026: What 609 Brand Stores Run"
+description: "Klaviyo runs on 87% of 609 Shopify brand homepages, Gorgias on 35%, Rebuy on 34%. The apps growing brands actually use, by category."
 slug: "/reports/shopify-tech-stack-report-2026"
-h1: "Shopify Tech Stack Report 2026"
-answer: "Klaviyo is close to universal in the Shopify tech stack. In my November 2026 check of 153 growing Shopify brand homepages, 87% loaded Klaviyo, 82% loaded a reviews app and 31% ran a separate SMS tool. Only 23% loaded an A/B testing tool, and the typical homepage loaded code from 20 outside companies."
+h1: "The most popular Shopify apps in 2026, from 609 brand stores"
+answer: "Klaviyo is close to universal among Shopify brands, loaded on 87% of 609 homepages I checked in November 2026. Gorgias (35%), Rebuy (34%), Microsoft Clarity (31%) and Attentive (24%) follow. Here's what growing brands run in each category, and what it costs them in page speed."
 datePublished: 2026-11-01
-dateModified: 2026-11-28
-reportStores: 153
+dateModified: 2026-12-18
+author: true
+reportStores: 609
 faq:
   - question: "What email platform do Shopify brands use most?"
     answer: "Klaviyo, by a wide margin. 87% of 153 growing Shopify brands loaded Klaviyo on their homepage. 31% also loaded a dedicated SMS tool such as Attentive or Postscript."
@@ -20,9 +21,53 @@ faq:
 
 **By Carson Cobb. Data checked November 2026.**
 
-App vendors publish case studies. Agencies publish their favorite stacks. Neither tells you what growing brands actually run. For this report I loaded the homepages of 153 Shopify stores in a real browser and recorded every outside service each page called: email, reviews, support, testing, analytics, ads and more.
+App vendors publish case studies. Agencies publish their favorite stacks. Neither tells you what growing brands actually run. The table below is my latest check, across 609 homepages. My original study of 153 stores, which goes deeper on page weight and free shipping, follows it.
 
-## The short version
+## November 2026 update: 609 homepages
+
+I checked homepage code on 609 Shopify brand stores on November 16 and 17, 2026. Code on a page doesn't prove the app is in active use, and apps loaded through Shopify's pixel system or app embeds after load can be missed.
+
+| Tool | Share of 609 homepages |
+| --- | --- |
+| Klaviyo | 87% |
+| Google Tag Manager | 37% |
+| Gorgias | 35% |
+| Rebuy | 34% |
+| Microsoft Clarity | 31% |
+| Attentive | 24% |
+| Triple Whale | 23% |
+| Recharge | 20% |
+| Afterpay | 20% |
+| Elevar | 19% |
+| Hotjar | 19% |
+| Intelligems | 19% |
+| accessiBe | 18% |
+| Postscript | 18% |
+| Klarna | 15% |
+| Northbeam | 10% |
+| Shoplift | 9% |
+| OneTrust | 8% |
+| Pandectes | 8% |
+| Nosto | 7% |
+| LoyaltyLion | 7% |
+| Skio | 7% |
+| Mailchimp | 7% |
+| Omnisend | 6% |
+| Zendesk | 5% |
+| Privy | 5% |
+
+How the main apps compare, by category:
+
+- **Reviews:** [the best Shopify review apps](/reports/shopify-review-apps-2026)
+- **Upsells:** [the best Shopify upsell apps](/best-shopify-upsell-apps)
+- **Testing:** [the best Shopify A/B testing tools](/reports/shopify-ab-testing-tools-2026)
+- **Loyalty:** [the best Shopify loyalty apps](/best-shopify-loyalty-apps)
+- **Support:** [Gorgias vs Richpanel](/gorgias-vs-richpanel)
+
+## The original study: 153 homepages
+
+For this study I loaded the homepages of 153 Shopify stores in a real browser and recorded every outside service each page called: email, reviews, support, testing, analytics, ads and more.
+
 
 - **Klaviyo is close to universal.** 87% of stores load it. 31% also run a separate SMS tool.
 - **82% load a reviews app.** Yotpo and Okendo lead. 9% load two reviews apps at once.
@@ -111,48 +156,13 @@ $50 was the most common threshold (22% of stores showing one), then $75 and $100
 4. **Don't rely on an accessibility overlay.** Fix the theme instead.
 5. **Check your free shipping line against your typical cart,** especially if you sell lower priced products.
 
-## November 2026 update: 609 homepages
-
-I checked homepage code on 609 Shopify brand stores on November 16 and 17, 2026. Code on a page doesn't prove the app is in active use, and apps loaded through Shopify's pixel system or app embeds after load can be missed.
-
-| Tool | Share of 609 homepages |
-| --- | --- |
-| Klaviyo | 87% |
-| Google Tag Manager | 37% |
-| Gorgias | 35% |
-| Rebuy | 34% |
-| Microsoft Clarity | 31% |
-| Attentive | 24% |
-| Triple Whale | 23% |
-| Recharge | 20% |
-| Afterpay | 20% |
-| Elevar | 19% |
-| Hotjar | 19% |
-| Intelligems | 19% |
-| accessiBe | 18% |
-| Postscript | 18% |
-| Klarna | 15% |
-| Northbeam | 10% |
-| Shoplift | 9% |
-| OneTrust | 8% |
-| Pandectes | 8% |
-| Nosto | 7% |
-| LoyaltyLion | 7% |
-| Skio | 7% |
-| Mailchimp | 7% |
-| Omnisend | 6% |
-| Zendesk | 5% |
-| Privy | 5% |
-
-For review apps see [Shopify review apps](/reports/shopify-review-apps-2026). For testing tools see [A/B testing on Shopify](/reports/shopify-ab-testing-tools-2026).
-
 ## How this was done
 
-- **Stores:** 153 US Shopify stores from the 606 store dataset, sampled across supplements (26), beauty and skincare (25), food and beverage (28), pet (26), home (23) and apparel (25).
-- **Method:** each homepage was loaded in a real Chrome based browser in November 2026. After the page settled, I recorded the address of every script, stylesheet, frame and network request, and every Shopify app embed, then matched the domains against known vendors.
+- **Stores in the original study:** 153 US Shopify stores, sampled across supplements (26), beauty and skincare (25), food and beverage (28), pet (26), home (23) and apparel (25).
+- **Method for the original study:** each homepage was loaded in a real Chrome based browser in November 2026. After the page settled, I recorded the address of every script, stylesheet, frame and network request, and every Shopify app embed, then matched the domains against known vendors.
 - **Limits:** this is the homepage only. Some tools load only on product, cart or account pages, or only after a click, so every share here is a lower bound. Ad pixels that run inside Shopify's sandboxed pixel system may not show up. Subscription apps are covered more accurately in the [subscription benchmarks](/reports/shopify-subscription-benchmarks-2026), which reads plans directly.
 - **Outside companies:** distinct domains called from the homepage, excluding the store's own domain and Shopify.
 - **Free shipping:** dollar amounts in homepage text that mention free shipping, such as an announcement bar or "you're $50 away" cart message, excluding international offers.
-- **November 17, 2026 update:** 617 Shopify brand stores, my full dataset of 620 minus client stores and one store that blocked automated reads, scanned November 16 and 17, 2026.
+- **November 2026 update:** 609 of the 617 stores in the full scan had readable homepages. Scanned November 16 and 17, 2026, with client stores excluded.
 
 No store is named in this report. Want the scripts that slow your store cut back? Mobile speed is part of my [conversion work](/shopify-conversion-optimization).

@@ -1,11 +1,12 @@
 ---
-title: "Shopify Product Page Benchmarks 2026: Photos, Video, Price"
-description: "The typical Shopify product page has 5 photos and about 380 characters of description, and only 12% of products have video. Data from 606 Shopify stores."
+title: "Shopify Product Page Best Practices (2026): Data From 606 Stores"
+description: "What converting Shopify product pages include, from 606 stores: typical photo count, video use, description length, pricing and the elements most stores miss."
 slug: "/reports/shopify-product-page-benchmarks-2026"
-h1: "Shopify Product Page Benchmarks 2026"
-answer: "The typical Shopify product page has 5 photos and a description of about 380 characters, roughly 60 words. In my November 2026 check of 606 growing Shopify brands, only 12% of checked products had a video. Supplements and pet brands tend to use .99 endings, while beauty and apparel price in whole dollars."
+h1: "Shopify product page best practices, from 606 brand stores"
+answer: "The typical Shopify brand product page has 5 photos, no video and about 60 words of description. Only 12% of products have video, and a quarter of stores have at least one in four products described in under 150 characters. Here's what the best pages add, with the data behind each point."
 datePublished: 2026-11-01
-dateModified: 2026-11-28
+dateModified: 2026-12-18
+author: true
 cta: cro
 reportStores: 606
 reportProducts: 121519
@@ -23,6 +24,19 @@ faq:
 **By Carson Cobb. Data checked November 2026.**
 
 The product page is where the sale happens or doesn't. Most advice about product pages is opinion. This report is what 606 growing Shopify brands actually publish: how many photos, how much copy, how often video, and how they price. What AI reads from these pages is covered in the [product data depth report](/reports/shopify-product-data-depth-2026).
+
+## Product page best practices checklist
+
+- Show the price and variants without scrolling on mobile.
+- Put a delivery estimate near the add to cart button.
+- Show a reviews summary near the title.
+- Place the subscribe option above add to cart when the product is reorderable.
+- Use at least 5 photos, including scale and in use shots.
+- Write a description that answers who it's for, what it does, how to use it and what's in it.
+- Add a returns or guarantee line near the button.
+- Answer the top objections in an FAQ.
+
+How stores handle two of these: [the Shopify buy box](/reports/shopify-product-page-buy-box-2026) and [variant pickers, buttons or dropdowns](/reports/shopify-variant-picker-buttons-vs-dropdowns-2026). To check your own pages against the full list, see [what a Shopify CRO audit should include](/shopify-cro-audit).
 
 ## The short version
 

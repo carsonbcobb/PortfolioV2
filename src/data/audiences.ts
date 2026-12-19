@@ -121,7 +121,6 @@ export const ARTICLE_GROUPS: Record<string, GroupKey> = {
   'recharge-skio-acquisition': 'subscriptions',
   // Conversion: store benchmarks
   'reports/black-friday-discount-report-2026': 'conversion',
-  'reports/cart-abandonment-statistics-2026': 'conversion',
   'reports/holiday-readiness-report-2026': 'conversion',
   'reports/most-popular-shopify-themes-2026': 'conversion',
   'reports/shopify-ab-testing-tools-2026': 'conversion',
