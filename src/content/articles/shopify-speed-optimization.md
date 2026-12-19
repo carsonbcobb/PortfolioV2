@@ -28,6 +28,8 @@ Most brand stores carry more weight than they need. In my November 2026 check of
 
 ## How heavy is a typical Shopify brand store?
 
+In my November 2026 check of 609 Shopify brand homepages, the median homepage shipped 604 KB of HTML and 28 script tags, and 21% were over 1 MB.
+
 | Measure (609 brand homepages, Nov 2026) | Result |
 | --- | --- |
 | Median homepage HTML | 604 KB |

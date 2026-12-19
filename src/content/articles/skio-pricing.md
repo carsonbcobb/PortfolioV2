@@ -55,6 +55,8 @@ Not yet. Recharge announced on April 27, 2026 that Skio is joining Recharge, and
 
 ## How does Skio's price compare?
 
+At $50,000 a month in subscription revenue, Skio costs about $1,374 a month billed yearly, the same as Recharge Scale and more than Stay AI ($1,236.50), Recharge Starter ($1,149) or Loop Starter ($599).
+
 | App | Base fee | Fee per order | At $50K/mo (1,250 orders) |
 | --- | --- | --- | --- |
 | Skio, yearly | $499 | 1.25% + 20¢ | $1,374 |

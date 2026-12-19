@@ -52,6 +52,8 @@ Plan on one to two weeks for most brands. Stay AI says its process takes up to t
 
 ## What do the subscription apps include for migration?
 
+Every major Shopify subscription app offers migration help: Loop includes managed migration on every paid plan, Stay AI and Skio include it at no charge, and Recharge includes it on Scale.
+
 | App | Migration help (checked Dec 2026) |
 | --- | --- |
 | Recharge | End to end migration support on Scale ($499/mo), not on Starter |
@@ -63,6 +65,8 @@ Plan on one to two weeks for most brands. Stay AI says its process takes up to t
 Vendor help covers the data. It doesn't rebuild your product page widget, your email flows or your cancel flow, and it doesn't watch your revenue afterward. Those are on you or whoever runs your store.
 
 ## What are the most common migration mistakes?
+
+The most common subscription migration mistakes are moving on a heavy billing day, letting prices drift, forgetting email flows, leaving failed payment retries off and leaving two subscribe widgets on the product page.
 
 - **Moving on a heavy billing day.** Charges in flight during the move are where double charges and missed charges happen.
 - **Letting prices drift.** A subscriber locked at an old price who suddenly pays the new one will cancel, and may dispute the charge.

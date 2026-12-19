@@ -47,6 +47,8 @@ Share comes from the app ID on each store's subscription plans; 31% of brands ra
 
 ## Which subscription app is best for your size?
 
+Under $5,000 a month in subscription revenue, a free option is enough; from $5,000 to $100,000, Loop, Smartrr, Recharge Starter or Stay AI fit best; above $100,000, get quotes from Loop Pro, Recharge Scale, Skio and Stay AI.
+
 | Monthly subscription revenue | Best fits |
 | --- | --- |
 | Under $5,000 | Shopify Subscriptions, Appstle or Seal free plans, Loop free tier |

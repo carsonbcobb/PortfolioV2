@@ -82,6 +82,8 @@ From my scans of Shopify brand stores, November 2026.
 
 ## Which fixes match which reasons?
 
+Most cart abandonment reasons have a direct fix: show costs and delivery estimates early, add trust content near the button, allow guest checkout and show express payment options before checkout.
+
 | Abandonment reason | Fix |
 | --- | --- |
 | Extra costs, can't see total | Show shipping cost or free shipping threshold on the product page and in the cart |

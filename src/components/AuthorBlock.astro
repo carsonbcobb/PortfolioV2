@@ -17,7 +17,7 @@ const { published, updated, showPublished = false } = Astro.props;
   <span class="author__photo"><Headshot width={56} eager /></span>
   <div>
     <p class="author__name">By <a href="/about" rel="author">Carson Cobb</a></p>
-    <p class="author__line">Shopify CRO and development, 7 years · <a href="/results">See my results</a></p>
+    <p class="author__line">Shopify CRO and development, 7+ years · <a href="/results">See my results</a></p>
     <p class="author__line">
       {showPublished && published && !sameMonth(published, updated) && (
         <>Published <time datetime={published}>{monthYear(published)}</time> · </>
