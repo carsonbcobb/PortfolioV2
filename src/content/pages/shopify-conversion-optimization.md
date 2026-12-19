@@ -1,8 +1,9 @@
 ---
-title: "Shopify Conversion Rate Optimization | Carson Cobb"
-description: "More sales from the traffic your Shopify store already has. I find and fix what stops visitors from buying, every month. Rebuilt pages average a 2.1x conversion lift."
+title: "Shopify CRO Services From a Specialist Who Builds the Fixes"
+description: "Shopify conversion rate optimization done for you: I find what's costing sales and fix it on your store. Rebuilt pages average a 2.1x conversion lift. From $1,500 a month."
 slug: "/shopify-conversion-optimization"
-h1: "Conversion rate optimization for Shopify brands"
+h1: "Shopify CRO services: I find what's costing you sales and fix it"
+dateModified: 2026-12-18
 faq:
   - question: "How much can conversion rate optimization raise my sales?"
     answer: "It depends on where your store starts. Across my work, rebuilt pages average a 2.1x conversion lift, and one skincare brand saw conversion rise 71% at the same ad spend. A store that's already tight will see smaller gains, and I'll tell you that upfront."
@@ -14,8 +15,18 @@ faq:
     answer: "The pages that carry the most revenue, which is usually your hero product pages and the cart. Then collections, the homepage and landing pages for paid traffic."
   - question: "How long before I see results?"
     answer: "Fixes to speed and product pages usually show up in conversion within the first few weeks, because every visitor sees them right away. Testing builds on that over the following months."
-  - question: "How do we get started?"
+  - question: "How do I get started?"
     answer: "With a Close the Gap plan. Fix the Leaks is $1,500 a month and goes after your biggest conversion leaks. Boost Sales is $2,500 and adds A/B tests and AI search work. Maximize Sales is $5,000 and covers the whole store. They run month to month, you start online, and work starts the day after payment."
+  - question: "What does a Shopify CRO audit include?"
+    answer: "A review of your funnel data by device, every key page on a real phone, the cart and checkout, speed and apps, and your offers. It ends in a list of fixes ranked by what each one is worth in sales."
+    link:
+      text: "See the full audit checklist."
+      href: "/shopify-cro-audit"
+  - question: "Why did my Shopify sales drop?"
+    answer: "Either fewer people are visiting, fewer visitors are buying, or each order is smaller. Compare sessions, conversion rate and average order value with the period before the drop, and the one that fell tells you where to look."
+    link:
+      text: "Work through the causes in order."
+      href: "/shopify-sales-dropped"
 ---
 <!-- The page layout lives in src/pages/shopify-conversion-optimization.astro. Only these sections render from here,
 as collapsed "Read more" disclosures, found by their headings. -->

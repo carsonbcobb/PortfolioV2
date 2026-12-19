@@ -437,3 +437,25 @@
     display: none;
   }
 }
+
+/* Checklists in an article: an empty box per item, not a form input. */
+.prose .contains-task-list {
+  padding-left: 0;
+  list-style: none;
+}
+
+.prose .task-list-item {
+  position: relative;
+  padding-left: 32px;
+}
+
+.prose .task-list-item::before {
+  content: '';
+  position: absolute;
+  top: 0.22em;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--accent-text);
+  border-radius: 5px;
+}

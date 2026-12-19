@@ -1,0 +1,60 @@
+---
+// One organic guide or comparison (src/content/articles/*.md): author block, the copy with its offer box twice,
+// sources, related pages, and Article, BreadcrumbList and FAQPage JSON-LD.
+import ContentPage from './ContentPage.astro';
+import OfferBox from '../components/OfferBox.astro';
+import { articleSchema } from '../data/schema';
+import { articleDates, articleParts, articleTrail, faqsOf, relatedOf, type Article } from '../data/articles';
+import { tocOf } from '../data/v2/reportHtml';
+
+const { article } = Astro.props as { article: Article };
+const fm = article.frontmatter;
+const parts = articleParts(await article.compiledContent(), fm.slug);
+const faqs = faqsOf(parts.join(''));
+const toc = tocOf(parts);
+const trail = articleTrail(article);
+const dates = articleDates(article);
+const related = relatedOf(article);
+const jsonLd = [
+  articleSchema({ slug: fm.slug, title: fm.title_tag, description: fm.meta_description, h1: fm.h1, trail, faqs, ...dates }),
+];
+---
+
+<ContentPage title={fm.title_tag} description={fm.meta_description} h1={fm.h1} {trail} {dates} author {jsonLd}>
+  <section class="section page-body">
+    <div class="wrap report-layout">
+      <nav class="toc" aria-label="On this page">
+        <details class="toc__box" open>
+          <summary>On this page</summary>
+          <ol>
+            {toc.map((t) => (
+              <li>
+                <a href={`#${t.id}`}>{t.text}</a>
+              </li>
+            ))}
+          </ol>
+        </details>
+      </nav>
+      <article class="prose">
+        <Fragment set:html={parts[0]} />
+        <OfferBox offer={fm.offer} slug={fm.slug} position="top" />
+        <Fragment set:html={parts[1]} />
+        <OfferBox offer={fm.offer} slug={fm.slug} position="end" />
+        <Fragment set:html={parts[2]} />
+        <h2 id="related">Related</h2>
+        <ul class="related-list">
+          {related.map((r) => (
+            <li>
+              <a href={r.href}>{r.label}</a>
+            </li>
+          ))}
+        </ul>
+      </article>
+    </div>
+  </section>
+</ContentPage>
+
+<script>
+  // The table of contents starts closed on phones and tablets, open on desktop.
+  if (matchMedia('(max-width: 1023px)').matches) document.querySelector('.toc__box')?.removeAttribute('open');
+</script>

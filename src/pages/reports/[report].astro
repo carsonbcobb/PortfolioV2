@@ -1,0 +1,14 @@
+---
+// The statistics pages from src/content/articles that live under /reports/. Every other report: [...slug].astro.
+import ArticlePage from '../../layouts/ArticlePage.astro';
+import { ARTICLES } from '../../data/articles';
+
+export const getStaticPaths = () =>
+  ARTICLES.filter((a) => a.frontmatter.slug.startsWith('/reports/')).map((article) => ({
+    params: { report: article.frontmatter.slug.replace('/reports/', '') },
+    props: { article },
+  }));
+const { article } = Astro.props;
+---
+
+<ArticlePage {article} />

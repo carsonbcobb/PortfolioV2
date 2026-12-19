@@ -3,8 +3,8 @@ import type { Chart } from './index';
 
 const decode = (s: string) =>
   s
-    .replace(/&amp;/g, '&')
-    .replace(/&lt;/g, '<')
+    .replace(/&amp;|&#x26;|&#38;/g, '&')
+    .replace(/&lt;|&#x3C;|&#60;/gi, '<')
     .replace(/&gt;/g, '>')
     .replace(/&quot;/g, '"')
     .replace(/&#x27;|&#39;/g, "'")

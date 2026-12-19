@@ -92,6 +92,17 @@ export const CONTENT_PAGES: ContentPageInfo[] = [
     },
   },
   {
+    slug: 'fractional-head-of-ecommerce',
+    kind: 'service',
+    label: 'Fractional head of ecommerce',
+    summary: 'Running a Shopify store end to end for brands without a full time ecommerce lead: conversion, development, subscriptions, email and daily decisions.',
+    service: {
+      name: 'Fractional head of ecommerce for Shopify brands',
+      serviceType: 'Ecommerce management',
+      audience: 'Shopify brands without a full time ecommerce lead',
+    },
+  },
+  {
     slug: 'ai-search-international-brands',
     kind: 'service',
     label: 'International brands selling in the US',

@@ -8,6 +8,7 @@ import SampleViewer from '../components/SampleViewer.astro';
 import { NAV_CTA } from '../data/site';
 import { FACTS } from '../data/facts';
 import Cta2 from '../components/v2/Cta2.astro';
+import AuthorBlock from '../components/AuthorBlock.astro';
 import { monthYear, sameMonth } from '../data/reports';
 import '../styles/content.css';
 
@@ -28,6 +29,8 @@ interface Props {
   /** Reports, guides and comparison pages: ISO dates shown under the H1 as month and year, with the byline.
    *  Last updated always shows; Published shows only when its month differs. */
   dates?: { published?: string; modified?: string };
+  /** The author block under the H1, with the updated month, in place of the byline. Needs dates. */
+  author?: boolean;
   faqs?: { q: string; a: string; link?: { text: string; href: string } }[];
   /** Closing call to action heading, if not the default */
   ctaTitle?: string;
@@ -51,6 +54,7 @@ const {
   shortHero = false,
   trail,
   dates,
+  author = false,
   faqs = [],
   ctaTitle,
   ctaSub,
@@ -86,10 +90,11 @@ const published =
         </nav>
         )}
         <h1 class="hero2__h1">{h1}</h1>
+        {author && updated && <AuthorBlock published={dates?.published} {updated} showPublished />}
         {intro && <p class="hero2__sub">{intro}</p>}
         <slot name="hero" />
         {
-          updated && (
+          updated && !author && (
             <ul class="trust byline">
               <li>
                 By <a href="/about" rel="author">Carson Cobb</a>

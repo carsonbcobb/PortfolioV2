@@ -1,11 +1,12 @@
 ---
-title: "Most Popular Shopify Themes 2026: 599 Brand Stores"
-description: "Dawn runs 13% of 599 Shopify brand stores, then Impulse, Horizon, Broadcast and Prestige. Brands use 263 themes, and a third run one no other store uses."
+title: "Best Shopify Themes 2026: What 599 Brand Stores Use"
+description: "Dawn runs 13% of 599 Shopify brand stores, then Impulse, Horizon, Broadcast and Prestige. The themes growing brands use and what matters more than the theme."
 slug: "/reports/most-popular-shopify-themes-2026"
-h1: "The most popular Shopify themes in 2026, from 599 brand stores"
-answer: "Dawn is the most popular Shopify theme in 2026. In my November 2026 check of 599 Shopify brand stores, Dawn ran 80 stores (13%), followed by Impulse (3%), Horizon (3%), Broadcast (2%) and Prestige (2%). Brands use 263 different themes, and 197 stores, about a third, run a theme no other store in the sample uses."
+h1: "The best Shopify themes in 2026, based on what 599 brand stores use"
+answer: "Dawn is the most used theme among Shopify brand stores, running on 80 of 599 stores (13%), followed by Impulse, Horizon, Broadcast and Prestige. But brands are spread across 263 different themes, and a third run a theme no other store in the sample uses, so the theme matters less than how the product page and cart are set up."
 datePublished: 2026-11-17
-dateModified: 2026-11-28
+dateModified: 2026-12-18
+author: true
 cta: cro
 reportStores: 599
 faq:
@@ -75,6 +76,8 @@ The theme matters less than what's done with it. Dawn stores range from very fas
 2. **If you're two or more major versions behind, plan an upgrade.** Test it on a duplicate first.
 3. **If your theme is custom, ask who maintains it.** Someone has to apply the platform changes a Theme Store developer would ship.
 4. **Don't switch themes for looks alone.** Switch when the current one blocks speed, structured data or conversion features you need.
+
+What to fix on the theme you have: [what a Shopify CRO audit should include](/shopify-cro-audit) and [Shopify product page best practices](/reports/shopify-product-page-benchmarks-2026).
 
 Theme, speed and conversion work is part of my [Full Store Audit](/full-store-audit). The [gap report](/ai-visibility-check) is a quick first look.
 

@@ -28,6 +28,8 @@ export interface PageFrontmatter {
   /** Reports: the report's own words for its two service blocks, in place of its group's (ServiceBlock.astro).
    *  end.check adds the gap report button; without it the closing section has the one link. */
   service?: ServiceCopy;
+  /** Show the author block under the H1, and the whole answer as the lead instead of its first two sentences */
+  author?: boolean;
 }
 
 export interface ServiceCopy {
@@ -98,7 +100,6 @@ export const ROUNDUPS = [
   'reports/google-ai-mode-statistics-2026',
   'reports/agentic-commerce-statistics-2026',
   'reports/ai-referral-traffic-statistics-2026',
-  'reports/cart-abandonment-statistics-2026',
   // Published prices, with no dataset of its own
   'reports/shopify-subscription-app-pricing-2026',
 ];
@@ -132,12 +133,11 @@ export const hasShortVersion = (page: MarkdownPage) => /^## The short version\s*
 /** The first sentence of a piece of plain text */
 export const firstSentence = (text: string) => text.match(/^.+?[.!?](?=\s|$)/)?.[0] ?? text;
 
-// Hub sections whose reports count as AI search research. "Start here" reports count too, unless they
-// also sit in another section (the CRO checklist sits under Conversion benchmarks).
-const AI_SECTIONS = ['AI search research', 'How AI picks products', 'Statistics', 'AI search by product area'];
-const START_HERE = 'Start here';
-/** Statistics reports about conversion, not AI search */
-const NOT_AI = ['reports/cart-abandonment-statistics-2026'];
+// Hub sections whose reports count as AI search research. The Statistics section also lists the statistics pages from
+// src/content/articles, which aren't reports and are never counted here.
+const AI_SECTIONS = ['AI search', 'Statistics'];
+/** Listed under another heading on the hub, but about what AI reads */
+const ALSO_AI = ['reports/shopify-review-apps-2026'];
 
 /** The reports listed in the hub's AI sections, in hub order */
 export const AI_RESEARCH = (() => {
@@ -148,17 +148,8 @@ export const AI_RESEARCH = (() => {
       heading: part.split('\n')[0].trim(),
       slugs: [...part.matchAll(/\]\((\/[^)#]+)\)/g)].map((m) => m[1].slice(1)),
     }));
-  for (const slug of sections.flatMap((s) => s.slugs)) {
-    if (!REPORTS.some((r) => slugOf(r) === slug)) throw new Error(`The reports hub links to /${slug}, which is not a report`);
-  }
-  const inSection = (slug: string, test: (h: string) => boolean) =>
-    sections.some((s) => test(s.heading) && s.slugs.includes(slug));
-  return REPORTS.filter((r) => {
-    const slug = slugOf(r);
-    if (NOT_AI.includes(slug)) return false;
-    if (inSection(slug, (h) => AI_SECTIONS.includes(h))) return true;
-    return inSection(slug, (h) => h === START_HERE) && !inSection(slug, (h) => h !== START_HERE);
-  });
+  const listed = sections.filter((s) => AI_SECTIONS.includes(s.heading)).flatMap((s) => s.slugs);
+  return REPORTS.filter((r) => listed.includes(slugOf(r)) || ALSO_AI.includes(slugOf(r)));
 })();
 
 /** Pages with a designed layout in src/pages/{slug}.astro. Their markdown supplies the frontmatter and Read more sections. */

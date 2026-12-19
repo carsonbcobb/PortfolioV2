@@ -26,6 +26,7 @@ import { FACTS, FACTS_DESCRIPTION } from './facts';
 import { CONTENT_PAGES, TOOLS } from './pages';
 import { REPORT_HUB, REPORTS, AI_RESEARCH, MARKDOWN_PAGES, COMPETITOR_GUIDE, slugOf } from './reports';
 import { GUIDES } from './guides';
+import { HEADINGS, articlesUnder } from './articles';
 
 const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
 const url = (path: string) => `${SITE_URL}${path}`;
@@ -124,6 +125,13 @@ const body = () => [
     (r) => `- [${r.frontmatter.h1}](${url(`/${slugOf(r)}`)}): ${r.frontmatter.description}`,
   ),
   '',
+  // The guides and comparisons (src/content/articles), under the same headings as /reports.
+  ...HEADINGS.flatMap((h) => {
+    const list = articlesUnder(h);
+    return list.length
+      ? [`## ${h}`, '', ...list.map((a) => `- [${a.frontmatter.h1}](${url(a.frontmatter.slug)}): ${a.frontmatter.meta_description}`), '']
+      : [];
+  }),
   '## Guides',
   '',
   `- [All guides](${url('/guides')}): Plain answers to the questions founders ask about ChatGPT, Google AI and their Shopify store.`,

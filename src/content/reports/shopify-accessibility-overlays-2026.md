@@ -1,11 +1,12 @@
 ---
-title: "Accessibility Overlays on Shopify 2026: 26% Still Use One"
-description: "26% of 609 Shopify brand homepages load an accessibility overlay, most often accessiBe at 18%. What overlays do and don't fix, and what to do instead."
+title: "Do Accessibility Widgets Stop ADA Lawsuits? Shopify Data 2026"
+description: "26% of 609 Shopify brand homepages load an accessibility overlay, yet only 18% pass basic checks. What overlays do and don't do, and what actually lowers your risk."
 slug: "/reports/shopify-accessibility-overlays-2026"
-h1: "Accessibility overlays on Shopify: one in four brands still load one"
-answer: "In my November 2026 check, 157 of 609 Shopify brand homepages (26%) loaded an accessibility overlay. accessiBe was the most common at 18%, then UserWay at 6% and AudioEye at 3%. Overlays run in the browser after the page loads and don't change the page source, so they are no substitute for real alt text, headings and labels."
+h1: "Do accessibility widgets protect Shopify stores? What 609 brand homepages show"
+answer: "An accessibility widget doesn't make a Shopify store accessible or protect it from lawsuits. In my November 2026 check, 26% of 609 brand homepages loaded an overlay such as accessiBe, yet only 18% of homepages passed five basic accessibility checks, and in 2025 the FTC ordered accessiBe to pay $1 million over claims its tool could make any site compliant."
 datePublished: 2026-11-17
-dateModified: 2026-11-28
+dateModified: 2026-12-18
+author: true
 cta: cro
 reportStores: 617
 faq:
@@ -59,6 +60,17 @@ In January 2025 the FTC announced an order, finalized that April, requiring acce
 The overlap with AI search is real. Alt text, real headings, labeled buttons and text that exists in the page source are what a screen reader needs, and they're also what a crawler reads. An overlay's guesses happen after the crawler has left. I covered alt text in detail in [Shopify image alt text](/reports/shopify-image-alt-text-2026).
 
 Only 18% of 598 Shopify brand homepages passed five basic accessibility checks ([Shopify accessibility statistics](/reports/shopify-accessibility-statistics-2026)).
+
+## What actually lowers your risk
+
+- **Alt text on product images.** 35% of stores had none on any sampled product image.
+- **Color contrast** that keeps text and buttons readable.
+- **Keyboard navigation** through menus, variant pickers and the cart.
+- **Form labels** on every field, including email signups.
+- **Focus states** a shopper can see.
+- **A real accessibility statement** with a way to reach you for help.
+
+This is practical guidance, not legal advice. More: [Shopify ADA lawsuits](/shopify-ada-lawsuits), the [Shopify accessibility checklist](/shopify-accessibility-checklist) and [Shopify accessibility statistics](/reports/shopify-accessibility-statistics-2026).
 
 ## What to do with this
 

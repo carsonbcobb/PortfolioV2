@@ -14,9 +14,8 @@ const OLD = [
   ['/recharge-vs-skio', '/recharge-vs-skio-vs-loop'],
   ['/recharge-vs-loop', '/recharge-vs-skio-vs-loop'],
   ['/skio-vs-loop', '/recharge-vs-skio-vs-loop'],
-  // November 25, 2026: the fractional page is retired, and five benchmark reports merged into one. Amplify targets
+  // November 25, 2026: five benchmark reports merged into one. Amplify targets
   // carry no #anchor; the Astro fallback pages (astro.config.mjs redirects) jump to the right section.
-  ['/fractional-head-of-ecommerce', '/pricing'],
   ['/reports/shopify-shipping-policy-benchmarks-2026', '/reports/shopify-store-benchmarks-2026'],
   ['/reports/shopify-return-policy-benchmarks-2026', '/reports/shopify-store-benchmarks-2026'],
   ['/reports/shopify-contact-options-benchmarks-2026', '/reports/shopify-store-benchmarks-2026'],

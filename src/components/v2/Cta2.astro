@@ -11,8 +11,10 @@ interface Props {
   variant?: 'cro' | 'ai';
   /** On /pricing, See plans goes up to the cards */
   plansHref?: string;
+  /** The second button's label, if not the default */
+  quickLabel?: string;
 }
-const { variant = 'cro', plansHref = NAV_CTA.href } = Astro.props;
+const { variant = 'cro', plansHref = NAV_CTA.href, quickLabel = QUICK_START.label } = Astro.props;
 const copy = variant === 'ai' ? CLOSING_AI : CLOSING;
 const heading = Astro.props.heading ?? copy.heading;
 const sub = Astro.props.sub ?? copy.sub;
@@ -31,7 +33,7 @@ const sub = Astro.props.sub ?? copy.sub;
       ) : (
         <div class="btn-row btn-row--center">
           <a href={plansHref} data-track="see_plans" class="btn btn--accent">{NAV_CTA.label}</a>
-          <a href={QUICK_START.href} data-track="quick_audit" class="btn btn--ghost-dark">{QUICK_START.label}</a>
+          <a href={QUICK_START.href} data-track="quick_audit" class="btn btn--ghost-dark">{quickLabel}</a>
         </div>
       )
     }

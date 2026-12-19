@@ -6,6 +6,7 @@ import Icon from './Icon.astro';
 import type { ServiceData } from '../../data/v2/index';
 import { iconsFor, type LucideName } from '../../data/icons';
 import { GHOST_REVENUE } from '../../data/site';
+import { titleOf } from '../../data/articles';
 
 const { data } = Astro.props as { data: ServiceData };
 const fixIcons = iconsFor(data.fixes.map((f) => `${f.title} ${f.text}`));
@@ -39,6 +40,8 @@ const proof = data.stats.slice(0, 3);
     </div>
   </div>
 </section>
+
+<slot name="after-results" />
 
 <section class="section section--sand" aria-labelledby="what-i-fix">
   <div class="wrap stack">
@@ -146,6 +149,26 @@ const proof = data.stats.slice(0, 3);
 </section>
 
 {
+  data.guides && (
+    <section class="section" aria-labelledby="guides">
+      <div class="wrap stack">
+        <div class="head">
+          <p class="eyebrow">Keep reading</p>
+          <h2 class="h2 h2--36" id="guides">{data.guides.title}</h2>
+        </div>
+        <ul class="guidelist">
+          {data.guides.pages.map((p) => (
+            <li>
+              <a href={p}>{titleOf(p)}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+{
   data.links && data.links.length > 0 && (
     <section class="section section--compact" aria-labelledby="related">
       <div class="wrap">
@@ -161,6 +184,34 @@ const proof = data.stats.slice(0, 3);
 }
 
 <style>
+  .guidelist {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 48px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .guidelist li {
+    border-top: 1px solid var(--line);
+  }
+  .guidelist a {
+    display: block;
+    padding: 16px 0;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .guidelist a:hover {
+    color: var(--accent-text);
+  }
+  @media (max-width: 760px) {
+    .guidelist {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
   .section--compact {
     padding: 48px 0;
   }

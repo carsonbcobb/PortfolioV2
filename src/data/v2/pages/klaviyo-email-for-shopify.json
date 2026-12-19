@@ -86,5 +86,13 @@
       "text": "Pet brands",
       "href": "/pet-brands"
     }
-  ]
+  ],
+  "guides": {
+    "title": "Klaviyo guides and comparisons",
+    "pages": [
+      "/klaviyo-vs-omnisend",
+      "/klaviyo-vs-attentive",
+      "/klaviyo-emails-going-to-spam"
+    ]
+  }
 }

@@ -1,11 +1,12 @@
 ---
-title: "Shopify CRO Checklist 2026: Pass Rates From 599 Stores"
-description: "A Shopify CRO checklist with pass rates from 599 brand stores: only 11% show a delivery estimate, 18% pass basic accessibility checks, 33% use A/B testing."
+title: "Shopify CRO Checklist (2026), Tested on 599 Stores"
+description: "A Shopify CRO checklist built from 599 brand stores: only 11% show a delivery estimate, 18% pass basic accessibility checks and 33% run A/B tests."
 slug: "/reports/shopify-cro-checklist-2026"
-h1: "The Shopify CRO checklist, with pass rates from 599 brand stores"
-answer: "A Shopify CRO checklist should cover the product page buy box, product page content, collections and search, accessibility, testing tools and decision pages. In my November 2026 scans of Shopify brand stores, the checks most often failed were a delivery estimate on the product page (11%), passing five basic accessibility checks (18%), comparing options (25%) and an A/B testing tool (33%)."
+h1: "The Shopify CRO checklist, tested on 599 brand stores"
+answer: "This is the checklist I use on every Shopify store I work on, with the share of 599 brand stores that pass each check. Most stores miss the basics: only 11% show a delivery estimate on the product page, 18% pass basic accessibility checks and 33% load an A/B testing tool."
 datePublished: 2026-11-17
-dateModified: 2026-11-28
+dateModified: 2026-12-18
+author: true
 cta: cro
 reportStores: 617
 faq:
@@ -93,6 +94,8 @@ Work from the bottom of each table up, on your top selling products first:
 3. **Navigation.** Filters by need, sorting, and search that survives typos. ([Filters](/reports/shopify-collection-filters-sorting-2026), [site search](/reports/shopify-site-search-typos-2026))
 4. **Accessibility basics.** Labels, alt attributes, zoom. ([Accessibility statistics](/reports/shopify-accessibility-statistics-2026))
 5. **Then test.** A checklist gets you to average. Testing tells you what works for your shoppers. ([A/B testing on Shopify](/reports/shopify-ab-testing-tools-2026))
+
+To run these checks with your own data behind them, see [what a Shopify CRO audit should include](/shopify-cro-audit). For budgets, see [how much Shopify CRO costs](/shopify-cro-cost). If sales just fell, start with [why Shopify sales drop](/shopify-sales-dropped).
 
 The AI side of the same work is in the [AI search checklist for Shopify](/reports/ai-search-checklist-shopify-2026).
 

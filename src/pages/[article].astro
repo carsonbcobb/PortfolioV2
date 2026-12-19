@@ -1,0 +1,14 @@
+---
+// Guides and comparisons at the root, such as /shopify-cro-cost. Reports among them: reports/[report].astro.
+import ArticlePage from '../layouts/ArticlePage.astro';
+import { ARTICLES } from '../data/articles';
+
+export const getStaticPaths = () =>
+  ARTICLES.filter((a) => !a.frontmatter.slug.startsWith('/reports/')).map((article) => ({
+    params: { article: article.frontmatter.slug.slice(1) },
+    props: { article },
+  }));
+const { article } = Astro.props;
+---
+
+<ArticlePage {article} />

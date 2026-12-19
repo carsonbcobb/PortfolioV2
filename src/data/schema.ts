@@ -645,6 +645,8 @@ const breadcrumb = (id: string, trail: { name: string; url: string }[]) => ({
 });
 
 interface ContentSchemaInput {
+  /** The WebPage's dateModified, on pages that show it */
+  dateModified?: string;
   slug: string;
   title: string;
   description: string;
@@ -677,6 +679,7 @@ export function contentSchema(p: ContentSchemaInput) {
       isPartOf: ref(ID.website),
       breadcrumb: ref(crumbId),
       ...(main ? { about: ref(main), mainEntity: ref(main) } : {}),
+      ...(p.dateModified ? { dateModified: dt(p.dateModified) } : {}),
       inLanguage: 'en-US',
     },
     breadcrumb(crumbId, [{ name: p.label, url }]),
@@ -917,6 +920,57 @@ export function reportSchema(p: ReportSchemaInput) {
         inLanguage: 'en-US',
       }]),
       faqPage(`${url}#faq`, pageId, p.faqs),
+    ],
+  };
+}
+
+// An organic guide or comparison (src/content/articles): WebPage, Article by Carson, breadcrumbs through its hub, and
+// the FAQ when the copy has question headings.
+export function articleSchema(p: {
+  slug: string;
+  title: string;
+  description: string;
+  h1: string;
+  trail: { name: string; href?: string }[];
+  faqs: { q: string; a: string }[];
+  published: string;
+  modified: string;
+}) {
+  const url = `${SITE_URL}${p.slug}`;
+  const pageId = `${url}#webpage`;
+  const crumbId = `${url}#breadcrumb`;
+  const articleId = `${url}#article`;
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      ...shared(),
+      {
+        '@type': 'WebPage',
+        '@id': pageId,
+        url,
+        name: p.title,
+        description: p.description,
+        isPartOf: ref(ID.website),
+        breadcrumb: ref(crumbId),
+        mainEntity: ref(articleId),
+        inLanguage: 'en-US',
+      },
+      breadcrumb(crumbId, p.trail.map((t) => ({ name: t.name, url: t.href ? `${SITE_URL}${t.href}` : url }))),
+      {
+        '@type': 'Article',
+        '@id': articleId,
+        headline: p.h1,
+        description: p.description,
+        url,
+        mainEntityOfPage: ref(pageId),
+        image: `${SITE_URL}${ogImageFor(p.slug).path}`,
+        datePublished: dt(p.published),
+        dateModified: dt(p.modified),
+        author: { '@type': 'Person', '@id': ID.carson, name: 'Carson Cobb', url: `${SITE_URL}/about`, ...sameAs(LINKEDIN_URL) },
+        publisher: ref(ID.business),
+        inLanguage: 'en-US',
+      },
+      ...(p.faqs.length ? [faqPage(`${url}#faq`, pageId, p.faqs)] : []),
     ],
   };
 }
