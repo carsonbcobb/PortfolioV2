@@ -74,6 +74,8 @@ Agencies carry account managers, strategists, designers, developers and analysts
 
 ## What hidden CRO costs should you budget for?
 
+The biggest hidden CRO costs are developer time to build tests and ship winners, testing and analytics tools, design work and your own team's review time.
+
 - **Developer time** to build tests and ship winners, if your CRO partner doesn't build.
 - **Tools**: testing apps like Intelligems or Shoplift, heatmaps and session recording. In my November 2026 scan of 609 Shopify brand homepages, 33% loaded a testing tool, most often Intelligems (19%) and Shoplift (9%).
 - **Design** for new page sections and landing pages.

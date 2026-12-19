@@ -27,6 +27,8 @@ Test yours first. In my November 2026 test of 595 Shopify brand store search bar
 
 ## How does your search compare?
 
+In my November 2026 test of 595 Shopify brand stores, 27% returned nothing when two letters were swapped in a common product word, and 11% returned nothing for "gift".
+
 | Test (my Nov 2026 check) | Stores that failed |
 | --- | --- |
 | Two letters swapped in a common product word | 27% |
@@ -55,6 +57,8 @@ When you have a small catalog, product names shoppers can spell, and a search th
 When search users are a meaningful share of sessions and your search fails typos, synonyms or category words. Shoppers who search usually know what they want; a search that returns nothing loses a buyer who was ready to pay. Check Shopify's search analytics for zero result searches before you buy anything.
 
 ## What should good Shopify search do?
+
+Good Shopify search finds products through typos and synonyms, shows results as shoppers type, never shows an empty page and lets you pin products for important searches.
 
 - Return results for common misspellings and swapped letters.
 - Understand synonyms and category words like "gift", "travel size" or "for dry skin".

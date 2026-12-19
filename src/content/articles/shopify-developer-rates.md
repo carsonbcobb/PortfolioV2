@@ -46,6 +46,8 @@ Hourly suits defined one off tasks. A monthly plan suits ongoing store work, bec
 
 ## What should a Shopify developer be able to show you?
 
+A good Shopify developer can show before and after results from past stores, how they protect your live theme, how they handle apps and speed, and who owns the work once it's paid for.
+
 - Before and after results from past stores, not just screenshots.
 - How they test changes and protect your live theme (draft themes, version control).
 - How they handle apps, speed and code left behind by uninstalled apps.

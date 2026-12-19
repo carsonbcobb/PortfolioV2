@@ -39,6 +39,8 @@ By product area, beauty (43%) and apparel (42%) add Afterpay, Klarna or Affirm m
 
 ## How do they compare?
 
+All three pay you in full up front; Shop Pay Installments is built into Shopify Payments through Affirm, while Afterpay and Klarna are added as separate payment options with their own on site messaging.
+
 | | Shop Pay Installments | Afterpay | Klarna |
 | --- | --- | --- | --- |
 | Provider | Affirm, built into Shopify Payments | Afterpay (Block) | Klarna |

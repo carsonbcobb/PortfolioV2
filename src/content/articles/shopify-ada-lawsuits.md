@@ -49,6 +49,8 @@ No. In my November 2026 check, 26% of 609 Shopify brand homepages loaded an acce
 
 ## What should you fix first?
 
+Fix image alt text, button and form labels, and keyboard access first, because those are the barriers ADA website lawsuits cite most often.
+
 1. Alt text on every product and content image.
 2. Labels on every button, icon and form field.
 3. Keyboard access to menus, variant pickers, carts and popups.

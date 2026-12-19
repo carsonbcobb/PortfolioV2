@@ -62,6 +62,8 @@ In my November 2026 scan of 609 Shopify brand homepages, a third (33%) loaded a 
 
 ## What should you ask before hiring anyone for CRO?
 
+Before hiring anyone for CRO, ask who does the work, whether they build the changes, what their last three stores' conversion rates did, how you'll measure results and whether there's a minimum contract.
+
 1. Who does the work on my store, day to day?
 2. Do you build the changes, or hand them to my team?
 3. What did conversion rate do on your last three stores, and over what time?

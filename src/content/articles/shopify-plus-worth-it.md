@@ -56,6 +56,8 @@ Plus costs $1,901 a month more than Advanced billed monthly. The card rate is 0.
 
 ## Which Plus features are worth paying for early?
 
+The Plus features most worth paying for early are checkout customization, B2B at scale, expansion stores, custom discount and shipping logic, and high volume checkout for big launches.
+
 - **Checkout customization.** Upsells, custom fields and trust content in checkout through checkout extensions. Worth it when checkout completion is a real problem.
 - **B2B.** If wholesale is a growing channel, unlimited B2B catalogs and company accounts can replace a separate wholesale store.
 - **Expansion stores.** Separate stores for markets or brands at no extra platform cost.

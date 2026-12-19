@@ -38,6 +38,8 @@ Full comparison: [Rebuy vs AfterSell vs Zipify OCU](/rebuy-vs-aftersell-vs-zipif
 
 ## Where should an upsell go?
 
+The safest place for an upsell is the post purchase page, because the customer has already paid; after that, one add on in the cart drawer and bundles on the product page usually work best.
+
 | Placement | What works | What to watch |
 | --- | --- | --- |
 | Product page | Bundles and "often bought with" under the buy box | Don't push anything above add to cart |

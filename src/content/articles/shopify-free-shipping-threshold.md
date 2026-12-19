@@ -54,6 +54,8 @@ Because surprise shipping costs are the top reason shoppers abandon carts. In Ba
 
 ## Where should you show the threshold?
 
+Show your free shipping threshold in the announcement bar, on the product page near the price and as a progress bar in the cart drawer.
+
 - In the announcement bar on every page.
 - On the product page near the price.
 - In the cart drawer, as a progress bar: "You're $12 away from free shipping."
