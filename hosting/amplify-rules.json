@@ -1080,6 +1080,11 @@
     "status": "301"
   },
   {
+    "source": "/tools/subscription-app-cost-calculator/",
+    "target": "/tools/subscription-app-cost-calculator",
+    "status": "301"
+  },
+  {
     "source": "/tools/subscription-calculator/",
     "target": "/tools/subscription-calculator",
     "status": "301"
