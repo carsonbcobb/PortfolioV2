@@ -25,6 +25,8 @@ faq: from_h2_questions
 
 You can move subscribers between Shopify subscription apps without asking customers to re-enter their cards, as long as the move is planned around where their payment methods live. The safe order is: map every plan and price, pause billing in the old app, migrate during a gap between billing runs, test real subscriptions, rebuild your flows and widget, tell subscribers, then watch the first full billing cycle before you uninstall anything.
 
+Want the fees at your own volume? Put your subscription revenue and order count into my [subscription app cost calculator](/tools/subscription-app-cost-calculator) to see what Recharge, Skio, Loop, Smartrr, Stay AI and Bold would each cost you a month and a year.
+
 Most lost subscribers in a migration don't come from the data move. They come from what changes around it: a portal that looks different, emails that stop sending, a failed payment retry that was never turned back on, or a price that quietly changed.
 
 ## Do customers have to re-enter their cards?

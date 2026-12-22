@@ -27,6 +27,8 @@ faq: from_h2_questions
 
 The best Recharge alternatives are Loop, Stay AI, Smartrr, Skio, Appstle, Seal, Bold and Shopify Subscriptions. Loop and Smartrr are the cheapest full featured options at $99 a month plus 1% with no per order fee. Stay AI is the closest match in features. Skio is now owned by Recharge, so it's no longer a way out.
 
+Want the fees at your own volume? Put your subscription revenue and order count into my [subscription app cost calculator](/tools/subscription-app-cost-calculator) to see what Recharge, Skio, Loop, Smartrr, Stay AI and Bold would each cost you a month and a year.
+
 Recharge is still the most used subscription app on Shopify. In my November 2026 check of 314 subscription brands, it ran on 46% of them. Leaving it only makes sense when the fees or the product are costing you more than a migration would.
 
 ## What does Recharge cost?
@@ -73,7 +75,7 @@ Recharge Starter costs more than Scale once your subscription revenue passes $14
 
 ## Is Skio still an alternative to Recharge?
 
-Not really. Recharge announced on April 27, 2026 that Skio is joining Recharge, and TechCrunch reported a $105 million cash price. Both apps still run separately, but they now have the same owner and plan to combine over roughly a year. If you're leaving Recharge to get away from Recharge, Skio doesn't do that. More: [what the Recharge and Skio deal means](/recharge-skio-acquisition).
+Not really. Recharge announced on April 30, 2026 that Skio is joining Recharge, and TechCrunch reported a $105 million cash price. Both apps still run separately, but they now have the same owner and plan to combine over roughly a year. If you're leaving Recharge to get away from Recharge, Skio doesn't do that. More: [what the Recharge and Skio deal means](/recharge-skio-acquisition).
 
 ## Which Recharge alternative is closest in features?
 

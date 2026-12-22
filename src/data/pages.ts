@@ -262,6 +262,14 @@ export const TOOLS: ToolInfo[] = [
     summary: 'Estimate what a subscribe and save offer could add each month and in year one.',
   },
   {
+    slug: 'subscription-app-cost-calculator',
+    name: 'Subscription app cost calculator',
+    title: 'Shopify Subscription App Cost Calculator (2026) | Carson Cobb',
+    description:
+      'Compare what Recharge, Skio, Loop, Smartrr, Stay AI and Bold cost at your subscription revenue and order count, per month and per year, from public 2026 prices.',
+    summary: 'See what Recharge, Skio, Loop, Smartrr, Stay AI and Bold would charge you at your numbers.',
+  },
+  {
     slug: 'free-shipping-calculator',
     name: 'Free shipping threshold calculator',
     title: 'Free Shipping Threshold Calculator | Carson Cobb',

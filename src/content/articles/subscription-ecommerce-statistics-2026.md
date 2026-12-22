@@ -86,7 +86,7 @@ Among supplement brands: Recharge 44%, Skio 28%.
 
 | Event | Detail |
 | --- | --- |
-| Recharge acquires Skio | Announced April 27, 2026; reported at $105 million in cash |
+| Recharge acquires Skio | Announced April 30, 2026; reported at $105 million in cash |
 | Combined footprint | 20,000+ brands, over $20 billion in yearly GMV |
 
 Sources: Recharge; TechCrunch.
