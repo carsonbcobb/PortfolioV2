@@ -27,7 +27,7 @@ Test yours first. In my November 2026 test of 595 Shopify brand store search bar
 
 ## How does your search compare?
 
-In my November 2026 test of 595 Shopify brand stores, 27% returned nothing when two letters were swapped in a common product word, and 11% returned nothing for "gift".
+In my November 2026 test of Shopify brand stores, 27% of the 471 stores in the typo test returned nothing when two letters were swapped in a common product word, and 11% of stores returned nothing for "gift".
 
 | Test (my Nov 2026 check) | Stores that failed |
 | --- | --- |
