@@ -28,6 +28,8 @@ faq: from_h2_questions
 
 The best Shopify subscription app depends on your size. Recharge is the default, running on 46% of the 314 subscription brands in my November 2026 check. Loop and Smartrr are the best value for growing brands at $99 a month plus 1%. Skio and Stay AI suit subscription first brands that want every feature on one plan. Shopify Subscriptions, Appstle and Seal cover simple programs for free or close to it.
 
+Want the fees at your own volume? Put your subscription revenue and order count into my [subscription app cost calculator](/tools/subscription-app-cost-calculator) to see what Recharge, Skio, Loop, Smartrr, Stay AI and Bold would each cost you a month and a year.
+
 ## Subscription apps compared
 
 | App | Starting price | Transaction fee | Share of subscription brands (my Nov 2026 check) | App Store rating (Dec 18, 2026) |

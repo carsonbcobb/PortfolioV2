@@ -11,7 +11,7 @@ faq:
   - question: "Which is cheapest: Recharge, Skio or Loop?"
     answer: "At small volume, Loop. It has a Free Forever plan for up to 50 active subscriptions, and its Starter plan is $99/month plus a 1.0% transaction fee and 15¢ per loyalty order. Recharge Starter is $149/month plus 1.50% + 20¢ per transaction. Skio's Scale plan is $499/month billed annually or $599/month billed monthly, plus 1.25% + 20¢ per subscription order. At high volume all three offer custom pricing, so the real answer depends on your order count."
   - question: "Did Recharge acquire Skio?"
-    answer: "Yes. Recharge announced on April 27, 2026 that Skio is joining Recharge. Together the two companies serve more than 20,000 brands and over $20B in annual GMV. Recharge says both platforms will keep operating separately for now, and the Skio Shopify App Store listing is now titled Skio, a Recharge Company."
+    answer: "Yes. Recharge announced on April 30, 2026 that Skio is joining Recharge. Together the two companies serve more than 20,000 brands and over $20B in annual GMV. Recharge says both platforms will keep operating separately for now, and the Skio Shopify App Store listing is now titled Skio, a Recharge Company."
   - question: "Is Skio still an alternative to Recharge?"
     answer: "Not an independent one. Skio is still a separate product with its own plan and pricing today, but it is owned by Recharge, and Recharge says a combined plan for the two products will follow. If you're picking Skio to get away from Recharge, Loop is the main independent option of those three, and Smartrr is another app to compare."
   - question: "Which app has the best migration support?"
@@ -49,6 +49,8 @@ faq:
 
 When merchants ask [ChatGPT and Google AI Mode which subscription app to use](/reports/shopify-apps-ai-recommends-2026), they start with Appstle or Shopify Subscriptions and suggest Recharge, Loop and Skio for larger programs. In a newer test of [which subscription app ChatGPT, Gemini and Google AI Mode recommend](/reports/shopify-subscription-apps-ai-recommends-2026), Recharge was named in 42 of 44 answers and Skio in 35, often still as Recharge's rival.
 
+Want the fees at your own volume? Put your subscription revenue and order count into my [subscription app cost calculator](/tools/subscription-app-cost-calculator) to see what Recharge, Skio, Loop, Smartrr, Stay AI and Bold would each cost you a month and a year.
+
 ## Skio vs Recharge: how they compare
 
 Skio and Recharge Scale charge the same fees, and Recharge now owns Skio. Recharge gives you a cheaper way in and more add ons. Skio puts most of its features on one plan.
@@ -79,7 +81,7 @@ On public pricing, Loop Starter and Smartrr Launch have the same base cost and p
 
 ## How I compared them
 
-If you sell something people reorder on Shopify, you'll end up choosing between a short list of subscription apps. Recharge, Skio and Loop are the three I get asked about most, and merchants compare Smartrr with them too. Recharge announced on April 27, 2026 that Skio is joining Recharge.
+If you sell something people reorder on Shopify, you'll end up choosing between a short list of subscription apps. Recharge, Skio and Loop are the three I get asked about most, and merchants compare Smartrr with them too. Recharge announced on April 30, 2026 that Skio is joining Recharge.
 
 I'm Carson Cobb. I help Shopify brands [get recommended in ChatGPT and Google's AI answers](/ai-search), then make the store convert that traffic, and I set up and fix subscription programs as part of my work. I've spent the most time inside Recharge and Skio. I don't get paid by any of these vendors, and I'll tell you where each one fits and where it doesn't. If shoppers ask AI about subscriptions in your space and it names other brands, my guide on [why ChatGPT recommends your competitor](/guides/why-chatgpt-recommends-my-competitor) explains what decides it.
 
@@ -127,7 +129,7 @@ Skio's appeal is that one plan covers almost everything: the cancel flow builder
 
 ## What changes now that Recharge owns Skio?
 
-Not much yet. Recharge announced on April 27, 2026 that Skio is joining Recharge. Recharge says nothing changes today for merchants on either platform, both will keep operating as they have, and your existing team stays your point of contact. Skio's listing is now titled Skio, a Recharge Company.
+Not much yet. Recharge announced on April 30, 2026 that Skio is joining Recharge. Recharge says nothing changes today for merchants on either platform, both will keep operating as they have, and your existing team stays your point of contact. Skio's listing is now titled Skio, a Recharge Company.
 
 Recharge's announcement says it will review elements of both platforms over the coming months, with more details to come. Skio's own announcement says both platforms will keep shipping features, and that over roughly the next 12 months it will work with Recharge to combine the best of both. Neither company has said either platform will be shut down.
 

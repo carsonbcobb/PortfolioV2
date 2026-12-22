@@ -26,11 +26,13 @@ faq: from_h2_questions
 
 The main Skio alternatives are Recharge (which now owns Skio), Loop, Stay AI, Smartrr, Appstle, Seal, Bold and Shopify Subscriptions. For most brands doing under $50,000 a month in subscription revenue, Loop and Smartrr cost less than half of what Skio does. For brands that want the same depth of features, Stay AI and Recharge Scale are the closest match.
 
+Want the fees at your own volume? Put your subscription revenue and order count into my [subscription app cost calculator](/tools/subscription-app-cost-calculator) to see what Recharge, Skio, Loop, Smartrr, Stay AI and Bold would each cost you a month and a year.
+
 Don't switch just because of the acquisition. Neither Recharge nor Skio has announced a shutdown, and a migration costs you more in risk than most fee differences save. Switch when the numbers or the product give you a real reason.
 
 ## Why brands are looking at Skio alternatives
 
-Recharge announced on April 27, 2026 that Skio is joining Recharge. TechCrunch reported the price as $105 million in cash. Together the two serve more than 20,000 brands and over $20 billion in yearly sales. Both apps still run separately today, and Skio says the two will combine over roughly 12 months.
+Recharge announced on April 30, 2026 that Skio is joining Recharge. TechCrunch reported the price as $105 million in cash. Together the two serve more than 20,000 brands and over $20 billion in yearly sales. Both apps still run separately today, and Skio says the two will combine over roughly 12 months.
 
 That leaves Skio brands with three open questions. Will pricing change? Will the product keep its own roadmap? Will a forced move to Recharge come later? Nobody outside the company knows yet, so the smart move is to price your options now and decide on your own schedule.
 

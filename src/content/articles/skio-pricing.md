@@ -24,6 +24,8 @@ faq: from_h2_questions
 
 Skio costs $499 a month billed yearly or $599 a month billed monthly, plus 1.25% and 20¢ on every order that includes a subscription. That's its only public plan, called Scale. Higher volume brands can get custom yearly terms. Migration and onboarding are included. (Checked on Skio's pricing page, December 18, 2026.)
 
+Want the fees at your own volume? Put your subscription revenue and order count into my [subscription app cost calculator](/tools/subscription-app-cost-calculator) to see what Recharge, Skio, Loop, Smartrr, Stay AI and Bold would each cost you a month and a year.
+
 ## What does Skio cost per month at my size?
 
 Skio's real cost is the base fee plus the percentage plus 20¢ per subscription order. With a $40 average subscription order, before card processing:
@@ -51,7 +53,7 @@ No. Skio includes migration and onboarding in its plan and offers custom work fo
 
 ## Did Skio's pricing change after Recharge bought it?
 
-Not yet. Recharge announced on April 27, 2026 that Skio is joining Recharge, and both apps still sell their own plans. Recharge Scale costs the same as Skio billed yearly: $499 a month plus 1.25% and 20¢. Recharge has said a combined offer will follow, so check terms before you sign a yearly contract. More: [what the Recharge and Skio deal means](/recharge-skio-acquisition).
+Not yet. Recharge announced on April 30, 2026 that Skio is joining Recharge, and both apps still sell their own plans. Recharge Scale costs the same as Skio billed yearly: $499 a month plus 1.25% and 20¢. Recharge has said a combined offer will follow, so check terms before you sign a yearly contract. More: [what the Recharge and Skio deal means](/recharge-skio-acquisition).
 
 ## How does Skio's price compare?
 

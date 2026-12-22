@@ -25,6 +25,8 @@ faq: from_h2_questions
 
 Recharge has two public plans. Starter is $149 a month plus 1.50% and 20¢ per transaction. Scale is $499 a month plus 1.25% and 20¢ per transaction, and adds end to end migration support and more automation. Enterprise pricing is custom. (Checked on Recharge's pricing page, December 18, 2026.)
 
+Want the fees at your own volume? Put your subscription revenue and order count into my [subscription app cost calculator](/tools/subscription-app-cost-calculator) to see what Recharge, Skio, Loop, Smartrr, Stay AI and Bold would each cost you a month and a year.
+
 Scale becomes the cheaper plan once your subscription revenue passes $140,000 a month. Below that, Starter costs less.
 
 ## What does Recharge cost per month at my size?
