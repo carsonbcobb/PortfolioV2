@@ -459,3 +459,13 @@
   border: 2px solid var(--accent-text);
   border-radius: 5px;
 }
+
+/* Charts in reports */
+.prose img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 28px 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}

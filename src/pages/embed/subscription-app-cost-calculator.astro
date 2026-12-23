@@ -1,0 +1,27 @@
+---
+// Embeddable copy of the subscription app cost calculator, for other sites to show in an iframe.
+// No site nav or footer. noindex so it never competes with the tool page, which is its canonical.
+import '@fontsource/geist-sans/latin-400.css';
+import '@fontsource/geist-sans/latin-600.css';
+import '@fontsource/geist-sans/latin-700.css';
+import '../../styles/home.css';
+import '../../styles/tools.css';
+import SubscriptionAppCostCalc from '../../components/SubscriptionAppCostCalc.astro';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shopify Subscription App Cost Calculator | Carson Cobb</title>
+    <meta name="description" content="See what Recharge, Skio, Loop, Smartrr, Stay AI and Bold would each cost at your subscription revenue and order volume." />
+    <meta name="robots" content="noindex, follow" />
+    <link rel="canonical" href="https://www.carsoncobb.com/tools/subscription-app-cost-calculator" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body class="cc-embed-page">
+    <SubscriptionAppCostCalc embed />
+    <p class="cc-embed-credit">Calculator by <a href="https://www.carsoncobb.com/tools/subscription-app-cost-calculator" target="_blank">Carson Cobb</a>, Shopify conversion and AI search specialist.</p>
+  </body>
+</html>

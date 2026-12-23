@@ -3,11 +3,15 @@ import ContentPage from '../../layouts/ContentPage.astro';
 import { toolSchema } from '../../data/schema';
 import { toolBySlug } from '../../data/pages';
 import '../../styles/tools.css';
+import SubscriptionAppCostCalc from '../../components/SubscriptionAppCostCalc.astro';
 
 const tool = toolBySlug('subscription-app-cost-calculator');
 const intro =
   "Recharge, Skio, Loop, Smartrr, Stay AI and Bold all charge a monthly fee plus a cut of your subscription revenue, and most add a fee on every order. Put in your numbers and see what each one really costs you a month and a year.";
 const jsonLd = [toolSchema(tool)];
+// Embed code for other sites. The credit link sits outside the iframe so it is a real link on the host page.
+const embedCode = `<iframe src="https://www.carsoncobb.com/embed/subscription-app-cost-calculator" title="Shopify subscription app cost calculator" width="100%" height="1500" style="border:0;max-width:760px;width:100%" loading="lazy"></iframe>
+<p style="font-size:14px;max-width:760px">Shopify subscription app cost calculator by <a href="https://www.carsoncobb.com/tools/subscription-app-cost-calculator">Carson Cobb</a></p>`;
 ---
 
 <ContentPage
@@ -20,67 +24,24 @@ const jsonLd = [toolSchema(tool)];
 >
   <div class="section tool-body">
     <div class="wrap">
-      <section class="cc-tool" id="subscription-app-cost-calculator">
-        <h2>What will your subscription app cost you?</h2>
-        <p class="cc-lead">Use your subscription numbers only, not total store sales. Everything runs in your browser and nothing is saved.</p>
-        <form class="cc-grid" oninput="ccApps()">
-          <label>Subscription revenue per month ($)<input type="number" id="a-rev" value="50000" min="0" step="100"></label>
-          <label>Subscription orders per month<input type="number" id="a-orders" value="1250" min="0" step="1"></label>
-        </form>
-        <div class="cc-results" aria-live="polite">
-          <div><span class="cc-num" id="a-cheap">$0</span><span class="cc-lbl" id="a-cheap-name">cheapest paid plan a month</span></div>
-          <div><span class="cc-num" id="a-gap">$0</span><span class="cc-lbl">a year between the cheapest and priciest paid plan</span></div>
-        </div>
-        <div class="cc-results-list" id="a-list" aria-live="polite"></div>
-        <p class="cc-note">How it works: each plan's monthly fee, plus its percentage of your subscription revenue, plus its per order fee times your subscription orders. Card processing is not included because you pay it no matter which app you use. Public list prices, checked in December 2026. Larger brands often get custom terms, so confirm with the vendor before you sign. Skio has been part of Recharge since April 30, 2026. Appstle and Seal also offer free plans and are not shown here.</p>
-        <p class="cc-proof">The fee is the smaller number. The best subscription rebuild I've done took opt in from 7% to 32%. <a href="/tools/subscription-calculator">See what subscriptions could add</a> or <a href="/recharge-vs-skio-vs-loop">compare the apps</a>.</p>
-        <div class="cc-next">
-          <p>Switching apps? I plan and run subscription migrations so no subscriber gets double charged or dropped.</p>
-          <div class="cc-next__links">
-            <a class="cc-cta" href="/migrate-shopify-subscriptions">How I run a migration</a>
-            <a href="/pricing">See pricing</a>
-          </div>
-        </div>
+      <SubscriptionAppCostCalc />
+      <section class="cc-tool cc-embed" id="embed">
+        <h2>Add this calculator to your site</h2>
+        <p class="cc-lead">Writing about subscription apps or helping merchants choose one? Paste this code into your page to show the calculator. It stays up to date when prices change.</p>
+        <textarea id="cc-embed-code" class="cc-embed__code" readonly rows="5" aria-label="Embed code for the subscription app cost calculator">{embedCode}</textarea>
+        <button type="button" class="cc-cta cc-embed__btn" id="cc-embed-copy">Copy the code</button>
+        <script is:inline>
+        (function(){
+          var b=document.getElementById('cc-embed-copy'),t=document.getElementById('cc-embed-code');
+          b.addEventListener('click',function(){
+            t.select();
+            var done=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy the code';},2000);};
+            if(navigator.clipboard){navigator.clipboard.writeText(t.value).then(done,function(){document.execCommand('copy');done();});}
+            else{document.execCommand('copy');done();}
+          });
+        })();
+        </script>
       </section>
-      <script is:inline>
-      // Public list prices checked December 2026: [name, monthly fee $, % of subscription revenue, per order fee $]
-      const CC_PLANS=[
-        ['Recharge Starter',149,1.5,0.20],
-        ['Recharge Scale',499,1.25,0.20],
-        ['Skio (billed monthly)',599,1.25,0.20],
-        ['Skio (billed yearly)',499,1.25,0.20],
-        ['Loop Starter',99,1.0,0],
-        ['Loop Pro',399,0.75,0],
-        ['Smartrr Launch',99,1.0,0],
-        ['Smartrr Grow',299,1.0,0],
-        ['Stay AI Standard',499,1.0,0.19],
-        ['Bold Launch',24.99,2.0,0],
-        ['Bold Grow',49.99,1.0,0],
-        ['Bold Scale',74.99,0.9,0],
-        ['Shopify Subscriptions',0,0,0]
-      ];
-      function ccApps(){
-        // Empty, negative or non numeric inputs count as 0, so no result is NaN or negative.
-        const v=id=>{const n=parseFloat(document.getElementById(id).value);return Number.isFinite(n)&&n>0?n:0;};
-        const rev=v('a-rev'),orders=v('a-orders');
-        const rows=CC_PLANS.map(([name,fee,pct,per])=>({name,fee,pct,per,cost:fee+rev*pct/100+orders*per})).sort((a,b)=>a.cost-b.cost);
-        const money=n=>'$'+n.toLocaleString(undefined,{minimumFractionDigits:0,maximumFractionDigits:0});
-        const terms=r=>r.fee===0&&r.pct===0?'free, basic features only':'$'+r.fee+' a month + '+r.pct+'%'+(r.per?' + '+Math.round(r.per*100)+'¢ per order':'');
-        const list=document.getElementById('a-list');
-        list.textContent='';
-        rows.forEach(r=>{
-          const d=document.createElement('div');d.className='cc-item';
-          const b=document.createElement('b');b.textContent=money(r.cost)+'/mo';
-          const s=document.createElement('span');s.textContent=r.name+': '+terms(r)+'. '+money(r.cost*12)+' a year.';
-          d.append(b,s);list.append(d);
-        });
-        const paid=rows.filter(r=>r.fee>0);
-        document.getElementById('a-cheap').textContent=money(paid[0].cost);
-        document.getElementById('a-cheap-name').textContent='a month on '+paid[0].name+', the cheapest paid plan';
-        document.getElementById('a-gap').textContent=money((paid[paid.length-1].cost-paid[0].cost)*12);
-      }
-      ccApps();
-      </script>
     </div>
   </div>
 </ContentPage>

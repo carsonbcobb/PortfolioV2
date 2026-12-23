@@ -102,6 +102,10 @@ The leaders held. The picks below them moved. For a brand outside the top four, 
 
 This is the finding that matters most for an international brand. Across 241 product cards with a price and a seller, the brand's own store was the seller on only 37 (15%).
 
+![Bar chart: seller on 241 product cards shown to US shoppers by ChatGPT, Gemini and Google AI Mode for Korean skincare. Korean beauty resellers 56%, US retailers 18%, brand's own store 15%, Olive Young 4%, marketplaces 4%, no seller shown 2%.](/charts/kbeauty-product-card-sellers.png)
+
+*You're welcome to use this chart in your own article or presentation, as long as you link back to this report. [Download the full size chart](/charts/kbeauty-product-card-sellers.png).*
+
 | Seller on the product card | Cards | Share of all cards |
 |---|---|---|
 | Korean beauty resellers (YesStyle, Stylevana, Stylekorean and many smaller import shops) | 136 | 56% |
