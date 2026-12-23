@@ -40,6 +40,8 @@ On most product pages, the first product photo is the largest thing on screen an
 | Image marked fetchpriority high | 257 | 43% |
 | Image preloaded in the head | 74 | 12% |
 
+For this and other speed fixes, see [what slows a Shopify store and what to fix](https://ghostrevenue.co/guides/shopify-page-speed/).
+
 ## Homepages
 
 | Check | Homepages | Share of 598 |

@@ -68,6 +68,8 @@ Shopify makes this mostly automatic. Set up a market with its own subfolder or d
 3. **Check the result.** View the homepage source and search for "hreflang".
 4. **Localize what matters.** Prices, currency, shipping times and returns, not just the language.
 
+For what shoppers abroad need before they buy, see [selling to international shoppers on Shopify](https://ghostrevenue.co/guides/shopify-international-shoppers/).
+
 International search and conversion is part of [Close the Gap](/close-the-gap). The [gap report](/ai-visibility-check) is a quick first look.
 
 ## How this was done

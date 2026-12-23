@@ -79,6 +79,6 @@ Testing plans and conversion work are part of my [Full Store Audit](/full-store-
 - **Stores:** 617 Shopify brand stores in six product areas: supplements (123), beauty (127), food and drink (154), pet (41), home (76) and apparel (96). This is my full dataset of 620 Shopify brand stores, minus client stores and one store that blocked automated reads. 609 homepages were readable.
 - **When:** November 16 and 17, 2026.
 - **How:** testing tool code detected from known script and code patterns in each homepage's source.
-- **Limits:** code on the page doesn't prove a test is running. Tools loaded only through a tag manager or app embed after load may be missed, and Shopify's own theme tools aren't detected.
+- **Limits:** code on the page doesn't prove a test is running. To check whether a test has enough traffic to reach a result, use this [A/B test sample size calculator](https://ghostrevenue.co/ab-test-calculator/). Tools loaded only through a tag manager or app embed after load may be missed, and Shopify's own theme tools aren't detected.
 
 No store or brand is named in this report.

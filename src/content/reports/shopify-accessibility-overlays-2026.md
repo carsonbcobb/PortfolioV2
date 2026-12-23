@@ -61,6 +61,8 @@ The overlap with AI search is real. Alt text, real headings, labeled buttons and
 
 Only 18% of 598 Shopify brand homepages passed five basic accessibility checks ([Shopify accessibility statistics](/reports/shopify-accessibility-statistics-2026)).
 
+For what to fix instead of relying on a widget, see [Shopify accessibility without an overlay](https://ghostrevenue.co/guides/shopify-accessibility/).
+
 ## What actually lowers your risk
 
 - **Alt text on product images.** 35% of stores had none on any sampled product image.

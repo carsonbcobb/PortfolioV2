@@ -72,6 +72,8 @@ Among the 302 stores using Shopify's built in filters:
 
 The median store using built in filters offered 4.
 
+To turn filters and sorting into more sales, see [how to improve Shopify collection page conversion](https://ghostrevenue.co/guides/shopify-collection-page-conversion/).
+
 ## Why it matters
 
 Filters are the on site version of the follow up questions AI asks. In my research, ChatGPT narrowed picks by skin type, budget, pet size or age before recommending ([follow up questions](/reports/chatgpt-follow-up-questions-shoppers-2026)). A store whose collection page can't narrow the same way makes shoppers do the work themselves.

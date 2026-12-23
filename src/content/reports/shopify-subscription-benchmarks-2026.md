@@ -76,6 +76,8 @@ Supplements are the deepest discounters: 22% offer 10%, 20% offer 15%, 18% offer
 - 8% sell at least one product as subscription only.
 - 2% offer prepaid plans, where the customer pays for several deliveries up front.
 
+For how these discounts and churn compare across Shopify, see these [Shopify subscription statistics](https://ghostrevenue.co/guides/shopify-subscription-statistics/).
+
 ## Delivery frequencies
 
 Share of brands with subscriptions offering each frequency (all 342 stores with subscriptions).

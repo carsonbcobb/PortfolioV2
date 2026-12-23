@@ -79,6 +79,8 @@ The theme matters less than what's done with it. Dawn stores range from very fas
 
 What to fix on the theme you have: [what a Shopify CRO audit should include](/shopify-cro-audit) and [Shopify product page best practices](/reports/shopify-product-page-benchmarks-2026).
 
+If conversion fell right after a theme change, see [what to check after a Shopify theme change](https://ghostrevenue.co/guides/conversion-dropped-after-theme-change/).
+
 Theme, speed and conversion work is part of my [Full Store Audit](/full-store-audit). The [gap report](/ai-visibility-check) is a quick first look.
 
 ## How this was done

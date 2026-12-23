@@ -47,6 +47,8 @@ The buy box is the few inches around the price and the add to cart button. It's 
 | Low stock text | 49 | 8% |
 | Installment messaging in the source | 27 | 5% |
 
+For what to change in your own buy box, see [how to raise product page conversion on Shopify](https://ghostrevenue.co/guides/shopify-product-page-conversion/).
+
 ## By product area
 
 | Product area | Dynamic checkout | Sticky add to cart | Guarantee or free returns | Delivery estimate | Low stock |

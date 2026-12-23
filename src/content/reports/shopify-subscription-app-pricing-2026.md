@@ -90,7 +90,7 @@ Skio lists full migration plus hands on onboarding and training inside its Scale
 - **The cost of moving payment methods.** A migration that drops even a few percent of active subscribers costs more than a year of fee differences.
 - **The subscribe option on your product page.** No app fixes a weak widget. On one tea brand I worked with, moving the subscription option from a checkbox under the add to cart button into a widget above it, with subscribe selected by default, took opt in from 7% to 32%. That changed the business far more than any fee difference.
 
-If you're weighing a switch, my [Recharge vs Skio vs Loop comparison](/recharge-vs-skio-vs-loop) covers features, and the [subscription calculator](/tools/subscription-calculator) shows what a higher opt in rate is worth.
+If you're weighing a switch, my [Recharge vs Skio vs Loop comparison](/recharge-vs-skio-vs-loop) covers features, and the [subscription calculator](/tools/subscription-calculator) shows what a higher opt in rate is worth. Whichever app you pick, see [how to make subscribe and save clear on the product page](https://ghostrevenue.co/guides/shopify-subscription-conversion/).
 
 ## How this was done
 

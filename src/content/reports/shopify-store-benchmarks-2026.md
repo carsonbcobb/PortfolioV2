@@ -73,6 +73,8 @@ Free shipping thresholds are the most common message in Shopify announcement bar
 
 I found no store where the two numbers conflicted. The problem is silence. When the policy doesn't mention the offer, the shopper who checks the policy before buying, and the AI agent that reads it, can't confirm it. Among the 25 policies that did state a threshold, the median was $59.
 
+To set a threshold that pays for itself, see [how to set a Shopify free shipping threshold](https://ghostrevenue.co/guides/shopify-free-shipping-threshold/).
+
 ### What to do with your shipping policy
 
 1. **State processing and delivery separately.** "Orders ship within 1 business day. Standard delivery takes 3 to 5 business days."

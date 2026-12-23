@@ -63,7 +63,7 @@ That last one matters most. In my experience working with brands, shoppers resea
 
 ## What to do with this
 
-1. **Build an AI referrals view.** Filter referrers for chatgpt.com, perplexity.ai, gemini.google.com, copilot.microsoft.com and claude.ai.
+1. **Build an AI referrals view.** Filter referrers for chatgpt.com, perplexity.ai, gemini.google.com, copilot.microsoft.com and claude.ai. For the steps in Shopify Analytics, see [how to track ChatGPT and AI traffic in Shopify](https://ghostrevenue.co/guides/shopify-ai-traffic-tracking/).
 2. **Watch branded search and direct together.** A rise in both with no campaign behind it is often AI.
 3. **Add one post purchase survey question.** "Where did you first hear about us?" with ChatGPT and other AI tools as options.
 4. **Watch recordings of AI referred sessions.** See whether the landing page confirms what the answer promised.

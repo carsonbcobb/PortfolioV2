@@ -56,6 +56,8 @@ US shoppers who abandoned an order in the past three months; more than one answe
 
 Source: Baymard Institute (October 2026).
 
+If shoppers add to cart on your store and then stop, see [how to fix carts that don't check out](https://ghostrevenue.co/guides/add-to-cart-but-no-checkout/).
+
 ## Checkout form length
 
 | Statistic | Figure |

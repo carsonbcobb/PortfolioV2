@@ -57,6 +57,8 @@ Apparel has the lowest share of variants in stock (77%) because sizes sell out o
 
 The best sellers collection is often in the main menu and on the homepage. When something in it is sold out, it's sold out in front of the most shoppers. Either move sold out products to the end of the collection or show a back in stock signup so the visit turns into an email address.
 
+For how to show, hide or sort sold out products, see [handling out of stock products on Shopify](https://ghostrevenue.co/guides/shopify-out-of-stock/).
+
 ## Catalog size and launch pace
 
 | Category | Typical catalog size | Share of products created in the last 12 months (typical store) | Stores with no new products in 12 months |

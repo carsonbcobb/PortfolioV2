@@ -59,6 +59,8 @@ How stores handle two of these: [the Shopify buy box](/reports/shopify-product-p
 
 Supplements and food are where product pages are thinnest. Both have the most products with one photo or none, and supplements have the most short descriptions. For a product someone puts in their body, that's backwards. Shoppers want to see the label, the serving size, the texture, and proof it works. Pet brands, by comparison, use the most photos and the longest copy of any category.
 
+For which shots a product page needs, see [what Shopify product photos buyers need to see](https://ghostrevenue.co/guides/shopify-product-photos/).
+
 Video is still rare. Only 12% of checked products had one, so a short clip of the product in use is one of the easiest ways to stand out in most categories.
 
 For how long descriptions run and how they're formatted, see [how long Shopify product descriptions are](/reports/shopify-product-description-length-format-2026).
