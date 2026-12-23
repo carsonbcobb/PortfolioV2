@@ -51,6 +51,8 @@ I checked which review tools 609 Shopify brand homepages load, then what showed 
 | PowerReviews | 8 | 1% |
 | Reviews.io | 7 | 1% |
 
+For how many reviews a product needs before shoppers trust it, see [how many product reviews a Shopify store needs](https://ghostrevenue.co/guides/how-many-product-reviews/).
+
 ## What reaches the structured data
 
 | Review tool on the store | Product pages with schema | Rating in structured data | Two or more Product blocks |

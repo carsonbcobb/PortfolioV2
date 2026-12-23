@@ -62,6 +62,8 @@ The gap isn't access. Shopify opened the door for every store, and almost none c
 
 A rewritten agents.md is the cheapest fix and the rarest. It's a plain text file where a store can tell agents its real policies, which products suit which needs, and what not to claim. I covered what's in the default in [Shopify agents.md](/reports/shopify-agents-md-ai-agents-2026).
 
+For how Shopify stores sell through ChatGPT and other AI chats, see [Shopify agentic storefronts](https://ghostrevenue.co/guides/shopify-agentic-storefronts/).
+
 ## What to do with this
 
 1. **Leave the defaults on.** Don't block AI crawlers unless you have a specific reason.

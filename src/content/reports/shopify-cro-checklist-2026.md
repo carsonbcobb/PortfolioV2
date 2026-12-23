@@ -97,6 +97,8 @@ Work from the bottom of each table up, on your top selling products first:
 
 To run these checks with your own data behind them, see [what a Shopify CRO audit should include](/shopify-cro-audit). For budgets, see [how much Shopify CRO costs](/shopify-cro-cost). If sales just fell, start with [why Shopify sales drop](/shopify-sales-dropped).
 
+For a step by step way to check your own store, see [how to review a Shopify store for conversion](https://ghostrevenue.co/guides/shopify-cro-audit/).
+
 The AI side of the same work is in the [AI search checklist for Shopify](/reports/ai-search-checklist-shopify-2026).
 
 Running this checklist on your store, and testing what matters, is my [Full Store Audit](/full-store-audit). The [gap report](/ai-visibility-check) is a quick first look.

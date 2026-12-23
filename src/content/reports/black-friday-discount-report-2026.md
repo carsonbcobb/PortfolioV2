@@ -73,6 +73,8 @@ Black Friday makes this worse, because markdowns get deeper and every subscriber
 - Make the sale a gift with purchase or a bundle instead of a straight percentage off, so the subscription price stays the best price on the core product.
 - Exclude your subscription heroes from the sale and put the discount on add ons and gift sets.
 
+For more on [when discounts help a Shopify store and when they hurt](https://ghostrevenue.co/guides/shopify-discount-strategy/), see the full guide.
+
 ## What to do before Black Friday
 
 1. **Build the Black Friday collection now and hide it.** Test the link from your email platform and your ads before the day.

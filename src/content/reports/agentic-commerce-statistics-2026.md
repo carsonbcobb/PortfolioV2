@@ -75,7 +75,7 @@ The adoption figures below show where that stands now: most AI shopping is still
 | GTIN in product structured data | 23% |
 | Return or shipping terms in product structured data | 11% |
 
-Full detail in [agentic commerce readiness on Shopify](/reports/shopify-agentic-commerce-readiness-2026).
+Full detail in [agentic commerce readiness on Shopify](/reports/shopify-agentic-commerce-readiness-2026). For the store side, see [how selling through AI agents works on Shopify](https://ghostrevenue.co/guides/shopify-agentic-storefronts/).
 
 ## What the numbers say
 

@@ -71,7 +71,7 @@ For this study I loaded the homepages of 153 Shopify stores in a real browser an
 
 - **Klaviyo is close to universal.** 87% of stores load it. 31% also run a separate SMS tool.
 - **82% load a reviews app.** Yotpo and Okendo lead. 9% load two reviews apps at once.
-- **The typical homepage calls 20 outside companies.** 18% call 30 or more.
+- **The typical homepage calls 20 outside companies.** 18% call 30 or more. To check whether one of yours costs sales, see [how to tell if a Shopify app is hurting conversion](https://ghostrevenue.co/guides/shopify-app-hurting-conversion/).
 - **Testing is still rare.** Only 23% load an A/B testing tool. 44% load a session recording tool.
 - **1 in 5 load an accessibility overlay**, a tool that doesn't make a site compliant on its own.
 - **The typical free shipping line is $60**, about 2 times the typical product price.

@@ -45,6 +45,8 @@ A full accessibility audit takes testing with real assistive technology. But som
 
 Across all homepages, 4,192 of 63,744 images had no alt attribute, 3,120 of 122,776 links had no name, and 1,242 of 6,781 form fields had no label.
 
+For the fixes, see [which accessibility gaps cost a Shopify store sales](https://ghostrevenue.co/guides/shopify-accessibility/).
+
 ## Product pages
 
 | Check | Product pages failing | Share of 596 |

@@ -45,6 +45,8 @@ The test word was the most common long word in each store's own product titles, 
 
 471 stores are those whose search returned no products for a made up word, so a match means real tolerance, not a catch all.
 
+If your own search fails on a misspelled product name, see [how to fix Shopify site search](https://ghostrevenue.co/guides/shopify-site-search/).
+
 ## By product area
 
 | Product area | Stores tested | Swapped letters still found | Missing letter still found | Nothing for "gift" |

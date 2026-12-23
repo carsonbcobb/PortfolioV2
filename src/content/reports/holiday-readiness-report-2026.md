@@ -49,6 +49,8 @@ The typical gift collection had 46 products overall, but the range is wide: 20 i
 
 Bigger isn't better for gifting. A gift shopper with 168 options and no guidance leaves. A good gift collection is short, sorted by price, and makes the choice for them: one under $25, one under $50, one showpiece.
 
+For the rest of the store, see [what gift buyers need to see on a Shopify store](https://ghostrevenue.co/guides/shopify-gift-buyers/).
+
 ## The gift card is the last week of the season
 
 Once shipping cutoffs pass, a store without a gift card has far fewer ways to catch a last minute gift buyer. A digital gift card costs nothing to stock, ships instantly, and can bring in a new customer.
