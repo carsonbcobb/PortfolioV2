@@ -88,6 +88,8 @@ const ogImage = new URL(og.path, SITE_URL).href;
       s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
       document.head.appendChild(s);
     }
+    // Pages that must not lose an event (the /welcome purchase) call this to load the library right away.
+    window.ccLoadTag = loadTag;
     events.forEach(function (e) {
       window.addEventListener(e, loadTag, { capture: true, passive: true, once: true });
     });

@@ -7,7 +7,7 @@
 // the plan that replaced them. ?offer=quick-conversion-audit shows the Quick Conversion Audit, which needs no access. Every line is in WELCOME (site.ts).
 // The page renders the no offer version, and the inline script switches it for the offer in the URL.
 import ContentPage from '../layouts/ContentPage.astro';
-import { WELCOME, ALL_PLANS, SIZE_TERMS, PROGRAM_SIZES } from '../data/site';
+import { WELCOME, ALL_PLANS, SIZE_TERMS, PROGRAM_SIZES, FULL_AUDIT, QUICK_AUDIT } from '../data/site';
 import { OFFER_ALIASES } from '../config/payment-links';
 
 const title = "You're in | Carson Cobb";
@@ -34,6 +34,13 @@ const sets = [
   { key: 'quick', v: 'quick', d: quick, keys: [] as readonly string[], base: '' },
 ] as const;
 const shown = (v: string) => v.split(' ').includes('all');
+
+// First payment per offer key, in USD, for the GA4 purchase event in the inline script.
+const PURCHASE_VALUES: Record<string, number> = { 'full-store-audit': FULL_AUDIT.price, 'quick-conversion-audit': QUICK_AUDIT.price };
+for (const p of ALL_PLANS) {
+  PURCHASE_VALUES[p.key] = p.monthly;
+  if (p.six) PURCHASE_VALUES[p.six.key] = p.six.monthly;
+}
 ---
 
 <ContentPage {title} {description} h1="You're in." eyebrow="Welcome" trail={[{ name: 'Welcome' }]} hideCta hideNavCta jsonLd={[]}>
@@ -188,7 +195,7 @@ const shown = (v: string) => v.split(' ').includes('all');
   }
 </ContentPage>
 
-<script is:inline define:vars={{ ALIASES: OFFER_ALIASES, PLANS: PROGRAM_SIZES.map((z) => z.key) }}>
+<script is:inline define:vars={{ ALIASES: OFFER_ALIASES, PLANS: PROGRAM_SIZES.map((z) => z.key), VALUES: PURCHASE_VALUES }}>
   (function () {
     var o = (new URLSearchParams(location.search).get('offer') || '').replace(/^close-the-gap-/, '');
     // The 6 category AI Shelf Report plans show their 3 category version, with the 6 category price.
@@ -206,6 +213,33 @@ const shown = (v: string) => v.split(' ').includes('all');
     document.querySelectorAll('[data-v]').forEach(function (el) {
       el.hidden = el.dataset.v.split(' ').indexOf(v) < 0 || (el.dataset.cats ? el.dataset.cats !== (six ? '6' : '3') : false);
     });
+
+    // GA4 purchase. Stripe's "After payment" redirects land here with ?offer=. The value is the first payment
+    // in USD. It fires once per offer per browser (a reload or a revisit doesn't count it again), and uses
+    // Stripe's checkout session id as the transaction id when the redirect URL includes session_id.
+    var raw = (new URLSearchParams(location.search).get('offer') || '').replace(/^close-the-gap-/, '');
+    if (Object.prototype.hasOwnProperty.call(ALIASES, raw)) raw = ALIASES[raw];
+    if (Object.prototype.hasOwnProperty.call(VALUES, raw)) {
+      var key = 'cc_purchase_' + raw;
+      var done = false;
+      try {
+        done = !!localStorage.getItem(key);
+      } catch (err) {}
+      if (!done) {
+        var sid = new URLSearchParams(location.search).get('session_id');
+        var tid = sid && sid.indexOf('{') < 0 ? sid : raw + '-' + Date.now();
+        window.gtag('event', 'purchase', {
+          transaction_id: tid,
+          value: VALUES[raw],
+          currency: 'USD',
+          items: [{ item_id: raw, item_name: raw, price: VALUES[raw], quantity: 1 }],
+        });
+        try {
+          localStorage.setItem(key, tid);
+        } catch (err) {}
+        if (window.ccLoadTag) window.ccLoadTag();
+      }
+    }
   })();
 </script>
 
