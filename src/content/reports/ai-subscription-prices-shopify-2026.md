@@ -43,6 +43,10 @@ faq:
 - **Plan names travel.** One store's plan is named "Subscribe & Save 24%" while the actual discount is 20% off the current price. ChatGPT repeated "24% savings" next to a $11.10 saving on $55.50.
 - **The subscription app didn't decide accuracy.** The 13 products used Recharge (7), Skio (4), Ordergroove (1) and one app I couldn't identify. Errors showed up on more than one app and came from store setup, not the app.
 
+![Stacked bar chart: subscribe and save prices for Shopify products checked against each live store. ChatGPT was right on 6 of 11, partly right on 2 and wrong on 3. Google AI Mode was right on all 11.](/charts/ai-subscription-price-accuracy.png)
+
+*You're welcome to use this chart in your own article or presentation, as long as you link back to this report. [Download the full size chart](/charts/ai-subscription-price-accuracy.png).*
+
 ## Results by product
 
 | Product | App | Real one time / subscription price | Google AI Mode | ChatGPT |

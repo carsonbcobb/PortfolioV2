@@ -215,6 +215,11 @@
     "status": "301"
   },
   {
+    "source": "/embed/subscription-app-cost-calculator/",
+    "target": "/embed/subscription-app-cost-calculator",
+    "status": "301"
+  },
+  {
     "source": "/food-beverage-brands/",
     "target": "/food-beverage-brands",
     "status": "301"
