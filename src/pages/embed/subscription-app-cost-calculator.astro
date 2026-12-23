@@ -23,5 +23,23 @@ import SubscriptionAppCostCalc from '../../components/SubscriptionAppCostCalc.as
   <body class="cc-embed-page">
     <SubscriptionAppCostCalc embed />
     <p class="cc-embed-credit">Calculator by <a href="https://www.carsoncobb.com/tools/subscription-app-cost-calculator" target="_blank">Carson Cobb</a>, Shopify conversion and AI search specialist.</p>
+    <script is:inline>
+      // Tell the page showing this in an iframe how tall the calculator is, so the embed code can size the frame
+      // to fit (taller on phones, where the plan list wraps). Sent on load and whenever the height changes.
+      (function () {
+        if (window.parent === window) return;
+        var last = 0;
+        function send() {
+          var h = Math.ceil(document.body.getBoundingClientRect().height);
+          if (h === last) return;
+          last = h;
+          window.parent.postMessage({ type: 'cc-embed-height', height: h }, '*');
+        }
+        if ('ResizeObserver' in window) new ResizeObserver(send).observe(document.body);
+        window.addEventListener('load', send);
+        window.addEventListener('resize', send);
+        send();
+      })();
+    </script>
   </body>
 </html>

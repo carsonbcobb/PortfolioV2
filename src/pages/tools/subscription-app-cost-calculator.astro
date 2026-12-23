@@ -10,8 +10,12 @@ const intro =
   "Recharge, Skio, Loop, Smartrr, Stay AI and Bold all charge a monthly fee plus a cut of your subscription revenue, and most add a fee on every order. Put in your numbers and see what each one really costs you a month and a year.";
 const jsonLd = [toolSchema(tool)];
 // Embed code for other sites. The credit link sits outside the iframe so it is a real link on the host page.
+// The script resizes the iframe to the calculator's height, which the embed page posts on load and on every
+// change. It only trusts messages from carsoncobb.com and only resizes the frame that sent them. If a site strips
+// the script, the iframe keeps its fixed height and scrolls inside.
 const embedCode = `<iframe src="https://www.carsoncobb.com/embed/subscription-app-cost-calculator" title="Shopify subscription app cost calculator" width="100%" height="1500" style="border:0;max-width:760px;width:100%" loading="lazy"></iframe>
-<p style="font-size:14px;max-width:760px">Shopify subscription app cost calculator by <a href="https://www.carsoncobb.com/tools/subscription-app-cost-calculator">Carson Cobb</a></p>`;
+<p style="font-size:14px;max-width:760px">Shopify subscription app cost calculator by <a href="https://www.carsoncobb.com/tools/subscription-app-cost-calculator">Carson Cobb</a></p>
+<script>window.addEventListener('message',function(e){var d=e.data;if(e.origin!=='https://www.carsoncobb.com'||!d||d.type!=='cc-embed-height'||!(d.height>200&&d.height<10000))return;document.querySelectorAll('iframe').forEach(function(f){if(f.contentWindow===e.source)f.style.height=Math.ceil(d.height)+'px';});});</script>`;
 ---
 
 <ContentPage
