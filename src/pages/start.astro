@@ -96,7 +96,7 @@ const SECURE = 'Secure checkout with Stripe';
 // Start timing from AFTER_PAY and PROGRAM.startSteps.
 const ASSURE: Record<Kind, string[]> = {
   report: [SECURE, 'Month to month, cancel any time', 'First report within your first week'],
-  ctg: [SECURE, 'Month to month, cancel any time', 'Work starts the day after payment'],
+  ctg: [SECURE, 'Month to month, 30 days notice to cancel', 'Work starts the day after payment'],
   audit: [SECURE, 'One payment, nothing ongoing', 'Delivered within 2 business days of access'],
   quick: ['One time payment', 'No store access needed', 'Back to you within 2 business days'],
 };
