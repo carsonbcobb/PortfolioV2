@@ -20,12 +20,19 @@ const ALLOWED = [
   /\[(your )?brand\] (worth it|alternatives)/g,
 ];
 
+// Reports whose code examples show JSON arrays. Only their code blocks are skipped; the rest of the page is checked.
+const JSON_EXAMPLES = [
+  'reports/ai-search-checklist-shopify-2026.html',
+  'reports/shopify-organization-schema-2026.html',
+  'reports/shopify-productgroup-variant-schema-2026.html',
+];
+
 let hits = 0;
 for (const file of files(DIST)) {
   if (path.extname(file) !== '.html') continue;
+  const html = fs.readFileSync(file, 'utf8');
   // JSON-LD and inline scripts legitimately contain brackets, so only check page text.
-  const text = fs
-    .readFileSync(file, 'utf8')
+  const text = (JSON_EXAMPLES.includes(path.relative(DIST, file)) ? html.replace(/<pre[\s\S]*?<\/pre>/g, '') : html)
     .replace(/<script[\s\S]*?<\/script>/g, '')
     .replace(/<style[\s\S]*?<\/style>/g, '')
     .replace(new RegExp(ALLOWED.map((r) => r.source).join('|'), 'g'), '');
