@@ -53,7 +53,10 @@ export const CLUSTER_HEADING: Record<Cluster, Heading> = {
 export const articlesUnder = (heading: string) => ARTICLES.filter((a) => CLUSTER_HEADING[a.frontmatter.cluster] === heading);
 
 // Pages rebuilt at an address that was already live keep their first publish date.
-const FIRST_PUBLISHED: Record<string, string> = { '/reports/cart-abandonment-statistics-2026': '2026-11-17' };
+const FIRST_PUBLISHED: Record<string, string> = {
+  '/reports/cart-abandonment-statistics-2026': '2026-11-17',
+  '/shopify-conversion-rate-benchmarks': '2026-12-18',
+};
 export const articleDates = (a: Article) => {
   const modified = isoDate(a.frontmatter.updated);
   return { published: FIRST_PUBLISHED[a.frontmatter.slug] ?? modified, modified };
