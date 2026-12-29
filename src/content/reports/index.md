@@ -195,6 +195,8 @@ The email, reviews, upsell, analytics and testing tools growing brands load on t
 
 ## AI search
 
+### [Repeat, reword, add a constraint: how AI skincare recommendations change](/reports/ai-recommendations-repeat-reword-constraint-2026)
+
 ### [Shopify AI search benchmarks 2026](/reports/ai-search-benchmarks-shopify-2026)
 
 ### [What the Shopify brands AI recommends have in common](/reports/what-ai-named-shopify-brands-have-in-common-2026)

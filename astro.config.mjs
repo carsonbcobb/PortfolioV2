@@ -87,7 +87,8 @@ function rehypeReportCta() {
 }
 
 // Reports: marks where the ReportCta card goes, for [...slug].astro to fill in.
-// - short_version: after the "The short version" section, else after the first table, else before the second h2.
+// - short_version: after the "The short version" section, else after bulleted
+//   "Key numbers at a glance", else after the first table, else before the second h2.
 // - end: before the method section ("How this was done", "How this was compiled", ...), else at the end.
 // The plain closing sentences that linked /ai-search or /ai-visibility-check are dropped, because the card
 // replaces them, with a question that only leads into one. Any other sentence in the same paragraph
@@ -163,7 +164,12 @@ function rehypeReportCtaSlots() {
     const short = h2s.find((h) => /^(The short version|Key findings)$/.test(text(h).trim()));
     const afterShort = short && h2s[h2s.indexOf(short) + 1];
     const firstTable = blocks.find(isTable);
+    // Key numbers written as bullets, with no table: the card goes after them, not after a later section's table.
+    const numbers = h2s.find((h) => /^Key numbers at a glance$/.test(text(h).trim()));
+    const afterNumbers = numbers && h2s[h2s.indexOf(numbers) + 1];
+    const bulletNumbers = afterNumbers && (!firstTable || blocks.indexOf(firstTable) > blocks.indexOf(afterNumbers));
     if (afterShort) insertBefore(afterShort, 'short_version');
+    else if (bulletNumbers) insertBefore(afterNumbers, 'short_version');
     else if (firstTable) insertAfter(firstTable, 'short_version');
     else if (h2s[1]) insertBefore(h2s[1], 'short_version');
     else throw new Error(`${file.path}: no place for the short version CTA`);

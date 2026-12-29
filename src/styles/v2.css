@@ -495,7 +495,8 @@
   text-underline-offset: 3px;
 }
 
-.section--sand .card {
+/* The featured plan keeps its dark background: its text is white. */
+.section--sand .card:where(:not(.plan--featured)) {
   background: #fff;
 }
 

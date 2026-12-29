@@ -69,6 +69,8 @@ Far more. AI answers vary from run to run, so some change is expected. To separa
 
 Asking again changes the end of the list. Rewording the question changes the top of it. If your checks use short keyword questions, you may be measuring a shortlist many of your customers never see.
 
+I followed this up with a tighter test that separates repeating the question, rewording it and adding a constraint like sensitive skin. [See the repeat, reword and constraint results](/reports/ai-recommendations-repeat-reword-constraint-2026).
+
 ## Do long questions get fewer brand recommendations?
 
 Yes. The median dropped from 4 brands to 3 in ChatGPT and from 5 to 3 in Google AI Mode. AI Mode named fewer brands for the long version in 22 of 24 questions, and ChatGPT in 16 of 24.
