@@ -338,7 +338,7 @@ export const AI_CASES = [
   },
 ];
 export const AI_CASES_NOTE =
-  "Results from brands I've worked with directly and through agency partners. Names withheld under NDA. Examples, not guarantees.";
+  "Results from brands I've worked with directly and through agency partners. Names withheld under NDA.";
 
 // Proof cards. The first is an AI search case; the other two are conversion results.
 export const RESULTS = [
