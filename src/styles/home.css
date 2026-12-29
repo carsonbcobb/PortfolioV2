@@ -1688,7 +1688,8 @@ html.navmenu-open body {
 .plan--featured .plan__commit {
   color: #fff;
 }
-.plan--featured .plan__other {
+.plan--featured .plan__other,
+.plan--featured .tag {
   color: var(--soft);
 }
 
