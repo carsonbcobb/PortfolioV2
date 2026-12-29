@@ -216,7 +216,8 @@ if (ind) {
   };
 }
 // The hero line: the page's own answer, cut to its first two sentences (service pages use their outcome line).
-const sentences = (t: string, n: number) => (t.match(/[^.!?]+[.!?]+(\s|$)/g) ?? [t]).slice(0, n).join('').trim();
+// A sentence ends at punctuation followed by a space or the end, so the point in "77.6%" doesn't split it.
+const sentences = (t: string, n: number) => t.split(/(?<=[.!?])\s+/).slice(0, n).join(' ').trim();
 // AI search pages keep the AI gap report as their closing call to action.
 const aiPage = !report && (!!industry || ['ai-search-international-brands', 'shopify-structured-data'].includes(slug));
 const heroIntro = svc ? svc.heroSub : fm.answer ? (fm.author ? fm.answer : sentences(fm.answer, 2)) : undefined;
