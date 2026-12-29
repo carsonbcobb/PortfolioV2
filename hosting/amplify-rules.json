@@ -390,6 +390,11 @@
     "status": "301"
   },
   {
+    "source": "/reports/ai-recommendations-repeat-reword-constraint-2026/",
+    "target": "/reports/ai-recommendations-repeat-reword-constraint-2026",
+    "status": "301"
+  },
+  {
     "source": "/reports/ai-referral-traffic-statistics-2026/",
     "target": "/reports/ai-referral-traffic-statistics-2026",
     "status": "301"

@@ -174,6 +174,7 @@ export const ARTICLE_GROUPS: Record<string, GroupKey> = {
   'reports/how-many-brands-ai-recommends-2026': 'ai',
   'reports/how-often-ai-recommendations-change': 'ai',
   'reports/how-question-wording-changes-ai-recommendations': 'ai',
+  'reports/ai-recommendations-repeat-reword-constraint-2026': 'ai',
   'reports/how-to-get-shopify-products-recommended-by-chatgpt': 'ai',
   'reports/naming-products-for-google-and-ai': 'ai',
   'reports/prices-in-ai-shopping-answers-2026': 'ai',
@@ -220,6 +221,7 @@ export const LINK_PHRASE: Record<string, string> = {
   'reports/shopify-analytics-attribution-ai-traffic-2026': 'traffic and revenue',
   'reports/shopify-site-search-typos-2026': 'a ready buyer',
   'reports/shopify-apps-ai-recommends-2026': 'AI often recommends',
+  'reports/ai-recommendations-repeat-reword-constraint-2026': 'get a product recommended',
 };
 
 export const isArticle = (slug: string) => slug.replace(/^\//, '') in ARTICLE_GROUPS;

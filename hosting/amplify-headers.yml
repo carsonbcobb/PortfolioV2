@@ -1,8 +1,24 @@
 customHeaders:
+  - pattern: '/data/reports/ai-recommendations-repeat-reword-constraint-2026/*.csv'
+    headers:
+      - key: 'Link'
+        value: '<https://www.carsoncobb.com/reports/ai-recommendations-repeat-reword-constraint-2026>; rel="canonical"'
   - pattern: '/data/reports/ai-search-activewear-brands-2026/*.csv'
     headers:
       - key: 'Link'
         value: '<https://www.carsoncobb.com/reports/ai-search-activewear-brands-2026>; rel="canonical"'
+  - pattern: '/data/reports/ai-search-baby-brands-2026/*.csv'
+    headers:
+      - key: 'Link'
+        value: '<https://www.carsoncobb.com/reports/ai-search-baby-brands-2026>; rel="canonical"'
+  - pattern: '/data/reports/ai-search-haircare-brands-2026/*.csv'
+    headers:
+      - key: 'Link'
+        value: '<https://www.carsoncobb.com/reports/ai-search-haircare-brands-2026>; rel="canonical"'
+  - pattern: '/data/reports/ai-search-jewelry-brands-2026/*.csv'
+    headers:
+      - key: 'Link'
+        value: '<https://www.carsoncobb.com/reports/ai-search-jewelry-brands-2026>; rel="canonical"'
   - pattern: '/data/reports/ai-subscription-prices-shopify-2026/*.csv'
     headers:
       - key: 'Link'
