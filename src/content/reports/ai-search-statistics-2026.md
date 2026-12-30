@@ -5,7 +5,7 @@ slug: "/reports/ai-search-statistics-2026"
 h1: "AI search statistics for ecommerce, 2026"
 answer: "AI is now part of how most US shoppers buy. 77.6% of US consumers used AI to shop in the past six months (Exploding Topics, 2026), AI traffic to US retail sites converted 90% better than other traffic in September 2026 and 72% better on Cyber Monday (Adobe), and Google AI Mode passed 1 billion monthly users. But AI recommends very few brands: ChatGPT names a median of about 4 per shopping answer, and only 23% of the brands named come from all three of ChatGPT, Gemini and Google AI Mode. Below are the most useful AI search statistics for ecommerce brands in 2026, with sources and dates, plus my own research."
 datePublished: 2026-11-06
-dateModified: 2026-12-23
+dateModified: 2026-12-29
 reportStores: 94
 faq:
   - question: "How much retail traffic comes from AI in 2026?"
@@ -26,7 +26,7 @@ faq:
     answer: "Partly. Salesforce found 74% of shoppers trust AI chat product recommendations, but in a YouGov survey 80% of likely Black Friday shoppers trusted retailer websites to find the best deal against 48% for AI tools, and 56% of experienced AI shoppers worry about inaccurate or outdated information."
 ---
 
-**Updated December 23, 2026.** Every outside figure on this page was checked against its source on that date.
+**Updated December 29, 2026.** Every outside figure on this page was checked against its source on December 23, 2026.
 
 77.6% of US consumers used AI to shop in the past six months, according to a 2026 Exploding Topics survey of 1,009 people, and AI traffic to US retail sites converted 90% better than other traffic in September 2026 and 72% better on Cyber Monday, according to Adobe. AI is still a small share of visits, but it's the fastest growing one, and it sends shoppers who are closer to buying. At the same time, AI recommends very few brands: in my tests ChatGPT named a median of 4 per shopping answer, and only 23% of the brands named came from all three of ChatGPT, Gemini and Google AI Mode.
 
@@ -214,7 +214,7 @@ From my tests of ChatGPT, Gemini and Google AI Mode in November 2026, using 48 b
 
 - **AI names few brands.** Median brands per answer: ChatGPT 4, Gemini 5, Google AI Mode 5. ([ChatGPT vs Gemini vs Google AI Mode](/reports/chatgpt-gemini-ai-mode-brand-overlap-2026))
 - **The three AIs mostly disagree.** Only 23% of brands named came from all three, and 53% from just one. They picked the same top brand in 15 of 45 questions. ([ChatGPT vs Gemini vs Google AI Mode](/reports/chatgpt-gemini-ai-mode-brand-overlap-2026))
-- **The top pick is stable. The rest isn't.** On repeat runs of the same question, ChatGPT's first pick came back 98% of the time, but brands in fifth place or lower only 56%. ([How often AI recommendations change](/reports/how-often-ai-recommendations-change))
+- **The top pick is stable. The rest isn't.** On repeat runs of the same question, ChatGPT's first pick came back 98% of the time, but brands in fifth place or lower only 56%. ([How often AI recommendations change](/reports/how-often-ai-recommendations-change)) [Broadcastwell's study](https://broadcastwell.com/research/run-to-run-noise) found the same pattern in a different field with different questions. Across 140 software buyer questions asked three times each in five AI tools, including ChatGPT and Google AI Mode, the three most named companies in each field came back in all three rounds 82% of the time, and everyone else only 52%.
 - **Wording changes the answer more than randomness does.** Rewriting short questions the way shoppers really ask kept the same top pick in only 9 of 24 questions on ChatGPT and 8 of 24 on AI Mode. ([How question wording changes AI recommendations](/reports/how-question-wording-changes-ai-recommendations))
 - **Google AI Mode links to brand websites more than anything else.** 39% of its links went to brand sites and 6% to retailers. For specific questions, brand sites got 49%. ([Where AI sends shoppers](/reports/where-ai-sends-shoppers-2026))
 - **Reddit appeared in 19 of 48 AI Mode answers** and YouTube in 18. ([Where AI sends shoppers](/reports/where-ai-sends-shoppers-2026))
@@ -345,5 +345,6 @@ To see where your own store stands, get your [gap report](/ai-visibility-check).
 - [OpenAI: shopping with ChatGPT search](https://help.openai.com/en/articles/11128490)
 - [Google Search Central: AI features and your website](https://developers.google.com/search/docs/appearance/ai-features)
 - [Shogun: ecommerce conversion rate benchmark, 803 Shopify stores, 2026](https://getshogun.com/benchmarks/ecommerce-conversion-rate)
+- [Broadcastwell: Run-to-run noise, 140 software buyer questions asked three times each, 2026](https://broadcastwell.com/research/run-to-run-noise)
 
 Related: [Google rankings vs AI Mode](/reports/google-rankings-vs-ai-mode-2026).
